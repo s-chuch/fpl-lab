@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-11-28T20:16:03.496563+00:00",
+    "fetched_at": "2026-11-28T21:04:30.919915+00:00",
     "target_gw": 13,
     "anchor": "2026-12-01T18:30:00+00:00",
     "teams": {
@@ -174,13 +174,7 @@
           "opponent": "Leeds",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-11-28",
-            "competition": "Premier League",
-            "opponent": "Aston Villa"
-          }
-        ]
+        "between": []
       },
       "SUN": {
         "rest_days": 3,
@@ -345,13 +339,7 @@
           "opponent": "Crystal Palace",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-11-28",
-            "competition": "Premier League",
-            "opponent": "Ipswich"
-          }
-        ]
+        "between": []
       },
       "MCI": {
         "rest_days": 3,
