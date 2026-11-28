@@ -831,13 +831,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "c4a0c3059666",
+  "code_sha": "957529d56f58",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-28T17:08:20+00:00",
-  "saved_at_et": "2026-11-28 12:08 PM ET",
+  "saved_at": "2026-11-28T17:47:37+00:00",
+  "saved_at_et": "2026-11-28 12:47 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -915,7 +915,7 @@
     "id": 166,
     "name": "N.Jackson",
     "pos": "FWD",
-    "xp": 3.74
+    "xp": 3.82
    },
    {
     "club": "ARS",
@@ -943,7 +943,7 @@
     "id": 53,
     "name": "Manzambi",
     "pos": "MID",
-    "xp": 2.48
+    "xp": 2.53
    }
   ],
   "status": "pending",
@@ -970,7 +970,7 @@
    411,
    166
   ],
-  "xp": 51.8
+  "xp": 51.9
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
