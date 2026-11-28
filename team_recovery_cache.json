@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-11-28T17:47:10.059783+00:00",
+    "fetched_at": "2026-11-28T18:26:38.778869+00:00",
     "target_gw": 13,
     "anchor": "2026-12-01T18:30:00+00:00",
     "teams": {
@@ -51,13 +51,7 @@
           "opponent": "Man Utd",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-11-28",
-            "competition": "Premier League",
-            "opponent": "Leeds"
-          }
-        ]
+        "between": []
       },
       "HUL": {
         "rest_days": 3,
@@ -105,13 +99,7 @@
           "opponent": "Coventry",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-11-28",
-            "competition": "Premier League",
-            "opponent": "Brentford"
-          }
-        ]
+        "between": []
       },
       "EVE": {
         "rest_days": 3,
@@ -261,13 +249,7 @@
           "opponent": "Ipswich",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-11-28",
-            "competition": "Premier League",
-            "opponent": "Coventry"
-          }
-        ]
+        "between": []
       },
       "BRE": {
         "rest_days": 4,
@@ -288,13 +270,7 @@
           "opponent": "Man City",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-11-28",
-            "competition": "Premier League",
-            "opponent": "Man Utd"
-          }
-        ]
+        "between": []
       },
       "TOT": {
         "rest_days": 4,
