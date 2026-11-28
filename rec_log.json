@@ -824,20 +824,20 @@
   "bench": [
    1,
    8,
-   453,
-   53
+   53,
+   453
   ],
   "captain": 112,
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "763a2a3544e7",
+  "code_sha": "ec29cb2e394f",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-28T19:06:49+00:00",
-  "saved_at_et": "2026-11-28 2:06 PM ET",
+  "saved_at": "2026-11-28T19:46:21+00:00",
+  "saved_at_et": "2026-11-28 2:46 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -915,7 +915,7 @@
     "id": 166,
     "name": "N.Jackson",
     "pos": "FWD",
-    "xp": 3.96
+    "xp": 3.97
    },
    {
     "club": "ARS",
@@ -932,18 +932,18 @@
     "xp": 3.44
    },
    {
+    "club": "AVL",
+    "id": 53,
+    "name": "Manzambi",
+    "pos": "MID",
+    "xp": 3.23
+   },
+   {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
     "xp": 3.19
-   },
-   {
-    "club": "AVL",
-    "id": 53,
-    "name": "Manzambi",
-    "pos": "MID",
-    "xp": 2.96
    }
   ],
   "status": "pending",
