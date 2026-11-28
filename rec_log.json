@@ -831,13 +831,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "1a91090e7193",
+  "code_sha": "d101cefe824d",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-28T15:09:26+00:00",
-  "saved_at_et": "2026-11-28 10:09 AM ET",
+  "saved_at": "2026-11-28T15:49:15+00:00",
+  "saved_at_et": "2026-11-28 10:49 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -873,7 +873,7 @@
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 3.83
+    "xp": 3.88
    },
    {
     "club": "BOU",
@@ -970,7 +970,7 @@
    411,
    166
   ],
-  "xp": 51.1
+  "xp": 51.2
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

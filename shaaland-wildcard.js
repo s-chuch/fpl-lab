@@ -162,7 +162,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.83,
+        "ep_next": 3.88,
         "status": "ok"
       },
       {
