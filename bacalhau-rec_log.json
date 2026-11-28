@@ -832,13 +832,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "d101cefe824d",
+  "code_sha": "8ab70facfbc9",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-28T15:49:49+00:00",
-  "saved_at_et": "2026-11-28 10:49 AM ET",
+  "saved_at": "2026-11-28T16:29:07+00:00",
+  "saved_at_et": "2026-11-28 11:29 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -863,16 +863,16 @@
     "xp": 4.55
    },
    {
+    "club": "LEE",
+    "id": 334,
+    "name": "Muharemović",
+    "pos": "DEF",
+    "xp": 4.4
+   },
+   {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 4.3
-   },
-   {
-    "club": "ARS",
-    "id": 4,
-    "name": "Gabriel",
     "pos": "DEF",
     "xp": 4.3
    },
@@ -944,7 +944,7 @@
     "id": 94,
     "name": "Schade",
     "pos": "MID",
-    "xp": 1.91
+    "xp": 1.95
    }
   ],
   "status": "pending",
@@ -956,8 +956,8 @@
     "out_id": 165
    },
    {
-    "in": "Gabriel",
-    "in_id": 4,
+    "in": "Muharemović",
+    "in_id": 334,
     "out": "Tarkowski",
     "out_id": 229
    }
@@ -968,8 +968,8 @@
    572,
    112,
    60,
+   334,
    115,
-   4,
    504,
    68,
    124,
@@ -977,7 +977,7 @@
    79,
    411
   ],
-  "xp": 53.2
+  "xp": 53.3
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

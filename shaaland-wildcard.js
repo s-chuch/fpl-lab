@@ -110,7 +110,7 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Van Hecke",
     "captain_ep": 4.82,
-    "vice": "Haaland",
+    "vice": "Muharemović",
     "vice_ep": 4.4,
     "bench_swaps": [
       {
@@ -162,7 +162,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.88,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
