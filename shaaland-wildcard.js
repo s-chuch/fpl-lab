@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Palmer",
         "bench_ep": 3.45,
         "starter": "Manzambi",
-        "starter_ep": 2.87
+        "starter_ep": 2.96
       }
     ],
     "bench_order": [
@@ -186,13 +186,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Manzambi",
         "pos": "MID",
-        "ep_next": 2.87,
+        "ep_next": 2.96,
         "status": "ok"
       },
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 3.89,
+        "ep_next": 3.96,
         "status": "ok"
       },
       {
