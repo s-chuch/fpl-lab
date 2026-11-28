@@ -215,7 +215,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Schade",
         "pos": "MID",
-        "ep_next": 1.95,
+        "ep_next": 2.01,
         "status": "ok"
       },
       {
