@@ -831,13 +831,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "4fbc4c6264d7",
+  "code_sha": "2e2409ba5bbc",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T14:50:06+00:00",
-  "saved_at_et": "2026-11-29 9:50 AM ET",
+  "saved_at": "2026-11-29T15:29:46+00:00",
+  "saved_at_et": "2026-11-29 10:29 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -845,14 +845,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.27
+    "xp": 4.28
    },
    {
     "club": "TOT",
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 5.0
+    "xp": 4.99
    },
    {
     "club": "LEE",
@@ -866,35 +866,35 @@
     "id": 566,
     "name": "Silva",
     "pos": "DEF",
-    "xp": 4.39
+    "xp": 4.4
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.36
+    "xp": 4.37
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 4.87
+    "xp": 4.9
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.27
+    "xp": 4.26
    },
    {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
-    "xp": 3.87
+    "xp": 3.86
    },
    {
     "club": "EVE",
@@ -955,8 +955,8 @@
     "out_id": 138
    }
   ],
-  "vice": 68,
-  "vice_name": "Tavernier",
+  "vice": 112,
+  "vice_name": "Van Hecke",
   "xi": [
    572,
    112,
@@ -970,7 +970,7 @@
    411,
    166
   ],
-  "xp": 54.1
+  "xp": 54.2
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

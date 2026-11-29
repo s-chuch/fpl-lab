@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW12 squad — the GW12 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Van Hecke",
-    "captain_ep": 5.01,
+    "captain_ep": 4.99,
     "vice": "Tavernier",
     "vice_ep": 4.9,
     "bench_swaps": [],
@@ -153,19 +153,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.38,
+        "ep_next": 4.37,
         "status": "ok"
       },
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 5.01,
+        "ep_next": 4.99,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.55,
+        "ep_next": 4.6,
         "status": "ok"
       },
       {
@@ -189,7 +189,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 2.51,
+        "ep_next": 2.6,
         "status": "ok"
       },
       {
@@ -201,7 +201,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.83,
+        "ep_next": 4.85,
         "status": "ok"
       }
     ],

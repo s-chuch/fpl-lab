@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-11-29T14:49:36.509937+00:00",
+    "fetched_at": "2026-11-29T15:29:16.745169+00:00",
     "target_gw": 13,
     "anchor": "2026-12-01T18:30:00+00:00",
     "teams": {
@@ -120,13 +120,7 @@
           "opponent": "Fulham",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-11-29",
-            "competition": "Premier League",
-            "opponent": "Liverpool"
-          }
-        ]
+        "between": []
       },
       "CRY": {
         "rest_days": 3,
@@ -441,13 +435,7 @@
           "opponent": "Chelsea",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-11-29",
-            "competition": "Premier League",
-            "opponent": "Everton"
-          }
-        ]
+        "between": []
       },
       "FUL": {
         "rest_days": 4,

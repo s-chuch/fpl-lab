@@ -360,6 +360,12 @@
    "name": "Charles",
    "side": "under"
   },
+  "586": {
+   "back_gw": null,
+   "flag_gw": 3,
+   "name": "Mendy",
+   "side": "over"
+  },
   "592": {
    "back_gw": null,
    "flag_gw": 7,
