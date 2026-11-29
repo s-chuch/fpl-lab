@@ -832,13 +832,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "9be702f5510d",
+  "code_sha": "853fcebe620e",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T06:17:00+00:00",
-  "saved_at_et": "2026-11-29 1:17 AM ET",
+  "saved_at": "2026-11-29T06:56:17+00:00",
+  "saved_at_et": "2026-11-29 1:56 AM ET",
   "source": "plan",
   "squad": [
    {
