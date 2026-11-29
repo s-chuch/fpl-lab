@@ -831,13 +831,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "57ba2a3903ab",
+  "code_sha": "e5ac0a9150c9",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T20:45:36+00:00",
-  "saved_at_et": "2026-11-29 3:45 PM ET",
+  "saved_at": "2026-11-29T21:24:50+00:00",
+  "saved_at_et": "2026-11-29 4:24 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -845,14 +845,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.34
+    "xp": 4.33
    },
    {
     "club": "TOT",
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 5.39
+    "xp": 5.41
    },
    {
     "club": "BOU",
@@ -970,7 +970,7 @@
    249,
    166
   ],
-  "xp": 56.1
+  "xp": 56.2
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
