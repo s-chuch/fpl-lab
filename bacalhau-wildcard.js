@@ -177,7 +177,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.57,
+        "ep_next": 3.65,
         "status": "ok"
       },
       {

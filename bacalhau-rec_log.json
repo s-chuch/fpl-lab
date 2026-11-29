@@ -832,13 +832,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "3fa86e74c471",
+  "code_sha": "db60ca594947",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T12:51:35+00:00",
-  "saved_at_et": "2026-11-29 7:51 AM ET",
+  "saved_at": "2026-11-29T13:31:07+00:00",
+  "saved_at_et": "2026-11-29 8:31 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -902,7 +902,7 @@
     "id": 249,
     "name": "Barry",
     "pos": "FWD",
-    "xp": 4.9
+    "xp": 5.0
    },
    {
     "club": "BOU",
@@ -930,7 +930,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.57
+    "xp": 3.65
    },
    {
     "club": "HUL",
@@ -977,7 +977,7 @@
    79,
    411
   ],
-  "xp": 53.6
+  "xp": 53.8
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
