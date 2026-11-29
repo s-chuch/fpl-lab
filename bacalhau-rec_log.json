@@ -832,13 +832,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "1e983dfc8fda",
+  "code_sha": "6f0993f243c6",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T16:49:20+00:00",
-  "saved_at_et": "2026-11-29 11:49 AM ET",
+  "saved_at": "2026-11-29T16:50:52+00:00",
+  "saved_at_et": "2026-11-29 11:50 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -916,14 +916,14 @@
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 4.46
+    "xp": 4.47
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.67
+    "xp": 3.68
    },
    {
     "club": "HUL",

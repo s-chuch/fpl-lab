@@ -122,8 +122,8 @@ window.FPL_WILDCARD_WATCH = {
     ],
     "bench_order": [
       "Raya",
-      "Palmer",
       "Calafiori",
+      "Palmer",
       "Kostoulas"
     ],
     "bench_order_changed": true,
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.46,
+        "ep_next": 4.47,
         "status": "ok"
       }
     ],
@@ -200,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.67,
+        "ep_next": 3.68,
         "status": "ok"
       },
       {
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Calafiori",
         "pos": "DEF",
-        "ep_next": 3.45,
+        "ep_next": 3.46,
         "status": "ok"
       }
     ]
