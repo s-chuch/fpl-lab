@@ -828,17 +828,17 @@
    286,
    94
   ],
-  "captain": 112,
-  "captain_name": "Van Hecke",
+  "captain": 249,
+  "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "40c91db03515",
+  "code_sha": "10c087b2bbb4",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T11:32:25+00:00",
-  "saved_at_et": "2026-11-29 6:32 AM ET",
+  "saved_at": "2026-11-29T12:11:49+00:00",
+  "saved_at_et": "2026-11-29 7:11 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -930,7 +930,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.29
+    "xp": 3.34
    },
    {
     "club": "HUL",
