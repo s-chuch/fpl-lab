@@ -832,13 +832,13 @@
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "6f0993f243c6",
+  "code_sha": "0a181209959e",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T16:50:52+00:00",
-  "saved_at_et": "2026-11-29 11:50 AM ET",
+  "saved_at": "2026-11-29T17:29:05+00:00",
+  "saved_at_et": "2026-11-29 12:29 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -905,6 +905,13 @@
     "xp": 5.1
    },
    {
+    "club": "MCI",
+    "id": 411,
+    "name": "Haaland",
+    "pos": "FWD",
+    "xp": 4.98
+   },
+   {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
@@ -912,18 +919,11 @@
     "xp": 4.89
    },
    {
-    "club": "MCI",
-    "id": 411,
-    "name": "Haaland",
-    "pos": "FWD",
-    "xp": 4.47
-   },
-   {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.68
+    "xp": 3.72
    },
    {
     "club": "HUL",
@@ -962,8 +962,8 @@
     "out_id": 229
    }
   ],
-  "vice": 68,
-  "vice_name": "Tavernier",
+  "vice": 411,
+  "vice_name": "Haaland",
   "xi": [
    572,
    112,
@@ -974,10 +974,10 @@
    124,
    236,
    249,
-   79,
-   411
+   411,
+   79
   ],
-  "xp": 56.5
+  "xp": 57.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
