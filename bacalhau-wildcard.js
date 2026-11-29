@@ -256,7 +256,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-11-28",
-      "total_cost": 99.9,
+      "total_cost": 99.8,
       "prices": {
         "Tzolakis": 4.7,
         "Vuskovic": 5.4,
@@ -271,7 +271,7 @@ window.FPL_WILDCARD_WATCH = {
         "Evanilson": 6.6,
         "Raya": 6.2,
         "Schade": 6.0,
-        "Tarkowski": 6.2,
+        "Tarkowski": 6.1,
         "João Pedro": 7.5
       }
     },
@@ -282,7 +282,7 @@ window.FPL_WILDCARD_WATCH = {
       "Van Hecke": 5.0,
       "João Pedro": 7.6
     },
-    "total_delta": 7.3,
+    "total_delta": 7.2,
     "players": [
       {
         "name": "De Cuyper",
@@ -348,19 +348,19 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
-        "name": "Tarkowski",
-        "baseline_cost": 6.1,
-        "current_cost": 6.2,
+        "name": "Tzolakis",
+        "baseline_cost": 4.6,
+        "current_cost": 4.7,
         "delta": 0.1,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
       },
       {
-        "name": "Tzolakis",
-        "baseline_cost": 4.6,
-        "current_cost": 4.7,
-        "delta": 0.1,
+        "name": "Tarkowski",
+        "baseline_cost": 6.1,
+        "current_cost": 6.1,
+        "delta": 0.0,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -466,14 +466,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-10-27",
-        "event": "price_change",
-        "player": "Bogle",
-        "from": 4.7,
-        "to": 4.8,
-        "delta": 0.1
-      },
       {
         "date": "2026-10-27",
         "event": "price_change",
@@ -765,6 +757,14 @@ window.FPL_WILDCARD_WATCH = {
         "from": 5.3,
         "to": 5.4,
         "delta": 0.1
+      },
+      {
+        "date": "2026-11-28",
+        "event": "price_change",
+        "player": "Tarkowski",
+        "from": 6.2,
+        "to": 6.1,
+        "delta": -0.1
       }
     ]
   },
