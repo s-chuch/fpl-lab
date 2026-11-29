@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Van Hecke",
     "captain_ep": 4.82,
     "vice": "Hill",
-    "vice_ep": 4.55,
+    "vice_ep": 4.59,
     "bench_swaps": [],
     "bench_order": [
       "Raya",
@@ -141,19 +141,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.18,
+        "ep_next": 4.24,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 4.2,
+        "ep_next": 4.22,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.3,
+        "ep_next": 4.35,
         "status": "ok"
       },
       {
@@ -165,31 +165,31 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.55,
+        "ep_next": 4.59,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.07,
+        "ep_next": 4.13,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.65,
+        "ep_next": 3.73,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.34,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 2.42,
+        "ep_next": 2.44,
         "status": "ok"
       },
       {
@@ -201,7 +201,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.43,
+        "ep_next": 4.48,
         "status": "ok"
       }
     ],

@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Palmer",
         "bench_ep": 3.45,
         "starter": "Barnes",
-        "starter_ep": 3.19
+        "starter_ep": 3.22
       }
     ],
     "bench_order": [
@@ -138,19 +138,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.18,
+        "ep_next": 4.24,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.3,
+        "ep_next": 4.35,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.37,
+        "ep_next": 4.41,
         "status": "ok"
       },
       {
@@ -168,19 +168,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.34,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.07,
+        "ep_next": 4.13,
         "status": "ok"
       },
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 3.19,
+        "ep_next": 3.22,
         "status": "ok"
       },
       {

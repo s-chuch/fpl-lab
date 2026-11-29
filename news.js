@@ -1,10 +1,26 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-29 13:30 UTC",
+  "generated_at": "2026-11-29 14:09 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
+    {
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Barcola",
+      "club": "LIV",
+      "tags": [],
+      "id": 627,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
     {
       "text": "Bogle (LEE) \u2014 Leaning keep / hold (2 keep, 1 fitness/rotation mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
@@ -72,6 +88,38 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
+      "text": "Mac Allister (LIV) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Mac Allister",
+      "club": "LIV",
+      "tags": [],
+      "id": 372,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Mykolenko (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Mykolenko",
+      "club": "EVE",
+      "tags": [],
+      "id": 233,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -123,6 +171,43 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Tarkowski (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Tarkowski",
+      "club": "EVE",
+      "tags": [],
+      "id": 229,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "Tarkowski is suspended, while the others are on the bench.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
+          "title": "Everton v Liverpool team news: Araujo benched"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Tarkowski is suspended, while the others are on the bench.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
+          "title": "Everton v Liverpool team news: Araujo benched"
+        }
+      ],
+      "tone": "bad"
     }
   ],
   "links": [
@@ -147,8 +232,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "2.05pm team news: Kroupi starts, Kostoulas a sub again",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/2-05pm-team-news-kroupi-starts-kostoulas-a-sub-again"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 2
 };
