@@ -109,9 +109,9 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW12 squad — the GW12 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Van Hecke",
-    "captain_ep": 4.82,
-    "vice": "Hill",
-    "vice_ep": 4.59,
+    "captain_ep": 5.01,
+    "vice": "Tavernier",
+    "vice_ep": 4.9,
     "bench_swaps": [],
     "bench_order": [
       "Raya",
@@ -141,37 +141,37 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.24,
+        "ep_next": 4.28,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 4.22,
+        "ep_next": 4.26,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.35,
+        "ep_next": 4.38,
         "status": "ok"
       },
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 4.82,
+        "ep_next": 5.01,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.59,
+        "ep_next": 4.55,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.13,
+        "ep_next": 4.26,
         "status": "ok"
       },
       {
@@ -183,13 +183,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.4,
+        "ep_next": 4.9,
         "status": "ok"
       },
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 2.44,
+        "ep_next": 2.51,
         "status": "ok"
       },
       {
@@ -201,7 +201,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.48,
+        "ep_next": 4.83,
         "status": "ok"
       }
     ],

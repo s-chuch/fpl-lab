@@ -109,15 +109,15 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW12 squad — the GW12 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Van Hecke",
-    "captain_ep": 4.82,
-    "vice": "Muharemović",
-    "vice_ep": 4.5,
+    "captain_ep": 5.01,
+    "vice": "Tavernier",
+    "vice_ep": 4.9,
     "bench_swaps": [
       {
         "bench": "Palmer",
         "bench_ep": 3.45,
-        "starter": "Barnes",
-        "starter_ep": 3.22
+        "starter": "Manzambi",
+        "starter_ep": 3.23
       }
     ],
     "bench_order": [
@@ -138,25 +138,25 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.24,
+        "ep_next": 4.28,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.35,
+        "ep_next": 4.38,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.41,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 4.82,
+        "ep_next": 5.01,
         "status": "ok"
       },
       {
@@ -168,19 +168,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.4,
+        "ep_next": 4.9,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.13,
+        "ep_next": 4.26,
         "status": "ok"
       },
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 3.22,
+        "ep_next": 3.88,
         "status": "ok"
       },
       {
