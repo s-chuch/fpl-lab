@@ -109,9 +109,9 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW12 squad — the GW12 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Van Hecke",
-    "captain_ep": 5.35,
+    "captain_ep": 5.39,
     "vice": "Tavernier",
-    "vice_ep": 4.94,
+    "vice_ep": 4.96,
     "bench_swaps": [],
     "bench_order": [
       "Raya",
@@ -123,11 +123,6 @@ window.FPL_WILDCARD_WATCH = {
     "availability_flags": [
       {
         "name": "Vuskovic",
-        "label": "DOUBT 75%",
-        "chance": 75
-      },
-      {
-        "name": "Raya",
         "label": "DOUBT 75%",
         "chance": 75
       },
@@ -146,37 +141,37 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.82,
+        "ep_next": 4.32,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.44,
+        "ep_next": 2.55,
         "status": "doubt"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.5,
+        "ep_next": 4.54,
         "status": "ok"
       },
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 5.35,
+        "ep_next": 5.39,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.66,
+        "ep_next": 4.82,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.32,
+        "ep_next": 4.36,
         "status": "ok"
       },
       {
@@ -188,7 +183,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.94,
+        "ep_next": 4.96,
         "status": "ok"
       },
       {
@@ -206,7 +201,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.92,
+        "ep_next": 4.91,
         "status": "ok"
       }
     ],
@@ -214,8 +209,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.71,
-        "status": "doubt"
+        "ep_next": 3.62,
+        "status": "ok"
       },
       {
         "name": "Schade",

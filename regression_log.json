@@ -156,6 +156,12 @@
    "name": "Ajayi",
    "side": "over"
   },
+  "280": {
+   "back_gw": null,
+   "flag_gw": 2,
+   "name": "Coyle",
+   "side": "over"
+  },
   "282": {
    "back_gw": null,
    "flag_gw": 2,
@@ -262,6 +268,12 @@
    "back_gw": null,
    "flag_gw": 6,
    "name": "Cunha",
+   "side": "over"
+  },
+  "448": {
+   "back_gw": null,
+   "flag_gw": 9,
+   "name": "Burn",
    "side": "over"
   },
   "453": {
