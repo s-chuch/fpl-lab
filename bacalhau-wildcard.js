@@ -165,7 +165,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.82,
+        "ep_next": 4.83,
         "status": "ok"
       },
       {
@@ -183,7 +183,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.96,
+        "ep_next": 4.98,
         "status": "ok"
       },
       {
