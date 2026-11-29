@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Van Hecke",
     "captain_ep": 5.39,
     "vice": "Haaland",
-    "vice_ep": 4.98,
+    "vice_ep": 5.05,
     "bench_swaps": [
       {
         "bench": "Palmer",
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.98,
+        "ep_next": 5.05,
         "status": "ok"
       }
     ],
@@ -200,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.72,
+        "ep_next": 3.84,
         "status": "ok"
       },
       {
