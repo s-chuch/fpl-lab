@@ -823,21 +823,21 @@
   "backfilled": false,
   "bench": [
    1,
-   154,
    8,
+   154,
    53
   ],
   "captain": 112,
   "captain_name": "Van Hecke",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "ea30192fc1d8",
+  "code_sha": "1e983dfc8fda",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-29T16:09:20+00:00",
-  "saved_at_et": "2026-11-29 11:09 AM ET",
+  "saved_at": "2026-11-29T16:48:51+00:00",
+  "saved_at_et": "2026-11-29 11:48 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -845,7 +845,7 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.32
+    "xp": 4.34
    },
    {
     "club": "TOT",
@@ -908,7 +908,7 @@
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 4.4
+    "xp": 4.46
    },
    {
     "club": "AVL",
@@ -922,7 +922,14 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.62
+    "xp": 3.67
+   },
+   {
+    "club": "ARS",
+    "id": 8,
+    "name": "Calafiori",
+    "pos": "DEF",
+    "xp": 3.45
    },
    {
     "club": "CHE",
@@ -930,13 +937,6 @@
     "name": "Palmer",
     "pos": "MID",
     "xp": 3.45
-   },
-   {
-    "club": "ARS",
-    "id": 8,
-    "name": "Calafiori",
-    "pos": "DEF",
-    "xp": 3.44
    },
    {
     "club": "AVL",

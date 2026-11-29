@@ -141,7 +141,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.32,
+        "ep_next": 4.34,
         "status": "ok"
       },
       {
@@ -189,19 +189,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 2.71,
+        "ep_next": 2.94,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.4,
+        "ep_next": 4.46,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.91,
+        "ep_next": 4.89,
         "status": "ok"
       }
     ],
@@ -209,7 +209,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.62,
+        "ep_next": 3.67,
         "status": "ok"
       },
       {
