@@ -112,7 +112,14 @@ window.FPL_WILDCARD_WATCH = {
     "captain_ep": 4.6,
     "vice": "Tavernier",
     "vice_ep": 4.52,
-    "bench_swaps": [],
+    "bench_swaps": [
+      {
+        "bench": "Palmer",
+        "bench_ep": 3.03,
+        "starter": "Manzambi",
+        "starter_ep": 2.93
+      }
+    ],
     "bench_order": [
       "Raya",
       "Palmer",
@@ -167,19 +174,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 3.66,
+        "ep_next": 2.99,
         "status": "ok"
       },
       {
         "name": "Manzambi",
         "pos": "MID",
-        "ep_next": 3.06,
+        "ep_next": 2.93,
         "status": "ok"
       },
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 3.74,
+        "ep_next": 3.56,
         "status": "ok"
       },
       {
