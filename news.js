@@ -1,9 +1,77 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 11:50 UTC",
+  "generated_at": "2026-11-30 12:30 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (1 captain, 2 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 411,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2,
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "Hub",
+          "text": "FPL 2026/27: The key dates and info It\u2019s a quick turnaround for FPL managers this week, with a midweek deadline followed by another at the weekend: \ud83d\udea8 FPL Gameweek 13 deadline: Tuesday, December 1, 18:30 UK time \ud83d\udea8 FPL Gameweek 14 d...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
+          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "For me, looking at all the fixture set, the best points potential is still Erling Haaland vs Hull in GW16.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        }
+      ],
+      "tone": "bad"
+    },
     {
       "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
@@ -138,51 +206,41 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
+        "AAFPL",
         "Fix",
-        "Hub",
-        "Scout"
+        "Hub"
       ],
-      "player": "Haaland",
-      "club": "MCI",
-      "tags": [],
-      "id": 411,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "risk": 2
-      },
-      "quotes": [
-        {
-          "source": "Hub",
-          "text": "FPL 2026/27: The key dates and info It\u2019s a quick turnaround for FPL managers this week, with a midweek deadline followed by another at the weekend: \ud83d\udea8 FPL Gameweek 13 deadline: Tuesday, December 1, 18:30 UK time \ud83d\udea8 FPL Gameweek 14 d...",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
-          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
-          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
-        }
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [
+        "differential",
+        "rotation risk"
       ],
+      "id": 480,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
       "facts": [
         {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
-          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Best Premium FPL Midfielder: Morgan Gibbs-White (hul) Gibbs-White turned his strong underlying numbers into a 13-point haul against Chelsea.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As the image below from our Match Centre shows, Gibbs-White leads Nottingham Forest for goals (two), xG (2.3) and attempted assists (12) across their last five league matches.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
         }
       ],
-      "tone": "bad"
+      "tone": "good"
     },
     {
       "text": "Kluivert (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -325,7 +383,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -333,11 +391,14 @@ window.FPL_NEWS = {
       ],
       "player": "N.Jackson",
       "club": "AVL",
-      "tags": [],
+      "tags": [
+        "captain talk"
+      ],
       "id": 166,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 1
+        "buy": 1,
+        "captain": 1
       },
       "quotes": [
         {
@@ -348,9 +409,26 @@ window.FPL_NEWS = {
           ],
           "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
         }
       ],
       "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
         {
           "topic": "form",
           "tone": "good",
@@ -379,7 +457,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (2 keep, 1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (2 keep, 1 sell/avoid, 1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -388,15 +466,26 @@ window.FPL_NEWS = {
       "player": "Palmer",
       "club": "CHE",
       "tags": [
+        "captain talk",
         "fade/sell"
       ],
       "id": 154,
       "verdict": "Leaning sell / avoid",
       "stance": {
+        "captain": 1,
         "sell": 1,
         "hold": 2
       },
       "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Although Palmer is a captaincy shout purely based on fixture quality and penalty share, his own form begs a lot of questions on the same.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
         {
           "source": "AAFPL",
           "text": "But here is a statistic worth considering before you press the sell button: Palmer has returned in four of his six home appearances this season, scoring twice and providing two assists.",
@@ -426,6 +515,14 @@ window.FPL_NEWS = {
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Although Palmer is a captaincy shout purely based on fixture quality and penalty share, his own form begs a lot of questions on the same.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -514,6 +611,44 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Wirtz",
+      "club": "LIV",
+      "tags": [],
+      "id": 366,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
+          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
+          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
+        }
+      ],
+      "tone": "neutral"
     }
   ],
   "split": [
@@ -670,7 +805,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Cherki (MCI) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Cherki (MCI) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -679,9 +814,9 @@ window.FPL_NEWS = {
       "club": "MCI",
       "tags": [],
       "id": 399,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -692,15 +827,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
           "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -793,9 +919,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out"
+      "source": "AAFPL",
+      "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes",
+      "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/"
     }
   ],
   "no_new": false,
