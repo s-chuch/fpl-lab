@@ -1,67 +1,9 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 11:11 UTC",
+  "generated_at": "2026-11-30 11:50 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
-    {
-      "text": "Tarkowski (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Tarkowski",
-      "club": "EVE",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 229,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "Tarkowski is suspended, while the others are on the bench.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
-          "title": "Everton v Liverpool team news: Araujo benched"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Tarkowski is suspended, while the others are on the bench.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
-          "title": "Everton v Liverpool team news: Araujo benched"
-        }
-      ],
-      "tone": "bad"
-    },
-    {
-      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Barcola",
-      "club": "LIV",
-      "tags": [],
-      "id": 627,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
     {
       "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
@@ -196,6 +138,53 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
+      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [],
+      "id": 411,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2
+      },
+      "quotes": [
+        {
+          "source": "Hub",
+          "text": "FPL 2026/27: The key dates and info It\u2019s a quick turnaround for FPL managers this week, with a midweek deadline followed by another at the weekend: \ud83d\udea8 FPL Gameweek 13 deadline: Tuesday, December 1, 18:30 UK time \ud83d\udea8 FPL Gameweek 14 d...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
+          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
       "text": "Kluivert (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -222,23 +211,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "Mac Allister (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Mac Allister",
-      "club": "LIV",
-      "tags": [],
-      "id": 372,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
     },
     {
       "text": "Mbeumo (MUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -351,23 +323,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "Mykolenko (EVE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Mykolenko",
-      "club": "EVE",
-      "tags": [],
-      "id": 233,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
     },
     {
       "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -499,30 +454,23 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Szoboszlai (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Tarkowski (EVE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
+        "AAFPL",
         "Fix",
-        "Hub",
-        "Scout"
+        "Hub"
       ],
-      "player": "Szoboszlai",
-      "club": "LIV",
-      "tags": [],
-      "id": 368,
+      "player": "Tarkowski",
+      "club": "EVE",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 229,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Szoboszlai offers attacking threat from set-pieces, while Liverpool top the fixture ticker over the next seven gameweeks and beyond.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
-          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
-        }
-      ],
-      "tone": "good"
+      "facts": [],
+      "tone": "neutral"
     },
     {
       "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -665,6 +613,22 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Barcola",
+      "club": "LIV",
+      "tags": [],
+      "id": 627,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Bassey (FUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -706,23 +670,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Branthwaite",
-      "club": "EVE",
-      "tags": [],
-      "id": 230,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Cherki (MCI) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Cherki (MCI) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -731,11 +679,41 @@ window.FPL_NEWS = {
       "club": "MCI",
       "tags": [],
       "id": 399,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out",
+          "stance": [
+            "risk"
+          ],
+          "url": "",
+          "title": ""
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        }
+      ],
+      "tone": "bad"
     },
     {
       "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -813,8 +791,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 4
 };
