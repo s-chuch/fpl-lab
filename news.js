@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 06:35 UTC",
+  "generated_at": "2026-11-30 07:14 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -490,14 +490,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL notes: Le Fee injury latest, Maddison brace + solid Spurs",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-le-fee-injury-latest-maddison-brace-solid-spurs"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
