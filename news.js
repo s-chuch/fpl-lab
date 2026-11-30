@@ -1,80 +1,13 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 13:09 UTC",
+  "generated_at": "2026-11-30 13:49 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (1 captain, 2 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Haaland",
-      "club": "MCI",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 411,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "risk": 2,
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "Hub",
-          "text": "FPL 2026/27: The key dates and info It\u2019s a quick turnaround for FPL managers this week, with a midweek deadline followed by another at the weekend: \ud83d\udea8 FPL Gameweek 13 deadline: Tuesday, December 1, 18:30 UK time \ud83d\udea8 FPL Gameweek 14 d...",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
-          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
-          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
-        },
-        {
-          "source": "AAFPL",
-          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
-          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "For me, looking at all the fixture set, the best points potential is still Erling Haaland vs Hull in GW16.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        }
-      ],
-      "tone": "bad"
-    },
-    {
-      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
         "Fix",
         "Hub",
         "Scout"
@@ -129,6 +62,14 @@ window.FPL_NEWS = {
         },
         {
           "topic": "fixture",
+          "tone": "good",
+          "text": "Barnes joins the midfield for FPL GW13 following a great performance against Brighton at the weekend and an attractive upcoming fixture against Manchester United.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "fixture",
           "tone": "neutral",
           "text": "Now he faces Hull, Harvey Barnes gets a crack at a Manchester United side coming off successive 4-0 defeats, and Aston Villa offer a way to get ahead of the crowd even if you already own Nicolas Jackson.",
           "source": "Fix",
@@ -152,7 +93,149 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
         }
       ],
-      "tone": "mixed"
+      "tone": "good"
+    },
+    {
+      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (2 captain, 2 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 411,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2,
+        "captain": 2
+      },
+      "quotes": [
+        {
+          "source": "Hub",
+          "text": "FPL 2026/27: The key dates and info It\u2019s a quick turnaround for FPL managers this week, with a midweek deadline followed by another at the weekend: \ud83d\udea8 FPL Gameweek 13 deadline: Tuesday, December 1, 18:30 UK time \ud83d\udea8 FPL Gameweek 14 d...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
+          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Haaland is our captain for FPL GW13 as Man City take on Leeds.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
+          "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "For me, looking at all the fixture set, the best points potential is still Erling Haaland vs Hull in GW16.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Haaland is the top goalscorer in the league with 10 goals , is averaging 0.71xG/90 so far this season and has accrued the most expected goals of any player .",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Haaland is our captain for FPL GW13 as Man City take on Leeds.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Manzambi (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Manzambi",
+      "club": "AVL",
+      "tags": [
+        "differential"
+      ],
+      "id": 53,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Manzambi (\u00a36.2m) is our pick if you have the budget.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Bogle (LEE) \u2014 Leaning keep / hold (2 keep, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -371,54 +454,6 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Manzambi (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Manzambi",
-      "club": "AVL",
-      "tags": [
-        "differential"
-      ],
-      "id": 53,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Manzambi (\u00a36.2m) is our pick if you have the budget.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "tone": "good"
-    },
-    {
       "text": "Mbeumo (MUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -569,6 +604,14 @@ window.FPL_NEWS = {
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "While Jackson was certainly in consideration for this team, we\u2019ve gone for Manzambi not only as he offers more of a creative attacking threat than Jackson , but also because it looks as though he\u2019s more secure minutes wise as well!",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+        },
         {
           "topic": "fixture",
           "tone": "neutral",
@@ -982,14 +1025,14 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/"
+      "source": "Scout",
+      "title": "FPL Gameweek 13 team news: Monday\u2019s live injury updates",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"
     },
     {
-      "source": "Hub",
-      "title": "Best FPL Wildcard and team of the week for Gameweek 13",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-13-article-26-27"
+      "source": "AAFPL",
+      "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups",
+      "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/"
     }
   ],
   "no_new": false,
