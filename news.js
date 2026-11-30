@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 13:49 UTC",
+  "generated_at": "2026-11-30 14:28 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1026,13 +1026,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL Gameweek 13 team news: Monday\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups",
-      "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/"
+      "title": "Cyber Monday deal \u2013 Get a \u2018Rest of Season Pass\u2019 for \u00a31.08 per Gameweek",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/cyber-monday-deals-chief-scout-membership-discounts"
     }
   ],
   "no_new": false,
