@@ -686,6 +686,159 @@
   "hits": 0,
   "saved_at": "2026-11-27T17:57:57+00:00",
   "saved_at_et": "2026-11-27 12:57 PM ET",
+  "score": {
+   "captain": {
+    "diff": 5,
+    "model": "Barry",
+    "model_mult": 2,
+    "model_pts": 2,
+    "you": "Van Hecke",
+    "you_mult": 2,
+    "you_pts": 7
+   },
+   "chip": {
+    "model": null,
+    "you": null
+   },
+   "diff": 6,
+   "lineup": {
+    "diff": 3,
+    "model_autosubs": [],
+    "model_bench_pts": 11,
+    "you_autosubs": [],
+    "you_bench_pts": 8
+   },
+   "model": 53,
+   "model_bench_lines": [
+    {
+     "name": "Raya",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "name": "Belloumi",
+     "played": true,
+     "pts": 3
+    },
+    {
+     "name": "Schade",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "name": "Tarkowski",
+     "played": false,
+     "pts": 0
+    }
+   ],
+   "model_lines": [
+    {
+     "mult": 1,
+     "name": "Tzolakis",
+     "played": true,
+     "pts": 1
+    },
+    {
+     "mult": 1,
+     "name": "De Cuyper",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Hill",
+     "played": true,
+     "pts": 4
+    },
+    {
+     "mult": 1,
+     "name": "Vuskovic",
+     "played": true,
+     "pts": 1
+    },
+    {
+     "mult": 1,
+     "name": "Van Hecke",
+     "played": true,
+     "pts": 7
+    },
+    {
+     "mult": 1,
+     "name": "Groß",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Tavernier",
+     "played": true,
+     "pts": 10
+    },
+    {
+     "mult": 1,
+     "name": "Dewsbury-Hall",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 2,
+     "name": "Barry",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Evanilson",
+     "played": true,
+     "pts": 7
+    },
+    {
+     "mult": 1,
+     "name": "Haaland",
+     "played": true,
+     "pts": 9
+    }
+   ],
+   "transfers": {
+    "diff": -2,
+    "model": [
+     {
+      "in": "Barry",
+      "in_pts": 2,
+      "net": 2,
+      "out": "João Pedro",
+      "out_pts": 0
+     }
+    ],
+    "model_hits": 0,
+    "model_net": 2,
+    "you": [],
+    "you_hits": 0,
+    "you_net": 0
+   },
+   "verdict": "You +6",
+   "you": 59,
+   "you_bench": [
+    "Raya",
+    "Schade",
+    "Tarkowski",
+    "João Pedro"
+   ],
+   "you_xi": [
+    "Tzolakis",
+    "Vuskovic",
+    "De Cuyper",
+    "Van Hecke",
+    "Hill",
+    "Groß",
+    "Dewsbury-Hall",
+    "Tavernier",
+    "Belloumi",
+    "Haaland",
+    "Evanilson"
+   ]
+  },
+  "scored_at_et": "2026-11-30 12:57 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -794,7 +947,7 @@
     "xp": 0.0
    }
   ],
-  "status": "frozen",
+  "status": "scored",
   "transfers": [
    {
     "in": "Barry",
@@ -824,21 +977,21 @@
   "backfilled": false,
   "bench": [
    1,
-   286,
    504,
+   286,
    94
   ],
-  "captain": 112,
-  "captain_name": "Van Hecke",
+  "captain": 249,
+  "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "4aed1e66ac76",
+  "code_sha": "e3b69903edd1",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-30T14:29:53+00:00",
-  "saved_at_et": "2026-11-30 9:29 AM ET",
+  "saved_at": "2026-11-30T17:57:23+00:00",
+  "saved_at_et": "2026-11-30 12:57 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -846,105 +999,105 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.33
+    "xp": 4.0
    },
    {
     "club": "TOT",
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 5.41
-   },
-   {
-    "club": "BOU",
-    "id": 60,
-    "name": "Hill",
-    "pos": "DEF",
-    "xp": 4.83
-   },
-   {
-    "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 4.54
+    "xp": 4.6
    },
    {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 4.5
+    "xp": 4.3
+   },
+   {
+    "club": "BOU",
+    "id": 60,
+    "name": "Hill",
+    "pos": "DEF",
+    "xp": 4.22
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 3.7
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 4.98
+    "xp": 4.52
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.36
+    "xp": 3.96
    },
    {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.73
-   },
-   {
-    "club": "MCI",
-    "id": 411,
-    "name": "Haaland",
-    "pos": "FWD",
-    "xp": 5.07
+    "xp": 3.51
    },
    {
     "club": "EVE",
     "id": 249,
     "name": "Barry",
     "pos": "FWD",
-    "xp": 5.0
+    "xp": 4.7
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 4.89
+    "xp": 4.2
+   },
+   {
+    "club": "MCI",
+    "id": 411,
+    "name": "Haaland",
+    "pos": "FWD",
+    "xp": 3.62
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.92
-   },
-   {
-    "club": "HUL",
-    "id": 286,
-    "name": "Belloumi",
-    "pos": "MID",
-    "xp": 2.94
+    "xp": 3.67
    },
    {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 2.55
+    "xp": 2.58
+   },
+   {
+    "club": "HUL",
+    "id": 286,
+    "name": "Belloumi",
+    "pos": "MID",
+    "xp": 2.57
    },
    {
     "club": "BRE",
     "id": 94,
     "name": "Schade",
     "pos": "MID",
-    "xp": 2.2
+    "xp": 2.46
    }
   ],
   "status": "pending",
@@ -967,17 +1120,17 @@
   "xi": [
    572,
    112,
+   334,
    60,
    115,
-   334,
    68,
    124,
    236,
-   411,
    249,
-   79
+   79,
+   411
   ],
-  "xp": 57.0
+  "xp": 50.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

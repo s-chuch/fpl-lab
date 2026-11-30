@@ -24,6 +24,12 @@
    "name": "Verbruggen",
    "side": "over"
   },
+  "112": {
+   "back_gw": null,
+   "flag_gw": 12,
+   "name": "Van Hecke",
+   "side": "over"
+  },
   "114": {
    "back_gw": null,
    "flag_gw": 5,
@@ -83,6 +89,12 @@
    "flag_gw": 10,
    "name": "Enzo",
    "side": "under"
+  },
+  "156": {
+   "back_gw": null,
+   "flag_gw": 12,
+   "name": "Neto",
+   "side": "over"
   },
   "165": {
    "back_gw": null,
@@ -264,6 +276,12 @@
    "name": "Haaland",
    "side": "over"
   },
+  "427": {
+   "back_gw": null,
+   "flag_gw": 12,
+   "name": "Mbeumo",
+   "side": "under"
+  },
   "428": {
    "back_gw": null,
    "flag_gw": 6,
@@ -281,6 +299,12 @@
    "flag_gw": 5,
    "name": "Barnes",
    "side": "over"
+  },
+  "455": {
+   "back_gw": null,
+   "flag_gw": 12,
+   "name": "Tonali",
+   "side": "under"
   },
   "464": {
    "back_gw": null,
@@ -328,12 +352,6 @@
    "back_gw": null,
    "flag_gw": 3,
    "name": "Hume",
-   "side": "over"
-  },
-  "536": {
-   "back_gw": 9,
-   "flag_gw": 7,
-   "name": "Reinildo",
    "side": "over"
   },
   "542": {
@@ -431,7 +449,13 @@
    "flag_gw": 5,
    "name": "Schade",
    "side": "over"
+  },
+  "95": {
+   "back_gw": null,
+   "flag_gw": 12,
+   "name": "O.Dango",
+   "side": "over"
   }
  },
- "gw": 11
+ "gw": 12
 }
