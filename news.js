@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 05:56 UTC",
+  "generated_at": "2026-11-30 06:35 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -114,6 +114,54 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Meunier (SUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Meunier",
+      "club": "SUN",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 541,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "SPURS IN-FORM Helped by Meunier\u2019s red card, a rotated Spurs defence delivered their sixth clean sheet of the season, the third most after Arsenal and Brighton and Hove Albion\u2026 Jan Paul van Hecke (\u00a35.2m) extended his run of returni...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-le-fee-injury-latest-maddison-brace-solid-spurs",
+          "title": "FPL notes: Le Fee injury latest, Maddison brace + solid Spurs"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Sunderland\u2019s Meunier will miss three matches, while Kluivert will only miss Bournemouth\u2019s midweek Gameweek 13 fixture.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
+          "title": "FPL suspensions: Yellow and red cards tracker"
+        },
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "MEUNIER BAN In a further blow, the referee sent Thomas Meunier (\u00a34.4m) off for serious foul play after only 12 minutes on Sunday.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-le-fee-injury-latest-maddison-brace-solid-spurs",
+          "title": "FPL notes: Le Fee injury latest, Maddison brace + solid Spurs"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
       "text": "Mykolenko (EVE) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -166,6 +214,32 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
           "title": "Everton v Liverpool team news: Araujo benched"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Van de Ven (TOT) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Van de Ven",
+      "club": "TOT",
+      "tags": [],
+      "id": 503,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "Micky van de Ven (\u00a35.0m) meanwhile picked up his fourth booking of the season, so he\u2019s nearing a ban.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-le-fee-injury-latest-maddison-brace-solid-spurs",
+          "title": "FPL notes: Le Fee injury latest, Maddison brace + solid Spurs"
         }
       ],
       "tone": "bad"
@@ -325,59 +399,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Cash (AVL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Cash",
-      "club": "AVL",
-      "tags": [],
-      "id": 32,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "Matty Cash is back from a head injury but has to make do with a place among the substitutes.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/28/ipswich-v-aston-villa-team-news-manzambi-starts",
-          "title": "Ipswich v Aston Villa team news: Manzambi starts"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "neutral",
-          "text": "Matty Cash is back from a head injury but has to make do with a place among the substitutes.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/28/ipswich-v-aston-villa-team-news-manzambi-starts",
-          "title": "Ipswich v Aston Villa team news: Manzambi starts"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Davis (IPS) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Davis",
-      "club": "IPS",
-      "tags": [],
-      "id": 305,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -413,6 +434,38 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Delap",
+      "club": "NFO",
+      "tags": [],
+      "id": 167,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Hackney (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Hackney",
+      "club": "EVE",
+      "tags": [],
+      "id": 247,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     }
   ],
   "links": [
@@ -437,8 +490,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Le Fee injury latest, Maddison brace + solid Spurs",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-le-fee-injury-latest-maddison-brace-solid-spurs"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
