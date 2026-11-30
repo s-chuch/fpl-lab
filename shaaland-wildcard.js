@@ -112,18 +112,11 @@ window.FPL_WILDCARD_WATCH = {
     "captain_ep": 5.41,
     "vice": "Haaland",
     "vice_ep": 5.07,
-    "bench_swaps": [
-      {
-        "bench": "Palmer",
-        "bench_ep": 3.45,
-        "starter": "Manzambi",
-        "starter_ep": 3.23
-      }
-    ],
+    "bench_swaps": [],
     "bench_order": [
       "Raya",
-      "Palmer",
       "Calafiori",
+      "Palmer",
       "Kostoulas"
     ],
     "bench_order_changed": true,
@@ -206,7 +199,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 3.45,
+        "ep_next": 3.2,
         "status": "ok"
       },
       {
