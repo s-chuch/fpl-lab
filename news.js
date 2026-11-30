@@ -1,11 +1,52 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 07:14 UTC",
+  "generated_at": "2026-11-30 07:54 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Tarkowski (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Tarkowski",
+      "club": "EVE",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 229,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "Tarkowski is suspended, while the others are on the bench.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
+          "title": "Everton v Liverpool team news: Araujo benched"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Tarkowski is suspended, while the others are on the bench.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
+          "title": "Everton v Liverpool team news: Araujo benched"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -22,7 +63,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Bogle (LEE) \u2014 Leaning keep / hold (2 keep, 1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Bogle (LEE) \u2014 Leaning keep / hold (2 keep, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -97,7 +138,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Mac Allister (LIV) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Mac Allister (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -114,7 +155,33 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Meunier (SUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "McBurnie (HUL) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "McBurnie",
+      "club": "HUL",
+      "tags": [],
+      "id": 295,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Only Evanilson and Ollie McBurnie (five each) have scored more goals among forwards over the last six Gameweeks than Jackson, who has four.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Meunier (SUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -162,7 +229,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Mykolenko (EVE) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Mykolenko (EVE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -179,47 +246,61 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Tarkowski (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Hub",
+        "Fix",
         "Scout"
       ],
-      "player": "Tarkowski",
-      "club": "EVE",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 229,
-      "verdict": "Mentioned, no clear view",
+      "player": "N.Jackson",
+      "club": "AVL",
+      "tags": [],
+      "id": 166,
+      "verdict": "Leaning buy",
       "stance": {
-        "risk": 1
+        "buy": 1
       },
       "quotes": [
         {
-          "source": "Scout",
-          "text": "Tarkowski is suspended, while the others are on the bench.",
+          "source": "AAFPL",
+          "text": "FPL GW13 Transfer Tips: Players to BUY Nicolas Jackson (\u00a37.3m) \u2013 FWD, Aston Villa \u2013 37.3% TSB Jackson has quietly put together an excellent season and is currently among the top four highest-scoring forwards in FPL, with 58 points...",
           "stance": [
-            "risk"
+            "buy"
           ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
-          "title": "Everton v Liverpool team news: Araujo benched"
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
       "facts": [
         {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Tarkowski is suspended, while the others are on the bench.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/everton-v-liverpool-team-news-araujo-benched",
-          "title": "Everton v Liverpool team news: Araujo benched"
+          "topic": "form",
+          "tone": "good",
+          "text": "At \u00a37.3m, Jackson isn\u2019t exactly a budget pick, but with seven goal involvements already under his belt and a favourable run ahead, he deserves serious consideration.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "As the image below from our Opta Stats Sandbox shows, Jackson also ranks third among forwards for both big chances (seven) and xG (4.60) over that period.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "FPL GW13 Transfer Tips: Players to BUY Nicolas Jackson (\u00a37.3m) \u2013 FWD, Aston Villa \u2013 37.3% TSB Jackson has quietly put together an excellent season and is currently among the top four highest-scoring forwards in FPL, with 58 points from 11 appearances.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
-      "tone": "bad"
+      "tone": "good"
     },
     {
-      "text": "Van de Ven (TOT) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Van de Ven (TOT) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -243,11 +324,45 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Virgil (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Virgil",
+      "club": "LIV",
+      "tags": [],
+      "id": 356,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Our Player Points Projections tool gives Liverpool a 50% chance of keeping a clean sheet and predicts 5.0 FPL points for Virgil in Gameweek 13.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Best FPL Defender: Virgil van Dijk (SUN) After scoring six goals last season, Van Dijk is still looking for his first of this campaign.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        }
+      ],
+      "tone": "good"
     }
   ],
   "split": [
     {
-      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -263,7 +378,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Ampadu (LEE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Ampadu (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -279,7 +394,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Andr\u00e9s (BHA) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Andr\u00e9s (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -295,7 +410,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "B.Fernandes (MUN) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "B.Fernandes (MUN) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -342,7 +457,62 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Bassey (FUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [],
+      "id": 453,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1,
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
+          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
+          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Bassey (FUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -358,7 +528,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Boscagli (BHA) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Boscagli (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -383,7 +553,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -399,7 +569,23 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Cherki (MCI) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Cherki",
+      "club": "MCI",
+      "tags": [],
+      "id": 399,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -434,38 +620,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub"
-      ],
-      "player": "Delap",
-      "club": "NFO",
-      "tags": [],
-      "id": 167,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Hackney (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Hackney",
-      "club": "EVE",
-      "tags": [],
-      "id": 247,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
     }
   ],
   "links": [
@@ -490,8 +644,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Fix",
+      "title": "Best FPL Players for Gameweek 13: Top Five Picks",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
-  "sites_with_articles": 3
+  "sites_with_articles": 4
 };
