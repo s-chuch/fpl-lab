@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 09:12 UTC",
+  "generated_at": "2026-11-30 09:52 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -61,6 +61,64 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [
+        "differential"
+      ],
+      "id": 453,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1,
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
+          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
+          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        }
+      ],
+      "tone": "mixed"
     },
     {
       "text": "Bogle (LEE) \u2014 Leaning keep / hold (2 keep, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -181,6 +239,44 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
+    },
+    {
+      "text": "Mbeumo (MUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Mbeumo",
+      "club": "MUN",
+      "tags": [],
+      "id": 427,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Why Mbeumo was benched + Schade hope  Was United's performance as bad as the 0-4 scoreline suggested?",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-why-mbeumo-was-benched-schade-hope",
+          "title": "FPL notes: Why Mbeumo was benched + Schade hope"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "FPL notes: Why Mbeumo was benched + Schade hope  Was United's performance as bad as the 0-4 scoreline suggested?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-why-mbeumo-was-benched-schade-hope",
+          "title": "FPL notes: Why Mbeumo was benched + Schade hope"
+        }
+      ],
+      "tone": "bad"
     },
     {
       "text": "McBurnie (HUL) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -328,6 +424,107 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (2 keep, 1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Palmer",
+      "club": "CHE",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 154,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1,
+        "hold": 2
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "But here is a statistic worth considering before you press the sell button: Palmer has returned in four of his six home appearances this season, scoring twice and providing two assists.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Keep Palmer for Palace at home.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Much like Palmer, his home returns suggest that there is still plenty of reason to hold on to him.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Chelsea host Crystal Palace next, and this is precisely the sort of fixture where Palmer could come good.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Keep Palmer for Palace at home.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Cole Palmer (\u00a39.7m) \u2013 MID, Chelsea \u2013 25.1% TSB I know patience is running thin among Palmer owners.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Szoboszlai (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Szoboszlai",
+      "club": "LIV",
+      "tags": [],
+      "id": 368,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Szoboszlai offers attacking threat from set-pieces, while Liverpool top the fixture ticker over the next seven gameweeks and beyond.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
+          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
+        }
+      ],
+      "tone": "good"
+    },
+    {
       "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -369,40 +566,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "Virgil (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Virgil",
-      "club": "LIV",
-      "tags": [],
-      "id": 356,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Our Player Points Projections tool gives Liverpool a 50% chance of keeping a clean sheet and predicts 5.0 FPL points for Virgil in Gameweek 13.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Best FPL Defender: Virgil van Dijk (SUN) After scoring six goals last season, Van Dijk is still looking for his first of this campaign.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "split": [
@@ -500,61 +663,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [],
-      "id": 453,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1,
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        }
-      ],
-      "tone": "mixed"
     },
     {
       "text": "Bassey (FUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -665,6 +773,22 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Delap",
+      "club": "NFO",
+      "tags": [],
+      "id": 167,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     }
   ],
   "links": [
@@ -689,8 +813,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Another haul from \u00a35.5m forward + hope for Chelsea",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-another-haul-from-5-5m-forward-hope-for-chelsea"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 4
 };
