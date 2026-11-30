@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Van Hecke",
     "captain_ep": 5.41,
     "vice": "Haaland",
-    "vice_ep": 5.1,
+    "vice_ep": 5.07,
     "bench_swaps": [
       {
         "bench": "Palmer",
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.1,
+        "ep_next": 5.07,
         "status": "ok"
       }
     ],
@@ -247,12 +247,12 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-11-29",
-      "total_cost": 101.7,
+      "total_cost": 101.8,
       "prices": {
         "Tzolakis": 4.7,
         "De Cuyper": 5.6,
         "Silva": 5.1,
-        "Van Hecke": 5.2,
+        "Van Hecke": 5.3,
         "Muharemović": 5.2,
         "Tavernier": 6.8,
         "Groß": 6.4,
@@ -275,7 +275,7 @@ window.FPL_WILDCARD_WATCH = {
       "Van Hecke": 5.1,
       "Muharemović": 5.2
     },
-    "total_delta": 2.9,
+    "total_delta": 3.0,
     "players": [
       {
         "name": "De Cuyper",
@@ -478,22 +478,14 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "baseline_cost": null,
-        "current_cost": 5.2,
+        "current_cost": 5.3,
         "delta": null,
         "entry_cost": 5.1,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.2,
         "status": "added"
       }
     ],
     "log": [
-      {
-        "date": "2026-10-19",
-        "event": "price_change",
-        "player": "Groß",
-        "from": 6.1,
-        "to": 6.2,
-        "delta": 0.1
-      },
       {
         "date": "2026-10-23",
         "event": "removed",
@@ -777,6 +769,14 @@ window.FPL_WILDCARD_WATCH = {
         "from": 9.8,
         "to": 9.7,
         "delta": -0.1
+      },
+      {
+        "date": "2026-11-29",
+        "event": "price_change",
+        "player": "Van Hecke",
+        "from": 5.2,
+        "to": 5.3,
+        "delta": 0.1
       }
     ]
   },

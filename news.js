@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-29 23:22 UTC",
+  "generated_at": "2026-11-30 00:02 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -378,20 +378,41 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Hub"
+        "Scout"
       ],
-      "player": "Delap",
-      "club": "NFO",
+      "player": "De Cuyper",
+      "club": "BHA",
       "tags": [],
-      "id": 167,
+      "id": 115,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
+          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
+          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
+        }
+      ],
+      "tone": "bad"
     }
   ],
   "links": [
@@ -416,8 +437,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
