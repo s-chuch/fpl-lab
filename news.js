@@ -1,11 +1,11 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-12-01 02:29 UTC",
+  "generated_at": "2026-12-01 08:25 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (6 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (7 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -23,7 +23,7 @@ window.FPL_NEWS = {
       "verdict": "Fitness or rotation doubts",
       "stance": {
         "risk": 2,
-        "captain": 6
+        "captain": 7
       },
       "quotes": [
         {
@@ -79,6 +79,14 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
           "title": "Best FPL captain for Gameweek 13 and fixtures analysis"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Further Read: Top FPL GW13 Differential Picks(<10% TSB) to Target Before Deadline Projections Rank of our FPL Gameweek 13 Captain Picks Erling Haaland is first with a points projection of 6.6 this Gameweek against.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics"
         },
         {
           "topic": "fixture",
@@ -269,10 +277,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "GW13 Bus Team: GW13 Transfer Plans: (3FT, 0.5 million ITB) My first transfer in GW12 is confirmed: Calafiori to Jacquet , here\u2019s why I have made the move.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+          "text": "The Liverpool defender has risen to \u00a35.2m after outscoring Calafiori 14 points to seven over the last three Gameweeks.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
         },
         {
           "topic": "captain",
@@ -432,6 +440,22 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
           "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Bryan Mbeumo to Florian Wirtz (5.7%) For Mbeumo owners, minutes are the concern.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Mbeumo has been sold 204,930 times, making him the second most-sold player this week.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
         }
       ],
       "tone": "bad"
@@ -492,6 +516,135 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (3 keep, 4 sell/avoid, 2 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Palmer",
+      "club": "CHE",
+      "tags": [
+        "captain talk",
+        "fade/sell",
+        "transfer target"
+      ],
+      "id": 154,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "hold": 3,
+        "sell": 4,
+        "captain": 2
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "I\u2019m tempted to do Rayan to Szoboszlai, I have got the exact funds for the same, but as it stands I\u2019m planning to roll the transfer and keep my options open with regard to selling Palmer and/or Rogers for Bruno/Szoboszlai/Wirtz/Gib...",
+          "stance": [
+            "hold",
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "source": "Hub",
+          "text": "Is Palmer a reliable captaincy candidate?",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
+          "title": "Best FPL captain for Gameweek 13 and fixtures analysis"
+        },
+        {
+          "source": "Hub",
+          "text": "Selling Cole Palmer and David Raya given their ownership was a risk I was willing to take and both Florian Wirtz and James Trafford gave me the instant rewards I was hoping for.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
+          "title": "Gianni Buttice's FPL team reveal 2026/27"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Palace defensive numbers this season: xGC: 25.15 (Worst) Goals conceded: 30 (Worst) Shots conceded: 211 (Worst) Big chances conceded: 41(4th worst) One more gameweek will also allow me to decide if I want to bin one//both of Roger...",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Palmer completed 90 minutes without an attacking return, continuing a disappointing run of performances.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
+          "title": "Best FPL captain for Gameweek 13 and fixtures analysis"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Palace's continued defensive problems make the potential upside considerable, particularly with Palmer retaining penalties.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
+          "title": "Best FPL captain for Gameweek 13 and fixtures analysis"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Chelsea host Crystal Palace next, and this is precisely the sort of fixture where Palmer could come good.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Palmer ranks third in the Hub AI projections with 5.3 predicted points against Crystal Palace at Stamford Bridge.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
+          "title": "Best FPL captain for Gameweek 13 and fixtures analysis"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Cole Palmer to Florian Wirtz (6.5%) Wirtz has scored 34 FPL points in three Gameweeks, delivering two goals, three assists and eight bonus points.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Finally, Palmer stands 5th with an xG of 1.27 , managing 7 shots inside the box and 1 big chances in total.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "Selling Cole Palmer and David Raya given their ownership was a risk I was willing to take and both Florian Wirtz and James Trafford gave me the instant rewards I was hoping for.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
+          "title": "Gianni Buttice's FPL team reveal 2026/27"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "With 193,544 transfers out, Palmer is the third most-sold player this Gameweek.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
       "text": "Rogers (CHE) \u2014 Leaning sell / avoid (1 keep, 2 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -543,10 +696,18 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Rogers has blanked just once in his six home fixtures this season, scoring three times and providing two assists.",
+          "text": "Aleksander Isak is 3rd with 16% of the votes , Chelsea duo Palmer and Rogers are fourth and fifth respectively as they welcome Crystal Palace (H).",
           "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Rogers is 3rd with an xG of 1.48 in the last six games .",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics"
         },
         {
           "topic": "price",
@@ -633,6 +794,7 @@ window.FPL_NEWS = {
       "player": "Wirtz",
       "club": "LIV",
       "tags": [
+        "captain talk",
         "transfer target"
       ],
       "id": 366,
@@ -670,20 +832,36 @@ window.FPL_NEWS = {
           "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
         },
         {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Bryan Mbeumo to Florian Wirtz (5.7%) For Mbeumo owners, minutes are the concern.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "United travel to Newcastle in Gameweek 13, while Wirtz faces Sunderland at home, followed by Chelsea and Leeds.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
+        },
+        {
           "topic": "form",
           "tone": "good",
-          "text": "Only Pascal Gro\u00df (10) has created more big chances in the league, while Gibbs-White\u2019s 4.82 expected assists (xA) puts him joint-top with Florian Wirtz.",
+          "text": "Cole Palmer to Florian Wirtz (6.5%) Wirtz has scored 34 FPL points in three Gameweeks, delivering two goals, three assists and eight bonus points.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
         },
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "Looking at the numbers over the last five Gameweeks, Wirtz has the advantage when it comes to key passes, xA and overall creativity.",
+          "text": "Wirtz stands 4th with an xG of 1.40 , managing 11 shots inside the box and 2 big chances in the last six games.",
           "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
-          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics"
         },
         {
           "topic": "price",
@@ -692,6 +870,14 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
           "title": "Gianni Buttice's FPL team reveal 2026/27"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "2026 FPL Gameweek 13 transfers: The 5 most popular moves Florian Wirtz is the most-bought player ahead of the Gameweek 13 deadline, with 647,693 transfers in before Liverpool host Sunderland.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
         }
       ],
       "tone": "mixed"
@@ -856,10 +1042,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "GW13 Bus Team: GW13 Transfer Plans: (3FT, 0.5 million ITB) My first transfer in GW12 is confirmed: Calafiori to Jacquet , here\u2019s why I have made the move.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+          "text": "146,360 managers have sold Calafiori ahead of that run, and Jacquet is their most popular replacement.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
         }
       ],
       "tone": "good"
@@ -899,54 +1085,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
-    },
-    {
-      "text": "Manzambi (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub"
-      ],
-      "player": "Manzambi",
-      "club": "AVL",
-      "tags": [
-        "differential"
-      ],
-      "id": 53,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Manzambi (\u00a36.2m) is our pick if you have the budget.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "split": [
@@ -1142,12 +1280,20 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-notes-rice-injury-update-why-cherki-was-left-out",
           "title": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Rayan Cherki to Florian Wirtz (3.2%) Cherki is the most-sold player ahead of Gameweek 13, with 253,531 transfers out despite Manchester City having a home fixture against Leeds.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/",
+          "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL"
         }
       ],
       "tone": "bad"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Ingenuity"
@@ -1159,8 +1305,20 @@ window.FPL_NEWS = {
       ],
       "id": 115,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "stance": {
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Gameweek 12 the FPL community pick a wide range of captains with DCL, De Cuyper and others being picked across the board.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics"
+        }
+      ],
       "facts": [],
       "tone": "neutral"
     },
@@ -1205,29 +1363,24 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "Hall of Famer Dan Wright\u2019s FPL Gameweek 13 team reveal",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/hall-of-famer-dan-wrights-fpl-gameweek-13-team-reveal"
+      "source": "Fix",
+      "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/"
     },
     {
       "source": "Scout",
-      "title": "Rotation-proof! All 20 clubs\u2019 most nailed FPL midfielder or forward",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/all-20-premier-league-clubs-most-nailed-fpl-midfielder-or-forward"
+      "title": "Who is the best captain for FPL Gameweek 13?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/01/who-is-the-best-captain-for-fpl-gameweek-13-4"
     },
     {
       "source": "Scout",
-      "title": "The \u2018mini\u2019 Scout Squad: Our top picks for FPL Gameweek 13",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/the-mini-scout-squad-our-top-picks-for-fpl-gameweek-13"
+      "title": "Goals + assists imminent! Who is \u2018due\u2019 in FPL Gameweek 13?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/01/goals-assists-imminent-who-is-due-in-fpl-gameweek-13-2"
     },
     {
       "source": "AAFPL",
-      "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist",
-      "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "Top FPL GW13 Differential Picks to Target Before Deadline",
-      "url": "https://allaboutfpl.com/2026/11/top-fpl-gw13-differential-picks-to-target-before-deadline/"
+      "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics",
+      "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/"
     }
   ],
   "no_new": false,
