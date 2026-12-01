@@ -985,13 +985,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "1284fd5e1507",
+  "code_sha": "76484f3f80c7",
   "ft": 2,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-01T08:26:37+00:00",
-  "saved_at_et": "2026-12-01 3:26 AM ET",
+  "saved_at": "2026-12-01T09:20:24+00:00",
+  "saved_at_et": "2026-12-01 4:20 AM ET",
   "source": "plan",
   "squad": [
    {

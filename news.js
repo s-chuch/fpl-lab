@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-12-01 08:25 UTC",
+  "generated_at": "2026-12-01 09:19 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -913,6 +913,14 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "role",
+          "tone": "good",
+          "text": "Fernandes\u2019s routes to points via set-pieces and penalties always make him an option.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-13-14-article-26-27",
+          "title": "Best FPL players for Gameweek 13 and 14"
+        },
+        {
           "topic": "fixture",
           "tone": "neutral",
           "text": "Bruno Fernandes \u2013 Specifically Gameweek 14 Bruno Fernandes is one of the more controversial options for Gameweek 14, with Manchester United playing Coventry at home.",
@@ -937,7 +945,7 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
-      "tone": "bad"
+      "tone": "mixed"
     },
     {
       "text": "Isak (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
@@ -1363,24 +1371,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 13 Transfers: Top 5 Moves Across FPL",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-top-5-transfer-combinations/"
-    },
-    {
-      "source": "Scout",
-      "title": "Who is the best captain for FPL Gameweek 13?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/01/who-is-the-best-captain-for-fpl-gameweek-13-4"
-    },
-    {
-      "source": "Scout",
-      "title": "Goals + assists imminent! Who is \u2018due\u2019 in FPL Gameweek 13?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/01/goals-assists-imminent-who-is-due-in-fpl-gameweek-13-2"
-    },
-    {
-      "source": "AAFPL",
-      "title": "Top FPL Gameweek 13 Captain Picks Based on Analysis & Metrics",
-      "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-13-captain-picks-based-on-analysis-metrics/"
+      "source": "Hub",
+      "title": "Best FPL players for Gameweek 13 and 14",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-13-14-article-26-27"
     }
   ],
   "no_new": false,
