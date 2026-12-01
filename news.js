@@ -1,121 +1,11 @@
 window.FPL_NEWS = {
   "gw": 13,
   "cutoff": "2026-11-27 18:30 UTC",
-  "generated_at": "2026-11-30 20:57 UTC",
+  "generated_at": "2026-12-01 02:29 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Barnes (NEW) \u2014 Fitness or rotation doubts (1 buy, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [
-        "differential",
-        "rotation risk"
-      ],
-      "id": 453,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "buy": 1,
-        "risk": 2
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        },
-        {
-          "source": "AAFPL",
-          "text": "So good rest and less rotation in Premier League games Barnes has excellent underlying numbers, with 2.32 xG (way above the rest) over the period.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
-          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        },
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Harvey Barnes: A \u00a36.0m Penalty Taker Against a Defence That\u2019s Shipped Eight in Two Fixture: Manchester United (H) Predicted points: 5.0 Ownership: 5.5% Newcastle won a penalty against Brighton and it was Barnes who stepped up.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "So good rest and less rotation in Premier League games Barnes has excellent underlying numbers, with 2.32 xG (way above the rest) over the period.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
-          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Barnes joins the midfield for FPL GW13 following a great performance against Brighton at the weekend and an attractive upcoming fixture against Manchester United.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Harvey Barnes \u2013 NEW \u2013 \u00a36.0m Ownership: 6.6% Manchester United (H), Sunderland (H) and Ipswich (A) in the next three.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-13-differentials/",
-          "title": "The Best FPL Gameweek 13 Differentials"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "He\u2019s had 17 shots inside the box and six big chances, while only Lewis Hall has collected more bonus points, with eight to Barnes\u2019 five.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (4 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (6 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -133,7 +23,7 @@ window.FPL_NEWS = {
       "verdict": "Fitness or rotation doubts",
       "stance": {
         "risk": 2,
-        "captain": 4
+        "captain": 6
       },
       "quotes": [
         {
@@ -146,6 +36,15 @@ window.FPL_NEWS = {
           "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 13"
         },
         {
+          "source": "AAFPL",
+          "text": "Captaincy: Most likely I\u2019ll be captaining Haaland, he was back amongst the goals against Arsenal in GW12.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
           "source": "Scout",
           "text": "FPL notes: Rice injury update, Arteta on Raya + why Cherki was left out  Erling Haaland ends his Premier League mini-drought as City and Arsenal draw 2-2",
           "stance": [
@@ -156,21 +55,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "AAFPL",
-          "text": "Haaland is our captain for FPL GW13 as Man City take on Leeds.",
+          "text": "Captaincy: I\u2019m also leaning towards captaining Haaland for GW13.",
           "stance": [
             "captain"
           ],
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "source": "Hub",
-          "text": "Best FPL captain for Gameweek 13 and fixtures analysis Best FPL captain for Gameweek 13 and fixtures analysis The first midweek gameweek of the season presents an interesting captaincy dilemma, with Erling Haaland leading the proj...",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
-          "title": "Best FPL captain for Gameweek 13 and fixtures analysis"
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         }
       ],
       "facts": [
@@ -209,87 +99,246 @@ window.FPL_NEWS = {
         {
           "topic": "captain",
           "tone": "neutral",
-          "text": "Haaland is our captain for FPL GW13 as Man City take on Leeds.",
+          "text": "Captaincy: I\u2019m also leaning towards captaining Haaland for GW13.",
           "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         }
       ],
       "tone": "mixed"
     },
     {
-      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "Barnes (NEW) \u2014 Leaning buy (2 buy, 1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
         "Hub",
-        "Ingenuity",
-        "Scout"
+        "Ingenuity"
       ],
-      "player": "Wirtz",
-      "club": "LIV",
+      "player": "Barnes",
+      "club": "NEW",
       "tags": [
-        "transfer target"
+        "differential",
+        "rotation risk"
       ],
-      "id": 366,
-      "verdict": "Mentioned, no clear view",
+      "id": 453,
+      "verdict": "Leaning buy",
       "stance": {
+        "buy": 2,
         "risk": 1
       },
       "quotes": [
         {
-          "source": "Scout",
-          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
+          "source": "Fix",
+          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Barnes Underlying Numbers Rank among Midfielders over the last 10 GWs: Shots on Target \u2013 4th Shots inside the Box \u2013 2nd Big Chances \u2013 2nd xG \u2013 5th Goals \u2013 2nd xGI \u2013 7th Goal Involvements \u2013 3rd FPL Points \u2013 4th Next 3 Opponents \u2013 M...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/top-fpl-gw13-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW13 Differential Picks to Target Before Deadline"
+        },
+        {
+          "source": "AAFPL",
+          "text": "So good rest and less rotation in Premier League games Barnes has excellent underlying numbers, with 2.32 xG (way above the rest) over the period.",
           "stance": [
             "risk"
           ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
-          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
+          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
         }
       ],
       "facts": [
         {
           "topic": "role",
           "tone": "good",
-          "text": "Szoboszlai has set pieces and potentially penalties to his advantage, but Wirtz looks to have the better open-play threat, with more shots and involvement in central attacking areas.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
-          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
-          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Only Pascal Gro\u00df (10) has created more big chances in the league, while Gibbs-White\u2019s 4.82 expected assists (xA) puts him joint-top with Florian Wirtz.",
+          "text": "Harvey Barnes: A \u00a36.0m Penalty Taker Against a Defence That\u2019s Shipped Eight in Two Fixture: Manchester United (H) Predicted points: 5.0 Ownership: 5.5% Newcastle won a penalty against Brighton and it was Barnes who stepped up.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
           "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
         },
         {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Barnes has also been taking penaltie s this season and has played 90 minutes in all but 1 game.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/top-fpl-gw13-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW13 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Barnes joins the midfield for FPL GW13 following a great performance against Brighton at the weekend and an attractive upcoming fixture against Manchester United.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Harvey Barnes \u2013 NEW \u2013 \u00a36.0m Ownership: 6.6% Manchester United (H), Sunderland (H) and Ipswich (A) in the next three.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-13-differentials/",
+          "title": "The Best FPL Gameweek 13 Differentials"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As the image below from our Match Centre shows, Barnes leads Newcastle for goals (three), xG (2.5) and shots on target (five) across their last five league matches.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
+        },
+        {
           "topic": "form",
           "tone": "neutral",
-          "text": "Looking at the numbers over the last five Gameweeks, Wirtz has the advantage when it comes to key passes, xA and overall creativity.",
+          "text": "He\u2019s had 17 shots inside the box and six big chances, while only Lewis Hall has collected more bonus points, with eight to Barnes\u2019 five.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Calafiori (ARS) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Calafiori",
+      "club": "ARS",
+      "tags": [
+        "captain talk",
+        "fade/sell",
+        "transfer target"
+      ],
+      "id": 8,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1,
+        "captain": 1
+      },
+      "quotes": [
+        {
           "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
-          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
+          "text": "GW13 Bus Team: GW13 Transfer Plans: (3FT, 0.5 million ITB) My first transfer in GW12 is confirmed: Calafiori to Jacquet , here\u2019s why I have made the move.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Liverpool have the best run of fixtures between GW13-19 amongst all teams (Ref below) FDR Sorted by teams with the easiest to hardest fixtures for the overall period (GW13-19) In case I do make these 2 moves, I would be on the set...",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Calafiori\u2019s minutes being managed in every game is becoming a problem as we head into the congested period.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Calafiori might start GW13 having been taken off at 45\u2032 in GW12 but with BRE(A), TOT(A), RMA(H), BOU(H) all in the space of 11 days it might be difficult to predict which games Calafiori starts and which ones Hincapie plays.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/top-fpl-gw13-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW13 Differential Picks to Target Before Deadline"
         },
         {
           "topic": "price",
-          "tone": "bad",
-          "text": "Selling Cole Palmer and David Raya given their ownership was a risk I was willing to take and both Florian Wirtz and James Trafford gave me the instant rewards I was hoping for.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
-          "title": "Gianni Buttice's FPL team reveal 2026/27"
+          "tone": "neutral",
+          "text": "GW13 Bus Team: GW13 Transfer Plans: (3FT, 0.5 million ITB) My first transfer in GW12 is confirmed: Calafiori to Jacquet , here\u2019s why I have made the move.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Liverpool have the best run of fixtures between GW13-19 amongst all teams (Ref below) FDR Sorted by teams with the easiest to hardest fixtures for the overall period (GW13-19) In case I do make these 2 moves, I would be on the setup below* * Szoboslai for Scha...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
         }
       ],
-      "tone": "mixed"
+      "tone": "neutral"
+    },
+    {
+      "text": "Evanilson (BOU) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Evanilson",
+      "club": "BOU",
+      "tags": [],
+      "id": 79,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "I did watch the Bournemouth game vs Fulham, and Rayan was lively, he assisted the assister (Evanilson) for Tavernier\u2019s goal and also assisted Kroupi\u2019s goal which was ruled out for offside.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "I did watch the Bournemouth game vs Fulham, and Rayan was lively, he assisted the assister (Evanilson) for Tavernier\u2019s goal and also assisted Kroupi\u2019s goal which was ruled out for offside.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "READ MORE: FPL notes: Tavernier + Evanilson again, Kluivert ban, Kroupi start READ MORE: FPL notes: Another haul from \u00a35.5m forward + hope for Chelsea GAMEWEEK 13: CLEAN SHEET PERCENTAGES SUMMARY Liverpool are the only side with more than a 40% chance of keepi...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-best-clean-sheet-odds-2",
+          "title": "FPL Gameweek 13: Best clean sheet odds"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "That\u2019s the third-most goal involvements of any forward in the game, behind only Evanilson and Haaland, and he costs \u00a35.5m.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-13-differentials/",
+          "title": "The Best FPL Gameweek 13 Differentials"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Gibbs-White (NFO) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
@@ -351,55 +400,6 @@ window.FPL_NEWS = {
           "topic": "price",
           "tone": "neutral",
           "text": "2026 FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned Morgan Gibbs-White punished his sellers with 13 points last week.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Manzambi (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Manzambi",
-      "club": "AVL",
-      "tags": [
-        "differential"
-      ],
-      "id": 53,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Manzambi (\u00a36.2m) is our pick if you have the budget.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
           "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
@@ -492,49 +492,50 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Rogers (CHE) \u2014 Leaning sell / avoid (1 keep, 2 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
-        "Ingenuity",
-        "Scout"
+        "Hub",
+        "Ingenuity"
       ],
-      "player": "N.Jackson",
-      "club": "AVL",
+      "player": "Rogers",
+      "club": "CHE",
       "tags": [
-        "captain talk"
+        "transfer target"
       ],
-      "id": 166,
-      "verdict": "Leaning buy",
+      "id": 40,
+      "verdict": "Leaning sell / avoid",
       "stance": {
-        "buy": 1,
-        "captain": 1
+        "hold": 1,
+        "sell": 2
       },
       "quotes": [
         {
           "source": "AAFPL",
-          "text": "FPL GW13 Transfer Tips: Players to BUY Nicolas Jackson (\u00a37.3m) \u2013 FWD, Aston Villa \u2013 37.3% TSB Jackson has quietly put together an excellent season and is currently among the top four highest-scoring forwards in FPL, with 58 points...",
+          "text": "I\u2019m tempted to do Rayan to Szoboszlai, I have got the exact funds for the same, but as it stands I\u2019m planning to roll the transfer and keep my options open with regard to selling Palmer and/or Rogers for Bruno/Szoboszlai/Wirtz/Gib...",
           "stance": [
-            "buy"
+            "hold",
+            "sell"
           ],
-          "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         },
         {
           "source": "AAFPL",
-          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
+          "text": "Palace defensive numbers this season: xGC: 25.15 (Worst) Goals conceded: 30 (Worst) Shots conceded: 211 (Worst) Big chances conceded: 41(4th worst) One more gameweek will also allow me to decide if I want to bin one//both of Roger...",
           "stance": [
-            "captain"
+            "sell"
           ],
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         }
       ],
       "facts": [
         {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "While Jackson was certainly in consideration for this team, we\u2019ve gone for Manzambi not only as he offers more of a creative attacking threat than Jackson , but also because it looks as though he\u2019s more secure minutes wise as well!",
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Barnes\u2019 Underlying Numbers Rank among Midfielders over the last 10 GWs: Shots on Target \u2013 4th Shots inside the Box \u2013 2nd Big Chances \u2013 2nd xG \u2013 5th Goals \u2013 2nd xGI \u2013 7th Goal Involvements \u2013 3rd FPL Points \u2013 4th Rogers is in our FPL GW13 Scout Picks team in spi...",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/11/fpl-gw13-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW13 Scout Picks Based on Stats, Analysis and Matchups"
@@ -542,31 +543,15 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Finally, Haaland managed to break his run of blanks, Jackson blanked against Ipswich and captain DCL came in with a decent return of a goal.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "At \u00a37.3m, Jackson isn\u2019t exactly a budget pick, but with seven goal involvements already under his belt and a favourable run ahead, he deserves serious consideration.",
+          "text": "Rogers has blanked just once in his six home fixtures this season, scoring three times and providing two assists.",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "As the image below from our Opta Stats Sandbox shows, Jackson also ranks third among forwards for both big chances (seven) and xG (4.60) over that period.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw13-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 13: Top Five Picks"
-        },
-        {
           "topic": "price",
-          "tone": "good",
-          "text": "FPL GW13 Transfer Tips: Players to BUY Nicolas Jackson (\u00a37.3m) \u2013 FWD, Aston Villa \u2013 37.3% TSB Jackson has quietly put together an excellent season and is currently among the top four highest-scoring forwards in FPL, with 58 points from 11 appearances.",
+          "tone": "neutral",
+          "text": "Morgan Rogers (\u00a38.3m) \u2013 MID, Chelsea \u2013 54.4% TSB The story is quite similar for Rogers.",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/11/fpl-gameweek-13-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 13 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
@@ -575,7 +560,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "Tavernier (BOU) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Hub",
@@ -587,9 +572,29 @@ window.FPL_NEWS = {
       "tags": [],
       "id": 68,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "I did watch the Bournemouth game vs Fulham, and Rayan was lively, he assisted the assister (Evanilson) for Tavernier\u2019s goal and also assisted Kroupi\u2019s goal which was ruled out for offside.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
       "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "I did watch the Bournemouth game vs Fulham, and Rayan was lively, he assisted the assister (Evanilson) for Tavernier\u2019s goal and also assisted Kroupi\u2019s goal which was ruled out for offside.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
         {
           "topic": "fixture",
           "tone": "neutral",
@@ -605,9 +610,91 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-best-clean-sheet-odds-2",
           "title": "FPL Gameweek 13: Best clean sheet odds"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Tavernier has scored 2 goals in the last two games, whereas Rayan has given me three straight blanks.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Wirtz (LIV) \u2014 Leaning sell / avoid (2 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Wirtz",
+      "club": "LIV",
+      "tags": [
+        "transfer target"
+      ],
+      "id": 366,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 2
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Palace defensive numbers this season: xGC: 25.15 (Worst) Goals conceded: 30 (Worst) Shots conceded: 211 (Worst) Big chances conceded: 41(4th worst) One more gameweek will also allow me to decide if I want to bin one//both of Roger...",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "source": "AAFPL",
+          "text": "I\u2019m tempted to do Rayan to Szoboszlai, I have got the exact funds for the same, but as it stands I\u2019m planning to roll the transfer and keep my options open with regard to selling Palmer and/or Rogers for Bruno/Szoboszlai/Wirtz/Gib...",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Szoboszlai has set pieces and potentially penalties to his advantage, but Wirtz looks to have the better open-play threat, with more shots and involvement in central attacking areas.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
+          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Only Pascal Gro\u00df (10) has created more big chances in the league, while Gibbs-White\u2019s 4.82 expected assists (xA) puts him joint-top with Florian Wirtz.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Looking at the numbers over the last five Gameweeks, Wirtz has the advantage when it comes to key passes, xA and overall creativity.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
+          "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "Selling Cole Palmer and David Raya given their ownership was a risk I was willing to take and both Florian Wirtz and James Trafford gave me the instant rewards I was hoping for.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
+          "title": "Gianni Buttice's FPL team reveal 2026/27"
+        }
+      ],
+      "tone": "mixed"
     },
     {
       "text": "B.Fernandes (MUN) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 3/5 sites with fresh articles",
@@ -667,173 +754,6 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Calafiori",
-      "club": "ARS",
-      "tags": [
-        "captain talk",
-        "fade/sell"
-      ],
-      "id": 8,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "AAFPL",
-          "text": "Liverpool have the best run of fixtures between GW13-19 amongst all teams (Ref below) FDR Sorted by teams with the easiest to hardest fixtures for the overall period (GW13-19) In case I do make these 2 moves, I would be on the set...",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Calafiori\u2019s minutes being managed in every game is becoming a problem as we head into the congested period.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        },
-        {
-          "topic": "captain",
-          "tone": "neutral",
-          "text": "Liverpool have the best run of fixtures between GW13-19 amongst all teams (Ref below) FDR Sorted by teams with the easiest to hardest fixtures for the overall period (GW13-19) In case I do make these 2 moves, I would be on the setup below* * Szoboslai for Scha...",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/11/aks-fpl-gw13-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW13 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "De Cuyper",
-      "club": "BHA",
-      "tags": [],
-      "id": 115,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        }
-      ],
-      "tone": "bad"
-    },
-    {
-      "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Evanilson",
-      "club": "BOU",
-      "tags": [],
-      "id": 79,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "READ MORE: FPL notes: Tavernier + Evanilson again, Kluivert ban, Kroupi start READ MORE: FPL notes: Another haul from \u00a35.5m forward + hope for Chelsea GAMEWEEK 13: CLEAN SHEET PERCENTAGES SUMMARY Liverpool are the only side with more than a 40% chance of keepi...",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-best-clean-sheet-odds-2",
-          "title": "FPL Gameweek 13: Best clean sheet odds"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "That\u2019s the third-most goal involvements of any forward in the game, behind only Evanilson and Haaland, and he costs \u00a35.5m.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-13-differentials/",
-          "title": "The Best FPL Gameweek 13 Differentials"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Gro\u00df",
-      "club": "BHA",
-      "tags": [],
-      "id": 124,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens  Maxim De Cuyper and Pascal Gross go close but Brighton lose again",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-vuskovic-mitoma-injury-updates-barnes-on-pens",
-          "title": "FPL notes: Vuskovic + Mitoma injury updates, Barnes on pens"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Only Pascal Gro\u00df (10) has created more big chances in the league, while Gibbs-White\u2019s 4.82 expected assists (xA) puts him joint-top with Florian Wirtz.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
-          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
       "text": "Isak (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -855,6 +775,175 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/",
           "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Jacquet (LIV) \u2014 Mixed: some say buy, some say sell (1 buy, 1 keep, 1 sell/avoid mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Jacquet",
+      "club": "LIV",
+      "tags": [
+        "differential",
+        "transfer target"
+      ],
+      "id": 362,
+      "verdict": "Mixed: some say buy, some say sell",
+      "stance": {
+        "hold": 1,
+        "buy": 1,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Gameweek 20 is the first Gameweek in which you can play your second Wildcard, so you can keep Jacquet right through Liverpool\u2019s Gameweek 19 home fixture against Coventry before reassessing.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "source": "AAFPL",
+          "text": "GW13 Bus Team: GW13 Transfer Plans: (3FT, 0.5 million ITB) My first transfer in GW12 is confirmed: Calafiori to Jacquet , here\u2019s why I have made the move.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "source": "AAFPL",
+          "text": "GW13 Bus Team: GW13 Transfer Plans: (2FT, 0.9 million ITB) I have also made one transfer already, selling Konsa for Jacquet .",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Money ITB will be handy to keep the Bruno/No Bruno paths all open for next Gameweek There might be a odd game that Jacquet gets a rest too(even this week), but the move should pay off long term with the good fixtures coming up After this transfer, I\u2019m left wit...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Gameweek 20 is the first Gameweek in which you can play your second Wildcard, so you can keep Jacquet right through Liverpool\u2019s Gameweek 19 home fixture against Coventry before reassessing.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Jacquet already has five clean sheets and 52 FPL points.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "GW13 Bus Team: GW13 Transfer Plans: (3FT, 0.5 million ITB) My first transfer in GW12 is confirmed: Calafiori to Jacquet , here\u2019s why I have made the move.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Kluivert (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Kluivert",
+      "club": "BOU",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 70,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Sunderland\u2019s Meunier will miss three matches, while Kluivert will only miss Bournemouth\u2019s midweek Gameweek 13 fixture.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
+          "title": "FPL suspensions: Yellow and red cards tracker"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "READ MORE: FPL notes: Tavernier + Evanilson again, Kluivert ban, Kroupi start READ MORE: FPL notes: Another haul from \u00a35.5m forward + hope for Chelsea GAMEWEEK 13: CLEAN SHEET PERCENTAGES SUMMARY Liverpool are the only side with more than a 40% chance of keepi...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-best-clean-sheet-odds-2",
+          "title": "FPL Gameweek 13: Best clean sheet odds"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Manzambi (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Manzambi",
+      "club": "AVL",
+      "tags": [
+        "differential"
+      ],
+      "id": 53,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Playing time is the gamble, but he\u2019s averaging 0.55 goals per 90 to Manzambi\u2019s 0.29, and he's the bigger differential.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Manzambi (\u00a36.2m) is our pick if you have the budget.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-13-differentials/",
+          "title": "FPL Gameweek 13 Differentials: 5 Picks Under 10% Owned"
         }
       ],
       "tone": "good"
@@ -910,43 +999,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Araujo (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "Araujo",
-      "club": "LIV",
-      "tags": [],
-      "id": 579,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
-          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
-          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -960,43 +1012,6 @@ window.FPL_NEWS = {
       "stance": {},
       "quotes": [],
       "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Barry",
-      "club": "EVE",
-      "tags": [],
-      "id": 249,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
-          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "FPL notes: Another Wirtz return + why Araujo was benched  Plus, Barry + Isak quiet, Dewsbury-Hall superb",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/11/29/fpl-notes-another-wirtz-return-why-araujo-was-benched",
-          "title": "FPL notes: Another Wirtz return + why Araujo was benched"
-        }
-      ],
       "tone": "neutral"
     },
     {
@@ -1130,6 +1145,40 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Ingenuity"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 115,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Delap",
+      "club": "NFO",
+      "tags": [],
+      "id": 167,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     }
   ],
   "links": [
@@ -1157,18 +1206,28 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "MGW, van Hecke, Calafiori, Mbeumo: Buy, keep or sell in Gameweek 13?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/gibbs-white-van-hecke-calafiori-barnes-buy-keep-or-sell-in-gameweek-13"
+      "title": "Hall of Famer Dan Wright\u2019s FPL Gameweek 13 team reveal",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/hall-of-famer-dan-wrights-fpl-gameweek-13-team-reveal"
     },
     {
       "source": "Scout",
-      "title": "FPL Gameweek 13: Best clean sheet odds",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-best-clean-sheet-odds-2"
+      "title": "Rotation-proof! All 20 clubs\u2019 most nailed FPL midfielder or forward",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/all-20-premier-league-clubs-most-nailed-fpl-midfielder-or-forward"
+    },
+    {
+      "source": "Scout",
+      "title": "The \u2018mini\u2019 Scout Squad: Our top picks for FPL Gameweek 13",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/the-mini-scout-squad-our-top-picks-for-fpl-gameweek-13"
     },
     {
       "source": "AAFPL",
-      "title": "FPL GW13: Fixtures & Players to Target for Gameweeks 13 and 14",
-      "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/"
+      "title": "FPL GW13 Team Selection \u2013 Drafts, Transfer Plans and Watchlist",
+      "url": "https://allaboutfpl.com/2026/11/fpl-gw13-team-selection-drafts-transfer-plans-and-watchlist/"
+    },
+    {
+      "source": "AAFPL",
+      "title": "Top FPL GW13 Differential Picks to Target Before Deadline",
+      "url": "https://allaboutfpl.com/2026/11/top-fpl-gw13-differential-picks-to-target-before-deadline/"
     }
   ],
   "no_new": false,

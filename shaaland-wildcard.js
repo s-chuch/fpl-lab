@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 2.99,
+        "ep_next": 3.66,
         "status": "ok"
       },
       {
@@ -254,16 +254,16 @@ window.FPL_WILDCARD_WATCH = {
         "Silva": 5.1,
         "Van Hecke": 5.3,
         "Muharemović": 5.2,
-        "Tavernier": 6.8,
+        "Tavernier": 6.9,
         "Groß": 6.4,
-        "Barnes": 6.0,
+        "Barnes": 6.1,
         "Manzambi": 6.2,
         "N.Jackson": 7.3,
         "Haaland": 15.7,
         "Raya": 6.2,
         "Palmer": 9.7,
-        "Kostoulas": 5.7,
-        "Calafiori": 5.9
+        "Kostoulas": 5.6,
+        "Calafiori": 5.8
       }
     },
     "entry_prices": {
@@ -296,27 +296,9 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
-        "name": "Calafiori",
-        "baseline_cost": 5.8,
-        "current_cost": 5.9,
-        "delta": 0.1,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "held"
-      },
-      {
         "name": "Haaland",
         "baseline_cost": 15.6,
         "current_cost": 15.7,
-        "delta": 0.1,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "held"
-      },
-      {
-        "name": "Kostoulas",
-        "baseline_cost": 5.6,
-        "current_cost": 5.7,
         "delta": 0.1,
         "entry_cost": null,
         "delta_since_added": null,
@@ -334,8 +316,26 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "baseline_cost": 6.1,
-        "current_cost": 6.0,
-        "delta": -0.1,
+        "current_cost": 6.1,
+        "delta": 0.0,
+        "entry_cost": null,
+        "delta_since_added": null,
+        "status": "held"
+      },
+      {
+        "name": "Calafiori",
+        "baseline_cost": 5.8,
+        "current_cost": 5.8,
+        "delta": 0.0,
+        "entry_cost": null,
+        "delta_since_added": null,
+        "status": "held"
+      },
+      {
+        "name": "Kostoulas",
+        "baseline_cost": 5.6,
+        "current_cost": 5.6,
+        "delta": 0.0,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -460,10 +460,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "baseline_cost": null,
-        "current_cost": 6.8,
+        "current_cost": 6.9,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.3,
+        "delta_since_added": 0.4,
         "status": "added"
       },
       {
@@ -486,34 +486,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-10-23",
-        "event": "removed",
-        "player": "Saka",
-        "price_at_change": 9.6
-      },
-      {
-        "date": "2026-10-23",
-        "event": "added",
-        "player": "Palmer",
-        "price_at_change": 9.8
-      },
-      {
-        "date": "2026-10-24",
-        "event": "price_change",
-        "player": "Kostoulas",
-        "from": 5.7,
-        "to": 5.8,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-10-24",
-        "event": "price_change",
-        "player": "Raya",
-        "from": 6.1,
-        "to": 6.2,
-        "delta": 0.1
-      },
       {
         "date": "2026-10-28",
         "event": "price_change",
@@ -776,6 +748,38 @@ window.FPL_WILDCARD_WATCH = {
         "player": "Van Hecke",
         "from": 5.2,
         "to": 5.3,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-11-30",
+        "event": "price_change",
+        "player": "Barnes",
+        "from": 6.0,
+        "to": 6.1,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-11-30",
+        "event": "price_change",
+        "player": "Calafiori",
+        "from": 5.9,
+        "to": 5.8,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-11-30",
+        "event": "price_change",
+        "player": "Kostoulas",
+        "from": 5.7,
+        "to": 5.6,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-11-30",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.8,
+        "to": 6.9,
         "delta": 0.1
       }
     ]

@@ -256,7 +256,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-11-30",
-      "total_cost": 100.0,
+      "total_cost": 100.1,
       "prices": {
         "Tzolakis": 4.7,
         "Vuskovic": 5.4,
@@ -265,7 +265,7 @@ window.FPL_WILDCARD_WATCH = {
         "Hill": 5.7,
         "Groß": 6.4,
         "Dewsbury-Hall": 6.7,
-        "Tavernier": 6.8,
+        "Tavernier": 6.9,
         "Belloumi": 5.2,
         "Haaland": 15.7,
         "Evanilson": 6.7,
@@ -282,21 +282,21 @@ window.FPL_WILDCARD_WATCH = {
       "Van Hecke": 5.0,
       "João Pedro": 7.6
     },
-    "total_delta": 7.4,
+    "total_delta": 7.5,
     "players": [
       {
-        "name": "De Cuyper",
-        "baseline_cost": 4.9,
-        "current_cost": 5.6,
-        "delta": 0.7,
+        "name": "Tavernier",
+        "baseline_cost": 6.1,
+        "current_cost": 6.9,
+        "delta": 0.8,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
       },
       {
-        "name": "Tavernier",
-        "baseline_cost": 6.1,
-        "current_cost": 6.8,
+        "name": "De Cuyper",
+        "baseline_cost": 4.9,
+        "current_cost": 5.6,
         "delta": 0.7,
         "entry_cost": null,
         "delta_since_added": null,
@@ -466,14 +466,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-10-28",
-        "event": "price_change",
-        "player": "Haaland",
-        "from": 15.7,
-        "to": 15.8,
-        "delta": 0.1
-      },
       {
         "date": "2026-10-31",
         "event": "price_change",
@@ -764,6 +756,14 @@ window.FPL_WILDCARD_WATCH = {
         "player": "Van Hecke",
         "from": 5.2,
         "to": 5.3,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-11-30",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.8,
+        "to": 6.9,
         "delta": 0.1
       }
     ]

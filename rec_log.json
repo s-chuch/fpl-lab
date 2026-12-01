@@ -991,7 +991,7 @@
   "backfilled": false,
   "bench": [
    1,
-   453,
+   154,
    8,
    53
   ],
@@ -999,13 +999,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "a6868f718dd0",
+  "code_sha": "6a4440ec56b6",
   "ft": 1,
   "gw": 13,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-11-30T20:58:06+00:00",
-  "saved_at_et": "2026-11-30 3:58 PM ET",
+  "saved_at": "2026-12-01T02:30:00+00:00",
+  "saved_at_et": "2026-11-30 9:30 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1058,11 +1058,11 @@
     "xp": 3.96
    },
    {
-    "club": "CHE",
-    "id": 154,
-    "name": "Palmer",
+    "club": "NEW",
+    "id": 453,
+    "name": "Barnes",
     "pos": "MID",
-    "xp": 3.03
+    "xp": 3.66
    },
    {
     "club": "EVE",
@@ -1093,11 +1093,11 @@
     "xp": 3.67
    },
    {
-    "club": "NEW",
-    "id": 453,
-    "name": "Barnes",
+    "club": "CHE",
+    "id": 154,
+    "name": "Palmer",
     "pos": "MID",
-    "xp": 2.99
+    "xp": 3.03
    },
    {
     "club": "ARS",
@@ -1133,12 +1133,12 @@
    115,
    68,
    124,
-   154,
+   453,
    249,
    411,
    166
   ],
-  "xp": 48.6
+  "xp": 49.2
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
