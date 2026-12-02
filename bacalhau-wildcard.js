@@ -3,7 +3,7 @@ window.FPL_WILDCARD_WATCH = {
   "gw": 6,
   "deadline": "2026-10-10 06:00 ET",
   "status": "confirmed",
-  "captured_at": "2026-12-01",
+  "captured_at": "2026-12-02",
   "chips": {
     "bboost": "available",
     "3xc": "played_gw3",
@@ -263,7 +263,7 @@ window.FPL_WILDCARD_WATCH = {
       }
     },
     "current": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "total_cost": 100.9,
       "prices": {
         "Raya": 6.2,
@@ -427,15 +427,6 @@ window.FPL_WILDCARD_WATCH = {
         "entry_cost": 9.5,
         "delta_since_added": 0.0,
         "status": "added"
-      },
-      {
-        "name": "João Pedro",
-        "baseline_cost": null,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
       },
       {
         "name": "Kostoulas",
