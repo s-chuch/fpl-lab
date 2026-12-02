@@ -110,26 +110,26 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Tavernier",
     "captain_ep": 4.67,
-    "vice": "Hill",
-    "vice_ep": 4.32,
+    "vice": "Haaland",
+    "vice_ep": 4.55,
     "bench_swaps": [
       {
         "bench": "Belloumi",
-        "bench_ep": 3.06,
+        "bench_ep": 3.1,
         "starter": "Schade",
         "starter_ep": 1.95
       },
       {
         "bench": "Tzolakis",
-        "bench_ep": 3.85,
+        "bench_ep": 3.91,
         "starter": "Raya",
         "starter_ep": 3.29
       }
     ],
     "bench_order": [
       "Tzolakis",
-      "Belloumi",
       "Vuskovic",
+      "Belloumi",
       "Bogle"
     ],
     "bench_order_changed": true,
@@ -138,11 +138,6 @@ window.FPL_WILDCARD_WATCH = {
         "name": "Bogle",
         "label": "SUS",
         "chance": 0
-      },
-      {
-        "name": "Vuskovic",
-        "label": "DOUBT 75%",
-        "chance": 75
       }
     ],
     "xi_ep": [
@@ -197,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.07,
+        "ep_next": 4.55,
         "status": "ok"
       },
       {
@@ -209,7 +204,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.97,
+        "ep_next": 4.14,
         "status": "ok"
       }
     ],
@@ -217,13 +212,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.85,
+        "ep_next": 3.91,
         "status": "ok"
       },
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 3.06,
+        "ep_next": 3.1,
         "status": "ok"
       },
       {
@@ -235,8 +230,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 2.58,
-        "status": "doubt"
+        "ep_next": 3.39,
+        "status": "ok"
       }
     ]
   },

@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-02 19:34 UTC",
+  "generated_at": "2026-12-02 20:14 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -54,7 +54,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -63,9 +63,9 @@ window.FPL_NEWS = {
       "club": "ARS",
       "tags": [],
       "id": 8,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -76,15 +76,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -207,7 +198,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Konsa (ARS) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Konsa (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -216,9 +207,9 @@ window.FPL_NEWS = {
       "club": "ARS",
       "tags": [],
       "id": 31,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -229,15 +220,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -311,7 +293,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (1 buy, 2 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Tavernier (BOU) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -320,10 +302,10 @@ window.FPL_NEWS = {
       "club": "BOU",
       "tags": [],
       "id": 68,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Leaning buy",
       "stance": {
         "buy": 1,
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -343,15 +325,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -446,19 +419,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/"
-    },
-    {
-      "source": "Scout",
-      "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 3
 };

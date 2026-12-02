@@ -1136,21 +1136,21 @@
   "backfilled": false,
   "bench": [
    1,
-   286,
    504,
+   286,
    94
   ],
   "captain": 68,
   "captain_name": "Tavernier",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "511da09e5b7c",
+  "code_sha": "4e9efceb9325",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-02T19:35:59+00:00",
-  "saved_at_et": "2026-12-02 2:35 PM ET",
+  "saved_at": "2026-12-02T20:15:43+00:00",
+  "saved_at_et": "2026-12-02 3:15 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1158,7 +1158,7 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 3.85
+    "xp": 4.06
    },
    {
     "club": "BOU",
@@ -1172,7 +1172,7 @@
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 4.2
+    "xp": 4.3
    },
    {
     "club": "BHA",
@@ -1217,18 +1217,18 @@
     "xp": 4.27
    },
    {
-    "club": "MCI",
-    "id": 411,
-    "name": "Haaland",
-    "pos": "FWD",
-    "xp": 4.07
-   },
-   {
     "club": "LIV",
     "id": 379,
     "name": "Isak",
     "pos": "FWD",
-    "xp": 3.97
+    "xp": 4.13
+   },
+   {
+    "club": "MCI",
+    "id": 411,
+    "name": "Haaland",
+    "pos": "FWD",
+    "xp": 4.09
    },
    {
     "club": "ARS",
@@ -1238,18 +1238,18 @@
     "xp": 3.29
    },
    {
-    "club": "HUL",
-    "id": 286,
-    "name": "Belloumi",
-    "pos": "MID",
-    "xp": 3.06
-   },
-   {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 2.58
+    "xp": 3.39
+   },
+   {
+    "club": "HUL",
+    "id": 286,
+    "name": "Belloumi",
+    "pos": "MID",
+    "xp": 3.09
    },
    {
     "club": "BRE",
@@ -1280,10 +1280,10 @@
    124,
    236,
    79,
-   411,
-   379
+   379,
+   411
   ],
-  "xp": 49.6
+  "xp": 50.1
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

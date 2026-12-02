@@ -110,8 +110,8 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Tavernier",
     "captain_ep": 4.67,
-    "vice": "Evanilson",
-    "vice_ep": 4.27,
+    "vice": "Haaland",
+    "vice_ep": 4.55,
     "bench_swaps": [
       {
         "bench": "Muharemović",
@@ -132,7 +132,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.85,
+        "ep_next": 3.91,
         "status": "ok"
       },
       {
@@ -168,13 +168,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 3.73,
+        "ep_next": 3.81,
         "status": "ok"
       },
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.75,
+        "ep_next": 2.79,
         "status": "ok"
       },
       {
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.07,
+        "ep_next": 4.55,
         "status": "ok"
       },
       {
