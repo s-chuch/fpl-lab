@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Tavernier",
     "captain_ep": 4.67,
     "vice": "Haaland",
-    "vice_ep": 4.54,
+    "vice_ep": 4.55,
     "bench_swaps": [
       {
         "bench": "Muharemović",
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.19,
+        "ep_next": 4.2,
         "status": "ok"
       },
       {
@@ -162,37 +162,37 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.19,
+        "ep_next": 4.24,
         "status": "ok"
       },
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 4.35,
+        "ep_next": 4.36,
         "status": "ok"
       },
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.85,
+        "ep_next": 2.84,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.32,
+        "ep_next": 4.33,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.54,
+        "ep_next": 4.55,
         "status": "ok"
       },
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 3.02,
+        "ep_next": 3.01,
         "status": "ok"
       }
     ],
