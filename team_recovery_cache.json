@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-02T22:13:41.801665+00:00",
+    "fetched_at": "2026-12-02T22:53:20.370185+00:00",
     "target_gw": 14,
     "anchor": "2026-12-05T11:00:00+00:00",
     "teams": {
@@ -72,13 +72,7 @@
           "opponent": "Spurs",
           "days_after": 9
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Nott'm Forest"
-          }
-        ]
+        "between": []
       },
       "MUN": {
         "rest_days": 3,
@@ -153,13 +147,7 @@
           "opponent": "Jagiellonia",
           "days_after": 5
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Chelsea"
-          }
-        ]
+        "between": []
       },
       "IPS": {
         "rest_days": 4,
@@ -201,13 +189,7 @@
           "opponent": "Milan",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Liverpool"
-          }
-        ]
+        "between": []
       },
       "NFO": {
         "rest_days": 3,
@@ -228,13 +210,7 @@
           "opponent": "Sunderland",
           "days_after": 8
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Hull"
-          }
-        ]
+        "between": []
       },
       "LEE": {
         "rest_days": 3,
@@ -255,13 +231,7 @@
           "opponent": "Liverpool",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Man City"
-          }
-        ]
+        "between": []
       },
       "BRE": {
         "rest_days": 3,
@@ -390,13 +360,7 @@
           "opponent": "Barcelona",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Leeds"
-          }
-        ]
+        "between": []
       },
       "BOU": {
         "rest_days": 3,
@@ -471,13 +435,7 @@
           "opponent": "Porto",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Sunderland"
-          }
-        ]
+        "between": []
       },
       "FUL": {
         "rest_days": 3,
@@ -525,13 +483,7 @@
           "opponent": "Man City",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-02",
-            "competition": "Premier League",
-            "opponent": "Crystal Palace"
-          }
-        ]
+        "between": []
       }
     }
   }

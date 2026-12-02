@@ -1144,13 +1144,13 @@
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "6f094b8f40e9",
+  "code_sha": "0554a4e276e2",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-02T22:14:45+00:00",
-  "saved_at_et": "2026-12-02 5:14 PM ET",
+  "saved_at": "2026-12-02T22:54:22+00:00",
+  "saved_at_et": "2026-12-02 5:54 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1242,7 +1242,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.76
+    "xp": 3.71
    },
    {
     "club": "LEE",
