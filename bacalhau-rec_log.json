@@ -1144,13 +1144,13 @@
   "captain_name": "Tavernier",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "cecf68eb0664",
+  "code_sha": "37a6e6fc93a5",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-02T05:33:38+00:00",
-  "saved_at_et": "2026-12-02 12:33 AM ET",
+  "saved_at": "2026-12-02T15:00:18+00:00",
+  "saved_at_et": "2026-12-02 10:00 AM ET",
   "source": "plan",
   "squad": [
    {
