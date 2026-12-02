@@ -288,8 +288,8 @@ window.FPL_WILDCARD_WATCH = {
       "Evanilson": 6.5,
       "Vuskovic": 5.2,
       "Van Hecke": 5.0,
-      "Bogle": 4.9,
-      "Isak": 9.5
+      "Isak": 9.5,
+      "Bogle": 4.9
     },
     "total_delta": 8.3,
     "players": [
