@@ -115,7 +115,7 @@ window.FPL_WILDCARD_WATCH = {
     "bench_swaps": [
       {
         "bench": "Muharemović",
-        "bench_ep": 4.18,
+        "bench_ep": 4.21,
         "starter": "Van Hecke",
         "starter_ep": 3.92
       }
@@ -132,7 +132,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.8,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {
@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.7,
+        "ep_next": 2.75,
         "status": "ok"
       },
       {
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.01,
+        "ep_next": 4.07,
         "status": "ok"
       },
       {
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 4.18,
+        "ep_next": 4.21,
         "status": "ok"
       },
       {

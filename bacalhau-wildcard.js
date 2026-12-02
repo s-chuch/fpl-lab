@@ -115,13 +115,13 @@ window.FPL_WILDCARD_WATCH = {
     "bench_swaps": [
       {
         "bench": "Belloumi",
-        "bench_ep": 2.97,
+        "bench_ep": 3.06,
         "starter": "Schade",
         "starter_ep": 1.95
       },
       {
         "bench": "Tzolakis",
-        "bench_ep": 3.8,
+        "bench_ep": 3.85,
         "starter": "Raya",
         "starter_ep": 3.29
       }
@@ -197,7 +197,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.01,
+        "ep_next": 4.07,
         "status": "ok"
       },
       {
@@ -209,7 +209,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.93,
+        "ep_next": 3.97,
         "status": "ok"
       }
     ],
@@ -217,13 +217,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.8,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 2.97,
+        "ep_next": 3.06,
         "status": "ok"
       },
       {
