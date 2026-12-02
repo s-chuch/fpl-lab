@@ -1,9 +1,18 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-02 16:57 UTC",
+  "generated_at": "2026-12-02 17:36 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
-  "agreed": [],
+  "agreed": [
+    {
+      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 3/3 sites.",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ]
+    }
+  ],
   "split": [
     {
       "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
@@ -158,13 +167,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
-    },
-    {
-      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 2/3 sites.",
-      "sources": [
-        "Fix",
-        "Hub"
-      ]
     }
   ],
   "links": [
@@ -191,9 +193,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/"
+      "source": "Scout",
+      "title": "Is FPL Gameweek 14 the right time to Free Hit? Early thoughts",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/is-fpl-gameweek-14-the-right-time-to-free-hit-early-thoughts"
     }
   ],
   "no_new": false,
