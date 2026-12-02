@@ -111,11 +111,11 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Tavernier",
     "captain_ep": 4.67,
     "vice": "Haaland",
-    "vice_ep": 4.55,
+    "vice_ep": 4.54,
     "bench_swaps": [
       {
         "bench": "Muharemović",
-        "bench_ep": 4.21,
+        "bench_ep": 4.23,
         "starter": "Van Hecke",
         "starter_ep": 3.92
       }
@@ -132,13 +132,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.91,
+        "ep_next": 4.0,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.11,
+        "ep_next": 4.16,
         "status": "ok"
       },
       {
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.1,
+        "ep_next": 4.19,
         "status": "ok"
       },
       {
@@ -162,37 +162,37 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.13,
+        "ep_next": 4.19,
         "status": "ok"
       },
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 3.81,
+        "ep_next": 4.35,
         "status": "ok"
       },
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.79,
+        "ep_next": 2.85,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.27,
+        "ep_next": 4.32,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.55,
+        "ep_next": 4.54,
         "status": "ok"
       },
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 2.96,
+        "ep_next": 3.02,
         "status": "ok"
       }
     ],
@@ -200,19 +200,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.29,
+        "ep_next": 3.37,
         "status": "ok"
       },
       {
         "name": "Manzambi",
         "pos": "MID",
-        "ep_next": 2.56,
+        "ep_next": 2.62,
         "status": "ok"
       },
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 4.21,
+        "ep_next": 4.23,
         "status": "ok"
       },
       {
