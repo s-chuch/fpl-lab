@@ -110,20 +110,20 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Tavernier",
     "captain_ep": 4.67,
-    "vice": "Haaland",
-    "vice_ep": 4.55,
+    "vice": "Hill",
+    "vice_ep": 4.57,
     "bench_swaps": [
       {
         "bench": "Belloumi",
-        "bench_ep": 3.12,
+        "bench_ep": 3.14,
         "starter": "Schade",
-        "starter_ep": 2.01
+        "starter_ep": 2.06
       },
       {
         "bench": "Tzolakis",
-        "bench_ep": 4.0,
+        "bench_ep": 4.06,
         "starter": "Raya",
-        "starter_ep": 3.37
+        "starter_ep": 3.42
       }
     ],
     "bench_order": [
@@ -144,13 +144,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.37,
+        "ep_next": 3.42,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.2,
+        "ep_next": 4.15,
         "status": "ok"
       },
       {
@@ -162,19 +162,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.45,
+        "ep_next": 4.57,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.24,
+        "ep_next": 4.25,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.58,
+        "ep_next": 3.6,
         "status": "ok"
       },
       {
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Schade",
         "pos": "MID",
-        "ep_next": 2.01,
+        "ep_next": 2.06,
         "status": "ok"
       },
       {
@@ -198,13 +198,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.33,
+        "ep_next": 4.34,
         "status": "ok"
       },
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 4.17,
+        "ep_next": 4.2,
         "status": "ok"
       }
     ],
@@ -212,13 +212,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.0,
+        "ep_next": 4.06,
         "status": "ok"
       },
       {
         "name": "Belloumi",
         "pos": "MID",
-        "ep_next": 3.12,
+        "ep_next": 3.14,
         "status": "ok"
       },
       {
@@ -230,7 +230,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.45,
+        "ep_next": 3.44,
         "status": "ok"
       }
     ]

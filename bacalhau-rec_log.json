@@ -1144,13 +1144,13 @@
   "captain_name": "Tavernier",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "25e4c1aee6e8",
+  "code_sha": "db7ea834fb62",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-02T20:55:15+00:00",
-  "saved_at_et": "2026-12-02 3:55 PM ET",
+  "saved_at": "2026-12-02T21:34:53+00:00",
+  "saved_at_et": "2026-12-02 4:34 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1158,21 +1158,21 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.0
+    "xp": 4.06
    },
    {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 4.42
+    "xp": 4.57
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.19
+    "xp": 4.15
    },
    {
     "club": "TOT",
@@ -1182,6 +1182,13 @@
     "xp": 3.92
    },
    {
+    "club": "LIV",
+    "id": 366,
+    "name": "Wirtz",
+    "pos": "MID",
+    "xp": 4.7
+   },
+   {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
@@ -1189,67 +1196,60 @@
     "xp": 4.67
    },
    {
-    "club": "LIV",
-    "id": 366,
-    "name": "Wirtz",
-    "pos": "MID",
-    "xp": 4.6
-   },
-   {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.19
+    "xp": 4.25
    },
    {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.57
+    "xp": 3.6
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 4.54
+    "xp": 4.55
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 4.32
+    "xp": 4.34
    },
    {
     "club": "LIV",
     "id": 379,
     "name": "Isak",
     "pos": "FWD",
-    "xp": 4.16
+    "xp": 4.2
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.37
+    "xp": 3.42
    },
    {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 3.41
+    "xp": 3.44
    },
    {
     "club": "HUL",
     "id": 286,
     "name": "Belloumi",
     "pos": "MID",
-    "xp": 3.11
+    "xp": 3.14
    },
    {
     "club": "LEE",
@@ -1268,22 +1268,22 @@
     "out_id": 94
    }
   ],
-  "vice": 411,
-  "vice_name": "Haaland",
+  "vice": 60,
+  "vice_name": "Hill",
   "xi": [
    572,
    60,
    115,
    112,
-   68,
    366,
+   68,
    124,
    236,
    411,
    79,
    379
   ],
-  "xp": 51.2
+  "xp": 51.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-02T15:00:21Z",
+ "generated_at": "2026-12-02T21:34:55Z",
  "gw": 14,
  "searches_used": 10,
- "last_attempt": "2026-12-02T15:00:21Z",
+ "last_attempt": "2026-12-02T21:34:55Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 40,
-  "cost_usd": 0.28
+  "searches": 50,
+  "cost_usd": 0.35
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -26,31 +26,16 @@ window.EXA_NEWS = {
    ]
   },
   {
-   "player": "Vuskovic",
-   "team": "BHA",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Ankle injury - 75% chance of playing",
-   "headline": "The Scout’s FPL Gameweek 13 transfer radar",
-   "snippet": "Brighton & Hove Albion’s Luka Vuskovic (£5.3m) is a doubt to face AFC Bournemout h after being forced off injured last weekend, while Leeds United’s Jayden Bogle (£4.9m) will serve a one-match ban against Manchester…",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-01",
-   "url": "https://www.premierleague.com/en/news/4777295/the-scouts-fpl-gameweek-13-transfer-radar",
-   "yours": [
-    "1360920"
-   ]
-  },
-  {
    "player": "João Pedro",
    "team": "CHE",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea FC XI vs Crystal Palace: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "2 minutes ago Chelsea will still be missing Joao Pedro in tonight’s crunch Premier League clash with Crystal Palace as Xabi Alonso considers changes.",
+   "headline": "Chelsea FC handed major injury boost as Xabi Alonso reveals new Joao Pedro return timeline The Standard",
+   "snippet": "Joao Pedro will also be absent on Wednesday, with Alonso having revealed at his press conference that the visit of Crystal Palace to Stamford Bridge comes too soon for the 25-year-old to make his return.",
    "source_domain": "standard.co.uk",
-   "published": "2026-12-02",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-crystal-palace-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1306984.html",
+   "published": "2026-12-01",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-news-joao-pedro-return-alonso-b1307241.html",
    "yours": []
   },
   {
@@ -64,19 +49,6 @@ window.EXA_NEWS = {
    "source_domain": "bbc.com",
    "published": "2026-12-02",
    "url": "https://www.bbc.com/sport/football/articles/c574213mx384o",
-   "yours": []
-  },
-  {
-   "player": "Rice",
-   "team": "ARS",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Leg injury - 75% chance of playing",
-   "headline": "Is Declan Rice injured? Arsenal FC release new training footage after Mikel Arteta update The Standard",
-   "snippet": "With Bukayo Saka and Martin Zubimendi already ruled out of the London derby, it leaves Rice as Arsenal’s one and only injury doubt after missing the 2-2 draw against Manchester City at the weekend.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-02",
-   "url": "https://www.standard.co.uk/sport/football/declan-rice-injury-latest-arsenal-fc-training-arteta-b1307310.html",
    "yours": []
   },
   {
@@ -98,24 +70,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Calf injury - Expected back 5 Dec",
-   "headline": "Liverpool FC XI vs Sunderland: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "Injured: Gakpo, Ekitike, Leoni, Bradley, Gravenberch",
+   "headline": "Liverpool FC XI vs Sunderland: Starting lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "Liverpool duo Cody Gakpo and Ryan Gravenberch remain out for tonight’s Premier League clash with Sunderland.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-02",
-   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-sunderland-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1306992.html",
-   "yours": []
-  },
-  {
-   "player": "Semenyo",
-   "team": "MCI",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Knee injury - Expected back 2 Dec",
-   "headline": "Man City XI vs Leeds: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "Predicted Man City XI vs Leeds (4-2-3-1): Donnarumma; Nunes, Khusanov, Dias, Gvardiol; Fernandez, Anderson; Foden, Cherki, Doku; Haaland Doubt: Semenyo Time and date: 7.30pm GMT on Wednesday December 2, 2026 Venue…",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-02",
-   "url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-leeds-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1306996.html",
+   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-sunderland-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1306992.html",
    "yours": []
   },
   {
@@ -129,6 +88,45 @@ window.EXA_NEWS = {
    "source_domain": "football.london",
    "published": "2026-12-02",
    "url": "https://www.football.london/arsenal-fc/news/arsenal-news-brentford-injury-update-34995947",
+   "yours": []
+  },
+  {
+   "player": "Maguire",
+   "team": "MUN",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 5 Dec",
+   "headline": "Manchester United XI vs Newcastle: Starting lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "Man Utd XI vs Newcastle (4-2-3-1): Lammens; Yoro, De Ligt, Martinez, Shaw; Mainoo, Tielemans; Diallo, Fernandes, Dorgu; Zirkzee Subs: Darlow, Amass, Dalot, Heaven, Santos, Mount, Fletcher, Cunha, Mbeumo Injured…",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-02",
+   "url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-newcastle-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307087.html",
+   "yours": []
+  },
+  {
+   "player": "Lacroix",
+   "team": "CHE",
+   "fpl_status": "i",
+   "fpl_chance": 0,
+   "fpl_news": "Hamstring injury - Unknown return date",
+   "headline": "When will Joao Pedro return? Alonso's answer leaves doubts Goal.com",
+   "snippet": "Lacroix has missed Chelsea's last four matches through injury and has yet to get the green light to return.",
+   "source_domain": "goal.com",
+   "published": "2026-12-01",
+   "url": "https://www.goal.com/en/news/when-will-joao-pedro-return-alonso-s-answer-leaves-doubts-over-his-comeback/blt2ff0e9fae78e1bac",
+   "yours": []
+  },
+  {
+   "player": "McBurnie",
+   "team": "HUL",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 14 Dec",
+   "headline": "Hull City v Nottingham Forest: Key stats and talking points - BBC Sport",
+   "snippet": "One man with plenty of current momentum is their striker Oli McBurnie, who has scored five goals in his past five league matches, putting him well on course to surpass his previous best top-flight tally of six, set…",
+   "source_domain": "bbc.com",
+   "published": "2026-12-02",
+   "url": "https://www.bbc.com/sport/football/articles/cv5y1l4dk6d6o",
    "yours": []
   }
  ]
