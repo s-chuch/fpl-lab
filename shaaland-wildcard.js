@@ -108,10 +108,10 @@ window.FPL_WILDCARD_WATCH = {
   ],
   "note": "Confirmed GW13 squad — the GW13 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
-    "captain": "Tavernier",
-    "captain_ep": 4.67,
-    "vice": "Haaland",
-    "vice_ep": 4.55,
+    "captain": "Barnes",
+    "captain_ep": 4.83,
+    "vice": "Silva",
+    "vice_ep": 4.77,
     "bench_swaps": [
       {
         "bench": "Muharemović",
@@ -123,8 +123,8 @@ window.FPL_WILDCARD_WATCH = {
     "bench_order": [
       "Raya",
       "Muharemović",
-      "Calafiori",
-      "Manzambi"
+      "Manzambi",
+      "Calafiori"
     ],
     "bench_order_changed": true,
     "availability_flags": [],
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.46,
+        "ep_next": 4.77,
         "status": "ok"
       },
       {
@@ -150,25 +150,25 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.15,
+        "ep_next": 4.3,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.67,
+        "ep_next": 4.34,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.25,
+        "ep_next": 4.39,
         "status": "ok"
       },
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 4.4,
+        "ep_next": 4.83,
         "status": "ok"
       },
       {
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.34,
+        "ep_next": 4.32,
         "status": "ok"
       },
       {
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 3.03,
+        "ep_next": 3.07,
         "status": "ok"
       }
     ],
@@ -200,13 +200,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.42,
+        "ep_next": 3.56,
         "status": "ok"
       },
       {
         "name": "Manzambi",
         "pos": "MID",
-        "ep_next": 2.62,
+        "ep_next": 2.73,
         "status": "ok"
       },
       {
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Calafiori",
         "pos": "DEF",
-        "ep_next": 2.74,
+        "ep_next": 2.37,
         "status": "ok"
       }
     ]

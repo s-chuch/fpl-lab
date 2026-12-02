@@ -1145,20 +1145,20 @@
   "bench": [
    1,
    154,
-   8,
-   53
+   53,
+   8
   ],
   "captain": 249,
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "db7ea834fb62",
+  "code_sha": "6f094b8f40e9",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-02T21:34:23+00:00",
-  "saved_at_et": "2026-12-02 4:34 PM ET",
+  "saved_at": "2026-12-02T22:14:15+00:00",
+  "saved_at_et": "2026-12-02 5:14 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1173,7 +1173,14 @@
     "id": 566,
     "name": "Silva",
     "pos": "DEF",
-    "xp": 4.46
+    "xp": 4.77
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 4.3
    },
    {
     "club": "LEE",
@@ -1183,13 +1190,6 @@
     "xp": 4.26
    },
    {
-    "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 4.15
-   },
-   {
     "club": "TOT",
     "id": 112,
     "name": "Van Hecke",
@@ -1197,25 +1197,25 @@
     "xp": 3.92
    },
    {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
-    "xp": 4.67
-   },
-   {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
-    "xp": 4.4
+    "xp": 4.83
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.25
+    "xp": 4.39
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 4.34
    },
    {
     "club": "EVE",
@@ -1236,14 +1236,14 @@
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 4.34
+    "xp": 4.32
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.42
+    "xp": 3.56
    },
    {
     "club": "CHE",
@@ -1253,18 +1253,18 @@
     "xp": 2.93
    },
    {
-    "club": "ARS",
-    "id": 8,
-    "name": "Calafiori",
-    "pos": "DEF",
-    "xp": 2.74
-   },
-   {
     "club": "AVL",
     "id": 53,
     "name": "Manzambi",
     "pos": "MID",
-    "xp": 2.62
+    "xp": 2.73
+   },
+   {
+    "club": "ARS",
+    "id": 8,
+    "name": "Calafiori",
+    "pos": "DEF",
+    "xp": 2.37
    }
   ],
   "status": "pending",
@@ -1276,22 +1276,22 @@
     "out_id": 166
    }
   ],
-  "vice": 411,
-  "vice_name": "Haaland",
+  "vice": 566,
+  "vice_name": "Silva",
   "xi": [
    572,
    566,
-   334,
    115,
+   334,
    112,
-   68,
    453,
    124,
+   68,
    249,
    411,
    79
   ],
-  "xp": 53.1
+  "xp": 53.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
