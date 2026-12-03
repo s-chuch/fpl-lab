@@ -1,15 +1,16 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 14:38 UTC",
+  "generated_at": "2026-12-03 15:17 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
-        "Hub"
+        "Hub",
+        "Ingenuity"
       ],
       "player": "B.Fernandes",
       "club": "MUN",
@@ -84,6 +85,14 @@ window.FPL_NEWS = {
           "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
         },
         {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "At \u00a39.6m, he\u2019s the second most expensive midfielder in the game, behind only Bruno Fernandes.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
           "topic": "captain",
           "tone": "neutral",
           "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
@@ -95,10 +104,11 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
+        "Ingenuity",
         "Scout"
       ],
       "player": "Barnes",
@@ -126,16 +136,242 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "His 0.44 xGI per 90 is right up there with Barnes too.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Harvey Barnes (Newcastle, \u00a36.2m) Ownership: 12.2% Barnes is the most bought player in the game this week, with over 360,000 managers bringing him in.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
         }
       ],
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 buy, 6 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Rogers",
+      "club": "CHE",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 40,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Picking Tavernier at home to Hull over Rogers against Liverpool, or backing Muharemovi\u0107 at home to Ipswich over a defender in the derby, gives him two ways to gain ground.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
+          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "He\u2019s on 61 points, the same as Rogers, with 3 goals and 3 assists.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Chelsea\u2019s Morgan Rogers is owned by 80.1% of that group, compared with 52.6% across FPL.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
+          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 5 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Tavernier",
+      "club": "BOU",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 68,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "buy": 2,
+        "risk": 5
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "\u201cTavernier feels like the best pick on form, yet there are more options for the Free Hit in midfield.\u201d That\u2019s what makes the Bournemouth triple-up tricky.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
+          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
+          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        },
+        {
+          "source": "Ingenuity",
+          "text": "Tavernier was the one rested in midweek, not Kroupi.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "source": "Fix",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
+          "title": "Saudi Fantasy: Round 14 team reveals"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
+          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "For one game against Hull, all he needs is for Tavernier to be available.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
+          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "appeal against Hull Marcus Tavernier is exactly the sort of player Copenhagen Wednesday enjoys picking on a Free Hit.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
+          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "He\u2019s on 3 goals and 7 assists for the season, and his 77 points make him joint second among midfielders, level with Tavernier.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Then there\u2019s Marcus Tavernier, the player Philman finds hardest to overlook on form.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
+          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "As the image below from our Transfer Analytics tool shows, Tavernier ranks fourth for transfers in ahead of Gameweek 14.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Calafiori",
+      "club": "ARS",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 8,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
+          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
+          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Calafiori to Gabriel costs \u00a32.3m.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Haaland (MCI) \u2014 Captain candidate (2 buy, 6 captain mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -228,7 +464,91 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Konsa",
+      "club": "ARS",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 31,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "risk": 1,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
+          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        },
+        {
+          "source": "Ingenuity",
+          "text": "Selling prices vary, so check yours, but as a rough guide, Konsa to Gabriel needs a midfielder around \u00a36.5m or less.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
+          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Selling prices vary, so check yours, but as a rough guide, Konsa to Gabriel needs a midfielder around \u00a36.5m or less.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "Manzambi",
+      "club": "AVL",
+      "tags": [],
+      "id": 53,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Johan Manzambi (Aston Villa, \u00a36.3m) Ownership: 9.2% Manzambi\u2019s best attacking returns could be just around the corner.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -284,43 +604,79 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
-        "AAFPL",
         "Fix",
-        "Hub"
+        "Hub",
+        "Ingenuity"
       ],
-      "player": "Rogers",
+      "player": "Palmer",
       "club": "CHE",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 40,
+      "tags": [],
+      "id": 154,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
       "facts": [
         {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Picking Tavernier at home to Hull over Rogers against Liverpool, or backing Muharemovi\u0107 at home to Ipswich over a defender in the derby, gives him two ways to gain ground.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        },
-        {
           "topic": "price",
           "tone": "neutral",
-          "text": "Chelsea\u2019s Morgan Rogers is owned by 80.1% of that group, compared with 52.6% across FPL.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+          "text": "He\u2019s \u00a31.8m cheaper than Palmer too, so you\u2019ll have a bit left over.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
         }
       ],
       "tone": "neutral"
     },
     {
-      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Rudoni (COV) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Rudoni",
+      "club": "COV",
+      "tags": [],
+      "id": 183,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Rudoni flying high + Ipswich\u2019s woes bode well for Leeds  Takeaways from Coventry 2-0 Ipswich",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/fpl-notes-rudoni-flying-high-ipswichs-woes-bode-well-for-leeds",
+          "title": "FPL notes: Rudoni flying high + Ipswich\u2019s woes bode well for Leeds"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "At \u00a35.0m, Rudoni is one of the best value players in the game.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Jack Rudoni (Coventry, \u00a35.0m) Ownership: 2.9% The ultimate enabler.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -346,123 +702,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 3 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Tavernier",
-      "club": "BOU",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 68,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "buy": 2,
-        "risk": 3
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "\u201cTavernier feels like the best pick on form, yet there are more options for the Free Hit in midfield.\u201d That\u2019s what makes the Bournemouth triple-up tricky.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
-          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
-        },
-        {
-          "source": "Fix",
-          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
-          "title": "Saudi Fantasy: Round 14 team reveals"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "For one game against Hull, all he needs is for Tavernier to be available.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
-          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "appeal against Hull Marcus Tavernier is exactly the sort of player Copenhagen Wednesday enjoys picking on a Free Hit.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
-          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "\u201cTavernier feels like the best pick on form, yet there are more options for the Free Hit in midfield.\u201d That\u2019s what makes the Bournemouth triple-up tricky.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Then there\u2019s Marcus Tavernier, the player Philman finds hardest to overlook on form.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "As the image below from our Transfer Analytics tool shows, Tavernier ranks fourth for transfers in ahead of Gameweek 14.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
-      "text": "Trafford (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Trafford (LEE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -496,7 +736,57 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 4/4 sites.",
+      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "Wirtz",
+      "club": "LIV",
+      "tags": [],
+      "id": 366,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Dominik Szoboszlai (Liverpool, \u00a36.8m) Ownership: 17.2% If you want a piece of Liverpool\u2019s fixtures for \u00a31m less than Wirtz, this is how you do it.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "His 0.47 xGI per 90 is actually slightly higher than Wirtz\u2019s.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Florian Wirtz (Liverpool, \u00a37.8m) Ownership: 27.8% The obvious one, and for good reason.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 4/5 sites.",
       "sources": [
         "AAFPL",
         "Fix",
@@ -507,7 +797,7 @@ window.FPL_NEWS = {
   ],
   "split": [
     {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix"
@@ -540,44 +830,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Calafiori",
-      "club": "ARS",
-      "tags": [],
-      "id": 8,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix"
@@ -634,7 +887,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "De Cuyper (BHA) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Scout"
@@ -680,7 +933,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix"
@@ -733,7 +986,32 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Hill (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Ingenuity"
+      ],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [],
+      "id": 480,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Morgan Gibbs-White (Nottingham Forest, \u00a37.9m) Ownership: 12.1% Gibbs-White has been on fire.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Hill (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Hub"
@@ -766,60 +1044,32 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Konsa (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Kroupi.Jr (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
-        "Scout"
+        "Ingenuity"
       ],
-      "player": "Konsa",
-      "club": "ARS",
+      "player": "Kroupi.Jr",
+      "club": "BOU",
       "tags": [],
-      "id": 31,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix"
-      ],
-      "player": "Manzambi",
-      "club": "AVL",
-      "tags": [],
-      "id": 53,
+      "id": 78,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Eli Junior Kroupi (Bournemouth, \u00a37.3m) Ownership: 0.8% My personal favourite.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
       "tone": "neutral"
     },
     {
-      "text": "Mbeumo (MUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Mbeumo (MUN) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Scout"
@@ -844,7 +1094,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "McBurnie (HUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "McBurnie (HUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix"
@@ -879,6 +1129,22 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
+    },
+    {
+      "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "N.Jackson",
+      "club": "AVL",
+      "tags": [],
+      "id": 166,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     }
   ],
   "links": [
@@ -905,12 +1171,17 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "AAFPL",
-      "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/"
+      "source": "Scout",
+      "title": "FPL Gameweek 14 team news: Thursday\u2019s live injury updates",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-gameweek-14-team-news-thursdays-live-injury-updates"
+    },
+    {
+      "source": "Ingenuity",
+      "title": "Best Cole Palmer replacements in FPL",
+      "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/"
     }
   ],
   "no_new": false,
   "sites_checked": 5,
-  "sites_with_articles": 4
+  "sites_with_articles": 5
 };
