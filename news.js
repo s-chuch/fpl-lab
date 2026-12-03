@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 11:21 UTC",
+  "generated_at": "2026-12-03 12:01 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -131,6 +131,32 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
+    },
+    {
+      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Silva",
+      "club": "BOU",
+      "tags": [],
+      "id": 566,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Team-mate Silva arguably offers better value in the Bournemouth defence, but he\u2019s one yellow card away from suspension.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -344,6 +370,39 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "Barry",
+      "club": "EVE",
+      "tags": [],
+      "id": 249,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "That\u2019s 5.5 points per home game, an average only Barry (6.0) can better for the Toffees.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "He\u2019s scored roughly 3.4 fewer goals than expected, a shortfall only Barry (5.3) and Gonzalo (3.5) can top.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "tone": "good"
+    },
+    {
       "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -381,7 +440,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix"
@@ -392,9 +451,10 @@ window.FPL_NEWS = {
         "captain talk"
       ],
       "id": 346,
-      "verdict": "Mentioned, no clear view",
+      "verdict": "Leaning buy",
       "stance": {
-        "captain": 1
+        "captain": 1,
+        "buy": 1
       },
       "quotes": [
         {
@@ -405,6 +465,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
           "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+        },
+        {
+          "source": "Fix",
+          "text": "He also ranks second for xG (1.3), while only Calvert-Lewin (seven) can better his four shots on target.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
         }
       ],
       "facts": [
@@ -419,10 +488,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "Best Budget FPL Forward: Dominic Calvert-Lewin (IPS) Dominic Calvert-Lewin has scored five goals at Elland Road this season.",
+          "text": "He also ranks second for xG (1.3), while only Calvert-Lewin (seven) can better his four shots on target.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
         }
       ],
       "tone": "good"
@@ -487,22 +556,6 @@ window.FPL_NEWS = {
           "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
         }
       ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix"
-      ],
-      "player": "Gibbs-White",
-      "club": "NFO",
-      "tags": [],
-      "id": 480,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
       "tone": "neutral"
     },
     {
@@ -637,9 +690,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "FPL notes: Arteta on Saliba, Konsa benching + Rice update",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-arteta-on-saliba-konsa-benching-rice-update"
+      "source": "Fix",
+      "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/"
     }
   ],
   "no_new": false,
