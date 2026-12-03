@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Hill",
     "captain_ep": 4.95,
     "vice": "Haaland",
-    "vice_ep": 4.55,
+    "vice_ep": 4.53,
     "bench_swaps": [
       {
         "bench": "Belloumi",
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.55,
+        "ep_next": 4.53,
         "status": "ok"
       },
       {
@@ -259,12 +259,12 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-02",
-      "total_cost": 100.9,
+      "total_cost": 101.0,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.6,
         "Van Hecke": 5.3,
-        "Hill": 5.7,
+        "Hill": 5.8,
         "Groß": 6.4,
         "Dewsbury-Hall": 6.7,
         "Tavernier": 6.9,
@@ -286,7 +286,7 @@ window.FPL_WILDCARD_WATCH = {
       "Isak": 9.5,
       "Bogle": 4.9
     },
-    "total_delta": 8.3,
+    "total_delta": 8.4,
     "players": [
       {
         "name": "Tavernier",
@@ -408,10 +408,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "baseline_cost": null,
-        "current_cost": 5.7,
+        "current_cost": 5.8,
         "delta": null,
         "entry_cost": 5.5,
-        "delta_since_added": 0.2,
+        "delta_since_added": 0.3,
         "status": "added"
       },
       {
@@ -470,14 +470,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-10-31",
-        "event": "price_change",
-        "player": "De Cuyper",
-        "from": 5.3,
-        "to": 5.4,
-        "delta": 0.1
-      },
       {
         "date": "2026-10-31",
         "event": "price_change",
@@ -765,6 +757,14 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "Isak",
         "price_at_change": 9.5
+      },
+      {
+        "date": "2026-12-02",
+        "event": "price_change",
+        "player": "Hill",
+        "from": 5.7,
+        "to": 5.8,
+        "delta": 0.1
       }
     ]
   },

@@ -1152,13 +1152,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "f9e473675205",
+  "code_sha": "0044fdf7aae9",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-02T23:33:09+00:00",
-  "saved_at_et": "2026-12-02 6:33 PM ET",
+  "saved_at": "2026-12-03T00:12:28+00:00",
+  "saved_at_et": "2026-12-02 7:12 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1187,7 +1187,7 @@
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 4.26
+    "xp": 4.3
    },
    {
     "club": "TOT",
@@ -1229,7 +1229,7 @@
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 4.55
+    "xp": 4.53
    },
    {
     "club": "BOU",
@@ -1291,7 +1291,7 @@
    411,
    79
   ],
-  "xp": 53.7
+  "xp": 53.8
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

@@ -115,7 +115,7 @@ window.FPL_WILDCARD_WATCH = {
     "bench_swaps": [
       {
         "bench": "Muharemović",
-        "bench_ep": 4.26,
+        "bench_ep": 4.3,
         "starter": "Van Hecke",
         "starter_ep": 3.92
       }
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.55,
+        "ep_next": 4.53,
         "status": "ok"
       },
       {
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 4.26,
+        "ep_next": 4.3,
         "status": "ok"
       },
       {
@@ -255,13 +255,13 @@ window.FPL_WILDCARD_WATCH = {
         "De Cuyper": 5.6,
         "Tavernier": 6.9,
         "Groß": 6.4,
-        "Barnes": 6.1,
-        "Palmer": 9.7,
+        "Barnes": 6.2,
+        "Palmer": 9.6,
         "Evanilson": 6.7,
         "Haaland": 15.7,
-        "N.Jackson": 7.3,
+        "N.Jackson": 7.2,
         "Raya": 6.2,
-        "Manzambi": 6.2,
+        "Manzambi": 6.3,
         "Muharemović": 5.2,
         "Calafiori": 5.8
       }
@@ -297,6 +297,15 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
+        "name": "Barnes",
+        "baseline_cost": 6.1,
+        "current_cost": 6.2,
+        "delta": 0.1,
+        "entry_cost": null,
+        "delta_since_added": null,
+        "status": "held"
+      },
+      {
         "name": "Haaland",
         "baseline_cost": 15.6,
         "current_cost": 15.7,
@@ -310,15 +319,6 @@ window.FPL_WILDCARD_WATCH = {
         "baseline_cost": 6.1,
         "current_cost": 6.2,
         "delta": 0.1,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "held"
-      },
-      {
-        "name": "Barnes",
-        "baseline_cost": 6.1,
-        "current_cost": 6.1,
-        "delta": 0.0,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -407,10 +407,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Manzambi",
         "baseline_cost": null,
-        "current_cost": 6.2,
+        "current_cost": 6.3,
         "delta": null,
         "entry_cost": 6.2,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -425,19 +425,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "baseline_cost": null,
-        "current_cost": 7.3,
+        "current_cost": 7.2,
         "delta": null,
         "entry_cost": 6.9,
-        "delta_since_added": 0.4,
+        "delta_since_added": 0.3,
         "status": "added"
       },
       {
         "name": "Palmer",
         "baseline_cost": null,
-        "current_cost": 9.7,
+        "current_cost": 9.6,
         "delta": null,
         "entry_cost": 9.8,
-        "delta_since_added": -0.1,
+        "delta_since_added": -0.2,
         "status": "added"
       },
       {
@@ -496,32 +496,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-10-29",
-        "event": "price_change",
-        "player": "Calafiori",
-        "from": 6.0,
-        "to": 5.9,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-10-31",
-        "event": "removed",
-        "player": "João Pedro",
-        "price_at_change": 7.8
-      },
-      {
-        "date": "2026-10-31",
-        "event": "removed",
-        "player": "Schade",
-        "price_at_change": 6.2
-      },
-      {
-        "date": "2026-10-31",
-        "event": "added",
-        "player": "N.Jackson",
-        "price_at_change": 6.9
-      },
       {
         "date": "2026-10-31",
         "event": "added",
@@ -787,6 +761,38 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "Evanilson",
         "price_at_change": 6.7
+      },
+      {
+        "date": "2026-12-02",
+        "event": "price_change",
+        "player": "Barnes",
+        "from": 6.1,
+        "to": 6.2,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-02",
+        "event": "price_change",
+        "player": "Manzambi",
+        "from": 6.2,
+        "to": 6.3,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-02",
+        "event": "price_change",
+        "player": "N.Jackson",
+        "from": 7.3,
+        "to": 7.2,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-12-02",
+        "event": "price_change",
+        "player": "Palmer",
+        "from": 9.7,
+        "to": 9.6,
+        "delta": -0.1
       }
     ]
   },
