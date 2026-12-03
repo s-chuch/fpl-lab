@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-03T17:17:03Z",
+ "generated_at": "2026-12-03T23:51:56Z",
  "gw": 14,
  "searches_used": 10,
- "last_attempt": "2026-12-03T17:17:03Z",
+ "last_attempt": "2026-12-03T23:51:56Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 80,
-  "cost_usd": 0.56
+  "searches": 90,
+  "cost_usd": 0.63
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -57,9 +57,9 @@ window.EXA_NEWS = {
    "fpl_news": "Thigh injury - Expected back 20 Dec",
    "headline": "Arsenal news: Viktor Gyokeres still posing virtually no threat in front of goal - BBC Sport",
    "snippet": "There is enough desire in front of goal from Arsenal's forward players but the quality, with talisman Bukayo Saka missing through injury, seems to be lacking.",
-   "source_domain": "bbc.com",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-03",
-   "url": "https://www.bbc.com/sport/football/articles/cw5y124qg7yqo",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cw5y124qg7yqo",
    "yours": []
   },
   {
@@ -68,11 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Team news: The latest from Frank ahead of Villa Park trip Crystal Palace F.C.",
-   "snippet": "Wednesday's game at Chelsea saw Tyrick Mitchell depart during the game, while Adam Wharton also appeared to have taken a knock.",
-   "source_domain": "cpfc.co.uk",
+   "headline": "Thomas Frank press conference: Aston Villa vs Crystal Palace - BBC Sport",
+   "snippet": "Here are the key lines from his news conference: - Defender Tyrick Mitchell came off in the defeat against Chelsea and Frank has confirmed they are \"still assessing him today\", adding: He's a bit sore.",
+   "source_domain": "bbc.com",
    "published": "2026-12-03",
-   "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/",
+   "url": "https://www.bbc.com/sport/football/articles/cqx2epjzyy7yo",
    "yours": []
   },
   {

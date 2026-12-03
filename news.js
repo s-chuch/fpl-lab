@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 23:11 UTC",
+  "generated_at": "2026-12-03 23:50 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -179,9 +179,7 @@ window.FPL_NEWS = {
       ],
       "player": "Rogers",
       "club": "CHE",
-      "tags": [
-        "captain talk"
-      ],
+      "tags": [],
       "id": 40,
       "verdict": "Mentioned, no clear view",
       "stance": {},
@@ -1343,14 +1341,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "AAFPL",
-      "title": "Top FPL GW14 Differential Picks to Target Before Deadline",
-      "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
