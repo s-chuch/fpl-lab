@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 18:34 UTC",
+  "generated_at": "2026-12-03 19:14 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1201,19 +1201,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL notes: Maresca on City rotation, Cherki + Anderson injury",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-maresca-on-city-rotation-cherki-anderson-injury"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
