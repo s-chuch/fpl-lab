@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 21:52 UTC",
+  "generated_at": "2026-12-03 22:32 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -332,7 +332,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Calafiori (ARS) \u2014 Captain candidate (2 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -341,14 +341,25 @@ window.FPL_NEWS = {
       "player": "Calafiori",
       "club": "ARS",
       "tags": [
+        "captain talk",
         "rotation risk"
       ],
       "id": 8,
-      "verdict": "Mentioned, no clear view",
+      "verdict": "Captain candidate",
       "stance": {
+        "captain": 2,
         "risk": 1
       },
       "quotes": [
+        {
+          "source": "Scout",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A  Five-time top 1k finisher Tom Freeman answers your questions",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
+          "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
+        },
         {
           "source": "Scout",
           "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
@@ -357,6 +368,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        },
+        {
+          "source": "Scout",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
+          "stance": [
+            "captain"
+          ],
+          "url": "",
+          "title": ""
         }
       ],
       "facts": [
@@ -375,6 +395,14 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
           "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A  Five-time top 1k finisher Tom Freeman answers your questions",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
+          "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
         }
       ],
       "tone": "neutral"
@@ -481,7 +509,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 2 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -490,15 +518,35 @@ window.FPL_NEWS = {
       "player": "Konsa",
       "club": "ARS",
       "tags": [
+        "captain talk",
         "rotation risk"
       ],
       "id": 31,
       "verdict": "Leaning sell / avoid",
       "stance": {
+        "captain": 2,
         "risk": 1,
         "sell": 1
       },
       "quotes": [
+        {
+          "source": "Scout",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A  Five-time top 1k finisher Tom Freeman answers your questions",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
+          "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
+        },
+        {
+          "source": "Ingenuity",
+          "text": "Selling prices vary, so check yours, but as a rough guide, Konsa to Gabriel needs a midfielder around \u00a36.5m or less.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
         {
           "source": "Scout",
           "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
@@ -509,13 +557,13 @@ window.FPL_NEWS = {
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
         },
         {
-          "source": "Ingenuity",
-          "text": "Selling prices vary, so check yours, but as a rough guide, Konsa to Gabriel needs a midfielder around \u00a36.5m or less.",
+          "source": "Scout",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
           "stance": [
-            "sell"
+            "captain"
           ],
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
+          "url": "",
+          "title": ""
         }
       ],
       "facts": [
@@ -534,6 +582,14 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
           "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A  Five-time top 1k finisher Tom Freeman answers your questions",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
+          "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
         }
       ],
       "tone": "neutral"
@@ -627,6 +683,55 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "N.Jackson (AVL) \u2014 Captain candidate (2 captain mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "N.Jackson",
+      "club": "AVL",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 166,
+      "verdict": "Captain candidate",
+      "stance": {
+        "captain": 2
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A  Five-time top 1k finisher Tom Freeman answers your questions",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
+          "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
+        },
+        {
+          "source": "Scout",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
+          "stance": [
+            "captain"
+          ],
+          "url": "",
+          "title": ""
+        }
+      ],
+      "facts": [
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A  Five-time top 1k finisher Tom Freeman answers your questions",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
+          "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
+        }
+      ],
+      "tone": "neutral"
     },
     {
       "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
@@ -817,15 +922,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 4/5 sites.",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ]
     }
   ],
   "split": [
@@ -1181,8 +1277,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };

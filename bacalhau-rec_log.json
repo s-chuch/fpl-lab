@@ -1144,13 +1144,13 @@
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "4bdc2af72604",
+  "code_sha": "8f98c5fc6f51",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T21:53:40+00:00",
-  "saved_at_et": "2026-12-03 4:53 PM ET",
+  "saved_at": "2026-12-03T22:33:17+00:00",
+  "saved_at_et": "2026-12-03 5:33 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1175,18 +1175,18 @@
     "xp": 4.3
    },
    {
-    "club": "TOT",
-    "id": 112,
-    "name": "Van Hecke",
-    "pos": "DEF",
-    "xp": 3.9
-   },
-   {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
     "xp": 3.9
+   },
+   {
+    "club": "TOT",
+    "id": 112,
+    "name": "Van Hecke",
+    "pos": "DEF",
+    "xp": 3.6
    },
    {
     "club": "LIV",
@@ -1274,8 +1274,8 @@
    572,
    60,
    115,
-   112,
    504,
+   112,
    366,
    124,
    236,
@@ -1283,7 +1283,7 @@
    79,
    379
   ],
-  "xp": 51.9
+  "xp": 51.6
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
