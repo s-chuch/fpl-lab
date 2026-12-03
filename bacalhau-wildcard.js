@@ -124,12 +124,6 @@ window.FPL_WILDCARD_WATCH = {
         "bench_ep": 4.06,
         "starter": "Raya",
         "starter_ep": 3.56
-      },
-      {
-        "bench": "Vuskovic",
-        "bench_ep": 3.94,
-        "starter": "Van Hecke",
-        "starter_ep": 3.92
       }
     ],
     "bench_order": [
@@ -230,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.94,
+        "ep_next": 3.9,
         "status": "ok"
       }
     ]

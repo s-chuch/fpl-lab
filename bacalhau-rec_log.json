@@ -1144,13 +1144,13 @@
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "a9bd977267a3",
+  "code_sha": "2dc24c987b72",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T02:11:08+00:00",
-  "saved_at_et": "2026-12-02 9:11 PM ET",
+  "saved_at": "2026-12-03T02:50:39+00:00",
+  "saved_at_et": "2026-12-02 9:50 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1175,18 +1175,18 @@
     "xp": 4.3
    },
    {
-    "club": "BHA",
-    "id": 504,
-    "name": "Vuskovic",
-    "pos": "DEF",
-    "xp": 3.94
-   },
-   {
     "club": "TOT",
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
     "xp": 3.92
+   },
+   {
+    "club": "BHA",
+    "id": 504,
+    "name": "Vuskovic",
+    "pos": "DEF",
+    "xp": 3.9
    },
    {
     "club": "LIV",
@@ -1274,8 +1274,8 @@
    572,
    60,
    115,
-   504,
    112,
+   504,
    366,
    124,
    68,

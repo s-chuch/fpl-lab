@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 02:10 UTC",
+  "generated_at": "2026-12-03 02:49 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -124,7 +124,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (1 buy, 3 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (1 buy, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -137,7 +137,7 @@ window.FPL_NEWS = {
       "verdict": "Fitness or rotation doubts",
       "stance": {
         "buy": 1,
-        "risk": 3
+        "risk": 2
       },
       "quotes": [
         {
@@ -166,15 +166,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -356,7 +347,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -365,9 +356,9 @@ window.FPL_NEWS = {
       "club": "BHA",
       "tags": [],
       "id": 115,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -378,15 +369,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
           "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -568,14 +550,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 4
 };
