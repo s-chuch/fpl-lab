@@ -1,11 +1,11 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 07:25 UTC",
+  "generated_at": "2026-12-03 07:43 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (5 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 5 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -19,7 +19,8 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 5
+        "captain": 5,
+        "buy": 1
       },
       "quotes": [
         {
@@ -77,6 +78,14 @@ window.FPL_NEWS = {
           "title": "Best FPL Wildcard and team of the week for Gameweek 14"
         },
         {
+          "topic": "form",
+          "tone": "good",
+          "text": "As the image below from our Opta Stats Sandbox shows, no forward has taken more shots in the box (19) or registered more shots on target (nine) than Haaland over the last six Gameweeks.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
           "topic": "captain",
           "tone": "neutral",
           "text": "See why Copenhagen Wednesday still captains Haaland in his GW14 Free Hit draft.",
@@ -85,7 +94,7 @@ window.FPL_NEWS = {
           "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
         }
       ],
-      "tone": "bad"
+      "tone": "mixed"
     },
     {
       "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -124,7 +133,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (1 buy, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -132,11 +141,13 @@ window.FPL_NEWS = {
       ],
       "player": "Tavernier",
       "club": "BOU",
-      "tags": [],
+      "tags": [
+        "rotation risk"
+      ],
       "id": 68,
       "verdict": "Fitness or rotation doubts",
       "stance": {
-        "buy": 1,
+        "buy": 2,
         "risk": 2
       },
       "quotes": [
@@ -157,6 +168,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
           "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        },
+        {
+          "source": "Fix",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         },
         {
           "source": "Scout",
@@ -216,6 +236,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
           "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "As the image below from our Transfer Analytics tool shows, Tavernier ranks fourth for transfers in ahead of Gameweek 14.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
       "tone": "mixed"
@@ -260,6 +288,14 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "form",
+          "tone": "good",
+          "text": "Best Premium FPL Midfielder: Bruno Fernandes (COV) Bruno Fernandes has scored just once in the last six Gameweeks, but only one midfielder has taken more shots than his 20.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
           "topic": "captain",
           "tone": "neutral",
           "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
@@ -268,7 +304,44 @@ window.FPL_NEWS = {
           "title": "Best FPL Wildcard and team of the week for Gameweek 14"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [],
+      "id": 453,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -338,13 +411,21 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "For all the one-week punts, Erling Haaland has the armband in his opening draft, with Dominic Calvert-Lewin vice-captain at home to Ipswich.",
+          "text": "As the image below from our Player Heatmaps tool shows, Calvert-Lewin has averaged 6.3 FPL points per home game this season.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
-          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Best Budget FPL Forward: Dominic Calvert-Lewin (IPS) Dominic Calvert-Lewin has scored five goals at Elland Road this season.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
     },
     {
       "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -445,6 +526,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
           "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Best FPL Defender: James Hill (HUL) James Hill leads all defenders with 47 FPL points over the last six Gameweeks, a run that includes one assist, four clean sheets and six bonus points.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
       "tone": "good"
@@ -487,44 +576,40 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Muharemovi\u0107 (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "McBurnie (HUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
-        "Fix",
-        "Hub"
+        "AAFPL",
+        "Fix"
       ],
-      "player": "Muharemovi\u0107",
-      "club": "LEE",
+      "player": "McBurnie",
+      "club": "HUL",
       "tags": [],
-      "id": 334,
+      "id": 295,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
         {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Picking Tavernier at home to Hull over Rogers against Liverpool, or backing Muharemovi\u0107 at home to Ipswich over a defender in the derby, gives him two ways to gain ground.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub"
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
       ],
-      "player": "Palmer",
-      "club": "CHE",
-      "tags": [],
-      "id": 154,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
       "tone": "neutral"
     }
   ],
@@ -550,8 +635,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Fix",
+      "title": "Best FPL Players for Gameweek 14: Top Five Picks",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 4
 };

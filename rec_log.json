@@ -1152,13 +1152,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "f76bca962bde",
+  "code_sha": "1ba8f45f88d1",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T07:26:07+00:00",
-  "saved_at_et": "2026-12-03 2:26 AM ET",
+  "saved_at": "2026-12-03T07:43:52+00:00",
+  "saved_at_et": "2026-12-03 2:43 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1215,7 +1215,7 @@
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 4.34
+    "xp": 3.54
    },
    {
     "club": "EVE",
@@ -1291,7 +1291,7 @@
    411,
    79
   ],
-  "xp": 53.8
+  "xp": 53.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

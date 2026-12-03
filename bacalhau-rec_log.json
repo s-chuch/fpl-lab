@@ -1136,21 +1136,21 @@
   "backfilled": false,
   "bench": [
    1,
-   236,
    330,
+   68,
    286
   ],
   "captain": 60,
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "f76bca962bde",
+  "code_sha": "1ba8f45f88d1",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T07:26:37+00:00",
-  "saved_at_et": "2026-12-03 2:26 AM ET",
+  "saved_at": "2026-12-03T07:44:23+00:00",
+  "saved_at_et": "2026-12-03 2:44 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1203,11 +1203,11 @@
     "xp": 4.39
    },
    {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
+    "club": "EVE",
+    "id": 236,
+    "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 4.34
+    "xp": 3.71
    },
    {
     "club": "MCI",
@@ -1238,18 +1238,18 @@
     "xp": 3.55
    },
    {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.71
-   },
-   {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
     "xp": 3.58
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.54
    },
    {
     "club": "HUL",
@@ -1278,12 +1278,12 @@
    504,
    366,
    124,
-   68,
+   236,
    411,
    79,
    379
   ],
-  "xp": 52.6
+  "xp": 51.9
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
