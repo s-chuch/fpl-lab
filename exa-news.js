@@ -1,15 +1,28 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-03T10:42:59Z",
+ "generated_at": "2026-12-03T17:17:03Z",
  "gw": 14,
  "searches_used": 10,
- "last_attempt": "2026-12-03T10:42:59Z",
+ "last_attempt": "2026-12-03T17:17:03Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 70,
-  "cost_usd": 0.49
+  "searches": 80,
+  "cost_usd": 0.56
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
+  {
+   "player": "João Pedro",
+   "team": "CHE",
+   "fpl_status": "i",
+   "fpl_chance": 0,
+   "fpl_news": "Thigh injury - Unknown return date",
+   "headline": "Chelsea FC injury update: Joao Pedro, Maxence Lacroix, Reece James latest news and return dates The Standard",
+   "snippet": "Chelsea hoping to have star striker fit for Liverpool clash Oli Gent, Sports Reporter @oli gent 2 minutes ago Chelsea could well have star striker Joao Pedro back for the visit of Liverpool this weekend.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-update-joao-pedro-lacroix-james-latest-news-return-dates-b1307418.html",
+   "yours": []
+  },
   {
    "player": "Tarkowski",
    "team": "EVE",
@@ -29,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Calf injury - Expected back 5 Dec",
-   "headline": "Ekitike, Gakpo, Gravenberch - Liverpool injury news as Iraola shares double Sunderland blow - Liverpool Echo",
-   "snippet": "Cody Gakpo Gakpo has also been absent since he picked up a calf issue during the international break with the Netherlands.",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-02",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/liverpool-injury-news-latest-sunderland-34996171",
+   "headline": "Liverpool FC XI vs Chelsea: Confirmed team news, predicted lineup, injury latest for Premier League The Standard",
+   "snippet": "Liverpool XI vs Chelsea: Confirmed team news, predicted lineup, injury latest for Premier League Reds hope to welcome key man back for Stamford Bridge trip Alex Young, Senior Sport Editor @alexwsyoung 1 minute ago…",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-chelsea-confirmed-team-news-predicted-lineup-injury-latest-2026-premier-league-b1307546.html",
    "yours": []
   },
   {
@@ -42,11 +55,24 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Arsenal FC injury update: Bukayo Saka and Martin Zubimendi latest news and return dates The Standard",
-   "snippet": "Bukayo Saka Bukayo Saka’s return from a quad injury has been pushed back slightly.",
-   "source_domain": "standard.co.uk",
+   "headline": "Arsenal news: Viktor Gyokeres still posing virtually no threat in front of goal - BBC Sport",
+   "snippet": "There is enough desire in front of goal from Arsenal's forward players but the quality, with talisman Bukayo Saka missing through injury, seems to be lacking.",
+   "source_domain": "bbc.com",
    "published": "2026-12-03",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-saka-zubimendi-latest-news-return-dates-b1307415.html",
+   "url": "https://www.bbc.com/sport/football/articles/cw5y124qg7yqo",
+   "yours": []
+  },
+  {
+   "player": "Mitchell",
+   "team": "CRY",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Unspecified injury - 75% chance of playing",
+   "headline": "Team news: The latest from Frank ahead of Villa Park trip Crystal Palace F.C.",
+   "snippet": "Wednesday's game at Chelsea saw Tyrick Mitchell depart during the game, while Adam Wharton also appeared to have taken a knock.",
+   "source_domain": "cpfc.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/",
    "yours": []
   },
   {
@@ -55,24 +81,24 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Hip injury - 75% chance of playing",
-   "headline": "Man City 2-0 Leeds: Goal machine Erling Haaland continues spree - BBC Sport",
-   "snippet": "Although Elliot Anderson blazed over and Iliman Ndiaye struck straight at James Trafford, City's first-half double proved to be sufficient for all three points and a welcome first clean sheet in 12 games.",
-   "source_domain": "bbc.com",
+   "headline": "Man City XI vs Brentford: Predicted lineup, confirmed team news, injury latest for Premier League The Standard",
+   "snippet": "Anderson was forced off during the second half of Man City's 2-0 win over Leeds, replaced by Mateo Kovacic, and walked straight down the tunnel to prompt injury concerns.",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-03",
-   "url": "https://www.bbc.com/sport/football/articles/cmn4k2vpye0no",
+   "url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-brentford-predicted-lineup-confirmed-team-news-injury-latest-2026-premier-league-b1307571.html",
    "yours": []
   },
   {
    "player": "Brobbey",
    "team": "SUN",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Muscular injury - Unknown return date",
-   "headline": "Sunderland hit by fresh defensive injury scare days before Newcastle United derby clash Chronicle Live",
-   "snippet": "We’ll have the diagnosis tomorrow morning.” Sunderland have a number of players still hoping to be fit for the game against Newcastle with the likes of Brian Brobbey, Granit Xhaka and Habib Diarra all in a race to be…",
+   "fpl_status": "d",
+   "fpl_chance": 50,
+   "fpl_news": "Muscular injury - 50% chance of playing",
+   "headline": "Sunderland boss admits Brian Brobbey and Granit Xhaka injury news for Newcastle - 'Not expecting' Chronicle Live",
+   "snippet": "The Black Cats are sweating over injuries to trio Brian Brobbey, Habib Diarra and captain Granit Xhaka, who have all missed several games over recent weeks.",
    "source_domain": "chroniclelive.co.uk",
    "published": "2026-12-03",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/sunderland-hit-fresh-defensive-injury-35002344",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/sunderland-boss-admits-brian-brobbey-35004743",
    "yours": []
   },
   {
@@ -81,24 +107,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 14 Dec",
-   "headline": "In-form Ollie McBurnie ensures Hull stay unbeaten at home with Forest draw The Independent",
-   "snippet": "We didn’t do anything (training-wise) on the pitch, just recovery and set pieces with some tactical video analysis – but they all showed excellent energy today.” McBurnie collected a fifth yellow card of the season as…",
-   "source_domain": "independent.co.uk",
+   "headline": "Sergej Jakirovic press conference: Bournemouth vs Hull City - BBC Sport",
+   "snippet": "We will decide who will play against Bournemouth on Friday.\" - Oli McBurnie, who has scored in three consecutive games, will be one forced change after picking up his fifth Premier League yellow card of the season…",
+   "source_domain": "bbc.com",
    "published": "2026-12-03",
-   "url": "https://www.independent.co.uk/sport/football/hull-nottingham-forest-score-result-premier-league-b3095816.html",
-   "yours": []
-  },
-  {
-   "player": "James",
-   "team": "CHE",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Knee injury - Unknown return date",
-   "headline": "Chelsea FC injury update: Joao Pedro, Maxence Lacroix, Reece James latest news and return dates The Standard",
-   "snippet": "Reece James Captain James was struck down by a knee problem in training that he needed surgery on, having just come back from a hamstring niggle.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-03",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-update-joao-pedro-lacroix-james-latest-news-return-dates-b1307418.html",
+   "url": "https://www.bbc.com/sport/football/articles/cj3vge9gw9zqo",
    "yours": []
   }
  ]
