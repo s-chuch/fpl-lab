@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 22:32 UTC",
+  "generated_at": "2026-12-03 23:11 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -332,7 +332,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Captain candidate (2 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -345,9 +345,9 @@ window.FPL_NEWS = {
         "rotation risk"
       ],
       "id": 8,
-      "verdict": "Captain candidate",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "captain": 2,
+        "captain": 1,
         "risk": 1
       },
       "quotes": [
@@ -368,15 +368,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "source": "Scout",
-          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
-          "stance": [
-            "captain"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -509,7 +500,55 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 2 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Hill (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Hill",
+      "club": "BOU",
+      "tags": [
+        "transfer target"
+      ],
+      "id": 60,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Further Read: FPL GW14: Fixtures & Players to Target for Gameweek 14 James Hill \u2013 Bournemouth \u2013 5.8 Defender \u2013 7.2 % TSB \u2013 Bournemouth have been on an awesome run of form, having gone 7 games unbeaten in the League.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Further Read: FPL GW14: Fixtures & Players to Target for Gameweek 14 James Hill \u2013 Bournemouth \u2013 5.8 Defender \u2013 7.2 % TSB \u2013 Bournemouth have been on an awesome run of form, having gone 7 games unbeaten in the League.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Best FPL Defender: James Hill (HUL) James Hill leads all defenders with 47 FPL points over the last six Gameweeks, a run that includes one assist, four clean sheets and six bonus points.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 1 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -524,7 +563,7 @@ window.FPL_NEWS = {
       "id": 31,
       "verdict": "Leaning sell / avoid",
       "stance": {
-        "captain": 2,
+        "captain": 1,
         "risk": 1,
         "sell": 1
       },
@@ -555,15 +594,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
-          "source": "Scout",
-          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
-          "stance": [
-            "captain"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -595,7 +625,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -603,11 +633,25 @@ window.FPL_NEWS = {
       ],
       "player": "Manzambi",
       "club": "AVL",
-      "tags": [],
+      "tags": [
+        "rotation risk"
+      ],
       "id": 53,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        }
+      ],
       "facts": [
         {
           "topic": "role",
@@ -616,6 +660,14 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
           "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
         }
       ],
       "tone": "good"
@@ -685,7 +737,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "N.Jackson (AVL) \u2014 Captain candidate (2 captain mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view (1 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -694,12 +746,14 @@ window.FPL_NEWS = {
       "player": "N.Jackson",
       "club": "AVL",
       "tags": [
-        "captain talk"
+        "captain talk",
+        "rotation risk"
       ],
       "id": 166,
-      "verdict": "Captain candidate",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "captain": 2
+        "captain": 1,
+        "risk": 1
       },
       "quotes": [
         {
@@ -712,16 +766,24 @@ window.FPL_NEWS = {
           "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
         },
         {
-          "source": "Scout",
-          "text": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
+          "source": "AAFPL",
+          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
           "stance": [
-            "captain"
+            "risk"
           ],
-          "url": "",
-          "title": ""
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
         {
           "topic": "captain",
           "tone": "neutral",
@@ -787,6 +849,14 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "form",
+          "tone": "good",
+          "text": "Morgan Gibbs-White \u2013 1 Assist, 3 Bonus \u2013 8 Points Murillo \u2013 2 Defcon \u2013 4 Points Barnes \u2013 2 Goals, 3 Bonus \u2013 15 Points Rudoni \u2013 1 Assist, 2 Defcon, 2 Bonus \u2013 10 Points Jacquet \u2013 2 Defcon \u2013 4 Points That makes it 43/78 picks who have achieved success.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
           "topic": "price",
           "tone": "good",
           "text": "At \u00a35.0m, Rudoni is one of the best value players in the game.",
@@ -827,6 +897,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
           "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "His goal threat is much less compared to his compatriot Silva.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
         }
       ],
       "tone": "good"
@@ -869,56 +947,6 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity"
-      ],
-      "player": "Wirtz",
-      "club": "LIV",
-      "tags": [],
-      "id": 366,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Dominik Szoboszlai (Liverpool, \u00a36.8m) Ownership: 17.2% If you want a piece of Liverpool\u2019s fixtures for \u00a31m less than Wirtz, this is how you do it.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "FACT: Flo Wirtz leads all players in Chances Created in the league and is also top 10 for big chances created.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Florian Wirtz (Liverpool, \u00a37.8m) Ownership: 27.8% The obvious one, and for good reason.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
         }
       ],
       "tone": "good"
@@ -1136,6 +1164,14 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [
         {
+          "topic": "form",
+          "tone": "good",
+          "text": "Morgan Gibbs-White \u2013 1 Assist, 3 Bonus \u2013 8 Points Murillo \u2013 2 Defcon \u2013 4 Points Barnes \u2013 2 Goals, 3 Bonus \u2013 15 Points Rudoni \u2013 1 Assist, 2 Defcon, 2 Bonus \u2013 10 Points Jacquet \u2013 2 Defcon \u2013 4 Points That makes it 43/78 picks who have achieved success.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
           "topic": "price",
           "tone": "neutral",
           "text": "Morgan Gibbs-White (Nottingham Forest, \u00a37.9m) Ownership: 12.1% Gibbs-White has been on fire.",
@@ -1144,7 +1180,7 @@ window.FPL_NEWS = {
           "title": "Best Cole Palmer replacements in FPL"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
     },
     {
       "text": "Gonzalo (FUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
@@ -1167,39 +1203,6 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
           "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Hill (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub"
-      ],
-      "player": "Hill",
-      "club": "BOU",
-      "tags": [],
-      "id": 60,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "James Hill offers a route to a clean sheet against Hull.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Best FPL Defender: James Hill (HUL) James Hill leads all defenders with 47 FPL points over the last six Gameweeks, a run that includes one assist, four clean sheets and six bonus points.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
       "tone": "good"
@@ -1253,6 +1256,69 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "McBurnie (HUL) \u2014 Fitness or rotation doubts (3 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "McBurnie",
+      "club": "HUL",
+      "tags": [],
+      "id": 295,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 3
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "source": "AAFPL",
+          "text": "This weekend Bournemouth play a Hull side that will be without top scorer McBurnie who is suspended , rendering the Tigers less of an attacking threat.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "tone": "bad"
     }
   ],
   "links": [
@@ -1279,9 +1345,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa"
+      "source": "AAFPL",
+      "title": "Top FPL GW14 Differential Picks to Target Before Deadline",
+      "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/"
     }
   ],
   "no_new": false,

@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-03T22:32:09.310891+00:00",
+    "fetched_at": "2026-12-03T23:11:27.519013+00:00",
     "target_gw": 14,
     "anchor": "2026-12-05T11:00:00+00:00",
     "teams": {
@@ -255,13 +255,7 @@
           "opponent": "Hull",
           "days_after": 8
         },
-        "between": [
-          {
-            "date": "2026-12-03",
-            "competition": "Premier League",
-            "opponent": "Fulham"
-          }
-        ]
+        "between": []
       },
       "BHA": {
         "rest_days": 3,
@@ -408,13 +402,7 @@
           "opponent": "Brentford",
           "days_after": 6
         },
-        "between": [
-          {
-            "date": "2026-12-03",
-            "competition": "Premier League",
-            "opponent": "Spurs"
-          }
-        ]
+        "between": []
       },
       "CHE": {
         "rest_days": 3,
