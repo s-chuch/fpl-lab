@@ -1,9 +1,47 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 13:19 UTC",
+  "generated_at": "2026-12-03 13:58 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [],
+      "id": 453,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "tone": "good"
+    },
     {
       "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 5 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
@@ -367,43 +405,6 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [],
-      "id": 453,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        }
-      ],
-      "tone": "good"
-    },
-    {
       "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -707,6 +708,61 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
+    },
+    {
+      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub"
+      ],
+      "player": "Muharemovi\u0107",
+      "club": "LEE",
+      "tags": [
+        "differential"
+      ],
+      "id": 334,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Tarik Muharemovi\u0107: How much longer will \u00a35.2m buy him?",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Fixture \u00b7 Ipswich Town (H) Predicted points \u00b7 4.4 Ownership \u00b7 10.0% Muharemovi\u0107 costs \u00a30.6m less than Hill and has scored just one fewer FPL point (67).",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "The Fix Algorithm gives Muharemovi\u0107 4.4 predicted points against Ipswich, the higher projection of our two defenders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Four of our five Gameweek 14 differentials are currently under 10% owned, with Leeds defender Tarik Muharemovi\u0107 right on the cut-off at 10.0%.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "tone": "good"
     }
   ],
   "links": [
@@ -733,9 +789,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Hub",
-      "title": "Best FPL captain for Gameweek 14 and fixtures analysis",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27"
+      "source": "Scout",
+      "title": "FPL notes: Barnes haul + Poch on another Mbeumo benching",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-barnes-haul-poch-on-another-mbeumo-benching"
     }
   ],
   "no_new": false,
