@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 12:01 UTC",
+  "generated_at": "2026-12-03 12:40 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -159,7 +159,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 3 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -174,7 +174,7 @@ window.FPL_NEWS = {
       "verdict": "Fitness or rotation doubts",
       "stance": {
         "buy": 2,
-        "risk": 2
+        "risk": 3
       },
       "quotes": [
         {
@@ -218,10 +218,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "bad",
-          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
-          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
+          "title": "Saudi Fantasy: Round 14 team reveals"
         },
         {
           "topic": "role",
@@ -497,7 +497,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "De Cuyper (BHA) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -506,9 +506,9 @@ window.FPL_NEWS = {
       "club": "BHA",
       "tags": [],
       "id": 115,
-      "verdict": "Mentioned, no clear view",
+      "verdict": "Fitness or rotation doubts",
       "stance": {
-        "risk": 1
+        "risk": 2
       },
       "quotes": [
         {
@@ -519,16 +519,25 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
           "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        },
+        {
+          "source": "Scout",
+          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
+          "title": "Saudi Fantasy: Round 14 team reveals"
         }
       ],
       "facts": [
         {
           "topic": "role",
           "tone": "bad",
-          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
-          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
+          "title": "Saudi Fantasy: Round 14 team reveals"
         }
       ],
       "tone": "bad"
@@ -690,9 +699,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/"
+      "source": "Scout",
+      "title": "Saudi Fantasy: Round 14 team reveals",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2"
     }
   ],
   "no_new": false,
