@@ -1152,13 +1152,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "b4a48d9c1487",
+  "code_sha": "773415265c0e",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T04:48:20+00:00",
-  "saved_at_et": "2026-12-02 11:48 PM ET",
+  "saved_at": "2026-12-03T05:28:02+00:00",
+  "saved_at_et": "2026-12-03 12:28 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1166,7 +1166,7 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.06
+    "xp": 4.05
    },
    {
     "club": "BOU",
