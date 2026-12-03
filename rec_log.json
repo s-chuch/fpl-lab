@@ -1152,13 +1152,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "2dc24c987b72",
+  "code_sha": "472553dac6fb",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T02:50:08+00:00",
-  "saved_at_et": "2026-12-02 9:50 PM ET",
+  "saved_at": "2026-12-03T03:29:48+00:00",
+  "saved_at_et": "2026-12-02 10:29 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1201,7 +1201,7 @@
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
-    "xp": 4.83
+    "xp": 4.85
    },
    {
     "club": "BHA",
@@ -1243,7 +1243,7 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.56
+    "xp": 3.55
    },
    {
     "club": "CHE",

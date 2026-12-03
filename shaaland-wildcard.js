@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW13 squad — the GW13 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Barnes",
-    "captain_ep": 4.83,
+    "captain_ep": 4.85,
     "vice": "Silva",
     "vice_ep": 4.77,
     "bench_swaps": [
@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 4.83,
+        "ep_next": 4.85,
         "status": "ok"
       },
       {
@@ -200,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.56,
+        "ep_next": 3.55,
         "status": "ok"
       },
       {

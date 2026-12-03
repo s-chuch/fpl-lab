@@ -117,13 +117,13 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Belloumi",
         "bench_ep": 3.08,
         "starter": "Schade",
-        "starter_ep": 2.39
+        "starter_ep": 2.41
       },
       {
         "bench": "Tzolakis",
         "bench_ep": 4.06,
         "starter": "Raya",
-        "starter_ep": 3.56
+        "starter_ep": 3.55
       }
     ],
     "bench_order": [
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.56,
+        "ep_next": 3.55,
         "status": "ok"
       },
       {
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Schade",
         "pos": "MID",
-        "ep_next": 2.39,
+        "ep_next": 2.41,
         "status": "ok"
       },
       {
