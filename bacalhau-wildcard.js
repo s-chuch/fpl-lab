@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.92,
+        "ep_next": 3.9,
         "status": "ok"
       },
       {
