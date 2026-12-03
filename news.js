@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 19:53 UTC",
+  "generated_at": "2026-12-03 20:29 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -380,7 +380,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 buy, 6 captain mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (3 buy, 6 captain mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -395,7 +395,7 @@ window.FPL_NEWS = {
       "verdict": "Captain candidate",
       "stance": {
         "captain": 6,
-        "buy": 2
+        "buy": 3
       },
       "quotes": [
         {
@@ -594,6 +594,14 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "role",
+          "tone": "good",
+          "text": "Season Pass is available for the remainder of the season for just \u00a339.99 \u2013 Pro plan and \u00a324.99 \u2013 Starter plan (Click image to claim offer) FPL GW14 Scout Picks \u2013 Defenders Our defenders this week are Muharemovic (5.2m), Silva (5.1m), Hill (5.8m) and Hall (5.1m...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
           "topic": "fixture",
           "tone": "good",
           "text": "Fixture \u00b7 Ipswich Town (H) Predicted points \u00b7 4.4 Ownership \u00b7 10.0% Muharemovi\u0107 costs \u00a30.6m less than Hill and has scored just one fewer FPL point (67).",
@@ -736,18 +744,18 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "good",
-          "text": "Safe pick: Bruno Fernandes Fernandes leads the Hub AI projections and faces Coventry at Old Trafford.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
-          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+          "text": "Season Pass is available for the remainder of the season for just \u00a339.99 \u2013 Pro plan and \u00a324.99 \u2013 Starter plan (Click image to claim offer) FPL GW14 Scout Picks \u2013 Defenders Our defenders this week are Muharemovic (5.2m), Silva (5.1m), Hill (5.8m) and Hall (5.1m...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
         },
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "FPL GW14 Scout Picks \u2013 Defenders Our defenders this week are Muharemovic (5.2m), Silva (5.1m), Hill (5.8m) and Hall (5.1m) Muharemovic joins Trafford in our defence for FPL GW14 for Leeds\u2019 attractive fixture agianst Ipswich.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+          "text": "Bournemouth host Hull, Leeds welcome Ipswich, Aston Villa face Crystal Palace and Manchester United take on Coventry at Old Trafford.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
+          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
         },
         {
           "topic": "form",
@@ -1173,14 +1181,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "Spurs v Fulham team news: No Maddison",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/spurs-v-fulham-team-news-no-maddison"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };

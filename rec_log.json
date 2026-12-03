@@ -1152,13 +1152,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "6c3a2702a5dc",
+  "code_sha": "cd35255b5394",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T19:53:48+00:00",
-  "saved_at_et": "2026-12-03 2:53 PM ET",
+  "saved_at": "2026-12-03T20:29:50+00:00",
+  "saved_at_et": "2026-12-03 3:29 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1194,7 +1194,7 @@
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 3.92
+    "xp": 3.91
    },
    {
     "club": "NEW",
