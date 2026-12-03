@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 12:40 UTC",
+  "generated_at": "2026-12-03 13:19 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -286,7 +286,7 @@ window.FPL_NEWS = {
   ],
   "split": [
     {
-      "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Hub"
@@ -294,14 +294,24 @@ window.FPL_NEWS = {
       "player": "B.Fernandes",
       "club": "MUN",
       "tags": [
-        "captain talk"
+        "captain talk",
+        "rotation risk"
       ],
       "id": 426,
-      "verdict": "Mentioned, no clear view",
+      "verdict": "Captain candidate",
       "stance": {
-        "captain": 1
+        "captain": 2
       },
       "quotes": [
+        {
+          "source": "Hub",
+          "text": "The fixture and projections are excellent but Fernandes' captaincy appeal relies on United rediscovering their attacking fluency.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
         {
           "source": "Hub",
           "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
@@ -314,12 +324,36 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Safe pick: Bruno Fernandes Fernandes leads the Hub AI projections and faces Coventry at Old Trafford.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "Fernandes registered three shots but accumulated only 0.07 expected goals (xG), reflecting the poor quality of his opportunities.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
+        {
           "topic": "form",
           "tone": "good",
           "text": "Best Premium FPL Midfielder: Bruno Fernandes (COV) Bruno Fernandes has scored just once in the last six Gameweeks, but only one midfielder has taken more shots than his 20.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
           "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Bruno Fernandes leads the projections but Manchester United's alarming form creates a genuine dilemma.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
         },
         {
           "topic": "captain",
@@ -330,7 +364,7 @@ window.FPL_NEWS = {
           "title": "Best FPL Wildcard and team of the week for Gameweek 14"
         }
       ],
-      "tone": "good"
+      "tone": "mixed"
     },
     {
       "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -699,9 +733,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "Saudi Fantasy: Round 14 team reveals",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2"
+      "source": "Hub",
+      "title": "Best FPL captain for Gameweek 14 and fixtures analysis",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27"
     }
   ],
   "no_new": false,
