@@ -1144,13 +1144,13 @@
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "cd35255b5394",
+  "code_sha": "7e2f7cac2237",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T20:30:21+00:00",
-  "saved_at_et": "2026-12-03 3:30 PM ET",
+  "saved_at": "2026-12-03T20:33:56+00:00",
+  "saved_at_et": "2026-12-03 3:33 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1179,7 +1179,7 @@
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 3.91
+    "xp": 3.92
    },
    {
     "club": "BHA",
