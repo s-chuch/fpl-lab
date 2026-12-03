@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 00:11 UTC",
+  "generated_at": "2026-12-03 00:51 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -458,6 +458,22 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub"
+      ],
+      "player": "Palmer",
+      "club": "CHE",
+      "tags": [],
+      "id": 154,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Rudoni (COV) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -484,22 +500,6 @@ window.FPL_NEWS = {
       ],
       "facts": [],
       "tone": "neutral"
-    },
-    {
-      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub"
-      ],
-      "player": "Silva",
-      "club": "BOU",
-      "tags": [],
-      "id": 566,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
     }
   ],
   "links": [
@@ -524,19 +524,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 2",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/the-fpl-cult-heroes-advent-calendar-december-2"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW14 Ultimate Guide: Tips, Captaincy, Differentials & More",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-ultimate-guide-tips-captaincy-differentials-more/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 4
 };
