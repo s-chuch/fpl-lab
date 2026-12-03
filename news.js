@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 17:55 UTC",
+  "generated_at": "2026-12-03 18:34 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -44,6 +44,14 @@ window.FPL_NEWS = {
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "(6.9m), Wirtz (7.8m), Barnes (6.2m) and Bruno Fernandes (11.6m) make up our midfield for our FPL GW14 Scout Picks team\u2026 Tavernier was benched by his manager in FPL GW13, with the gaffer claiming that the English winger was sick in the morning and was therefore...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -136,10 +144,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
+          "text": "4 goals in his last 3 games and the underlying numbers to back it up, Barnes looks like a great FPL pick for the medium term, especially with Sunderland and Ipswich in Newcastle\u2019s next two fixtures.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
         },
         {
           "topic": "form",
@@ -244,6 +252,15 @@ window.FPL_NEWS = {
           "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
         },
         {
+          "source": "AAFPL",
+          "text": "(6.9m), Wirtz (7.8m), Barnes (6.2m) and Bruno Fernandes (11.6m) make up our midfield for our FPL GW14 Scout Picks team\u2026 Tavernier was benched by his manager in FPL GW13, with the gaffer claiming that the English winger was sick in...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
           "source": "Ingenuity",
           "text": "Tavernier was the one rested in midweek, not Kroupi.",
           "stance": [
@@ -251,25 +268,16 @@ window.FPL_NEWS = {
           ],
           "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
           "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "source": "Fix",
-          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
       "facts": [
         {
           "topic": "role",
           "tone": "bad",
-          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
-          "title": "Saudi Fantasy: Round 14 team reveals"
+          "text": "Kroupi started and played 61 minutes, while Tavernier came off the bench.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
         },
         {
           "topic": "role",
@@ -451,6 +459,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
           "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Haaland has the highest expected goals total in the league as well, demonstrating that he may be settling into Maresca\u2019s new style of play.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
         },
         {
           "topic": "captain",
@@ -727,10 +743,18 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Bournemouth host Hull, Leeds welcome Ipswich, Aston Villa face Crystal Palace and Manchester United take on Coventry at Old Trafford.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
-          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+          "text": "FPL GW14 Scout Picks \u2013 Defenders Our defenders this week are Muharemovic (5.2m), Silva (5.1m), Hill (5.8m) and Hall (5.1m) Muharemovic joins Trafford in our defence for FPL GW14 for Leeds\u2019 attractive fixture agianst Ipswich.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Trafford himself is picking up 4.9 points per match this season having picked up 5 clean sheets and save points on 10 occasions.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
         }
       ],
       "tone": "good"
@@ -769,10 +793,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "His 0.47 xGI per 90 is actually slightly higher than Wirtz\u2019s.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
+          "text": "FACT: Flo Wirtz leads all players in Chances Created in the league and is also top 10 for big chances created.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
         },
         {
           "topic": "price",
@@ -887,7 +911,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Scout"
@@ -896,9 +920,9 @@ window.FPL_NEWS = {
       "club": "BHA",
       "tags": [],
       "id": 115,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -909,25 +933,16 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
           "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
-        },
-        {
-          "source": "Scout",
-          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
-          "title": "Saudi Fantasy: Round 14 team reveals"
         }
       ],
       "facts": [
         {
           "topic": "role",
           "tone": "bad",
-          "text": "Early thoughts READ MORE: FPL notes: De Cuyper nears ban + why Tavernier was benched @DrWaleedKhokhar Round 13 delivered 125 points and a small green arrow.",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/saudi-fantasy-round-14-team-reveals-2",
-          "title": "Saudi Fantasy: Round 14 team reveals"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
+          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
         }
       ],
       "tone": "bad"
@@ -1094,7 +1109,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "McBurnie (HUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
+      "text": "McBurnie (HUL) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix"
@@ -1103,9 +1118,9 @@ window.FPL_NEWS = {
       "club": "HUL",
       "tags": [],
       "id": 295,
-      "verdict": "Mentioned, no clear view",
+      "verdict": "Fitness or rotation doubts",
       "stance": {
-        "risk": 1
+        "risk": 2
       },
       "quotes": [
         {
@@ -1116,9 +1131,26 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
           "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "source": "AAFPL",
+          "text": "This weekend Bournemouth play a Hull side that will be without top scorer McBurnie who is suspended , rendering the Tigers less of an attacking threat.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
         }
       ],
       "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "This weekend Bournemouth play a Hull side that will be without top scorer McBurnie who is suspended , rendering the Tigers less of an attacking threat.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
         {
           "topic": "fitness",
           "tone": "neutral",
@@ -1128,7 +1160,7 @@ window.FPL_NEWS = {
           "title": "Best FPL Players for Gameweek 14: Top Five Picks"
         }
       ],
-      "tone": "neutral"
+      "tone": "bad"
     },
     {
       "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
@@ -1169,8 +1201,19 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Maresca on City rotation, Cherki + Anderson injury",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-maresca-on-city-rotation-cherki-anderson-injury"
+    },
+    {
+      "source": "AAFPL",
+      "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups",
+      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
