@@ -1,9 +1,99 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 13:58 UTC",
+  "generated_at": "2026-12-03 14:38 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "tags": [
+        "captain talk",
+        "rotation risk"
+      ],
+      "id": 426,
+      "verdict": "Captain candidate",
+      "stance": {
+        "captain": 2
+      },
+      "quotes": [
+        {
+          "source": "Hub",
+          "text": "The fixture and projections are excellent but Fernandes' captaincy appeal relies on United rediscovering their attacking fluency.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
+        {
+          "source": "Hub",
+          "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-14-article-26-27",
+          "title": "Best FPL Wildcard and team of the week for Gameweek 14"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Safe pick: Bruno Fernandes Fernandes leads the Hub AI projections and faces Coventry at Old Trafford.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Team Fixture in GW14 Fixture in GW15 Bournemouth vs Hull(H) vs Arsenal(A) Leeds vs Ipswich(H) vs Liverpool(A) Get Bruno Fernandes vs COV(H) as a one- week punt.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/",
+          "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts"
+        },
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "Fernandes registered three shots but accumulated only 0.07 expected goals (xG), reflecting the poor quality of his opportunities.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Best Premium FPL Midfielder: Bruno Fernandes (COV) Bruno Fernandes has scored just once in the last six Gameweeks, but only one midfielder has taken more shots than his 20.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Bruno Fernandes leads the projections but Manchester United's alarming form creates a genuine dilemma.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
+          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-14-article-26-27",
+          "title": "Best FPL Wildcard and team of the week for Gameweek 14"
+        }
+      ],
+      "tone": "mixed"
+    },
     {
       "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
@@ -13,7 +103,9 @@ window.FPL_NEWS = {
       ],
       "player": "Barnes",
       "club": "NEW",
-      "tags": [],
+      "tags": [
+        "differential"
+      ],
       "id": 453,
       "verdict": "Leaning buy",
       "stance": {
@@ -43,7 +135,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 5 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Captain candidate (2 buy, 6 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -57,8 +149,8 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 5,
-        "buy": 1
+        "captain": 6,
+        "buy": 2
       },
       "quotes": [
         {
@@ -69,6 +161,16 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
           "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Targeting Bournemouth vs Hull, Leeds vs Ipswich, Taking on Haaland for Captaincy, Avoiding Chelsea attackers make GW14 Free Hit a solid option.",
+          "stance": [
+            "buy",
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/",
+          "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts"
         },
         {
           "source": "Hub",
@@ -87,15 +189,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
           "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
-        },
-        {
-          "source": "Fix",
-          "text": "See why Copenhagen Wednesday still captains Haaland in his GW14 Free Hit draft.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
         }
       ],
       "facts": [
@@ -133,6 +226,62 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
+    },
+    {
+      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Muharemovi\u0107",
+      "club": "LEE",
+      "tags": [
+        "differential"
+      ],
+      "id": 334,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Tarik Muharemovi\u0107: How much longer will \u00a35.2m buy him?",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Fixture \u00b7 Ipswich Town (H) Predicted points \u00b7 4.4 Ownership \u00b7 10.0% Muharemovi\u0107 costs \u00a30.6m less than Hill and has scored just one fewer FPL point (67).",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "The Fix Algorithm gives Muharemovi\u0107 4.4 predicted points against Ipswich, the higher projection of our two defenders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Four of our five Gameweek 14 differentials are currently under 10% owned, with Leeds defender Tarik Muharemovi\u0107 right on the cut-off at 10.0%.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -313,53 +462,19 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 4/4 sites.",
+      "text": "Trafford (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
-        "Hub",
-        "Scout"
-      ]
-    }
-  ],
-  "split": [
-    {
-      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
         "Hub"
       ],
-      "player": "B.Fernandes",
-      "club": "MUN",
-      "tags": [
-        "captain talk",
-        "rotation risk"
-      ],
-      "id": 426,
-      "verdict": "Captain candidate",
-      "stance": {
-        "captain": 2
-      },
-      "quotes": [
-        {
-          "source": "Hub",
-          "text": "The fixture and projections are excellent but Fernandes' captaincy appeal relies on United rediscovering their attacking fluency.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
-          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
-        },
-        {
-          "source": "Hub",
-          "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-14-article-26-27",
-          "title": "Best FPL Wildcard and team of the week for Gameweek 14"
-        }
-      ],
+      "player": "Trafford",
+      "club": "LEE",
+      "tags": [],
+      "id": 385,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
       "facts": [
         {
           "topic": "fixture",
@@ -370,40 +485,27 @@ window.FPL_NEWS = {
           "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
         },
         {
-          "topic": "form",
-          "tone": "bad",
-          "text": "Fernandes registered three shots but accumulated only 0.07 expected goals (xG), reflecting the poor quality of his opportunities.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
-          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Best Premium FPL Midfielder: Bruno Fernandes (COV) Bruno Fernandes has scored just once in the last six Gameweeks, but only one midfielder has taken more shots than his 20.",
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Bournemouth host Hull, Leeds welcome Ipswich, Aston Villa face Crystal Palace and Manchester United take on Coventry at Old Trafford.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Bruno Fernandes leads the projections but Manchester United's alarming form creates a genuine dilemma.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
-          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
-        },
-        {
-          "topic": "captain",
-          "tone": "neutral",
-          "text": "For now, though, it looks to be a two-horse race for the captaincy between Haaland and Bruno Fernandes .",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-14-article-26-27",
-          "title": "Best FPL Wildcard and team of the week for Gameweek 14"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
+          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
         }
       ],
-      "tone": "mixed"
+      "tone": "good"
     },
+    {
+      "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 4/4 sites.",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ]
+    }
+  ],
+  "split": [
     {
       "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
@@ -578,7 +680,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix"
@@ -587,10 +689,38 @@ window.FPL_NEWS = {
       "club": "BOU",
       "tags": [],
       "id": 79,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Bogle is the other Differential in this draft and has very good attacking threat going forward Gibbs White is the pick who is on penalties, in form and certain to play 90 minutes almost every single week Evanilson rounds up the Te...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/",
+          "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts"
+        }
+      ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Bogle is the other Differential in this draft and has very good attacking threat going forward Gibbs White is the pick who is on penalties, in form and certain to play 90 minutes almost every single week Evanilson rounds up the Team and is 2nd Highest scoring ...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/",
+          "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Evanilson has 6 Goals, 5 Assists this season from 13 games.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/",
+          "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts"
+        },
         {
           "topic": "form",
           "tone": "neutral",
@@ -600,7 +730,7 @@ window.FPL_NEWS = {
           "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
     },
     {
       "text": "Hill (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -673,6 +803,47 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "Manzambi",
+      "club": "AVL",
+      "tags": [],
+      "id": 53,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Mbeumo (MUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Mbeumo",
+      "club": "MUN",
+      "tags": [],
+      "id": 427,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "FPL notes: Barnes haul + Poch on another Mbeumo benching  Plus, Hall and Mainoo continue their fine DefCon records",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-barnes-haul-poch-on-another-mbeumo-benching",
+          "title": "FPL notes: Barnes haul + Poch on another Mbeumo benching"
+        }
+      ],
+      "tone": "good"
+    },
+    {
       "text": "McBurnie (HUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -708,61 +879,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
-    },
-    {
-      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub"
-      ],
-      "player": "Muharemovi\u0107",
-      "club": "LEE",
-      "tags": [
-        "differential"
-      ],
-      "id": 334,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Tarik Muharemovi\u0107: How much longer will \u00a35.2m buy him?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
-          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Fixture \u00b7 Ipswich Town (H) Predicted points \u00b7 4.4 Ownership \u00b7 10.0% Muharemovi\u0107 costs \u00a30.6m less than Hill and has scored just one fewer FPL point (67).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
-          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "The Fix Algorithm gives Muharemovi\u0107 4.4 predicted points against Ipswich, the higher projection of our two defenders.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
-          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Four of our five Gameweek 14 differentials are currently under 10% owned, with Leeds defender Tarik Muharemovi\u0107 right on the cut-off at 10.0%.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
-          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "links": [
@@ -789,9 +905,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "FPL notes: Barnes haul + Poch on another Mbeumo benching",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-barnes-haul-poch-on-another-mbeumo-benching"
+      "source": "AAFPL",
+      "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts",
+      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/"
     }
   ],
   "no_new": false,
