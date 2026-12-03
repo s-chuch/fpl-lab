@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 01:30 UTC",
+  "generated_at": "2026-12-03 02:10 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -124,7 +124,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (1 buy, 3 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -134,10 +134,10 @@ window.FPL_NEWS = {
       "club": "BOU",
       "tags": [],
       "id": 68,
-      "verdict": "Leaning buy",
+      "verdict": "Fitness or rotation doubts",
       "stance": {
         "buy": 1,
-        "risk": 1
+        "risk": 3
       },
       "quotes": [
         {
@@ -151,15 +151,41 @@ window.FPL_NEWS = {
         },
         {
           "source": "Scout",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
+          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        },
+        {
+          "source": "Scout",
           "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
           "stance": [
             "risk"
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
           "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched",
+          "stance": [
+            "risk"
+          ],
+          "url": "",
+          "title": ""
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
+          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        },
         {
           "topic": "role",
           "tone": "neutral",
@@ -201,7 +227,7 @@ window.FPL_NEWS = {
           "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
         }
       ],
-      "tone": "good"
+      "tone": "mixed"
     },
     {
       "text": "GW14 coverage is talking about a free hit window \u2014 mentioned by 4/4 sites.",
@@ -328,6 +354,52 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [],
+      "id": 115,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
+          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched",
+          "stance": [
+            "risk"
+          ],
+          "url": "",
+          "title": ""
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "FPL notes: De Cuyper nears ban + why Tavernier was benched  The two south coast high fliers cancel each other out",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched",
+          "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched"
+        }
+      ],
+      "tone": "bad"
     },
     {
       "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -472,34 +544,6 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
-    },
-    {
-      "text": "Rudoni (COV) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "Rudoni",
-      "club": "COV",
-      "tags": [],
-      "id": 183,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Rudoni flying high + Ipswich\u2019s woes bode well for Leeds  Takeaways from Coventry 2-0 Ipswich",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/fpl-notes-rudoni-flying-high-ipswichs-woes-bode-well-for-leeds",
-          "title": "FPL notes: Rudoni flying high + Ipswich\u2019s woes bode well for Leeds"
-        }
-      ],
-      "facts": [],
-      "tone": "neutral"
     }
   ],
   "links": [
@@ -524,8 +568,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: De Cuyper nears ban + why Tavernier was benched",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-de-cuyper-nears-ban-why-tavernier-was-benched"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 4
 };

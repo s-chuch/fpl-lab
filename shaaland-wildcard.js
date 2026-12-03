@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.93,
+        "ep_next": 2.88,
         "status": "ok"
       },
       {

@@ -1152,13 +1152,13 @@
   "captain_name": "Barry",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "2c989651a1cc",
+  "code_sha": "a9bd977267a3",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-03T01:31:10+00:00",
-  "saved_at_et": "2026-12-02 8:31 PM ET",
+  "saved_at": "2026-12-03T02:10:40+00:00",
+  "saved_at_et": "2026-12-02 9:10 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1250,7 +1250,7 @@
     "id": 154,
     "name": "Palmer",
     "pos": "MID",
-    "xp": 2.93
+    "xp": 2.88
    },
    {
     "club": "AVL",
