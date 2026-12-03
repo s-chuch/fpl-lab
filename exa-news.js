@@ -1,28 +1,15 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-03T04:09:46Z",
+ "generated_at": "2026-12-03T10:42:59Z",
  "gw": 14,
  "searches_used": 10,
- "last_attempt": "2026-12-03T04:09:46Z",
+ "last_attempt": "2026-12-03T10:42:59Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 60,
-  "cost_usd": 0.42
+  "searches": 70,
+  "cost_usd": 0.49
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
-  {
-   "player": "João Pedro",
-   "team": "CHE",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea FC handed major injury boost as Xabi Alonso reveals new Joao Pedro return timeline The Standard",
-   "snippet": "Joao Pedro will also be absent on Wednesday, with Alonso having revealed at his press conference that the visit of Crystal Palace to Stamford Bridge comes too soon for the 25-year-old to make his return.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-01",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-news-joao-pedro-return-alonso-b1307241.html",
-   "yours": []
-  },
   {
    "player": "Tarkowski",
    "team": "EVE",
@@ -31,9 +18,9 @@ window.EXA_NEWS = {
    "fpl_news": "Suspended until 13 Dec",
    "headline": "Everton news: Tarkowski red card narrowly backed by panel - BBC Sport",
    "snippet": "Tarkowski received a three-game ban, which started with Sunday's 1-1 draw at home to Liverpool.",
-   "source_domain": "bbc.co.uk",
+   "source_domain": "bbc.com",
    "published": "2026-12-02",
-   "url": "https://www.bbc.co.uk/sport/football/articles/c574213mx384o",
+   "url": "https://www.bbc.com/sport/football/articles/c574213mx384o",
    "yours": []
   },
   {
@@ -55,37 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Preview: Brentford v Arsenal Arsenal FC Official Website Arsenal.com",
-   "snippet": "After David Raya’s return between the posts, our only other injury concerns surround Bukayo Saka and Martin Zubimendi, who continue to rehab their muscle injuries, but both will be out for the next few weeks as a…",
-   "source_domain": "arsenal.com",
-   "published": "2026-12-02",
-   "url": "https://www.arsenal.com/news/preview-brentford-v-arsenal-atvJm4S6sR84",
-   "yours": []
-  },
-  {
-   "player": "Lacroix",
-   "team": "CHE",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Hamstring injury - Unknown return date",
-   "headline": "When will Joao Pedro return? Alonso's answer leaves doubts Goal.com",
-   "snippet": "Lacroix has missed Chelsea's last four matches through injury and has yet to get the green light to return.",
-   "source_domain": "goal.com",
-   "published": "2026-12-01",
-   "url": "https://www.goal.com/en/news/when-will-joao-pedro-return-alonso-s-answer-leaves-doubts-over-his-comeback/blt2ff0e9fae78e1bac",
-   "yours": []
-  },
-  {
-   "player": "McBurnie",
-   "team": "HUL",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 14 Dec",
-   "headline": "Hull City 1-1 Nottingham Forest: Oli McBurnie's penalty keeps Tigers unbeaten at home in Premier League Football News Sky Sports",
-   "snippet": "McBurnie picked up a booking - his fifth of the season - for dissent and will miss Hull's game with Bournemouth at the weekend ...",
-   "source_domain": "skysports.com",
-   "published": "2026-12-02",
-   "url": "https://www.skysports.com/football/news/13618348/hull-city-1-1-nottingham-forest-oli-mcburnies-penalty-keeps-tigers-unbeaten-at-home-in-premier-league",
+   "headline": "Arsenal FC injury update: Bukayo Saka and Martin Zubimendi latest news and return dates The Standard",
+   "snippet": "Bukayo Saka Bukayo Saka’s return from a quad injury has been pushed back slightly.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-saka-zubimendi-latest-news-return-dates-b1307415.html",
    "yours": []
   },
   {
@@ -94,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Hip injury - 75% chance of playing",
-   "headline": "City unchanged for Leeds clash - with Semenyo back in the matchday squad",
-   "snippet": "TEAMS CITY XI: Donnarumma, Nunes, Khusanov, Guéhi, Gvardiol, Bouaddi, Anderson, Fernández, Ndiaye, Doku, Haaland (C) Subs: Rulli, Dias, Kovačić, Cherki, Reis, O’Reilly, Allan, Semenyo, Foden ...",
-   "source_domain": "mancity.com",
-   "published": "2026-12-02",
-   "url": "https://www.mancity.com/news/mens/manchester-city-leeds-united-202627-team-news-63931825",
+   "headline": "Man City 2-0 Leeds: Goal machine Erling Haaland continues spree - BBC Sport",
+   "snippet": "Although Elliot Anderson blazed over and Iliman Ndiaye struck straight at James Trafford, City's first-half double proved to be sufficient for all three points and a welcome first clean sheet in 12 games.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-03",
+   "url": "https://www.bbc.com/sport/football/articles/cmn4k2vpye0no",
    "yours": []
   },
   {
@@ -107,11 +68,24 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Muscular injury - Unknown return date",
-   "headline": "Thirteen players could miss Liverpool vs Sunderland after new injury update - Liverpool Echo",
-   "snippet": "Striker Brian Brobbey and midfielder Habib Diarra are still both not yet ready to return from thigh injuries, while captain Granit Xhaka remains sidelined with a calf complaint.",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-02",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/thirteen-players-could-miss-liverpool-34989824",
+   "headline": "Sunderland hit by fresh defensive injury scare days before Newcastle United derby clash Chronicle Live",
+   "snippet": "We’ll have the diagnosis tomorrow morning.” Sunderland have a number of players still hoping to be fit for the game against Newcastle with the likes of Brian Brobbey, Granit Xhaka and Habib Diarra all in a race to be…",
+   "source_domain": "chroniclelive.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/sunderland-hit-fresh-defensive-injury-35002344",
+   "yours": []
+  },
+  {
+   "player": "McBurnie",
+   "team": "HUL",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 14 Dec",
+   "headline": "In-form Ollie McBurnie ensures Hull stay unbeaten at home with Forest draw The Independent",
+   "snippet": "We didn’t do anything (training-wise) on the pitch, just recovery and set pieces with some tactical video analysis – but they all showed excellent energy today.” McBurnie collected a fifth yellow card of the season as…",
+   "source_domain": "independent.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.independent.co.uk/sport/football/hull-nottingham-forest-score-result-premier-league-b3095816.html",
    "yours": []
   },
   {
@@ -120,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Knee injury - Unknown return date",
-   "headline": "Xabi Alonso provides Joao Pedro update as five Chelsea stars guaranteed to miss Crystal Palace Football London",
-   "snippet": "Gittens has returned to training with the team but is slowly building up his fitness and James may not return until January after undergoing knee surgery last month.",
-   "source_domain": "football.london",
-   "published": "2026-12-01",
-   "url": "https://www.football.london/chelsea-fc/news/xabi-alonso-provides-joao-pedro-34991694",
+   "headline": "Chelsea FC injury update: Joao Pedro, Maxence Lacroix, Reece James latest news and return dates The Standard",
+   "snippet": "Reece James Captain James was struck down by a knee problem in training that he needed surgery on, having just come back from a hamstring niggle.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-03",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-update-joao-pedro-lacroix-james-latest-news-return-dates-b1307418.html",
    "yours": []
   }
  ]
