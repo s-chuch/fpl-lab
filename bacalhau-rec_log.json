@@ -1144,13 +1144,13 @@
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "18d39a7b2916",
+  "code_sha": "ee030bf565ca",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-04T08:24:10+00:00",
-  "saved_at_et": "2026-12-04 3:24 AM ET",
+  "saved_at": "2026-12-04T09:03:10+00:00",
+  "saved_at_et": "2026-12-04 4:03 AM ET",
   "source": "plan",
   "squad": [
    {
