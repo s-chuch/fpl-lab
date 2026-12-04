@@ -1,11 +1,11 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 07:43 UTC",
+  "generated_at": "2026-12-04 08:01 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (1 buy, 3 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -21,9 +21,20 @@ window.FPL_NEWS = {
       "id": 426,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 2
+        "buy": 1,
+        "captain": 3
       },
       "quotes": [
+        {
+          "source": "Fix",
+          "text": "Bruno Fernandes (COV) \u2014 The Differential Captain Fernandes has registered just two FPL assists this season, but he ranks fourth among all players for attempted assists (32).",
+          "stance": [
+            "buy",
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-captaincy-2026/",
+          "title": "fpl-gameweek-14-captaincy-2026"
+        },
         {
           "source": "Hub",
           "text": "The fixture and projections are excellent but Fernandes' captaincy appeal relies on United rediscovering their attacking fluency.",
@@ -87,10 +98,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "Bruno Fernandes leads the projections but Manchester United's alarming form creates a genuine dilemma.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-14-article-26-27",
-          "title": "Best FPL captain for Gameweek 14 and fixtures analysis"
+          "text": "As the image below from our Stats Sandbox shows, Fernandes also ranks second among midfielders for shots (43) and first for xG (5.18).",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-captaincy-2026/",
+          "title": "fpl-gameweek-14-captaincy-2026"
         },
         {
           "topic": "price",
@@ -511,10 +522,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "A home fixture against Hull in Gameweek 16 is the highlight for Enzo Maresca\u2019s team, where an Erling Haaland Triple Captain frenzy could be the talking point.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-14-article-26-27",
-          "title": "Best FPL Wildcard and team of the week for Gameweek 14"
+          "text": "As the image below from our Player Heatmaps feature shows, Haaland has averaged 7.8 FPL points per away game this season.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-captaincy-2026/",
+          "title": "fpl-gameweek-14-captaincy-2026"
         },
         {
           "topic": "form",
@@ -527,10 +538,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "Haaland has the highest expected goals total in the league as well, demonstrating that he may be settling into Maresca\u2019s new style of play.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+          "text": "Erling Haaland (bre) \u2014 The High-Ownership Alternative Haaland leads the scoring charts with 11 goals, four more than second-placed Isak.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-captaincy-2026/",
+          "title": "fpl-gameweek-14-captaincy-2026"
         },
         {
           "topic": "captain",
@@ -930,7 +941,8 @@ window.FPL_NEWS = {
       "player": "Silva",
       "club": "BOU",
       "tags": [
-        "captain talk"
+        "captain talk",
+        "differential"
       ],
       "id": 566,
       "verdict": "Mentioned, no clear view",
@@ -992,7 +1004,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 2/5 sites with fresh articles",
+      "text": "Calvert-Lewin (LEE) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix"
@@ -1003,9 +1015,9 @@ window.FPL_NEWS = {
         "captain talk"
       ],
       "id": 346,
-      "verdict": "Leaning buy",
+      "verdict": "Captain candidate",
       "stance": {
-        "captain": 1,
+        "captain": 2,
         "buy": 1
       },
       "quotes": [
@@ -1017,6 +1029,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
           "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
+        },
+        {
+          "source": "Fix",
+          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-captaincy-2026/",
+          "title": "fpl-gameweek-14-captaincy-2026"
         },
         {
           "source": "Fix",
@@ -1352,8 +1373,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Fix",
+      "title": "fpl-gameweek-14-captaincy-2026",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-captaincy-2026/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
