@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 02:28 UTC",
+  "generated_at": "2026-12-04 03:08 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -355,6 +355,88 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
+    },
+    {
+      "text": "Wirtz (LIV) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Wirtz",
+      "club": "LIV",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 366,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy  Notes from Liverpool 2-1 Sunderland",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-another-wirtz-haul-isak-defies-rotation-but-leggy",
+          "title": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy",
+          "stance": [
+            "risk"
+          ],
+          "url": "",
+          "title": ""
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy  Notes from Liverpool 2-1 Sunderland",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-another-wirtz-haul-isak-defies-rotation-but-leggy",
+          "title": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Dominik Szoboszlai (Liverpool, \u00a36.8m) Ownership: 17.2% If you want a piece of Liverpool\u2019s fixtures for \u00a31m less than Wirtz, this is how you do it.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "FACT: Flo Wirtz leads all players in Chances Created in the league and is also top 10 for big chances created.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Florian Wirtz (Liverpool, \u00a37.8m) Ownership: 27.8% The obvious one, and for good reason.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/5 sites with fresh articles",
@@ -883,48 +965,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Trafford (LEE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub"
-      ],
-      "player": "Trafford",
-      "club": "LEE",
-      "tags": [],
-      "id": 385,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Season Pass is available for the remainder of the season for just \u00a339.99 \u2013 Pro plan and \u00a324.99 \u2013 Starter plan (Click image to claim offer) FPL GW14 Scout Picks \u2013 Defenders Our defenders this week are Muharemovic (5.2m), Silva (5.1m), Hill (5.8m) and Hall (5.1m...",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Bournemouth host Hull, Leeds welcome Ipswich, Aston Villa face Crystal Palace and Manchester United take on Coventry at Old Trafford.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-free-hit-copenhagen-wednesday-2026-27/",
-          "title": "FPL Gameweek 14 Free Hit Picks From a Former Top 100 Manager"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Trafford himself is picking up 4.9 points per match this season having picked up 5 clean sheets and save points on 10 occasions.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "split": [
@@ -1274,13 +1314,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL notes: McBurnie + Delap bans good for Bournemouth + Brighton?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-mcburnie-delap-bans-good-for-bournemouth-brighton"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Palmer loses bonus + Chelsea paper over cracks",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-palmer-loses-bonus-chelsea-paper-over-cracks"
+      "title": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-another-wirtz-haul-isak-defies-rotation-but-leggy"
     }
   ],
   "no_new": false,
