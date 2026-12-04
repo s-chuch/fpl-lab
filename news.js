@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 01:10 UTC",
+  "generated_at": "2026-12-04 01:49 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -213,7 +213,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 5 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (2 buy, 4 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -229,7 +229,7 @@ window.FPL_NEWS = {
       "verdict": "Fitness or rotation doubts",
       "stance": {
         "buy": 2,
-        "risk": 5
+        "risk": 4
       },
       "quotes": [
         {
@@ -279,14 +279,6 @@ window.FPL_NEWS = {
           "title": "Best Cole Palmer replacements in FPL"
         },
         {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
-        {
           "topic": "fixture",
           "tone": "good",
           "text": "For one game against Hull, all he needs is for Tavernier to be available.",
@@ -330,7 +322,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -345,8 +337,7 @@ window.FPL_NEWS = {
       "id": 8,
       "verdict": "Mentioned, no clear view",
       "stance": {
-        "captain": 1,
-        "risk": 1
+        "captain": 1
       },
       "quotes": [
         {
@@ -357,26 +348,9 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa",
           "title": "What to do with Calafiori/Konsa, Jackson\u2019s mins + captaincy: FPL Q&A"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
         }
       ],
       "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
         {
           "topic": "price",
           "tone": "neutral",
@@ -546,7 +520,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 1 captain, 1 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "text": "Konsa (ARS) \u2014 Leaning sell / avoid (1 sell/avoid, 1 captain mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -562,7 +536,6 @@ window.FPL_NEWS = {
       "verdict": "Leaning sell / avoid",
       "stance": {
         "captain": 1,
-        "risk": 1,
         "sell": 1
       },
       "quotes": [
@@ -583,26 +556,9 @@ window.FPL_NEWS = {
           ],
           "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
           "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
         }
       ],
       "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched  Eight Premier League matches take place tonight",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/weds-team-news-isak-vuskovic-start-konsa-calafiori-tavernier-benched",
-          "title": "Weds team news: Isak + Vuskovic start, Konsa, Calafiori + Tavernier benched"
-        },
         {
           "topic": "price",
           "tone": "neutral",
@@ -1342,8 +1298,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 3",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/the-fpl-cult-heroes-advent-calendar-december-3"
+      "title": "Goals + assists imminent! Who is \u2018due\u2019 in FPL Gameweek 14?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/goals-assists-imminent-who-is-due-in-fpl-gameweek-14"
     }
   ],
   "no_new": false,
