@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 11:40 UTC",
+  "generated_at": "2026-12-04 12:19 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -583,57 +583,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Palmer",
-      "club": "CHE",
-      "tags": [],
-      "id": 154,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Palmer has managed seven points without a goal or assist over the same period.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "FPL notes: Palmer loses bonus + Chelsea paper over cracks  Chris Richards also sets a DefCon record for unlucky Palace",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-palmer-loses-bonus-chelsea-paper-over-cracks",
-          "title": "FPL notes: Palmer loses bonus + Chelsea paper over cracks"
-        },
-        {
-          "topic": "price",
-          "tone": "bad",
-          "text": "2026 FPL Gameweek 14 Transfers: Top 5 Moves as Managers Sell Palmer and Rogers Cole Palmer to Florian Wirtz is the most popular FPL Gameweek 14 transfer, but Harvey Barnes is the most-bought player overall.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "At \u00a37.8m, he also costs \u00a31.8m less than Palmer.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
       "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -1082,6 +1031,23 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [],
+      "id": 115,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     }
   ],
   "split": [
@@ -1342,8 +1308,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "5 differential punts for a FPL Gameweek 14 Free Hit",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/5-differential-punts-for-a-gameweek-14-free-hit"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
