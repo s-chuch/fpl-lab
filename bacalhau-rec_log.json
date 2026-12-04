@@ -1144,13 +1144,13 @@
   "captain_name": "Hill",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "e3e6354d8113",
+  "code_sha": "77ca7ac8e6f1",
   "ft": 1,
   "gw": 14,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-04T03:09:18+00:00",
-  "saved_at_et": "2026-12-03 10:09 PM ET",
+  "saved_at": "2026-12-04T03:48:36+00:00",
+  "saved_at_et": "2026-12-03 10:48 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1189,11 +1189,11 @@
     "xp": 3.6
    },
    {
-    "club": "NEW",
-    "id": 453,
-    "name": "Barnes",
+    "club": "LIV",
+    "id": 366,
+    "name": "Wirtz",
     "pos": "MID",
-    "xp": 4.8
+    "xp": 4.7
    },
    {
     "club": "BHA",
@@ -1262,8 +1262,8 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Barnes",
-    "in_id": 453,
+    "in": "Wirtz",
+    "in_id": 366,
     "out": "Schade",
     "out_id": 94
    }
@@ -1276,14 +1276,14 @@
    115,
    504,
    112,
-   453,
+   366,
    124,
    236,
    411,
    79,
    379
   ],
-  "xp": 51.7
+  "xp": 51.6
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
