@@ -61,7 +61,7 @@
    "side": "over"
   },
   "127": {
-   "back_gw": null,
+   "back_gw": 13,
    "flag_gw": 7,
    "name": "Gomez",
    "side": "over"
@@ -114,12 +114,6 @@
    "name": "N.Jackson",
    "side": "over"
   },
-  "167": {
-   "back_gw": 10,
-   "flag_gw": 7,
-   "name": "Delap",
-   "side": "under"
-  },
   "214": {
    "back_gw": null,
    "flag_gw": 4,
@@ -144,10 +138,16 @@
    "name": "Mykolenko",
    "side": "over"
   },
-  "249": {
-   "back_gw": 10,
-   "flag_gw": 4,
-   "name": "Barry",
+  "238": {
+   "back_gw": null,
+   "flag_gw": 13,
+   "name": "Grealish",
+   "side": "under"
+  },
+  "239": {
+   "back_gw": null,
+   "flag_gw": 13,
+   "name": "Garner",
    "side": "under"
   },
   "261": {
@@ -366,6 +366,12 @@
    "name": "Hume",
    "side": "over"
   },
+  "54": {
+   "back_gw": null,
+   "flag_gw": 13,
+   "name": "Gomes",
+   "side": "over"
+  },
   "542": {
    "back_gw": null,
    "flag_gw": 4,
@@ -469,5 +475,5 @@
    "side": "over"
   }
  },
- "gw": 12
+ "gw": 13
 }
