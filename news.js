@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 11:00 UTC",
+  "generated_at": "2026-12-04 11:40 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1342,29 +1342,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "Hall of Famer Dan Wright\u2019s FPL Gameweek 14 team reveal",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/hall-of-famer-dan-wrights-fpl-gameweek-14-team-reveal"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 14 team news: Friday\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 14: Players with the best chance of DefCon points",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-players-with-the-best-chance-of-defcon-points"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 14: Which players are predicted to get goals + assists?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-which-players-are-predicted-to-get-goals-assists"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
