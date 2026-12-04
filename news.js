@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 10:21 UTC",
+  "generated_at": "2026-12-04 11:00 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -228,88 +228,6 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-14-article-26-27",
           "title": "Best FPL Wildcard and team of the week for Gameweek 14"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
-      "text": "Barnes (NEW) \u2014 Leaning buy (2 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [
-        "differential"
-      ],
-      "id": 453,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 2
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Barnes has scored four goals in his last four appearances, hitting the target with seven of his 11 shots.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "source": "Fix",
-          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Barnes costs \u00a31.6m less than Wirtz and has Sunderland at home this weekend.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Barnes has scored four goals in his last four appearances, hitting the target with seven of his 11 shots.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "His 0.44 xGI per 90 is right up there with Barnes too.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "topic": "price",
-          "tone": "bad",
-          "text": "2026 FPL Gameweek 14 Transfers: Top 5 Moves as Managers Sell Palmer and Rogers Cole Palmer to Florian Wirtz is the most popular FPL Gameweek 14 transfer, but Harvey Barnes is the most-bought player overall.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "This one pairs the most-sold player in FPL, Rogers (371,271 transfers out), with the most-bought, Barnes (518,814 transfers in).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
         }
       ],
       "tone": "mixed"
@@ -876,7 +794,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -885,34 +803,12 @@ window.FPL_NEWS = {
       ],
       "player": "Wirtz",
       "club": "LIV",
-      "tags": [
-        "rotation risk"
-      ],
+      "tags": [],
       "id": 366,
       "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy  Notes from Liverpool 2-1 Sunderland",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-another-wirtz-haul-isak-defies-rotation-but-leggy",
-          "title": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy"
-        }
-      ],
+      "stance": {},
+      "quotes": [],
       "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy  Notes from Liverpool 2-1 Sunderland",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-another-wirtz-haul-isak-defies-rotation-but-leggy",
-          "title": "FPL notes: Another Wirtz haul, Isak defies rotation but leggy"
-        },
         {
           "topic": "fixture",
           "tone": "neutral",
@@ -957,6 +853,87 @@ window.FPL_NEWS = {
           "topic": "price",
           "tone": "neutral",
           "text": "The gap between his price and Palmer\u2019s is \u00a33.4m, compared with \u00a31.8m for the move to Wirtz.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Leaning buy (2 buy mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [
+        "differential"
+      ],
+      "id": 453,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 2
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Barnes has scored four goals in his last four appearances, hitting the target with seven of his 11 shots.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "source": "Fix",
+          "text": "Tavernier has also registered seven shots on target, a tally only Enciso and Barnes (eight each) have bettered among midfielders.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Barnes costs \u00a31.6m less than Wirtz and has Sunderland at home this weekend.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Barnes has scored four goals in his last four appearances, hitting the target with seven of his 11 shots.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "His 0.44 xGI per 90 is right up there with Barnes too.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "2026 FPL Gameweek 14 Transfers: Top 5 Moves as Managers Sell Palmer and Rogers Cole Palmer to Florian Wirtz is the most popular FPL Gameweek 14 transfer, but Harvey Barnes is the most-bought player overall.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "This one pairs the most-sold player in FPL, Rogers (371,271 transfers out), with the most-bought, Barnes (518,814 transfers in).",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
           "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
@@ -1141,46 +1118,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Anderson (MCI) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Anderson",
-      "club": "MCI",
-      "tags": [
-        "injury/doubt",
-        "rotation risk"
-      ],
-      "id": 481,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Maresca on City rotation, Cherki + Anderson injury  Plus, Antoine Semenyo returns to the Man City squad",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-maresca-on-city-rotation-cherki-anderson-injury",
-          "title": "FPL notes: Maresca on City rotation, Cherki + Anderson injury"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "neutral",
-          "text": "FPL notes: Maresca on City rotation, Cherki + Anderson injury  Plus, Antoine Semenyo returns to the Man City squad",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-maresca-on-city-rotation-cherki-anderson-injury",
-          "title": "FPL notes: Maresca on City rotation, Cherki + Anderson injury"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Andr\u00e9s (BHA) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -1348,6 +1285,39 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
+    },
+    {
+      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Ingenuity"
+      ],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [],
+      "id": 480,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Morgan Gibbs-White \u2013 1 Assist, 3 Bonus \u2013 8 Points Murillo \u2013 2 Defcon \u2013 4 Points Barnes \u2013 2 Goals, 3 Bonus \u2013 15 Points Rudoni \u2013 1 Assist, 2 Defcon, 2 Bonus \u2013 10 Points Jacquet \u2013 2 Defcon \u2013 4 Points That makes it 43/78 picks who have achieved success.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Morgan Gibbs-White (Nottingham Forest, \u00a37.9m) Ownership: 12.1% Gibbs-White has been on fire.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "good"
     }
   ],
   "links": [
@@ -1372,8 +1342,29 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "Hall of Famer Dan Wright\u2019s FPL Gameweek 14 team reveal",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/hall-of-famer-dan-wrights-fpl-gameweek-14-team-reveal"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 14 team news: Friday\u2019s live injury updates",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 14: Players with the best chance of DefCon points",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-players-with-the-best-chance-of-defcon-points"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 14: Which players are predicted to get goals + assists?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-which-players-are-predicted-to-get-goals-assists"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
