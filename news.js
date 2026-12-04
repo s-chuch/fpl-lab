@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 07:04 UTC",
+  "generated_at": "2026-12-04 07:43 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -167,41 +167,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Palmer",
-      "club": "CHE",
-      "tags": [],
-      "id": 154,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "FPL notes: Palmer loses bonus + Chelsea paper over cracks  Chris Richards also sets a DefCon record for unlucky Palace",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-palmer-loses-bonus-chelsea-paper-over-cracks",
-          "title": "FPL notes: Palmer loses bonus + Chelsea paper over cracks"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "He\u2019s \u00a31.8m cheaper than Palmer too, so you\u2019ll have a bit left over.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        }
-      ],
-      "tone": "neutral"
     },
     {
       "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
@@ -807,6 +772,7 @@ window.FPL_NEWS = {
       "player": "Muharemovi\u0107",
       "club": "LEE",
       "tags": [
+        "captain talk",
         "differential"
       ],
       "id": 334,
@@ -921,6 +887,40 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Palmer",
+      "club": "CHE",
+      "tags": [],
+      "id": 154,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "FPL notes: Palmer loses bonus + Chelsea paper over cracks  Chris Richards also sets a DefCon record for unlucky Palace",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-palmer-loses-bonus-chelsea-paper-over-cracks",
+          "title": "FPL notes: Palmer loses bonus + Chelsea paper over cracks"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "He\u2019s \u00a31.8m cheaper than Palmer too, so you\u2019ll have a bit left over.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
       "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -930,7 +930,7 @@ window.FPL_NEWS = {
       "player": "Silva",
       "club": "BOU",
       "tags": [
-        "differential"
+        "captain talk"
       ],
       "id": 566,
       "verdict": "Mentioned, no clear view",
