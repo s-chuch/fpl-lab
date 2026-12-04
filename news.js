@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 01:49 UTC",
+  "generated_at": "2026-12-04 02:28 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -168,6 +168,41 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Palmer",
+      "club": "CHE",
+      "tags": [],
+      "id": 154,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "FPL notes: Palmer loses bonus + Chelsea paper over cracks  Chris Richards also sets a DefCon record for unlucky Palace",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-palmer-loses-bonus-chelsea-paper-over-cracks",
+          "title": "FPL notes: Palmer loses bonus + Chelsea paper over cracks"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "He\u2019s \u00a31.8m cheaper than Palmer too, so you\u2019ll have a bit left over.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "neutral"
     },
     {
       "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
@@ -627,6 +662,70 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "McBurnie (HUL) \u2014 Fitness or rotation doubts (3 fitness/rotation mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "McBurnie",
+      "club": "HUL",
+      "tags": [],
+      "id": 295,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 3
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "source": "AAFPL",
+          "text": "This weekend Bournemouth play a Hull side that will be without top scorer McBurnie who is suspended , rendering the Tigers less of an attacking threat.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
       "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -750,32 +849,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity"
-      ],
-      "player": "Palmer",
-      "club": "CHE",
-      "tags": [],
-      "id": 154,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "He\u2019s \u00a31.8m cheaper than Palmer too, so you\u2019ll have a bit left over.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -849,56 +922,6 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity"
-      ],
-      "player": "Wirtz",
-      "club": "LIV",
-      "tags": [],
-      "id": 366,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Dominik Szoboszlai (Liverpool, \u00a36.8m) Ownership: 17.2% If you want a piece of Liverpool\u2019s fixtures for \u00a31m less than Wirtz, this is how you do it.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "FACT: Flo Wirtz leads all players in Chances Created in the league and is also top 10 for big chances created.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Florian Wirtz (Liverpool, \u00a37.8m) Ownership: 27.8% The obvious one, and for good reason.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
         }
       ],
       "tone": "good"
@@ -1047,6 +1070,22 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Delap",
+      "club": "NFO",
+      "tags": [],
+      "id": 167,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     },
     {
       "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 2/5 sites with fresh articles",
@@ -1208,69 +1247,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "McBurnie (HUL) \u2014 Fitness or rotation doubts (3 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix"
-      ],
-      "player": "McBurnie",
-      "club": "HUL",
-      "tags": [],
-      "id": 295,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "risk": 3
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        },
-        {
-          "source": "AAFPL",
-          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
-          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
-        },
-        {
-          "source": "AAFPL",
-          "text": "This weekend Bournemouth play a Hull side that will be without top scorer McBurnie who is suspended , rendering the Tigers less of an attacking threat.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
-          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
-        },
-        {
-          "topic": "fitness",
-          "tone": "neutral",
-          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        }
-      ],
-      "tone": "bad"
     }
   ],
   "links": [
@@ -1298,8 +1274,13 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Goals + assists imminent! Who is \u2018due\u2019 in FPL Gameweek 14?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/goals-assists-imminent-who-is-due-in-fpl-gameweek-14"
+      "title": "FPL notes: McBurnie + Delap bans good for Bournemouth + Brighton?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-mcburnie-delap-bans-good-for-bournemouth-brighton"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL notes: Palmer loses bonus + Chelsea paper over cracks",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-notes-palmer-loses-bonus-chelsea-paper-over-cracks"
     }
   ],
   "no_new": false,
