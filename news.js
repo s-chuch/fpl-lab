@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-03 23:50 UTC",
+  "generated_at": "2026-12-04 00:30 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -882,7 +882,9 @@ window.FPL_NEWS = {
       ],
       "player": "Silva",
       "club": "BOU",
-      "tags": [],
+      "tags": [
+        "differential"
+      ],
       "id": 566,
       "verdict": "Mentioned, no clear view",
       "stance": {},
