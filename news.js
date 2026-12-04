@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 00:30 UTC",
+  "generated_at": "2026-12-04 01:10 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -820,60 +820,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Rudoni (COV) \u2014 Leaning buy (1 buy mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Rudoni",
-      "club": "COV",
-      "tags": [],
-      "id": 183,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Rudoni flying high + Ipswich\u2019s woes bode well for Leeds  Takeaways from Coventry 2-0 Ipswich",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/02/fpl-notes-rudoni-flying-high-ipswichs-woes-bode-well-for-leeds",
-          "title": "FPL notes: Rudoni flying high + Ipswich\u2019s woes bode well for Leeds"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Morgan Gibbs-White \u2013 1 Assist, 3 Bonus \u2013 8 Points Murillo \u2013 2 Defcon \u2013 4 Points Barnes \u2013 2 Goals, 3 Bonus \u2013 15 Points Rudoni \u2013 1 Assist, 2 Defcon, 2 Bonus \u2013 10 Points Jacquet \u2013 2 Defcon \u2013 4 Points That makes it 43/78 picks who have achieved success.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
-          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "At \u00a35.0m, Rudoni is one of the best value players in the game.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Jack Rudoni (Coventry, \u00a35.0m) Ownership: 2.9% The ultimate enabler.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        }
-      ],
-      "tone": "good"
-    },
-    {
       "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -947,6 +893,56 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "Wirtz",
+      "club": "LIV",
+      "tags": [],
+      "id": 366,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Dominik Szoboszlai (Liverpool, \u00a36.8m) Ownership: 17.2% If you want a piece of Liverpool\u2019s fixtures for \u00a31m less than Wirtz, this is how you do it.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "He\u2019s on 2 goals and 4 assists, and his 0.48 xGI per 90 is better than both Wirtz\u2019s and Barnes\u2019.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "FACT: Flo Wirtz leads all players in Chances Created in the league and is also top 10 for big chances created.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Florian Wirtz (Liverpool, \u00a37.8m) Ownership: 27.8% The obvious one, and for good reason.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
         }
       ],
       "tone": "good"
@@ -1343,8 +1339,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 3",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/the-fpl-cult-heroes-advent-calendar-december-3"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
