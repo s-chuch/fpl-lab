@@ -1,17 +1,16 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 05:45 UTC",
+  "generated_at": "2026-12-04 06:24 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
         "Hub",
-        "Ingenuity",
-        "Scout"
+        "Ingenuity"
       ],
       "player": "B.Fernandes",
       "club": "MUN",
@@ -993,22 +992,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Bassey (FUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "Bassey",
-      "club": "FUL",
-      "tags": [],
-      "id": 257,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -1205,31 +1188,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Gonzalo (FUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Gonzalo",
-      "club": "FUL",
-      "tags": [],
-      "id": 569,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "He\u2019s scored roughly 3.4 fewer goals than expected, a shortfall only Barry (5.3) and Gonzalo (3.5) can top.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
-          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        }
-      ],
-      "tone": "good"
-    },
-    {
       "text": "Kroupi.Jr (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
@@ -1278,6 +1236,98 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "O.Dango (BRE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "O.Dango",
+      "club": "BRE",
+      "tags": [
+        "differential"
+      ],
+      "id": 95,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Ingenuity",
+          "text": "Dango Ouattara (Brentford, \u00a36.2m) Ownership: 0.6% The differential of the group.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Dango Ouattara (Brentford, \u00a36.2m) Ownership: 0.6% The differential of the group.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
+          "title": "Best Cole Palmer replacements in FPL"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Okafor (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "Okafor",
+      "club": "LEE",
+      "tags": [],
+      "id": 336,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Okafor has had 5 Shots on Target, 14 Shots in the Box and 2 Big Chances.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Season Pass is available for the remainder of the season for just \u00a339.99 \u2013 Pro plan and \u00a324.99 \u2013 Starter plan (Click image to claim offer) Noah Okafor \u2013 Leeds United \u2013 5.8 Midfielder \u2013 2.5 % TSB \u2013 Okafor has now started 3 Games in a row for Leeds and has bagge...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Okafor has had 5 Shots on Target, 14 Shots in the Box and 2 Big Chances.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "What makes Okafor especially interesting is how often he\u2019s involved when someone else takes the shot.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
+          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
+        }
+      ],
+      "tone": "good"
     }
   ],
   "links": [
@@ -1302,8 +1352,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "Who is close to a ban or suspended in FPL Gameweek 14?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-is-close-to-a-ban-or-suspended-in-fpl-gameweek-14-2"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };

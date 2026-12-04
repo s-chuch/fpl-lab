@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-03T23:51:56Z",
+ "generated_at": "2026-12-04T06:26:05Z",
  "gw": 14,
  "searches_used": 10,
- "last_attempt": "2026-12-03T23:51:56Z",
+ "last_attempt": "2026-12-04T06:26:05Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 90,
-  "cost_usd": 0.63
+  "searches": 100,
+  "cost_usd": 0.7
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -42,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Calf injury - Expected back 5 Dec",
-   "headline": "Liverpool FC XI vs Chelsea: Confirmed team news, predicted lineup, injury latest for Premier League The Standard",
-   "snippet": "Liverpool XI vs Chelsea: Confirmed team news, predicted lineup, injury latest for Premier League Reds hope to welcome key man back for Stamford Bridge trip Alex Young, Senior Sport Editor @alexwsyoung 1 minute ago…",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-03",
-   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-chelsea-confirmed-team-news-predicted-lineup-injury-latest-2026-premier-league-b1307546.html",
+   "headline": "Alexander Isak decision that Andoni Iraola can't avoid is staring Liverpool in the face - Liverpool Echo",
+   "snippet": "With Hugo Ekitike still sidelined with a ruptured Achilles injury - the expectation is that he will return in January - and Cody Gakpo out with a calf issue, Isak is having to work overtime just now.",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-04",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/alexander-isak-decision-andoni-iraola-35006538",
    "yours": []
   },
   {
