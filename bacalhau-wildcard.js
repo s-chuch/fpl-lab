@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 4.66,
     "vice": "Groß",
-    "vice_ep": 4.22,
+    "vice_ep": 4.25,
     "bench_swaps": [
       {
         "bench": "Tzolakis",
@@ -144,7 +144,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.2,
+        "ep_next": 4.1,
         "status": "ok"
       },
       {
@@ -162,13 +162,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.64,
+        "ep_next": 3.96,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.22,
+        "ep_next": 4.25,
         "status": "ok"
       },
       {

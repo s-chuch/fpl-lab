@@ -1466,13 +1466,13 @@
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "f0a48f979bc5",
+  "code_sha": "e1d9bb61a4f3",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T18:53:52+00:00",
-  "saved_at_et": "2026-12-05 1:53 PM ET",
+  "saved_at": "2026-12-05T19:33:30+00:00",
+  "saved_at_et": "2026-12-05 2:33 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1483,18 +1483,18 @@
     "xp": 4.98
    },
    {
-    "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 4.2
-   },
-   {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
     "xp": 4.19
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 4.1
    },
    {
     "club": "BOU",
@@ -1536,7 +1536,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.22
+    "xp": 4.25
    },
    {
     "club": "MCI",
@@ -1594,8 +1594,8 @@
   "vice_name": "Haaland",
   "xi": [
    572,
-   115,
    334,
+   115,
    566,
    87,
    112,
