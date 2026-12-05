@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW14 squad — the GW14 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.2,
+    "captain_ep": 5.07,
     "vice": "Barnes",
     "vice_ep": 4.36,
     "bench_swaps": [
@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Palmer",
         "bench_ep": 3.14,
         "starter": "Manzambi",
-        "starter_ep": 2.91
+        "starter_ep": 2.92
       }
     ],
     "bench_order": [
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Manzambi",
         "pos": "MID",
-        "ep_next": 2.91,
+        "ep_next": 2.92,
         "status": "ok"
       },
       {
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.2,
+        "ep_next": 5.07,
         "status": "ok"
       },
       {
@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.81,
+        "ep_next": 3.87,
         "status": "ok"
       }
     ]
