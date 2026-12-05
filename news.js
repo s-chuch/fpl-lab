@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-05 00:45 UTC",
+  "generated_at": "2026-12-05 02:21 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1547,23 +1547,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Joao Pedro set to return in FPL Gameweek 15 or 16",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/joao-pedro-set-to-return-in-fpl-gameweek-15-or-16"
-    },
-    {
-      "source": "Scout",
-      "title": "Who is the best captain for FPL Gameweek 14?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-is-the-best-captain-for-fpl-gameweek-14-4"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "AK\u2019s FPL GW14 \u2013 Free Hit Reveal & Transfer Plans | 3x Top 5K Finishes",
-      "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw14-free-hit-reveal-transfer-plans-3x-top-5k-finishes/"
+      "title": "Is Man Utd\u2019s fixture reason enough to Free Hit in Gameweek 14?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/05/is-man-utds-fixture-reason-enough-to-free-hit-in-gameweek-14"
     }
   ],
   "no_new": false,
