@@ -1465,20 +1465,20 @@
   "bench": [
    1,
    236,
-   504,
-   330
+   330,
+   504
   ],
   "captain": 572,
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "c203ad5bf0d1",
+  "code_sha": "835edd3a3721",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T16:56:48+00:00",
-  "saved_at_et": "2026-12-05 11:56 AM ET",
+  "saved_at": "2026-12-05T17:35:04+00:00",
+  "saved_at_et": "2026-12-05 12:35 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1535,7 +1535,7 @@
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.48
+    "xp": 3.51
    },
    {
     "club": "MCI",
@@ -1556,7 +1556,7 @@
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.68
+    "xp": 3.74
    },
    {
     "club": "ARS",
@@ -1573,18 +1573,18 @@
     "xp": 3.4
    },
    {
+    "club": "LEE",
+    "id": 330,
+    "name": "Bogle",
+    "pos": "DEF",
+    "xp": 3.33
+   },
+   {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
     "xp": 3.33
-   },
-   {
-    "club": "LEE",
-    "id": 330,
-    "name": "Bogle",
-    "pos": "DEF",
-    "xp": 3.09
    }
   ],
   "status": "pending",
@@ -1611,7 +1611,7 @@
    379,
    79
   ],
-  "xp": 49.3
+  "xp": 49.4
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

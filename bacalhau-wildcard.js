@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Isak",
         "bench_ep": 4.01,
         "starter": "Evanilson",
-        "starter_ep": 3.68
+        "starter_ep": 3.74
       }
     ],
     "bench_order": [
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.48,
+        "ep_next": 3.51,
         "status": "ok"
       },
       {
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.68,
+        "ep_next": 3.74,
         "status": "ok"
       }
     ],
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.09,
+        "ep_next": 3.33,
         "status": "ok"
       },
       {
