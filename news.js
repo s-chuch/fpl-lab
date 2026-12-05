@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-04 20:58 UTC",
+  "generated_at": "2026-12-05 00:45 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -78,7 +78,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (3 buy, 10 captain, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (4 buy, 13 captain, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -95,8 +95,8 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 10,
-        "buy": 3,
+        "captain": 13,
+        "buy": 4,
         "risk": 1
       },
       "quotes": [
@@ -111,13 +111,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "AAFPL",
-          "text": "Targeting Bournemouth vs Hull, Leeds vs Ipswich, Taking on Haaland for Captaincy, Avoiding Chelsea attackers make GW14 Free Hit a solid option.",
+          "text": "Forest at Home(Defense Rank): Captaincy: Captaincy is currently on Haaland.",
           "stance": [
-            "buy",
             "captain"
           ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-free-hit-guide-tips-players-to-target-and-best-drafts/",
-          "title": "FPL GW14 Free Hit Guide \u2013 Tips, Players to Target and Best Drafts"
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         },
         {
           "source": "Hub",
@@ -285,7 +284,187 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Fitness or rotation doubts (3 buy, 4 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "N.Jackson",
+      "club": "AVL",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 166,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "The dream from a Fantasy perspective would be a cameo in Gameweek 15, maybe an hour or so in Gameweek 16, and then back up to full speed for the following run over Christmas (even if there may be a rest among this): With Nicolas Jackson \u2018s (\u00a37.2m) favourable f...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/joao-pedro-set-to-return-in-fpl-gameweek-15-or-16",
+          "title": "Joao Pedro set to return in FPL Gameweek 15 or 16"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Nicolas Jackson vs CRY (H) Palace still have the worst defence in the league.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-14-captains/",
+          "title": "The Best FPL Gameweek 14 Captains"
+        },
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "Jackson\u2019s and Gross\u2019 form has dipped, Szoboszlai also blanked, although he has done well in the recent past.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw14-free-hit-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW14 \u2013 Free Hit Reveal & Transfer Plans | 3x Top 5K Finishes"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 5/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Palmer",
+      "club": "CHE",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 154,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "GW14 Team: GW14 Transfers: Both free transfers used to get rid of Palmer & Rogers for Wirtz and Gibbs White, which leaves me with no free transfers and 2.4 million in the bank.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Palmer has managed seven points without a goal or assist over the same period.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "2026 FPL Gameweek 14 Transfers: Top 5 Moves as Managers Sell Palmer and Rogers Cole Palmer to Florian Wirtz is the most popular FPL Gameweek 14 transfer, but Harvey Barnes is the most-bought player overall.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "At \u00a37.8m, he also costs \u00a31.8m less than Palmer.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Rogers (CHE) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 5/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Rogers",
+      "club": "CHE",
+      "tags": [],
+      "id": 40,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "GW14 Team: GW14 Transfers: Both free transfers used to get rid of Palmer & Rogers for Wirtz and Gibbs White, which leaves me with no free transfers and 2.4 million in the bank.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Picking Tavernier at home to Hull over Rogers against Liverpool, or backing Muharemovi\u0107 at home to Ipswich over a defender in the derby, gives him two ways to gain ground.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
+          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "\ud83d\udc40 pic.twitter.com/2tKXYB86HN \u2014 Fantasy Football Fix (@FantasyFootyFix) December 4, 2026 Rogers has one assist and nine points from his last three matches.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
+          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Chelsea\u2019s Morgan Rogers is owned by 80.1% of that group, compared with 52.6% across FPL.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
+          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Tavernier (BOU) \u2014 Leaning buy (5 buy, 4 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -296,12 +475,13 @@ window.FPL_NEWS = {
       "player": "Tavernier",
       "club": "BOU",
       "tags": [
-        "rotation risk"
+        "rotation risk",
+        "transfer target"
       ],
       "id": 68,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Leaning buy",
       "stance": {
-        "buy": 3,
+        "buy": 5,
         "risk": 4
       },
       "quotes": [
@@ -325,12 +505,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "AAFPL",
-          "text": "(6.9m), Wirtz (7.8m), Barnes (6.2m) and Bruno Fernandes (11.6m) make up our midfield for our FPL GW14 Scout Picks team\u2026 Tavernier was benched by his manager in FPL GW13, with the gaffer claiming that the English winger was sick in...",
+          "text": "Confirmed moves: Palmer to Gibbs White Rogers to Tavernier Money ITB after transfers: 3.7 million I needed Bournemouth attack cover, and Tavernier was a no-brainer transfer in for me.",
           "stance": [
-            "risk"
+            "buy"
           ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         },
         {
           "source": "Ingenuity",
@@ -739,6 +919,14 @@ window.FPL_NEWS = {
           "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
         },
         {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Calvert-Lewin retains his place as Leeds are expected to score 2.30 goals past Ipswich as per the market odds.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw14-free-hit-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW14 \u2013 Free Hit Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
+        {
           "topic": "captain",
           "tone": "neutral",
           "text": "Best FPL Gameweek 14 Captain Picks 1\ufe0f\u20e3 Dominic Calvert-Lewin \u2014 5.9 predicted points 2\ufe0f\u20e3 Erling Haaland \u2014 5.8 predicted points 3\ufe0f\u20e3 Bruno Fernandes \u2014 5.6 predicted points Calvert-Lewin tops the Gameweek 14 points projections as Leeds United host Ipswich Town.",
@@ -750,7 +938,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -759,13 +947,52 @@ window.FPL_NEWS = {
       ],
       "player": "De Cuyper",
       "club": "BHA",
-      "tags": [],
+      "tags": [
+        "captain talk"
+      ],
       "id": 115,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "stance": {
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "Haaland captain, Silva and De Cuyper were the only players who returned with 5 or more points.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "GW14 Watchlist: Wirtz Szoboszlai Thiago Benching Dilemmas: I have a benching dilemma this week and have to bench one of Gross/Manzambi/De Cuyper/Gabriel.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "De Cuyper managed a surprising clean sheet, however, as they travelled to Bournemouth and held them to a 0-0 draw.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw14-free-hit-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW14 \u2013 Free Hit Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Haaland captain, Silva and De Cuyper were the only players who returned with 5 or more points.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "tone": "mixed"
     },
     {
       "text": "Hill (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
@@ -899,55 +1126,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity"
-      ],
-      "player": "N.Jackson",
-      "club": "AVL",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 166,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "AAFPL",
-          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
-          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "With risks of rotation for Manzambi and Jackson due to the midweek game against PSG, Alysson should start this Gameweek.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
-          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Nicolas Jackson vs CRY (H) Palace still have the worst defence in the league.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-14-captains/",
-          "title": "The Best FPL Gameweek 14 Captains"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Ouattara (IPS) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "Fix",
@@ -990,50 +1168,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity"
-      ],
-      "player": "Rogers",
-      "club": "CHE",
-      "tags": [],
-      "id": 40,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Picking Tavernier at home to Hull over Rogers against Liverpool, or backing Muharemovi\u0107 at home to Ipswich over a defender in the derby, gives him two ways to gain ground.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "\ud83d\udc40 pic.twitter.com/2tKXYB86HN \u2014 Fantasy Football Fix (@FantasyFootyFix) December 4, 2026 Rogers has one assist and nine points from his last three matches.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Chelsea\u2019s Morgan Rogers is owned by 80.1% of that group, compared with 52.6% across FPL.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-free-hit-without-haaland-philman-2026-27/",
-          "title": "FPL GW14 Free Hit Without Haaland? Philman\u2019s Transfer Picks"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Silva (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Silva (BOU) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -1043,13 +1178,15 @@ window.FPL_NEWS = {
       "player": "Silva",
       "club": "BOU",
       "tags": [
+        "captain talk",
         "differential",
         "transfer target"
       ],
       "id": 566,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 1
+        "buy": 1,
+        "captain": 1
       },
       "quotes": [
         {
@@ -1060,6 +1197,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
           "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Haaland captain, Silva and De Cuyper were the only players who returned with 5 or more points.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         }
       ],
       "facts": [
@@ -1102,50 +1248,17 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-has-the-best-fixtures-from-fpl-gameweek-14",
           "title": "Who has the best fixtures from FPL Gameweek 14?"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Haaland captain, Silva and De Cuyper were the only players who returned with 5 or more points.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         }
       ],
       "tone": "mixed"
-    },
-    {
-      "text": "Thiago (BRE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Thiago",
-      "club": "BRE",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 106,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "Igor Thiago (\u00a37.7m) is back from his ban , but expect rotation out wide.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-has-the-best-fixtures-from-fpl-gameweek-14",
-          "title": "Who has the best fixtures from FPL Gameweek 14?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "neutral",
-          "text": "Igor Thiago (\u00a37.7m) is back from his ban , but expect rotation out wide.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-has-the-best-fixtures-from-fpl-gameweek-14",
-          "title": "Who has the best fixtures from FPL Gameweek 14?"
-        }
-      ],
-      "tone": "neutral"
     }
   ],
   "split": [
@@ -1271,7 +1384,7 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Further Read: FPL GW14 Scout Picks Based on Stats, Analysis and Matchups Jarrod Branthwaite \u2013 Everton \u2013 5.5 Defender \u2013 2.2 % TSB \u2013 Everton have a very appealing run of games coming up from a Defensive perspective.",
+          "text": "Jarrod Branthwaite \u2013 Everton \u2013 5.5 Defender \u2013 2.2 % TSB \u2013 Everton have a very appealing run of games coming up from a Defensive perspective.",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
           "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
@@ -1434,18 +1547,23 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL Gameweek 14 differentials: 3 low-owned picks to consider",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-differentials-3-low-owned-picks-to-consider-2"
+      "title": "Joao Pedro set to return in FPL Gameweek 15 or 16",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/joao-pedro-set-to-return-in-fpl-gameweek-15-or-16"
     },
     {
       "source": "Scout",
-      "title": "FPL Gameweek 14 Scout Picks: Two triple-ups in Free Hit XI",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-scout-picks-three-triple-ups-in-free-hit-xi"
+      "title": "Who is the best captain for FPL Gameweek 14?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-is-the-best-captain-for-fpl-gameweek-14-4"
     },
     {
-      "source": "Scout",
-      "title": "FPL notes: Why van Hecke was subbed + Maddison didn't play",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-notes-why-van-hecke-was-subbed-maddison-didnt-play"
+      "source": "AAFPL",
+      "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist",
+      "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/"
+    },
+    {
+      "source": "AAFPL",
+      "title": "AK\u2019s FPL GW14 \u2013 Free Hit Reveal & Transfer Plans | 3x Top 5K Finishes",
+      "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw14-free-hit-reveal-transfer-plans-3x-top-5k-finishes/"
     }
   ],
   "no_new": false,

@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.59,
+        "ep_next": 4.37,
         "status": "ok"
       },
       {
@@ -259,7 +259,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-04",
-      "total_cost": 101.0,
+      "total_cost": 101.1,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.6,
@@ -267,10 +267,10 @@ window.FPL_WILDCARD_WATCH = {
         "Hill": 5.8,
         "Groß": 6.4,
         "Dewsbury-Hall": 6.7,
-        "Tavernier": 6.9,
-        "Schade": 6.0,
+        "Tavernier": 7.0,
+        "Schade": 5.9,
         "Haaland": 15.7,
-        "Evanilson": 6.7,
+        "Evanilson": 6.8,
         "Isak": 9.5,
         "Tzolakis": 4.7,
         "Belloumi": 5.2,
@@ -286,13 +286,13 @@ window.FPL_WILDCARD_WATCH = {
       "Isak": 9.5,
       "Bogle": 4.9
     },
-    "total_delta": 8.4,
+    "total_delta": 8.5,
     "players": [
       {
         "name": "Tavernier",
         "baseline_cost": 6.1,
-        "current_cost": 6.9,
-        "delta": 0.8,
+        "current_cost": 7.0,
+        "delta": 0.9,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -372,8 +372,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Schade",
         "baseline_cost": 6.1,
-        "current_cost": 6.0,
-        "delta": -0.1,
+        "current_cost": 5.9,
+        "delta": -0.2,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -381,10 +381,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "baseline_cost": null,
-        "current_cost": 6.7,
+        "current_cost": 6.8,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.2,
+        "delta_since_added": 0.3,
         "status": "added"
       },
       {
@@ -470,30 +470,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-10-31",
-        "event": "price_change",
-        "player": "Tavernier",
-        "from": 6.5,
-        "to": 6.6,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-11-05",
-        "event": "price_change",
-        "player": "Hill",
-        "from": 5.5,
-        "to": 5.6,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-11-06",
-        "event": "price_change",
-        "player": "Groß",
-        "from": 6.2,
-        "to": 6.3,
-        "delta": 0.1
-      },
       {
         "date": "2026-11-06",
         "event": "price_change",
@@ -764,6 +740,30 @@ window.FPL_WILDCARD_WATCH = {
         "player": "Hill",
         "from": 5.7,
         "to": 5.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-04",
+        "event": "price_change",
+        "player": "Evanilson",
+        "from": 6.7,
+        "to": 6.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-04",
+        "event": "price_change",
+        "player": "Schade",
+        "from": 6.0,
+        "to": 5.9,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-12-04",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.9,
+        "to": 7.0,
         "delta": 0.1
       }
     ]
