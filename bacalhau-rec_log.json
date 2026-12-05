@@ -1464,7 +1464,7 @@
   "backfilled": false,
   "bench": [
    1,
-   504,
+   68,
    236,
    330
   ],
@@ -1472,13 +1472,13 @@
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "73c6b11480c7",
+  "code_sha": "f0a48f979bc5",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T18:14:52+00:00",
-  "saved_at_et": "2026-12-05 1:14 PM ET",
+  "saved_at": "2026-12-05T18:54:20+00:00",
+  "saved_at_et": "2026-12-05 1:54 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1489,6 +1489,13 @@
     "xp": 4.98
    },
    {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 4.2
+   },
+   {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
@@ -1497,10 +1504,10 @@
    },
    {
     "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
+    "id": 504,
+    "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 3.87
+    "xp": 3.64
    },
    {
     "club": "TOT",
@@ -1521,7 +1528,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.24
+    "xp": 4.22
    },
    {
     "club": "BRE",
@@ -1529,13 +1536,6 @@
     "name": "O.Dango",
     "pos": "MID",
     "xp": 3.67
-   },
-   {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
-    "xp": 3.51
    },
    {
     "club": "MCI",
@@ -1566,11 +1566,11 @@
     "xp": 3.75
    },
    {
-    "club": "BHA",
-    "id": 504,
-    "name": "Vuskovic",
-    "pos": "DEF",
-    "xp": 3.46
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.51
    },
    {
     "club": "EVE",
@@ -1600,18 +1600,18 @@
   "vice_name": "Haaland",
   "xi": [
    572,
-   60,
    115,
+   60,
+   504,
    112,
    366,
    124,
    95,
-   68,
    411,
    379,
    79
   ],
-  "xp": 49.7
+  "xp": 50.1
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

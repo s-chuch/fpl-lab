@@ -1460,19 +1460,19 @@
    1,
    68,
    166,
-   154
+   53
   ],
   "captain": 572,
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "73c6b11480c7",
+  "code_sha": "f0a48f979bc5",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T18:14:23+00:00",
-  "saved_at_et": "2026-12-05 1:14 PM ET",
+  "saved_at": "2026-12-05T18:53:52+00:00",
+  "saved_at_et": "2026-12-05 1:53 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1481,6 +1481,13 @@
     "name": "Tzolakis",
     "pos": "GKP",
     "xp": 4.98
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 4.2
    },
    {
     "club": "LEE",
@@ -1497,13 +1504,6 @@
     "xp": 3.95
    },
    {
-    "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 3.87
-   },
-   {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
@@ -1518,11 +1518,11 @@
     "xp": 3.58
    },
    {
-    "club": "LIV",
-    "id": 366,
-    "name": "Wirtz",
+    "club": "MUN",
+    "id": 426,
+    "name": "B.Fernandes",
     "pos": "MID",
-    "xp": 4.4
+    "xp": 4.8
    },
    {
     "club": "NEW",
@@ -1536,7 +1536,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.24
+    "xp": 4.22
    },
    {
     "club": "MCI",
@@ -1574,38 +1574,38 @@
     "xp": 3.34
    },
    {
-    "club": "CHE",
-    "id": 154,
-    "name": "Palmer",
+    "club": "AVL",
+    "id": 53,
+    "name": "Manzambi",
     "pos": "MID",
-    "xp": 3.16
+    "xp": 2.91
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "Wirtz",
-    "in_id": 366,
-    "out": "Manzambi",
-    "out_id": 53
+    "in": "B.Fernandes",
+    "in_id": 426,
+    "out": "Palmer",
+    "out_id": 154
    }
   ],
   "vice": 411,
   "vice_name": "Haaland",
   "xi": [
    572,
+   115,
    334,
    566,
-   115,
    87,
    112,
-   366,
+   426,
    453,
    124,
    411,
    79
   ],
-  "xp": 50.7
+  "xp": 51.4
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
