@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.82,
+        "ep_next": 3.81,
         "status": "ok"
       }
     ]

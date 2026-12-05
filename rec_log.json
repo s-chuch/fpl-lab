@@ -1466,13 +1466,13 @@
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "aa55c523cc3e",
+  "code_sha": "b9f350370d4f",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T20:12:53+00:00",
-  "saved_at_et": "2026-12-05 3:12 PM ET",
+  "saved_at": "2026-12-05T20:39:58+00:00",
+  "saved_at_et": "2026-12-05 3:39 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1508,7 +1508,7 @@
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 3.82
+    "xp": 3.81
    },
    {
     "club": "TOT",
