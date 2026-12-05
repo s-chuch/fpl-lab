@@ -1477,8 +1477,8 @@
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T16:54:56+00:00",
-  "saved_at_et": "2026-12-05 11:54 AM ET",
+  "saved_at": "2026-12-05T16:56:48+00:00",
+  "saved_at_et": "2026-12-05 11:56 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1486,7 +1486,7 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.99
+    "xp": 4.98
    },
    {
     "club": "BOU",
@@ -1556,7 +1556,7 @@
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.66
+    "xp": 3.68
    },
    {
     "club": "ARS",

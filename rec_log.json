@@ -1471,8 +1471,8 @@
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T16:54:27+00:00",
-  "saved_at_et": "2026-12-05 11:54 AM ET",
+  "saved_at": "2026-12-05T16:56:15+00:00",
+  "saved_at_et": "2026-12-05 11:56 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1480,14 +1480,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.99
+    "xp": 4.98
    },
    {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 4.18
+    "xp": 4.19
    },
    {
     "club": "BOU",
@@ -1539,18 +1539,18 @@
     "xp": 4.66
    },
    {
-    "club": "EVE",
-    "id": 249,
-    "name": "Barry",
+    "club": "LEE",
+    "id": 346,
+    "name": "Calvert-Lewin",
     "pos": "FWD",
-    "xp": 4.5
+    "xp": 4.6
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.66
+    "xp": 3.68
    },
    {
     "club": "ARS",
@@ -1584,8 +1584,8 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Barry",
-    "in_id": 249,
+    "in": "Calvert-Lewin",
+    "in_id": 346,
     "out": "N.Jackson",
     "out_id": 166
    }
@@ -1602,10 +1602,10 @@
    453,
    124,
    411,
-   249,
+   346,
    79
   ],
-  "xp": 50.4
+  "xp": 50.5
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
