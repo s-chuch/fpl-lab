@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 14,
   "cutoff": "2026-12-01 18:30 UTC",
-  "generated_at": "2026-12-05 02:21 UTC",
+  "generated_at": "2026-12-05 07:59 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -111,7 +111,7 @@ window.FPL_NEWS = {
         },
         {
           "source": "AAFPL",
-          "text": "Forest at Home(Defense Rank): Captaincy: Captaincy is currently on Haaland.",
+          "text": "Captaincy: Captaincy is currently on Haaland at the moment.",
           "stance": [
             "captain"
           ],
@@ -206,84 +206,6 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "McBurnie (HUL) \u2014 Fitness or rotation doubts (4 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "McBurnie",
-      "club": "HUL",
-      "tags": [
-        "differential",
-        "injury/doubt"
-      ],
-      "id": 295,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "risk": 4
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Oli McBurnie is suspended for Gameweek 14.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-tips/",
-          "title": "FPL Gameweek 14 Tips: Transfers, Captain & Team News"
-        },
-        {
-          "source": "AAFPL",
-          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
-          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
-        },
-        {
-          "source": "Fix",
-          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        },
-        {
-          "source": "AAFPL",
-          "text": "This weekend Bournemouth play a Hull side that will be without top scorer McBurnie who is suspended , rendering the Tigers less of an attacking threat.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Oli McBurnie is suspended for Gameweek 14.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-tips/",
-          "title": "FPL Gameweek 14 Tips: Transfers, Captain & Team News"
-        },
-        {
-          "topic": "fitness",
-          "tone": "neutral",
-          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
-        }
-      ],
-      "tone": "bad"
-    },
-    {
       "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -361,7 +283,8 @@ window.FPL_NEWS = {
       "player": "Palmer",
       "club": "CHE",
       "tags": [
-        "captain talk"
+        "captain talk",
+        "fade/sell"
       ],
       "id": 154,
       "verdict": "Leaning sell / avoid",
@@ -371,7 +294,7 @@ window.FPL_NEWS = {
       "quotes": [
         {
           "source": "AAFPL",
-          "text": "GW14 Team: GW14 Transfers: Both free transfers used to get rid of Palmer & Rogers for Wirtz and Gibbs White, which leaves me with no free transfers and 2.4 million in the bank.",
+          "text": "GW14 Team: GW14 Transfers: Both free transfers used to get rid of Palmer & Rogers for Wirtz and Gibbs White , which leaves me with no free transfers and 2.4 million in the bank.",
           "stance": [
             "sell"
           ],
@@ -418,7 +341,10 @@ window.FPL_NEWS = {
       ],
       "player": "Rogers",
       "club": "CHE",
-      "tags": [],
+      "tags": [
+        "captain talk",
+        "fade/sell"
+      ],
       "id": 40,
       "verdict": "Leaning sell / avoid",
       "stance": {
@@ -427,7 +353,7 @@ window.FPL_NEWS = {
       "quotes": [
         {
           "source": "AAFPL",
-          "text": "GW14 Team: GW14 Transfers: Both free transfers used to get rid of Palmer & Rogers for Wirtz and Gibbs White, which leaves me with no free transfers and 2.4 million in the bank.",
+          "text": "GW14 Team: GW14 Transfers: Both free transfers used to get rid of Palmer & Rogers for Wirtz and Gibbs White , which leaves me with no free transfers and 2.4 million in the bank.",
           "stance": [
             "sell"
           ],
@@ -534,10 +460,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "bad",
-          "text": "Kroupi started and played 61 minutes, while Tavernier came off the bench.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
+          "text": "GW14 Watchlist: Tavernier Thiago/Pedro(when fit) Ajer Isak Benching Dilemmas: I currently have Vuskovic and Jacquet on my bench with Manzambi and Rayan playing.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
         },
         {
           "topic": "fixture",
@@ -692,10 +618,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "At \u00a39.6m, he\u2019s the second most expensive midfielder in the game, behind only Bruno Fernandes.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
+          "text": "Further Read: FPL GW14 Scout Picks Based on Stats, Analysis and Matchups Bruno Fernandes (\u00a311.6m) \u2013 MID, Man Utd \u2013 20.1% TSB Bruno Fernandes is an interesting one.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-14-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 14 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
           "topic": "captain",
@@ -927,6 +853,14 @@ window.FPL_NEWS = {
           "title": "AK\u2019s FPL GW14 \u2013 Free Hit Reveal & Transfer Plans | 3x Top 5K Finishes"
         },
         {
+          "topic": "price",
+          "tone": "good",
+          "text": "Further Read: FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist Dominic Calvert-Lewin (\u00a36.2m) \u2013 FWD, Leeds \u2013 22.5% TSB Calvert-Lewin is making a strong case for inclusion in FPL squads, and the underlying numbers suggest his recent returns are no ...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-14-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 14 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
           "topic": "captain",
           "tone": "neutral",
           "text": "Best FPL Gameweek 14 Captain Picks 1\ufe0f\u20e3 Dominic Calvert-Lewin \u2014 5.9 predicted points 2\ufe0f\u20e3 Erling Haaland \u2014 5.8 predicted points 3\ufe0f\u20e3 Bruno Fernandes \u2014 5.6 predicted points Calvert-Lewin tops the Gameweek 14 points projections as Leeds United host Ipswich Town.",
@@ -970,7 +904,7 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "bad",
-          "text": "GW14 Watchlist: Wirtz Szoboszlai Thiago Benching Dilemmas: I have a benching dilemma this week and have to bench one of Gross/Manzambi/De Cuyper/Gabriel.",
+          "text": "GW14 Watchlist: Wirtz/Szoboszlai Thiago Benching Dilemmas: I have a benching dilemma this week and have to bench one of Gross/Manzambi/De Cuyper/Gabriel.",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
           "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
@@ -993,6 +927,73 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
+    },
+    {
+      "text": "Gibbs-White (NFO) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 480,
+      "verdict": "Leaning buy",
+      "stance": {
+        "captain": 1,
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Hub",
+          "text": "Captain Erling Haaland delivered, as did Morgan Gibbs-White in the midfield.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/hubai/team-reveal",
+          "title": "Fantasy Football Hub AI FPL team reveal 2026/27"
+        },
+        {
+          "source": "AAFPL",
+          "text": "I sold Gibbs-White going into GW10, only to buy him back going into GW14.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Morgan Gibbs-White \u2013 1 Assist, 3 Bonus \u2013 8 Points Murillo \u2013 2 Defcon \u2013 4 Points Barnes \u2013 2 Goals, 3 Bonus \u2013 15 Points Rudoni \u2013 1 Assist, 2 Defcon, 2 Bonus \u2013 10 Points Jacquet \u2013 2 Defcon \u2013 4 Points That makes it 43/78 picks who have achieved success.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "I sold Gibbs-White going into GW10, only to buy him back going into GW14.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Captain Erling Haaland delivered, as did Morgan Gibbs-White in the midfield.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/hubai/team-reveal",
+          "title": "Fantasy Football Hub AI FPL team reveal 2026/27"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Hill (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
@@ -1053,6 +1054,120 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Jo\u00e3o Pedro (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Jo\u00e3o Pedro",
+      "club": "CHE",
+      "tags": [
+        "injury/doubt"
+      ],
+      "id": 165,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "The written section of Xabi Alonso\u2019s Gameweek 14 presser finally gave us a return date for Joao Pedro (\u00a37.5m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/joao-pedro-set-to-return-in-fpl-gameweek-15-or-16",
+          "title": "Joao Pedro set to return in FPL Gameweek 15 or 16"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "McBurnie (HUL) \u2014 Fitness or rotation doubts (5 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "McBurnie",
+      "club": "HUL",
+      "tags": [
+        "differential",
+        "injury/doubt"
+      ],
+      "id": 295,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 5
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "McBurnie suspended \u2013 Hull have scored 17 Goals this season in which McBurnie has been directly involved in 10 off them Bournemouth last conceded a goal at Home on September 20th and have not conceded a Goal at Home in their last 7...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "source": "Fix",
+          "text": "Oli McBurnie is suspended for Gameweek 14.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-tips/",
+          "title": "FPL Gameweek 14 Tips: Transfers, Captain & Team News"
+        },
+        {
+          "source": "Fix",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Hull will also have their main attacking threat, McBurnie, suspended in Gameweek 14.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gw14-differential-picks-to-target-before-deadline/",
+          "title": "Top FPL GW14 Differential Picks to Target Before Deadline"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Oli McBurnie is suspended for Gameweek 14.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-tips/",
+          "title": "FPL Gameweek 14 Tips: Transfers, Captain & Team News"
+        },
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "Hull City have scored nine goals over the same period but will be without their top scorer, Ollie McBurnie, who is suspended after accumulating yellow cards.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw14-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 14: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Hull have scored 17 goals this season, with McBurnie directly involved in 10 of them.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-14-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 14 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
       "text": "Muharemovi\u0107 (LEE) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -1085,10 +1200,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "good",
-          "text": "Season Pass is available for the remainder of the season for just \u00a339.99 \u2013 Pro plan and \u00a324.99 \u2013 Starter plan (Click image to claim offer) FPL GW14 Scout Picks \u2013 Defenders Our defenders this week are Muharemovic (5.2m), Silva (5.1m), Hill (5.8m) and Hall (5.1m...",
+          "text": "The individual numbers make Muharemovi\u0107 an even more appealing proposition: Nailed, with 13 starts and 90 minutes in every Premier League appearance.",
           "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW14 Scout Picks Based on Stats, Analysis and Matchups"
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-14-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 14 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
           "topic": "fixture",
@@ -1124,141 +1239,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Ouattara (IPS) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Ouattara",
-      "club": "IPS",
-      "tags": [
-        "differential",
-        "rotation risk"
-      ],
-      "id": 592,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Ingenuity",
-          "text": "Dango Ouattara (Brentford, \u00a36.2m) Ownership: 0.6% The differential of the group.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Dango Ouattara (Brentford, \u00a36.2m) Ownership: 0.6% The differential of the group.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-cole-palmer-replacements-fpl/",
-          "title": "Best Cole Palmer replacements in FPL"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Silva (BOU) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Silva",
-      "club": "BOU",
-      "tags": [
-        "captain talk",
-        "differential",
-        "transfer target"
-      ],
-      "id": 566,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1,
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Ezri Konsa to Ant\u00f3nio Silva \u2013 3.8% The only defensive transfer in the top five swaps Arsenal\u2019s trip to Spurs for Bournemouth at home to Hull.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "source": "AAFPL",
-          "text": "Haaland captain, Silva and De Cuyper were the only players who returned with 5 or more points.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "Bournemouth travel to Arsenal in Gameweek 15, so the case for Silva is strongest for managers who can bench him next week or are using a Free Hit.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Team-mate Silva arguably offers better value in the Bournemouth defence, but he\u2019s one yellow card away from suspension.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-differentials/",
-          "title": "5 FPL Gameweek 14 Differentials to Boost Your Rank"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Ezri Konsa to Ant\u00f3nio Silva \u2013 3.8% The only defensive transfer in the top five swaps Arsenal\u2019s trip to Spurs for Bournemouth at home to Hull.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-14-transfer-trends-2026-27/",
-          "title": "FPL Gameweek 14 Transfers: Top 5 Moves Across FPL"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The six-goal midfielder is on more double-digit hauls (five) than anyone else, and Silva has the joint-most points from defensive contributions (DefCon, 20), narrowly ahead of centre-back partner James Hill (\u00a35.8m).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-has-the-best-fixtures-from-fpl-gameweek-14",
-          "title": "Who has the best fixtures from FPL Gameweek 14?"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "As could the possible upcoming suspensions of Marcus Tavernier (\u00a36.9m) and Antonio Silva (\u00a35.2m).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-has-the-best-fixtures-from-fpl-gameweek-14",
-          "title": "Who has the best fixtures from FPL Gameweek 14?"
-        },
-        {
-          "topic": "captain",
-          "tone": "neutral",
-          "text": "Haaland captain, Silva and De Cuyper were the only players who returned with 5 or more points.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw14-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW14 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
-        }
-      ],
-      "tone": "mixed"
     }
   ],
   "split": [
@@ -1401,6 +1381,38 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Cunha (MUN) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Cunha",
+      "club": "MUN",
+      "tags": [],
+      "id": 428,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Delap",
+      "club": "NFO",
+      "tags": [],
+      "id": 167,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Dewsbury-Hall (EVE) \u2014 Leaning buy (2 buy, 1 captain mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
@@ -1457,69 +1469,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "E.Le F\u00e9e (SUN) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "E.Le F\u00e9e",
-      "club": "SUN",
-      "tags": [
-        "injury/doubt"
-      ],
-      "id": 542,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Hub",
-          "text": "Hub AI FPL Gameweek 14 plans The AI team has one free transfer going into Gameweek 14 and \u00a31.5m in the bank, with Enzo Le Fee remaining injury flagged.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/hubai/team-reveal",
-          "title": "Fantasy Football Hub AI FPL team reveal 2026/27"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Hub AI FPL Gameweek 14 plans The AI team has one free transfer going into Gameweek 14 and \u00a31.5m in the bank, with Enzo Le Fee remaining injury flagged.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/hubai/team-reveal",
-          "title": "Fantasy Football Hub AI FPL team reveal 2026/27"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "From Gameweeks 6 to 13, only one goal wasn\u2019t an Enzo Le Fee (\u00a35.6m) penalty.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/who-has-the-best-fixtures-from-fpl-gameweek-14",
-          "title": "Who has the best fixtures from FPL Gameweek 14?"
-        }
-      ],
-      "tone": "bad"
-    },
-    {
-      "text": "Garner (EVE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Hub"
-      ],
-      "player": "Garner",
-      "club": "EVE",
-      "tags": [],
-      "id": 239,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
     }
   ],
   "links": [
@@ -1547,8 +1496,23 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Is Man Utd\u2019s fixture reason enough to Free Hit in Gameweek 14?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/05/is-man-utds-fixture-reason-enough-to-free-hit-in-gameweek-14"
+      "title": "FPL in 5 minutes: All you need before the Gameweek 14 deadline",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/05/fpl-in-5-minutes-all-you-need-before-the-gameweek-14-deadline"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL General\u2019s Gameweek 14 team reveal",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/05/fpl-generals-gameweek-14-team-reveal"
+    },
+    {
+      "source": "Scout",
+      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 4",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/the-fpl-cult-heroes-advent-calendar-december-4"
+    },
+    {
+      "source": "AAFPL",
+      "title": "FPL Gameweek 14 Transfer Tips: Players to Buy, Avoid, Sell & Hold",
+      "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-14-transfer-tips-players-to-buy-avoid-sell-hold/"
     }
   ],
   "no_new": false,

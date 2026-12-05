@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-05T00:47:01Z",
+ "generated_at": "2026-12-05T08:00:22Z",
  "gw": 14,
  "searches_used": 10,
- "last_attempt": "2026-12-05T00:47:01Z",
+ "last_attempt": "2026-12-05T08:00:22Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 120,
-  "cost_usd": 0.84
+  "searches": 130,
+  "cost_usd": 0.91
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 13 Dec",
-   "headline": "Matchday Preview: Everton",
-   "snippet": "Team news 🍬 James Tarkowski is suspended, and Christian Nørgaard is injured.",
-   "source_domain": "premierleague.com",
+   "headline": "David Moyes Everton decision challenged as Tyler Dibling question emerges - Liverpool Echo",
+   "snippet": "Perhaps James Tarkowski’s presence is more important than some realise.",
+   "source_domain": "liverpoolecho.co.uk",
    "published": "2026-12-04",
-   "url": "https://www.premierleague.com/en/news/4783502/matchday-preview-everton",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/david-moyes-everton-decision-challenged-35007809",
    "yours": []
   },
   {
@@ -55,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Arteta's update on Rice, Saliba, Saka and Zubimendi Arsenal FC Official Website Arsenal.com",
-   "snippet": "04 Dec 2026 Arteta's update on Rice, Saliba, Saka and Zubimendi Connor Booth Mikel Arteta has issued fitness updates on a host of first-team players ahead of the north London derby on Sunday.",
-   "source_domain": "arsenal.com",
-   "published": "2026-12-04",
-   "url": "https://www.arsenal.com/news/artetas-update-on-rice-saliba-saka-and-zubimendi-agNiu2S4AQKa",
+   "headline": "The 8 players set to miss Tottenham vs Arsenal after Declan Rice and James Maddison updates Football London",
+   "snippet": "But Bukayo Saka remains weeks away from team training due to a quad injury, ruling him out of the derby and potentially the rest of December.",
+   "source_domain": "football.london",
+   "published": "2026-12-05",
+   "url": "https://www.football.london/arsenal-fc/news/8-players-set-miss-tottenham-35011553",
    "yours": []
   },
   {
@@ -68,11 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Head injury - 75% chance of playing",
-   "headline": "Hull City 1-1 Nottingham Forest news: Reds to complain about decisions - BBC Sport",
-   "snippet": "From that, the Tigers won a corner which led to a hotly disputed penalty - with Delap ruled to have impeded Mendy with his arm.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-03",
-   "url": "https://www.bbc.com/sport/football/articles/cqlyk3n9dwd0o",
+   "headline": "Brentford 1-1 Arsenal, Aston Villa 2-1 Everton, Chelsea 2-1 C Palace and more: Premier League – as it happened Premier League The Guardian",
+   "snippet": "Half-time Hull 1-1 Nottingham Forest That was the last action of the first half, with a LOT of injury time after few lengthy injury stoppages and a bizarre incident where Mendy was accidentally showed a red card.",
+   "source_domain": "theguardian.com",
+   "published": "2026-12-02",
+   "url": "https://www.theguardian.com/football/live/2026/dec/02/brentford-arsenal-manchester-city-leeds-liverpool-sunderland-premier-league-live",
    "yours": []
   },
   {
@@ -81,11 +81,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Hamstring injury - Unknown return date",
-   "headline": "Chelsea v Liverpool: Team news - Liverpool FC",
-   "snippet": "We are working on the other ones, but for sure he does that very well.\" Attacker Joao Pedro remains sidelined, alongside Maxence Lacroix, Reece James and Jorrel Hato.",
-   "source_domain": "liverpoolfc.com",
+   "headline": "'I'm sure they will get it back!' - Xabi Alonso backs Cole Palmer and Morgan Rogers while hailing Estevao's special talent ahead of Liverpoo",
+   "snippet": "We are waiting for Max [Lacroix] to be fully fit and Jorrel [Hato] but we have different options,\" the Spaniard explained when questioned on his defensive rotations.",
+   "source_domain": "goal.com",
    "published": "2026-12-04",
-   "url": "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+   "url": "https://www.goal.com/en-gb/news/-xabi-alonso-cole-palmer-morgan-rogers-estevao-special-talent-liverpool-clash-/blt89689b49c7484fce",
    "yours": []
   },
   {
@@ -94,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Kamara, Ruggeri, Wan-Bissaka - Aston Villa injury latest as Unai Emery gives updates - Birmingham Live",
-   "snippet": "Tyrick Mitchell and Takehiro Tomiyasu will face late fitness tests.",
-   "source_domain": "birminghammail.co.uk",
+   "headline": "Thomas Frank reveals impact of Chelsea FC comeback as Crystal Palace stay bottom The Standard",
+   "snippet": "While Frank has confirmed he has shaken off the knock in time to make the trip to Birmingham, it remains to be seen whether Tyrick Mitchell will be in contention: “We’ll see how (Mitchell) is for the weekend.",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-04",
-   "url": "https://www.birminghammail.co.uk/sport/football/football-news/kamara-ruggeri-wan-bissaka-aston-35010684",
+   "url": "https://www.standard.co.uk/sport/football/frank-chelsea-fc-crystal-palace-b1307767.html",
    "yours": []
   },
   {
@@ -115,29 +115,16 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
-   "player": "McBurnie",
-   "team": "HUL",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 14 Dec",
-   "headline": "Bournemouth vs Hull City: Key stats and talking points - BBC Sport",
-   "snippet": "However, they must do it without their in-form striker Oli McBurnie.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-04",
-   "url": "https://www.bbc.com/sport/football/articles/cw8r731ey71mo",
-   "yours": []
-  },
-  {
    "player": "James",
    "team": "CHE",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Knee injury - Unknown return date",
-   "headline": "Predicted line-ups for Premier League teams in Matchweek 14",
-   "snippet": "Daniel James has been ruled out.",
-   "source_domain": "premierleague.com",
+   "headline": "Chelsea v Liverpool: Team news - Liverpool FC",
+   "snippet": "We are working on the other ones, but for sure he does that very well.\" Attacker Joao Pedro remains sidelined, alongside Maxence Lacroix, Reece James and Jorrel Hato.",
+   "source_domain": "liverpoolfc.com",
    "published": "2026-12-04",
-   "url": "https://www.premierleague.com/en/news/4782664/predicted-line-ups-for-premier-league-teams-in-matchweek-14",
+   "url": "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
    "yours": []
   }
  ]
