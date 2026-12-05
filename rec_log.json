@@ -1466,13 +1466,13 @@
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "835edd3a3721",
+  "code_sha": "73c6b11480c7",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T17:34:36+00:00",
-  "saved_at_et": "2026-12-05 12:34 PM ET",
+  "saved_at": "2026-12-05T18:14:23+00:00",
+  "saved_at_et": "2026-12-05 1:14 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1501,7 +1501,7 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 3.77
+    "xp": 3.87
    },
    {
     "club": "BRE",
@@ -1536,7 +1536,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.02
+    "xp": 4.24
    },
    {
     "club": "MCI",
@@ -1605,7 +1605,7 @@
    411,
    79
   ],
-  "xp": 50.4
+  "xp": 50.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

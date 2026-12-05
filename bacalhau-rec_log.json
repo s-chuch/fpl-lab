@@ -1464,21 +1464,21 @@
   "backfilled": false,
   "bench": [
    1,
+   504,
    236,
-   330,
-   504
+   330
   ],
   "captain": 572,
   "captain_name": "Tzolakis",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "835edd3a3721",
+  "code_sha": "73c6b11480c7",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T17:35:04+00:00",
-  "saved_at_et": "2026-12-05 12:35 PM ET",
+  "saved_at": "2026-12-05T18:14:52+00:00",
+  "saved_at_et": "2026-12-05 1:14 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1500,7 +1500,7 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 3.77
+    "xp": 3.87
    },
    {
     "club": "TOT",
@@ -1521,7 +1521,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.02
+    "xp": 4.24
    },
    {
     "club": "BRE",
@@ -1566,6 +1566,13 @@
     "xp": 3.75
    },
    {
+    "club": "BHA",
+    "id": 504,
+    "name": "Vuskovic",
+    "pos": "DEF",
+    "xp": 3.46
+   },
+   {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
@@ -1576,13 +1583,6 @@
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
-    "pos": "DEF",
-    "xp": 3.33
-   },
-   {
-    "club": "BHA",
-    "id": 504,
-    "name": "Vuskovic",
     "pos": "DEF",
     "xp": 3.33
    }
@@ -1611,7 +1611,7 @@
    379,
    79
   ],
-  "xp": 49.4
+  "xp": 49.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
