@@ -1468,17 +1468,17 @@
    236,
    330
   ],
-  "captain": 572,
-  "captain_name": "Tzolakis",
+  "captain": 411,
+  "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "b9f350370d4f",
+  "code_sha": "62afbdb3aefb",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-05T20:40:29+00:00",
-  "saved_at_et": "2026-12-05 3:40 PM ET",
+  "saved_at": "2026-12-05T20:53:10+00:00",
+  "saved_at_et": "2026-12-05 3:53 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1535,14 +1535,14 @@
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.67
+    "xp": 3.66
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 4.71
+    "xp": 5.2
    },
    {
     "club": "LIV",
@@ -1596,8 +1596,8 @@
     "out_id": 94
    }
   ],
-  "vice": 411,
-  "vice_name": "Haaland",
+  "vice": 572,
+  "vice_name": "Tzolakis",
   "xi": [
    572,
    115,
@@ -1611,7 +1611,7 @@
    379,
    79
   ],
-  "xp": 50.4
+  "xp": 51.1
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-05T20:12:25.368718+00:00",
+    "fetched_at": "2026-12-05T20:52:14.480724+00:00",
     "target_gw": 15,
     "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
@@ -232,13 +232,7 @@
           "opponent": "Everton",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-05",
-            "competition": "Premier League",
-            "opponent": "Brighton"
-          }
-        ]
+        "between": []
       },
       "LEE": {
         "rest_days": 7,
@@ -335,11 +329,6 @@
           "days_after": 4
         },
         "between": [
-          {
-            "date": "2026-12-05",
-            "competition": "Premier League",
-            "opponent": "Nott'm Forest"
-          },
           {
             "date": "2026-12-10",
             "competition": "Conference League",
