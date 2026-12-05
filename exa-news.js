@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-05T16:54:58Z",
+ "generated_at": "2026-12-05T23:31:12Z",
  "gw": 15,
  "searches_used": 10,
- "last_attempt": "2026-12-05T16:54:58Z",
+ "last_attempt": "2026-12-05T23:31:12Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 140,
-  "cost_usd": 0.98
+  "searches": 150,
+  "cost_usd": 1.05
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -55,11 +55,24 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Arsenal FC XI vs Tottenham: Confirmed team news, predicted lineup, injury latest for Premier League The Standard",
-   "snippet": "Bukayo Saka also remains unavailable due to a quad issue.",
+   "headline": "Alarming Bukayo Saka message with Arsenal star's 'career in jeopardy' Football London",
+   "snippet": "Saka is a talismanic figure in Mikel Arteta's squad, but the reigning Premier League champions have been without him for over six weeks after he sustained a quad injury in a 2-2 draw against Bayern Munich.",
+   "source_domain": "football.london",
+   "published": "2026-12-05",
+   "url": "https://www.football.london/arsenal-fc/news/alarming-bukayo-saka-message-arsenal-35016348",
+   "yours": []
+  },
+  {
+   "player": "Maguire",
+   "team": "MUN",
+   "fpl_status": "d",
+   "fpl_chance": 50,
+   "fpl_news": "Unspecified injury - 50% chance of playing",
+   "headline": "Manchester United stars left out of Coventry win as Mauricio Pochettino explains Luke Shaw substitution The Standard",
+   "snippet": "Furthermore, Luke Shaw went off at half-time and Harry Maguire followed in the second half, though fears the former has suffered a fresh injury have been allayed.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-05",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-tottenham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1307649.html",
+   "url": "https://www.standard.co.uk/sport/football/man-utd-mainoo-martinez-coventry-shaw-pochettino-b1307827.html",
    "yours": []
   },
   {
@@ -68,11 +81,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 19 Dec",
-   "headline": "Bradley Barcola and Alexis Mac Allister suspended for Liverpool v Leeds - Liverpool FC",
-   "snippet": "Bradley Barcola and Alexis Mac Allister suspended for Liverpool v Leeds an hour ago Bradley Barcola and Alexis Mac Allister will both be suspended for Liverpool's Premier League clash with Leeds United.",
-   "source_domain": "liverpoolfc.com",
+   "headline": "Bradley Barcola is becoming a £125m problem for Liverpool The Independent",
+   "snippet": "That missing man was none other than Barcola, whose early-career Liverpool struggles reached an all time low.",
+   "source_domain": "independent.co.uk",
    "published": "2026-12-05",
-   "url": "https://www.liverpoolfc.com/news/bradley-barcola-and-alexis-mac-allister-suspended-for-liverpool-v-leeds",
+   "url": "https://www.independent.co.uk/sport/football/bradley-barcola-liverpool-chelsea-red-card-andoni-iraola-b3097345.html",
    "yours": []
   },
   {
@@ -107,11 +120,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "Sunderland in choppy waters as Jaissle eyes ‘big chance’ to end Newcastle’s wait Premier League The Guardian",
-   "snippet": "Although Brobbey, like Habib Diarra, has an outside chance of passing a fitness test, there are also doubts surrounding the influential Nordi Mukiele, who brings so much poise and personality to Le Bris’s team.",
-   "source_domain": "theguardian.com",
-   "published": "2026-12-04",
-   "url": "https://www.theguardian.com/football/2026/dec/04/newcastle-sunderland-regis-le-bris-matthias-jaissle-premier-league",
+   "headline": "Matthias Jaissle wary of Brian Brobbey mind games as Newcastle enter final hours of derby prep Chronicle Live",
+   "snippet": "Brobbey, of course, pounced in the dying moments of last season's 2-1 win for the Wearsiders with Newcastle desperate to avoid any type of repeat.",
+   "source_domain": "chroniclelive.co.uk",
+   "published": "2026-12-05",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/matthias-jaissle-wary-brian-brobbey-35014749",
    "yours": []
   },
   {
@@ -120,11 +133,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Knee injury - Unknown return date",
-   "headline": "Chelsea v Liverpool: Team news - Liverpool FC",
-   "snippet": "Attacker Joao Pedro remains sidelined, alongside Maxence Lacroix, Reece James and Jorrel Hato.",
-   "source_domain": "liverpoolfc.com",
+   "headline": "Premier League team news, build-up and news conferences: Pochettino, Alonso, Arteta & more - BBC Sport",
+   "snippet": "Norgaard close to Toffees return published at 14:42 GMT 4 December 14:42 GMT 4 December Everton v Fulham (Sun, 14:00 GMT) Everton Everton will be without centre-back James Tarkowski on Sunday as he is serving the final…",
+   "source_domain": "bbc.com",
    "published": "2026-12-04",
-   "url": "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+   "url": "https://www.bbc.com/sport/football/live/crp3ezq41l94t?page=2",
    "yours": []
   }
  ]
