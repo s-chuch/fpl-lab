@@ -115,7 +115,7 @@ window.FPL_WILDCARD_WATCH = {
     "bench_swaps": [
       {
         "bench": "Tzolakis",
-        "bench_ep": 4.99,
+        "bench_ep": 4.98,
         "starter": "Raya",
         "starter_ep": 3.75
       },
@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Isak",
         "bench_ep": 4.01,
         "starter": "Evanilson",
-        "starter_ep": 3.66
+        "starter_ep": 3.68
       }
     ],
     "bench_order": [
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.66,
+        "ep_next": 3.68,
         "status": "ok"
       }
     ],
@@ -206,7 +206,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.99,
+        "ep_next": 4.98,
         "status": "ok"
       },
       {
