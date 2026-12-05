@@ -13,132 +13,200 @@ window.FPL_WILDCARD_WATCH = {
   "xi": [
     {
       "pos": "GKP",
-      "name": "Tzolakis",
-      "club": "HUL",
-      "fixture": "BOU (A)"
+      "name": "Raya",
+      "club": "ARS",
+      "fixture": "BOU (H)"
     },
     {
       "pos": "DEF",
       "name": "Silva",
       "club": "BOU",
-      "fixture": "HUL (H)"
+      "fixture": "ARS (A)"
     },
     {
       "pos": "DEF",
-      "name": "Van Hecke",
-      "club": "TOT",
-      "fixture": "ARS (H)"
+      "name": "Muharemović",
+      "club": "LEE",
+      "fixture": "LIV (A)"
     },
     {
       "pos": "DEF",
       "name": "De Cuyper",
       "club": "BHA",
-      "fixture": "NFO (A)"
+      "fixture": "EVE (H)"
     },
     {
       "pos": "MID",
       "name": "Tavernier",
       "club": "BOU",
-      "fixture": "HUL (H)",
+      "fixture": "ARS (A)",
       "vice": true
     },
     {
       "pos": "MID",
       "name": "Groß",
       "club": "BHA",
-      "fixture": "NFO (A)"
+      "fixture": "EVE (H)"
     },
     {
       "pos": "MID",
       "name": "Barnes",
       "club": "NEW",
-      "fixture": "SUN (H)"
+      "fixture": "IPS (A)"
     },
     {
       "pos": "MID",
-      "name": "Palmer",
-      "club": "CHE",
-      "fixture": "LIV (H)"
+      "name": "Manzambi",
+      "club": "AVL",
+      "fixture": "COV (A)"
     },
     {
       "pos": "FWD",
       "name": "Evanilson",
       "club": "BOU",
-      "fixture": "HUL (H)"
+      "fixture": "ARS (A)"
     },
     {
       "pos": "FWD",
       "name": "Haaland",
       "club": "MCI",
-      "fixture": "BRE (A)",
+      "fixture": "CHE (H)",
       "captain": true
     },
     {
       "pos": "FWD",
       "name": "N.Jackson",
       "club": "AVL",
-      "fixture": "CRY (H)"
+      "fixture": "COV (A)"
     }
   ],
   "bench": [
     {
       "pos": "GKP",
-      "name": "Raya",
-      "club": "ARS",
-      "fixture": "TOT (A)"
+      "name": "Tzolakis",
+      "club": "HUL",
+      "fixture": "TOT (H)"
     },
     {
       "pos": "MID",
-      "name": "Manzambi",
-      "club": "AVL",
-      "fixture": "CRY (H)"
+      "name": "Palmer",
+      "club": "CHE",
+      "fixture": "MCI (A)"
     },
     {
       "pos": "DEF",
-      "name": "Muharemović",
-      "club": "LEE",
-      "fixture": "IPS (H)"
+      "name": "Van Hecke",
+      "club": "TOT",
+      "fixture": "HUL (A)"
     },
     {
       "pos": "DEF",
-      "name": "Calafiori",
-      "club": "ARS",
-      "fixture": "TOT (A)"
+      "name": "Ajer",
+      "club": "BRE",
+      "fixture": "FUL (A)"
     }
   ],
-  "note": "Confirmed GW13 squad — the GW13 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
+  "note": "Confirmed GW14 squad — the GW14 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 4.77,
+    "captain_ep": 4.66,
     "vice": "Barnes",
-    "vice_ep": 4.75,
+    "vice_ep": 4.36,
     "bench_swaps": [
       {
-        "bench": "Muharemović",
-        "bench_ep": 4.25,
-        "starter": "Van Hecke",
-        "starter_ep": 3.58
+        "bench": "Tzolakis",
+        "bench_ep": 4.99,
+        "starter": "Raya",
+        "starter_ep": 3.75
       }
     ],
     "bench_order": [
-      "Raya",
-      "Muharemović",
-      "Manzambi",
-      "Calafiori"
+      "Tzolakis",
+      "Ajer",
+      "Van Hecke",
+      "Palmer"
     ],
     "bench_order_changed": true,
     "availability_flags": [],
     "xi_ep": [
       {
-        "name": "Tzolakis",
+        "name": "Raya",
         "pos": "GKP",
-        "ep_next": 4.16,
+        "ep_next": 3.75,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.71,
+        "ep_next": 3.94,
+        "status": "ok"
+      },
+      {
+        "name": "Muharemović",
+        "pos": "DEF",
+        "ep_next": 4.18,
+        "status": "ok"
+      },
+      {
+        "name": "De Cuyper",
+        "pos": "DEF",
+        "ep_next": 3.77,
+        "status": "ok"
+      },
+      {
+        "name": "Tavernier",
+        "pos": "MID",
+        "ep_next": 3.48,
+        "status": "ok"
+      },
+      {
+        "name": "Groß",
+        "pos": "MID",
+        "ep_next": 4.02,
+        "status": "ok"
+      },
+      {
+        "name": "Barnes",
+        "pos": "MID",
+        "ep_next": 4.36,
+        "status": "ok"
+      },
+      {
+        "name": "Manzambi",
+        "pos": "MID",
+        "ep_next": 3.17,
+        "status": "ok"
+      },
+      {
+        "name": "Evanilson",
+        "pos": "FWD",
+        "ep_next": 3.66,
+        "status": "ok"
+      },
+      {
+        "name": "Haaland",
+        "pos": "FWD",
+        "ep_next": 4.66,
+        "status": "ok"
+      },
+      {
+        "name": "N.Jackson",
+        "pos": "FWD",
+        "ep_next": 3.47,
+        "status": "ok"
+      }
+    ],
+    "bench_ep": [
+      {
+        "name": "Tzolakis",
+        "pos": "GKP",
+        "ep_next": 4.99,
+        "status": "ok"
+      },
+      {
+        "name": "Palmer",
+        "pos": "MID",
+        "ep_next": 3.16,
         "status": "ok"
       },
       {
@@ -148,77 +216,9 @@ window.FPL_WILDCARD_WATCH = {
         "status": "ok"
       },
       {
-        "name": "De Cuyper",
+        "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 4.26,
-        "status": "ok"
-      },
-      {
-        "name": "Tavernier",
-        "pos": "MID",
-        "ep_next": 4.37,
-        "status": "ok"
-      },
-      {
-        "name": "Groß",
-        "pos": "MID",
-        "ep_next": 4.42,
-        "status": "ok"
-      },
-      {
-        "name": "Barnes",
-        "pos": "MID",
-        "ep_next": 4.75,
-        "status": "ok"
-      },
-      {
-        "name": "Palmer",
-        "pos": "MID",
-        "ep_next": 2.94,
-        "status": "ok"
-      },
-      {
-        "name": "Evanilson",
-        "pos": "FWD",
-        "ep_next": 4.44,
-        "status": "ok"
-      },
-      {
-        "name": "Haaland",
-        "pos": "FWD",
-        "ep_next": 4.77,
-        "status": "ok"
-      },
-      {
-        "name": "N.Jackson",
-        "pos": "FWD",
-        "ep_next": 3.2,
-        "status": "ok"
-      }
-    ],
-    "bench_ep": [
-      {
-        "name": "Raya",
-        "pos": "GKP",
-        "ep_next": 3.65,
-        "status": "ok"
-      },
-      {
-        "name": "Manzambi",
-        "pos": "MID",
-        "ep_next": 2.87,
-        "status": "ok"
-      },
-      {
-        "name": "Muharemović",
-        "pos": "DEF",
-        "ep_next": 4.25,
-        "status": "ok"
-      },
-      {
-        "name": "Calafiori",
-        "pos": "DEF",
-        "ep_next": 2.4,
+        "ep_next": 3.76,
         "status": "ok"
       }
     ]
@@ -247,23 +247,23 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-05",
-      "total_cost": 103.3,
+      "total_cost": 102.2,
       "prices": {
-        "Tzolakis": 4.7,
+        "Raya": 6.2,
         "Silva": 5.2,
-        "Van Hecke": 5.3,
+        "Muharemović": 5.3,
         "De Cuyper": 5.6,
         "Tavernier": 7.0,
         "Groß": 6.4,
         "Barnes": 6.3,
-        "Palmer": 9.6,
+        "Manzambi": 6.3,
         "Evanilson": 6.8,
         "Haaland": 15.7,
         "N.Jackson": 7.2,
-        "Raya": 6.2,
-        "Manzambi": 6.3,
-        "Muharemović": 5.3,
-        "Calafiori": 5.7
+        "Tzolakis": 4.7,
+        "Palmer": 9.6,
+        "Van Hecke": 5.3,
+        "Ajer": 4.6
       }
     },
     "entry_prices": {
@@ -274,9 +274,10 @@ window.FPL_WILDCARD_WATCH = {
       "Silva": 5.1,
       "Van Hecke": 5.1,
       "Muharemović": 5.2,
-      "Evanilson": 6.7
+      "Evanilson": 6.7,
+      "Ajer": 4.6
     },
-    "total_delta": 4.5,
+    "total_delta": 3.4,
     "players": [
       {
         "name": "De Cuyper",
@@ -324,13 +325,22 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
+        "name": "Ajer",
+        "baseline_cost": null,
+        "current_cost": 4.6,
+        "delta": null,
+        "entry_cost": 4.6,
+        "delta_since_added": 0.0,
+        "status": "added"
+      },
+      {
         "name": "Calafiori",
         "baseline_cost": 5.8,
-        "current_cost": 5.7,
-        "delta": -0.1,
+        "current_cost": null,
+        "delta": null,
         "entry_cost": null,
         "delta_since_added": null,
-        "status": "held"
+        "status": "removed"
       },
       {
         "name": "Cherki",
@@ -496,18 +506,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-06",
-        "event": "removed",
-        "player": "Hall",
-        "price_at_change": 5.3
-      },
-      {
-        "date": "2026-11-06",
-        "event": "removed",
-        "player": "King",
-        "price_at_change": 5.5
-      },
       {
         "date": "2026-11-06",
         "event": "added",
@@ -795,8 +793,20 @@ window.FPL_WILDCARD_WATCH = {
         "from": 6.9,
         "to": 7.0,
         "delta": 0.1
+      },
+      {
+        "date": "2026-12-05",
+        "event": "removed",
+        "player": "Calafiori",
+        "price_at_change": 5.7
+      },
+      {
+        "date": "2026-12-05",
+        "event": "added",
+        "player": "Ajer",
+        "price_at_change": 4.6
       }
     ]
   },
-  "squad_gw": 13
+  "squad_gw": 14
 };

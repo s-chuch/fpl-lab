@@ -91,7 +91,7 @@
    "side": "over"
   },
   "155": {
-   "back_gw": null,
+   "back_gw": 13,
    "flag_gw": 10,
    "name": "Enzo",
    "side": "under"
@@ -460,6 +460,12 @@
    "back_gw": null,
    "flag_gw": 5,
    "name": "Ajer",
+   "side": "over"
+  },
+  "88": {
+   "back_gw": null,
+   "flag_gw": 5,
+   "name": "Kayode",
    "side": "over"
   },
   "94": {

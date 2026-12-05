@@ -15,69 +15,69 @@ window.FPL_WILDCARD_WATCH = {
       "pos": "GKP",
       "name": "Raya",
       "club": "ARS",
-      "fixture": "TOT (A)"
+      "fixture": "BOU (H)"
     },
     {
       "pos": "DEF",
       "name": "De Cuyper",
       "club": "BHA",
-      "fixture": "NFO (A)"
+      "fixture": "EVE (H)"
     },
     {
       "pos": "DEF",
       "name": "Van Hecke",
       "club": "TOT",
-      "fixture": "ARS (H)",
-      "captain": true
+      "fixture": "HUL (A)"
     },
     {
       "pos": "DEF",
       "name": "Hill",
       "club": "BOU",
-      "fixture": "HUL (H)"
+      "fixture": "ARS (A)"
+    },
+    {
+      "pos": "DEF",
+      "name": "Vuskovic",
+      "club": "BHA",
+      "fixture": "EVE (H)"
     },
     {
       "pos": "MID",
       "name": "Groß",
       "club": "BHA",
-      "fixture": "NFO (A)"
+      "fixture": "EVE (H)"
     },
     {
       "pos": "MID",
       "name": "Dewsbury-Hall",
       "club": "EVE",
-      "fixture": "FUL (H)"
+      "fixture": "BHA (A)"
     },
     {
       "pos": "MID",
       "name": "Tavernier",
       "club": "BOU",
-      "fixture": "HUL (H)",
+      "fixture": "ARS (A)",
       "vice": true
     },
     {
       "pos": "MID",
-      "name": "Schade",
+      "name": "O.Dango",
       "club": "BRE",
-      "fixture": "MCI (H)"
+      "fixture": "FUL (A)",
+      "captain": true
     },
     {
       "pos": "FWD",
       "name": "Haaland",
       "club": "MCI",
-      "fixture": "BRE (A)"
+      "fixture": "CHE (H)"
     },
     {
       "pos": "FWD",
       "name": "Evanilson",
       "club": "BOU",
-      "fixture": "HUL (H)"
-    },
-    {
-      "pos": "FWD",
-      "name": "Isak",
-      "club": "LIV",
-      "fixture": "CHE (A)"
+      "fixture": "ARS (A)"
     }
   ],
   "bench": [
@@ -85,58 +85,52 @@ window.FPL_WILDCARD_WATCH = {
       "pos": "GKP",
       "name": "Tzolakis",
       "club": "HUL",
-      "fixture": "BOU (A)"
+      "fixture": "TOT (H)"
     },
     {
       "pos": "MID",
-      "name": "Belloumi",
-      "club": "HUL",
-      "fixture": "BOU (A)"
+      "name": "Schade",
+      "club": "BRE",
+      "fixture": "FUL (A)"
     },
     {
       "pos": "DEF",
       "name": "Bogle",
       "club": "LEE",
-      "fixture": "IPS (H)"
+      "fixture": "LIV (A)"
     },
     {
-      "pos": "DEF",
-      "name": "Vuskovic",
-      "club": "BHA",
-      "fixture": "NFO (A)"
+      "pos": "FWD",
+      "name": "Isak",
+      "club": "LIV",
+      "fixture": "LEE (H)"
     }
   ],
-  "note": "Confirmed GW13 squad — the GW13 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
+  "note": "Confirmed GW14 squad — the GW14 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
-    "captain": "Hill",
-    "captain_ep": 4.88,
-    "vice": "Haaland",
-    "vice_ep": 4.77,
+    "captain": "Haaland",
+    "captain_ep": 4.66,
+    "vice": "Hill",
+    "vice_ep": 4.05,
     "bench_swaps": [
       {
-        "bench": "Belloumi",
-        "bench_ep": 3.13,
-        "starter": "Schade",
-        "starter_ep": 2.47
-      },
-      {
         "bench": "Tzolakis",
-        "bench_ep": 4.16,
+        "bench_ep": 4.99,
         "starter": "Raya",
-        "starter_ep": 3.65
+        "starter_ep": 3.75
       },
       {
-        "bench": "Vuskovic",
-        "bench_ep": 3.87,
-        "starter": "Van Hecke",
-        "starter_ep": 3.58
+        "bench": "Isak",
+        "bench_ep": 4.01,
+        "starter": "Evanilson",
+        "starter_ep": 3.66
       }
     ],
     "bench_order": [
       "Tzolakis",
-      "Vuskovic",
+      "Isak",
       "Bogle",
-      "Belloumi"
+      "Schade"
     ],
     "bench_order_changed": true,
     "availability_flags": [],
@@ -144,13 +138,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.65,
+        "ep_next": 3.75,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.26,
+        "ep_next": 3.77,
         "status": "ok"
       },
       {
@@ -162,49 +156,49 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.88,
+        "ep_next": 4.05,
+        "status": "ok"
+      },
+      {
+        "name": "Vuskovic",
+        "pos": "DEF",
+        "ep_next": 3.33,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.42,
+        "ep_next": 4.02,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.67,
+        "ep_next": 3.4,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.37,
+        "ep_next": 3.48,
         "status": "ok"
       },
       {
-        "name": "Schade",
+        "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.47,
+        "ep_next": 3.67,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 4.77,
+        "ep_next": 4.66,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 4.44,
-        "status": "ok"
-      },
-      {
-        "name": "Isak",
-        "pos": "FWD",
-        "ep_next": 4.31,
+        "ep_next": 3.66,
         "status": "ok"
       }
     ],
@@ -212,25 +206,25 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.16,
+        "ep_next": 4.99,
         "status": "ok"
       },
       {
-        "name": "Belloumi",
+        "name": "Schade",
         "pos": "MID",
-        "ep_next": 3.13,
+        "ep_next": 2.71,
         "status": "ok"
       },
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.57,
+        "ep_next": 3.09,
         "status": "ok"
       },
       {
-        "name": "Vuskovic",
-        "pos": "DEF",
-        "ep_next": 3.87,
+        "name": "Isak",
+        "pos": "FWD",
+        "ep_next": 4.01,
         "status": "ok"
       }
     ]
@@ -259,23 +253,23 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-05",
-      "total_cost": 101.1,
+      "total_cost": 102.1,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.6,
         "Van Hecke": 5.3,
         "Hill": 5.8,
+        "Vuskovic": 5.4,
         "Groß": 6.4,
         "Dewsbury-Hall": 6.7,
         "Tavernier": 7.0,
-        "Schade": 5.9,
+        "O.Dango": 6.2,
         "Haaland": 15.7,
         "Evanilson": 6.8,
-        "Isak": 9.5,
         "Tzolakis": 4.7,
-        "Belloumi": 5.2,
+        "Schade": 5.9,
         "Bogle": 4.9,
-        "Vuskovic": 5.4
+        "Isak": 9.5
       }
     },
     "entry_prices": {
@@ -284,9 +278,10 @@ window.FPL_WILDCARD_WATCH = {
       "Vuskovic": 5.2,
       "Van Hecke": 5.0,
       "Isak": 9.5,
-      "Bogle": 4.9
+      "Bogle": 4.9,
+      "O.Dango": 6.2
     },
-    "total_delta": 8.5,
+    "total_delta": 9.5,
     "players": [
       {
         "name": "Tavernier",
@@ -322,15 +317,6 @@ window.FPL_WILDCARD_WATCH = {
         "delta": 0.3,
         "entry_cost": 4.9,
         "delta_since_added": 0.0,
-        "status": "held"
-      },
-      {
-        "name": "Belloumi",
-        "baseline_cost": 5.1,
-        "current_cost": 5.2,
-        "delta": 0.1,
-        "entry_cost": null,
-        "delta_since_added": null,
         "status": "held"
       },
       {
@@ -377,6 +363,15 @@ window.FPL_WILDCARD_WATCH = {
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
+      },
+      {
+        "name": "Belloumi",
+        "baseline_cost": 5.1,
+        "current_cost": null,
+        "delta": null,
+        "entry_cost": null,
+        "delta_since_added": null,
+        "status": "removed"
       },
       {
         "name": "Evanilson",
@@ -433,6 +428,15 @@ window.FPL_WILDCARD_WATCH = {
         "status": "removed"
       },
       {
+        "name": "O.Dango",
+        "baseline_cost": null,
+        "current_cost": 6.2,
+        "delta": null,
+        "entry_cost": 6.2,
+        "delta_since_added": 0.0,
+        "status": "added"
+      },
+      {
         "name": "Tarkowski",
         "baseline_cost": 6.1,
         "current_cost": null,
@@ -470,20 +474,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-06",
-        "event": "price_change",
-        "player": "Schade",
-        "from": 6.2,
-        "to": 6.1,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-11-06",
-        "event": "removed",
-        "player": "Bogle",
-        "price_at_change": 4.8
-      },
       {
         "date": "2026-11-06",
         "event": "removed",
@@ -765,8 +755,20 @@ window.FPL_WILDCARD_WATCH = {
         "from": 6.9,
         "to": 7.0,
         "delta": 0.1
+      },
+      {
+        "date": "2026-12-05",
+        "event": "removed",
+        "player": "Belloumi",
+        "price_at_change": 5.2
+      },
+      {
+        "date": "2026-12-05",
+        "event": "added",
+        "player": "O.Dango",
+        "price_at_change": 6.2
       }
     ]
   },
-  "squad_gw": 13
+  "squad_gw": 14
 };

@@ -1,427 +1,581 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-05T07:59:26.583954+00:00",
-    "target_gw": 14,
-    "anchor": "2026-12-05T11:00:00+00:00",
+    "fetched_at": "2026-12-05T16:53:57.750154+00:00",
+    "target_gw": 15,
+    "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
       "ARS": {
         "rest_days": 4,
         "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Brentford",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-06",
-          "competition": "Premier League",
-          "opponent": "Spurs"
-        },
-        "following_match": {
           "date": "2026-12-09",
           "competition": "Champions League",
           "opponent": "Real Madrid",
-          "days_after": 3
-        },
-        "between": []
-      },
-      "COV": {
-        "rest_days": 4,
-        "last_match": {
-          "date": "2026-12-01",
-          "competition": "Premier League",
-          "opponent": "Ipswich",
-          "scheduled": false
+          "scheduled": true
         },
         "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Man Utd"
-        },
-        "following_match": {
           "date": "2026-12-13",
-          "competition": "Premier League",
-          "opponent": "Aston Villa",
-          "days_after": 8
-        },
-        "between": []
-      },
-      "HUL": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Nott'm Forest",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Bournemouth"
         },
         "following_match": {
-          "date": "2026-12-14",
+          "date": "2026-12-20",
           "competition": "Premier League",
-          "opponent": "Spurs",
-          "days_after": 9
-        },
-        "between": []
-      },
-      "MUN": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Newcastle",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Coventry"
-        },
-        "following_match": {
-          "date": "2026-12-08",
-          "competition": "Champions League",
-          "opponent": "Leipzig",
-          "days_after": 3
-        },
-        "between": []
-      },
-      "EVE": {
-        "rest_days": 4,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Aston Villa",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-06",
-          "competition": "Premier League",
-          "opponent": "Fulham"
-        },
-        "following_match": {
-          "date": "2026-12-13",
-          "competition": "Premier League",
-          "opponent": "Brighton",
+          "opponent": "Man Utd",
           "days_after": 7
         },
-        "between": []
+        "between": [
+          {
+            "date": "2026-12-06",
+            "competition": "Premier League",
+            "opponent": "Spurs"
+          },
+          {
+            "date": "2026-12-09",
+            "competition": "Champions League",
+            "opponent": "Real Madrid"
+          }
+        ]
       },
-      "CRY": {
-        "rest_days": 3,
+      "COV": {
+        "rest_days": 8,
         "last_match": {
-          "date": "2026-12-02",
+          "date": "2026-12-05",
           "competition": "Premier League",
-          "opponent": "Chelsea",
-          "scheduled": false
+          "opponent": "Man Utd",
+          "scheduled": true
         },
         "next_match": {
-          "date": "2026-12-05",
+          "date": "2026-12-13",
           "competition": "Premier League",
           "opponent": "Aston Villa"
         },
         "following_match": {
-          "date": "2026-12-10",
-          "competition": "Europa League",
-          "opponent": "Jagiellonia",
-          "days_after": 5
-        },
-        "between": []
-      },
-      "IPS": {
-        "rest_days": 4,
-        "last_match": {
-          "date": "2026-12-01",
-          "competition": "Premier League",
-          "opponent": "Coventry",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Leeds"
-        },
-        "following_match": {
-          "date": "2026-12-12",
-          "competition": "Premier League",
-          "opponent": "Newcastle",
-          "days_after": 7
-        },
-        "between": []
-      },
-      "SUN": {
-        "rest_days": 4,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Liverpool",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-06",
-          "competition": "Premier League",
-          "opponent": "Newcastle"
-        },
-        "following_match": {
-          "date": "2026-12-10",
-          "competition": "Europa League",
-          "opponent": "Milan",
-          "days_after": 4
-        },
-        "between": []
-      },
-      "NFO": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Hull",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Brighton"
-        },
-        "following_match": {
-          "date": "2026-12-13",
-          "competition": "Premier League",
-          "opponent": "Sunderland",
-          "days_after": 8
-        },
-        "between": []
-      },
-      "LEE": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Man City",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Ipswich"
-        },
-        "following_match": {
-          "date": "2026-12-12",
-          "competition": "Premier League",
-          "opponent": "Liverpool",
-          "days_after": 7
-        },
-        "between": []
-      },
-      "BRE": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Arsenal",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Man City"
-        },
-        "following_match": {
-          "date": "2026-12-12",
-          "competition": "Premier League",
-          "opponent": "Fulham",
-          "days_after": 7
-        },
-        "between": []
-      },
-      "TOT": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-03",
-          "competition": "Premier League",
-          "opponent": "Fulham",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-06",
-          "competition": "Premier League",
-          "opponent": "Arsenal"
-        },
-        "following_match": {
-          "date": "2026-12-14",
-          "competition": "Premier League",
-          "opponent": "Hull",
-          "days_after": 8
-        },
-        "between": []
-      },
-      "BHA": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
+          "date": "2026-12-19",
           "competition": "Premier League",
           "opponent": "Bournemouth",
-          "scheduled": false
+          "days_after": 6
         },
-        "next_match": {
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Man Utd"
+          }
+        ]
+      },
+      "HUL": {
+        "rest_days": 9,
+        "last_match": {
           "date": "2026-12-05",
           "competition": "Premier League",
-          "opponent": "Nott'm Forest"
+          "opponent": "Bournemouth",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-14",
+          "competition": "Premier League",
+          "opponent": "Spurs"
         },
         "following_match": {
-          "date": "2026-12-10",
-          "competition": "Conference League",
-          "opponent": "Monaco",
+          "date": "2026-12-19",
+          "competition": "Premier League",
+          "opponent": "Man City",
           "days_after": 5
         },
-        "between": []
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Bournemouth"
+          }
+        ]
       },
-      "AVL": {
-        "rest_days": 3,
+      "MUN": {
+        "rest_days": 5,
         "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Everton",
-          "scheduled": false
+          "date": "2026-12-08",
+          "competition": "Champions League",
+          "opponent": "Leipzig",
+          "scheduled": true
         },
         "next_match": {
-          "date": "2026-12-05",
+          "date": "2026-12-13",
           "competition": "Premier League",
           "opponent": "Crystal Palace"
         },
         "following_match": {
-          "date": "2026-12-08",
-          "competition": "Champions League",
-          "opponent": "Paris",
-          "days_after": 3
-        },
-        "between": []
-      },
-      "MCI": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
+          "date": "2026-12-20",
           "competition": "Premier League",
-          "opponent": "Leeds",
-          "scheduled": false
+          "opponent": "Arsenal",
+          "days_after": 7
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Coventry"
+          },
+          {
+            "date": "2026-12-08",
+            "competition": "Champions League",
+            "opponent": "Leipzig"
+          }
+        ]
+      },
+      "EVE": {
+        "rest_days": 7,
+        "last_match": {
+          "date": "2026-12-06",
+          "competition": "Premier League",
+          "opponent": "Fulham",
+          "scheduled": true
         },
         "next_match": {
-          "date": "2026-12-05",
+          "date": "2026-12-13",
           "competition": "Premier League",
-          "opponent": "Brentford"
+          "opponent": "Brighton"
         },
         "following_match": {
-          "date": "2026-12-08",
-          "competition": "Champions League",
-          "opponent": "Barcelona",
-          "days_after": 3
+          "date": "2026-12-17",
+          "competition": "EFL Cup",
+          "opponent": "Fleetwood Town",
+          "days_after": 4
         },
-        "between": []
+        "between": [
+          {
+            "date": "2026-12-06",
+            "competition": "Premier League",
+            "opponent": "Fulham"
+          }
+        ]
       },
-      "BOU": {
+      "CRY": {
         "rest_days": 3,
         "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Brighton",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Hull"
-        },
-        "following_match": {
           "date": "2026-12-10",
           "competition": "Europa League",
-          "opponent": "Viktoria Plzen",
-          "days_after": 5
-        },
-        "between": []
-      },
-      "NEW": {
-        "rest_days": 4,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Man Utd",
-          "scheduled": false
+          "opponent": "Jagiellonia",
+          "scheduled": true
         },
         "next_match": {
-          "date": "2026-12-06",
+          "date": "2026-12-13",
+          "competition": "Premier League",
+          "opponent": "Man Utd"
+        },
+        "following_match": {
+          "date": "2026-12-16",
+          "competition": "EFL Cup",
+          "opponent": "Sunderland",
+          "days_after": 3
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Aston Villa"
+          },
+          {
+            "date": "2026-12-10",
+            "competition": "Europa League",
+            "opponent": "Jagiellonia"
+          }
+        ]
+      },
+      "IPS": {
+        "rest_days": 7,
+        "last_match": {
+          "date": "2026-12-05",
+          "competition": "Premier League",
+          "opponent": "Leeds",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Newcastle"
+        },
+        "following_match": {
+          "date": "2026-12-20",
+          "competition": "Premier League",
+          "opponent": "Brighton",
+          "days_after": 8
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Leeds"
+          }
+        ]
+      },
+      "SUN": {
+        "rest_days": 3,
+        "last_match": {
+          "date": "2026-12-10",
+          "competition": "Europa League",
+          "opponent": "Milan",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-13",
+          "competition": "Premier League",
+          "opponent": "Nott'm Forest"
+        },
+        "following_match": {
+          "date": "2026-12-16",
+          "competition": "EFL Cup",
+          "opponent": "Crystal Palace",
+          "days_after": 3
+        },
+        "between": [
+          {
+            "date": "2026-12-06",
+            "competition": "Premier League",
+            "opponent": "Newcastle"
+          },
+          {
+            "date": "2026-12-10",
+            "competition": "Europa League",
+            "opponent": "Milan"
+          }
+        ]
+      },
+      "NFO": {
+        "rest_days": 8,
+        "last_match": {
+          "date": "2026-12-05",
+          "competition": "Premier League",
+          "opponent": "Brighton",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-13",
           "competition": "Premier League",
           "opponent": "Sunderland"
         },
         "following_match": {
-          "date": "2026-12-12",
+          "date": "2026-12-20",
+          "competition": "Premier League",
+          "opponent": "Everton",
+          "days_after": 7
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Brighton"
+          }
+        ]
+      },
+      "LEE": {
+        "rest_days": 7,
+        "last_match": {
+          "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Ipswich",
-          "days_after": 6
-        },
-        "between": []
-      },
-      "LIV": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Sunderland",
-          "scheduled": false
+          "scheduled": true
         },
         "next_match": {
-          "date": "2026-12-05",
-          "competition": "Premier League",
-          "opponent": "Chelsea"
-        },
-        "following_match": {
-          "date": "2026-12-09",
-          "competition": "Champions League",
-          "opponent": "Porto",
-          "days_after": 4
-        },
-        "between": []
-      },
-      "FUL": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-03",
-          "competition": "Premier League",
-          "opponent": "Spurs",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-06",
-          "competition": "Premier League",
-          "opponent": "Everton"
-        },
-        "following_match": {
           "date": "2026-12-12",
-          "competition": "Premier League",
-          "opponent": "Brentford",
-          "days_after": 6
-        },
-        "between": []
-      },
-      "CHE": {
-        "rest_days": 3,
-        "last_match": {
-          "date": "2026-12-02",
-          "competition": "Premier League",
-          "opponent": "Crystal Palace",
-          "scheduled": false
-        },
-        "next_match": {
-          "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Liverpool"
         },
         "following_match": {
-          "date": "2026-12-12",
+          "date": "2026-12-19",
+          "competition": "Premier League",
+          "opponent": "Fulham",
+          "days_after": 7
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Ipswich"
+          }
+        ]
+      },
+      "BRE": {
+        "rest_days": 7,
+        "last_match": {
+          "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Man City",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Fulham"
+        },
+        "following_match": {
+          "date": "2026-12-19",
+          "competition": "Premier League",
+          "opponent": "Newcastle",
           "days_after": 7
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Man City"
+          }
+        ]
+      },
+      "TOT": {
+        "rest_days": 8,
+        "last_match": {
+          "date": "2026-12-06",
+          "competition": "Premier League",
+          "opponent": "Arsenal",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-14",
+          "competition": "Premier League",
+          "opponent": "Hull"
+        },
+        "following_match": {
+          "date": "2026-12-19",
+          "competition": "Premier League",
+          "opponent": "Liverpool",
+          "days_after": 5
+        },
+        "between": [
+          {
+            "date": "2026-12-06",
+            "competition": "Premier League",
+            "opponent": "Arsenal"
+          }
+        ]
+      },
+      "BHA": {
+        "rest_days": 3,
+        "last_match": {
+          "date": "2026-12-10",
+          "competition": "Conference League",
+          "opponent": "Monaco",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-13",
+          "competition": "Premier League",
+          "opponent": "Everton"
+        },
+        "following_match": {
+          "date": "2026-12-17",
+          "competition": "Conference League",
+          "opponent": "Panathinaikos",
+          "days_after": 4
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Nott'm Forest"
+          },
+          {
+            "date": "2026-12-10",
+            "competition": "Conference League",
+            "opponent": "Monaco"
+          }
+        ]
+      },
+      "AVL": {
+        "rest_days": 5,
+        "last_match": {
+          "date": "2026-12-08",
+          "competition": "Champions League",
+          "opponent": "Paris",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-13",
+          "competition": "Premier League",
+          "opponent": "Coventry"
+        },
+        "following_match": {
+          "date": "2026-12-21",
+          "competition": "Premier League",
+          "opponent": "Chelsea",
+          "days_after": 8
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Crystal Palace"
+          },
+          {
+            "date": "2026-12-08",
+            "competition": "Champions League",
+            "opponent": "Paris"
+          }
+        ]
+      },
+      "MCI": {
+        "rest_days": 4,
+        "last_match": {
+          "date": "2026-12-08",
+          "competition": "Champions League",
+          "opponent": "Barcelona",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Chelsea"
+        },
+        "following_match": {
+          "date": "2026-12-15",
+          "competition": "EFL Cup",
+          "opponent": "Bradford City",
+          "days_after": 3
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Brentford"
+          },
+          {
+            "date": "2026-12-08",
+            "competition": "Champions League",
+            "opponent": "Barcelona"
+          }
+        ]
+      },
+      "BOU": {
+        "rest_days": 3,
+        "last_match": {
+          "date": "2026-12-10",
+          "competition": "Europa League",
+          "opponent": "Viktoria Plzen",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-13",
+          "competition": "Premier League",
+          "opponent": "Arsenal"
+        },
+        "following_match": {
+          "date": "2026-12-16",
+          "competition": "EFL Cup",
+          "opponent": "Liverpool",
+          "days_after": 3
+        },
+        "between": [
+          {
+            "date": "2026-12-05",
+            "competition": "Premier League",
+            "opponent": "Hull"
+          },
+          {
+            "date": "2026-12-10",
+            "competition": "Europa League",
+            "opponent": "Viktoria Plzen"
+          }
+        ]
+      },
+      "NEW": {
+        "rest_days": 6,
+        "last_match": {
+          "date": "2026-12-06",
+          "competition": "Premier League",
+          "opponent": "Sunderland",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Ipswich"
+        },
+        "following_match": {
+          "date": "2026-12-19",
+          "competition": "Premier League",
+          "opponent": "Brentford",
+          "days_after": 7
+        },
+        "between": [
+          {
+            "date": "2026-12-06",
+            "competition": "Premier League",
+            "opponent": "Sunderland"
+          }
+        ]
+      },
+      "LIV": {
+        "rest_days": 3,
+        "last_match": {
+          "date": "2026-12-09",
+          "competition": "Champions League",
+          "opponent": "Porto",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Leeds"
+        },
+        "following_match": {
+          "date": "2026-12-16",
+          "competition": "EFL Cup",
+          "opponent": "Bournemouth",
+          "days_after": 4
+        },
+        "between": [
+          {
+            "date": "2026-12-09",
+            "competition": "Champions League",
+            "opponent": "Porto"
+          }
+        ]
+      },
+      "FUL": {
+        "rest_days": 6,
+        "last_match": {
+          "date": "2026-12-06",
+          "competition": "Premier League",
+          "opponent": "Everton",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Brentford"
+        },
+        "following_match": {
+          "date": "2026-12-19",
+          "competition": "Premier League",
+          "opponent": "Leeds",
+          "days_after": 7
+        },
+        "between": [
+          {
+            "date": "2026-12-06",
+            "competition": "Premier League",
+            "opponent": "Everton"
+          }
+        ]
+      },
+      "CHE": {
+        "rest_days": 7,
+        "last_match": {
+          "date": "2026-12-05",
+          "competition": "Premier League",
+          "opponent": "Liverpool",
+          "scheduled": true
+        },
+        "next_match": {
+          "date": "2026-12-12",
+          "competition": "Premier League",
+          "opponent": "Man City"
+        },
+        "following_match": {
+          "date": "2026-12-21",
+          "competition": "Premier League",
+          "opponent": "Aston Villa",
+          "days_after": 9
         },
         "between": []
       }
