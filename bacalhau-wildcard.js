@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW14 squad — the GW14 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.07,
+    "captain_ep": 5.08,
     "vice": "Groß",
     "vice_ep": 4.23,
     "bench_swaps": [
@@ -186,13 +186,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.67,
+        "ep_next": 3.72,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.07,
+        "ep_next": 5.08,
         "status": "ok"
       },
       {
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Schade",
         "pos": "MID",
-        "ep_next": 2.75,
+        "ep_next": 2.57,
         "status": "ok"
       },
       {
