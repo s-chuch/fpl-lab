@@ -139,8 +139,86 @@ def _imminent_returns(boot, all_rows, squad_rows, pool, top_n, next_fixture_map=
         if res:
             return res
     except Exception as e:
-        _warn(f"imminent: Understat unavailable, falling back to FPL xG/xA: {e}")
+        _warn(f"imminent: Understat unavailable: {e}")
+    try:
+        res = _imminent_pl(boot, squad_rows, top_n, next_fixture_map)
+        if res:
+            return res
+    except Exception as e:
+        _warn(f"imminent: Premier League stats unavailable, falling back to FPL xG/xA: {e}")
     return _imminent_fpl(boot, all_rows, squad_rows, pool, top_n)
+
+MIN_PL_MATCHED = 250        # players matched to FPL before the Premier League feed is trusted (about 400 are in its tables)
+PL_RULE = 3                 # volume_log flags from the Premier League stats feed (shots / chances over the last gameweeks, no xG): its own track record
+
+def _imminent_pl(boot, squad_rows, top_n, next_fixture_map=None, totals=None, allfx=None, log=None, save=True):
+    """Same screen as the Understat one (10+ shots with at most one goal, 8+ chances created with at most one assist over four gameweeks,
+    prorated when fewer gameweeks of history exist) on the Premier League feed's season totals: the volume is the difference between the
+    snapshots stored at gameweek ends (pl_stats.py); goals, assists and minutes in that span come from FPL's element history.
+    Returns None until two snapshots at least two gameweeks apart exist."""
+    import pl_stats
+    from concurrent.futures import ThreadPoolExecutor
+    totals = totals if totals is not None else pl_stats.fetch_totals()
+    matched = pl_stats.match_to_fpl(totals, boot)
+    if len(matched) < MIN_PL_MATCHED:
+        _warn(f"imminent: only {len(matched)} Premier League players matched to FPL; not using it")
+        return None
+    allfx = allfx if allfx is not None else get("https://fantasy.premierleague.com/api/fixtures/")
+    end = pl_stats.gw_done(allfx)
+    log = log if log is not None else pl_stats.load_log()
+    if end:
+        log = pl_stats.add_snapshot(log, end, matched)
+        if save:
+            pl_stats.save_log(log)
+    win = pl_stats.window(log, end, IMMINENT_WINDOW) if end else None
+    if not win:
+        return None
+    start, end, delta = win
+    span = end - start
+    need_shots = max(4, round(UNDERSTAT_GOAL_SHOTS * span / IMMINENT_WINDOW))
+    need_cc = max(3, round(UNDERSTAT_ASSIST_CC * span / IMMINENT_WINDOW))
+    teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+    els = {e["id"]: e for e in boot["elements"]}
+    owned = {(r["name"], r["club"]) for r in squad_rows}
+    cand = {eid: d for eid, d in delta.items() if eid in els and els[eid]["element_type"] != 1 and (d[0] >= need_shots or d[4] >= need_cc)}
+    def history(eid):
+        try:
+            hist = get(f"https://fantasy.premierleague.com/api/element-summary/{eid}/").get("history", [])
+        except Exception as e:
+            _warn(f"imminent: could not load element {eid}: {e}")
+            return eid, None
+        rows = [h for h in hist if start < int(h.get("round") or 0) <= end]
+        return eid, {"apps": sum(1 for h in rows if int(h.get("minutes") or 0) > 0), "mins": sum(int(h.get("minutes") or 0) for h in rows),
+                     "goals": sum(int(h.get("goals_scored") or 0) for h in rows), "assists": sum(int(h.get("assists") or 0) for h in rows)}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        hist = dict(ex.map(history, list(cand)))
+    goal, assist = [], []
+    for eid, d in cand.items():
+        h = hist.get(eid)
+        if not h or h["apps"] < 2:
+            continue
+        el = els[eid]
+        share = starter_share(el, boot)
+        if share is not None and share < STARTER_SHARE:
+            continue
+        key = (el["web_name"], teams[el["team"]])
+        fx = next_fixture_map.get(el["team"]) if next_fixture_map else None
+        item = {"name": key[0], "pos": POS[el["element_type"]], "club": key[1], "cost": el["now_cost"] / 10,
+                "owned_pct": float(el.get("selected_by_percent") or 0), "gws": h["apps"], "mins": h["mins"], "shots": d[0], "sot": d[1], "big": d[2],
+                "goals": h["goals"], "cc": d[4], "big_cc": d[3], "assists": h["assists"], "eid": eid,
+                "next": f"{fx['opp']} ({fx['side']})" if fx else "Blank", "fdr": fx["fdr"] if fx else None}
+        if d[0] >= need_shots and h["goals"] <= UNDERSTAT_GOAL_MAX and el["element_type"] in (3, 4):
+            goal.append(item)
+        if d[4] >= need_cc and h["assists"] <= UNDERSTAT_ASSIST_MAX:
+            assist.append(item)
+    goal.sort(key=lambda x: (x["goals"] - x["shots"] / 8, -x["shots"]))
+    assist.sort(key=lambda x: (x["assists"] - x["cc"] / 5, -x["cc"]))
+    return {"source": "pl", "rule": PL_RULE, "window": span, "from_gw": start + 1, "to_gw": end,
+            "goal_rule": f"{need_shots}+ shots and no more than {UNDERSTAT_GOAL_MAX} goal over GW{start + 1}-{end}",
+            "assist_rule": f"{need_cc}+ chances created and no more than {UNDERSTAT_ASSIST_MAX} assist over GW{start + 1}-{end}",
+            "starter_rule": f"regular starters only ({round(STARTER_SHARE * 100)}%+ of available minutes); Premier League stats feed, no xG",
+            "goal": [x for x in goal if (x["name"], x["club"]) not in owned][:top_n],
+            "assist": [x for x in assist if (x["name"], x["club"]) not in owned][:top_n]}
 
 UNDERSTAT_GOAL_SHOTS = 10   # the Fantasy Football Scout rule: 10+ shots over the last four appearances...
 
@@ -314,7 +392,7 @@ def update_volume_log(log, imminent, ds, boot):
     log = dict(log or {})
     gw = ds.get("next_gw")
     els = {e["id"]: e for e in boot["elements"]}
-    if imminent and imminent.get("source") == "understat" and gw:
+    if imminent and imminent.get("source") in ("understat", "pl") and gw:
         flags = [{"eid": x["eid"], "name": x["name"], "club": x["club"], "pos": x.get("pos") or POS.get((els.get(x["eid"]) or {}).get("element_type")), "kind": kind}
                  for kind in ("goal", "assist") for x in imminent.get(kind, [])]
         log[f"gw{gw}"] = {"gw": gw, "flags": flags, "graded": False, "rule": imminent.get("rule", 1)}
