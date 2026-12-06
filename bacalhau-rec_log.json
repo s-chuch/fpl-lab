@@ -1472,13 +1472,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "1f9740453cc9",
+  "code_sha": "1ebda47d4a1a",
   "ft": 1,
   "gw": 15,
   "hit_cost": 4,
   "hits": 1,
-  "saved_at": "2026-12-06T14:36:18+00:00",
-  "saved_at_et": "2026-12-06 9:36 AM ET",
+  "saved_at": "2026-12-06T15:15:48+00:00",
+  "saved_at_et": "2026-12-06 10:15 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1577,7 +1577,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.48
+    "xp": 3.5
    },
    {
     "club": "LEE",
