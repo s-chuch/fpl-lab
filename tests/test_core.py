@@ -1,6 +1,7 @@
 """Offline tests for the money, chip and scoring maths that the dashboard's numbers depend on.
 Run with:  python -m unittest discover -s tests"""
 import sys, unittest
+from unittest import mock
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -260,13 +261,22 @@ class TransferSignals(unittest.TestCase):
                            {"id": 2, "sources": ["a", "b", "c"], "verdict": "Leaning sell / avoid"}], "split": []}
         elite = {"n": 50, "own": {1: 40, 2: 1}}
         league = {"counts": {1: 1, 2: 12}, "n": 13, "mode": "chase"}
-        sig = ai_run.build_transfer_signals(self.BOOT, news, elite, league, {"rows": []})
+        # pin the top-50 weight: learn.py can refit it to 0 in learned.json, which would make this test depend on the live data
+        with mock.patch.object(ai_team, "elite_weight", return_value=0.4):
+            sig = ai_run.build_transfer_signals(self.BOOT, news, elite, league, {"rows": []})
         self.assertGreater(sig[1]["adj"], 0.8)                 # news buy + top-50 + rising price + differential
         self.assertLess(sig[2]["adj"], 0)                      # sell verdict + falling price
         self.assertLessEqual(sig[1]["adj"], ai_run.ADJ_CAP)
         self.assertTrue(any("News" in r for r in sig[1]["reasons"]))
         self.assertEqual(sig[1]["adj"], ai_run.ADJ_CAP)         # 1.45 uncapped
         self.assertEqual(sig[1]["adj_ai"], round(sum(v for k, v in sig[1]["parts"].items() if k != "league"), 2))   # the AI ignores your rivals
+
+    def test_learned_zero_top50_weight_adds_nothing(self):
+        import ai_run
+        elite = {"n": 50, "own": {1: 40}}
+        with mock.patch.object(ai_team, "elite_weight", return_value=0.0):
+            sig = ai_run.build_transfer_signals(self.BOOT, None, elite, None, None)
+        self.assertEqual(sig.get(1, {}).get("parts", {}).get("elite", 0), 0)
 
     def test_defending_a_lead_prefers_the_template(self):
         import ai_run
