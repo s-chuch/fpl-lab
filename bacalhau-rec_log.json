@@ -1472,13 +1472,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "9bcf571b91e0",
+  "code_sha": "0b0930d53a05",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-06T03:27:10+00:00",
-  "saved_at_et": "2026-12-05 10:27 PM ET",
+  "saved_at": "2026-12-06T04:06:36+00:00",
+  "saved_at_et": "2026-12-05 11:06 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1517,11 +1517,11 @@
     "xp": 3.58
    },
    {
-    "club": "LIV",
-    "id": 366,
-    "name": "Wirtz",
+    "club": "NFO",
+    "id": 480,
+    "name": "Gibbs-White",
     "pos": "MID",
-    "xp": 4.4
+    "xp": 4.5
    },
    {
     "club": "BHA",
@@ -1590,8 +1590,8 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Wirtz",
-    "in_id": 366,
+    "in": "Gibbs-White",
+    "in_id": 480,
     "out": "Schade",
     "out_id": 94
    }
@@ -1604,14 +1604,14 @@
    60,
    504,
    112,
-   366,
+   480,
    124,
    95,
    411,
    379,
    79
   ],
-  "xp": 50.9
+  "xp": 51.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
