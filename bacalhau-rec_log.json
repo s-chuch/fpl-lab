@@ -1465,20 +1465,20 @@
   "bench": [
    1,
    68,
-   236,
-   330
+   330,
+   94
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "1ebda47d4a1a",
+  "code_sha": "1a5bd2a7c8ae",
   "ft": 1,
   "gw": 15,
-  "hit_cost": 4,
-  "hits": 1,
-  "saved_at": "2026-12-06T15:15:48+00:00",
-  "saved_at_et": "2026-12-06 10:15 AM ET",
+  "hit_cost": 0,
+  "hits": 0,
+  "saved_at": "2026-12-06T15:55:26+00:00",
+  "saved_at_et": "2026-12-06 10:55 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1517,18 +1517,18 @@
     "xp": 3.58
    },
    {
-    "club": "NFO",
-    "id": 480,
-    "name": "Gibbs-White",
-    "pos": "MID",
-    "xp": 4.5
-   },
-   {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
     "xp": 4.23
+   },
+   {
+    "club": "EVE",
+    "id": 236,
+    "name": "Dewsbury-Hall",
+    "pos": "MID",
+    "xp": 4.04
    },
    {
     "club": "BRE",
@@ -1573,28 +1573,22 @@
     "xp": 3.51
    },
    {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.5
-   },
-   {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
     "xp": 3.33
+   },
+   {
+    "club": "BRE",
+    "id": 94,
+    "name": "Schade",
+    "pos": "MID",
+    "xp": 2.57
    }
   ],
   "status": "pending",
   "transfers": [
-   {
-    "in": "Gibbs-White",
-    "in_id": 480,
-    "out": "Schade",
-    "out_id": 94
-   },
    {
     "in": "Barry",
     "in_id": 249,
@@ -1610,14 +1604,14 @@
    60,
    504,
    112,
-   480,
    124,
+   236,
    95,
    411,
    249,
    379
   ],
-  "xp": 48.3
+  "xp": 51.9
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

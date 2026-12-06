@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.08,
     "vice": "Barnes",
-    "vice_ep": 4.46,
+    "vice_ep": 4.58,
     "bench_swaps": [
       {
         "bench": "Tzolakis",
@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "pos": "MID",
-        "ep_next": 4.46,
+        "ep_next": 4.58,
         "status": "ok"
       },
       {
