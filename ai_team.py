@@ -866,6 +866,22 @@ def update(state, ctx):
         res["v"] = RESULT_VERSION
         p["result"] = res
         p["user_points"] = (ctx.get("user_points") or {}).get(gw)
+    # 3a. you vs the AI for every settled gameweek: captain / squad / lineup / hits (vs_ai.split), once per gameweek
+    try:
+        import vs_ai
+        if ctx.get("user_picks"):
+            el_names = {e["id"]: e["web_name"] for e in (ctx.get("boot") or {}).get("elements") or []}
+            for p in state["history"].values():
+                res = p.get("result") or {}
+                if res.get("final") and (p.get("vs_you") or {}).get("v") != vs_ai.SPLIT_VERSION:
+                    try:
+                        p["vs_you"] = vs_ai.split(ctx["user_picks"](p["gw"]), p, res, ctx["live"](p["gw"]), el_names)
+                    except Exception:
+                        pass            # no picks for that gameweek (yet): try again next run
+            done = [p["vs_you"] for p in sorted(state["history"].values(), key=lambda q: q["gw"]) if p.get("vs_you")]
+            state["vs_you_totals"] = vs_ai.split_totals(done)
+    except Exception as e:                                   # an add-on: never breaks the plan
+        state["vs_you_error"] = f"{type(e).__name__}: {str(e)[:120]}"
     # 3b. look back at every settled gameweek once (and again if the top managers' picks only became public later)
     try:
         import ai_review

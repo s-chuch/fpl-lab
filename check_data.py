@@ -153,6 +153,8 @@ def check(name, d):
             problems.append(f"{name}: AI plan {k}: {plan[k]}")
     if ai.get("review_error"):
         problems.append(f"{name}: AI review failed: {ai['review_error']}")
+    if ai.get("vs_you_error"):
+        problems.append(f"{name}: you-vs-AI split failed: {ai['vs_you_error']}")
     if plan and len(plan.get("xi", [])) != 11:
         problems.append(f"{name}: AI team XI has {len(plan.get('xi', []))} players")
     return problems

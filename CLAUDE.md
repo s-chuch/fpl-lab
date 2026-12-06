@@ -283,3 +283,13 @@
   (< 0.5) / lean / clear (>= 1.0), players only one side holds (AI XI / AI buy pills), close bench calls (< 0.3 xP, legal swaps only) and each player's
   cut (before -> after with every factor). Tests: `tests/test_factor_cap.py`, `tests/test_vs_ai.py`. Next steps of that plan (not done): a GW-by-GW
   captain / squad / lineup split on AI Results, a lineup tie-break on start chance, a captain margin rule (backtest first), measuring the AI's transfer lag.
+- **Step 2 of the You vs AI plan (6 Dec).** (1) `vs_ai.split(picks, plan, result, live, names)` splits each settled gameweek's gap (you minus AI,
+  net of hits) into captain (armband's extra multiple), squad (players only one side owned, counted when started), lineup (both owned, one side
+  started), hits and `other` (the remainder, so the parts always add up; 0 for every GW7-13 week of both teams, and the totals equal the manual
+  review). `ai_team.update` step 3a stores it once per settled gameweek as `history[gw].vs_you` (`SPLIT_VERSION`; picks via `ctx["user_picks"]`
+  from `ai_run.run_ai_team`) and `vs_you_totals`; errors go to `vs_you_error`, which `check_data` fails on. AI Results ends with "Why the gap"
+  (`aiGapHtml`: per-GW table, season row, biggest parts, small-sample note under 8 weeks, and the selected or latest settled week's players).
+  (2) Lineup tie-break on start chance was tested and NOT applied to the AI: replaying GW8-14 with `player_log.json` `p_start`, a swap within
+  0.3 xP when the bench player is 10/15/25 points likelier to start fired 3 / 1 / 0 times (-6 / +8 / 0 points; the -7 cases were Haaland, whose
+  start chance was lowered by the rotation flag step 1 removed). Instead `vs_ai.close_calls(..., starts=)` shows both start chances and
+  `likelier` (`START_EDGE` 0.15) on the YOU VS AI card; `refresh._vs_ai` gets them from `ai_run.player_start`.

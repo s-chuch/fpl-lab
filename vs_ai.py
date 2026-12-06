@@ -39,8 +39,13 @@ def _legal(xi_ids, vals):
     return all(ai_team.XI_MIN[p] <= c[p] <= ai_team.XI_MAX[p] for p in c)
 
 
-def close_calls(xi, bench, vals, limit=CLOSE_CALL):
-    """Bench players who could legally replace a starter and are within `limit` expected points of him (the weakest such starter)."""
+START_EDGE = 0.15     # a bench player this much likelier to start than the starter is flagged (information only: the AI does not swap,
+                      # a replay of GW8-14 found 1-3 such swaps, +8 and -7, i.e. no evidence either way)
+
+
+def close_calls(xi, bench, vals, limit=CLOSE_CALL, starts=None):
+    """Bench players who could legally replace a starter and are within `limit` expected points of him (the weakest such starter).
+    With `starts` ({id: chance of starting}) each row carries both chances and `likelier` = the one clearly likelier to start."""
     out = []
     for b in bench:
         swaps = [s for s in xi if (vals[s]["pos"] == "GKP") == (vals[b]["pos"] == "GKP")
@@ -50,7 +55,12 @@ def close_calls(xi, bench, vals, limit=CLOSE_CALL):
         s = min(swaps, key=lambda i: vals[i]["xp"])
         gap = vals[s]["xp"] - vals[b]["xp"]
         if gap < limit:
-            out.append({"start": _row(vals[s]), "bench": _row(vals[b]), "gap": round(gap, 2)})
+            row = {"start": _row(vals[s]), "bench": _row(vals[b]), "gap": round(gap, 2)}
+            if starts and s in starts and b in starts:
+                row["start"]["p_start"], row["bench"]["p_start"] = round(starts[s], 2), round(starts[b], 2)
+                d = starts[b] - starts[s]
+                row["likelier"] = "bench" if d >= START_EDGE else "start" if d <= -START_EDGE else None
+            out.append(row)
     return sorted(out, key=lambda r: r["gap"])
 
 
@@ -68,7 +78,7 @@ def cut_of(v):
             "factors": [{"label": a.get("label"), "factor": a.get("factor"), "why": a.get("why")} for a in fs]}
 
 
-def build(vals, my_ids, ai_plan, gw):
+def build(vals, my_ids, ai_plan, gw, starts=None):
     """-> data["vs_ai"] for gameweek `gw`. `vals` = ai_team.player_values for that gameweek; `my_ids` = your 15 (last locked squad);
     `ai_plan` = data["ai_team"]["plan"] (ignored when it is for another gameweek)."""
     my_ids = [i for i in (my_ids or []) if i in vals]
@@ -78,7 +88,7 @@ def build(vals, my_ids, ai_plan, gw):
     ranked = sorted(xi, key=lambda i: -vals[i]["xp"])
     you_c = ranked[0]
     out = {"gw": gw, "you": {"captain": _row(vals[you_c]), "vice": _row(vals[ranked[1]])},
-           "close_calls": close_calls(xi, bench, vals)}
+           "close_calls": close_calls(xi, bench, vals, starts=starts)}
     ai = ai_plan if (ai_plan and ai_plan.get("gw") == gw and ai_plan.get("squad")) else None
     ai_ids = [p["id"] for p in ai["squad"]] if ai else []
     if ai:
@@ -101,3 +111,49 @@ def build(vals, my_ids, ai_plan, gw):
                 cuts.append({**_row(vals[i]), **c, "mine": i in set(my_ids)})
     out["cuts"] = sorted(cuts, key=lambda r: r["mult"])
     return out
+
+
+SPLIT_VERSION = 1
+
+
+def split(picks, plan, result, live, names=None):
+    """Why a settled gameweek's score differed between you and the AI team, in points (positive = you gained):
+    captain (the armband's extra multiple), squad (players only one side owned, counted when started), lineup (players both
+    owned but only one side started) and hits. `picks` = FPL's entry/{id}/event/{gw}/picks payload (multipliers after auto-subs),
+    `plan` = the AI's locked plan for that gameweek, `result` = its score_plan result, `live` = {id: {"points": ...}}.
+    `other` is whatever these parts do not explain (0 unless the inputs disagree), so the parts always add up to the gap."""
+    pts = lambda i: int(((live or {}).get(i) or {}).get("points") or 0)
+    me = {p["element"]: p["multiplier"] for p in picks["picks"]}
+    ai = {l["id"]: l.get("mult", 1) for l in result.get("lines") or []}
+    ai_squad = {p["id"] for p in plan.get("squad") or []}
+    names = {**(names or {}), **{p["id"]: p["name"] for p in plan.get("squad") or []}}
+    eh = picks.get("entry_history") or {}
+    you_net = int(eh.get("points") or 0) - int(eh.get("event_transfers_cost") or 0)
+    parts = {"captain": 0, "squad": 0, "lineup": 0, "hits": int(result.get("hits") or 0) - int(eh.get("event_transfers_cost") or 0)}
+    items = []
+    for i in set(me) | set(ai):
+        p, m1, m2 = pts(i), me.get(i, 0), ai.get(i, 0)
+        cap = p * ((m1 - 1 if m1 else 0) - (m2 - 1 if m2 else 0))
+        base = p * ((1 if m1 else 0) - (1 if m2 else 0))
+        part = "lineup" if (i in me and i in ai_squad) else "squad"
+        parts["captain"] += cap
+        parts[part] += base
+        for k, d in (("captain", cap), (part, base)):
+            if d:
+                items.append({"id": i, "name": names.get(i), "part": k, "pts": p, "you": m1, "ai": m2, "d": d})
+    gap = you_net - int(result.get("points") or 0)
+    parts["other"] = gap - sum(parts.values())
+    items.sort(key=lambda r: -abs(r["d"]))
+    return {"v": SPLIT_VERSION, "you": you_net, "ai": int(result.get("points") or 0), "gap": gap, "parts": parts, "items": items[:8],
+            "you_captain": next((p["element"] for p in picks["picks"] if p.get("is_captain")), None), "ai_captain": plan.get("captain")}
+
+
+def split_totals(splits):
+    """Season sums of the settled gameweeks' parts, and how many weeks each side won."""
+    tot = {"captain": 0, "squad": 0, "lineup": 0, "hits": 0, "other": 0}
+    won = {"you": 0, "ai": 0, "level": 0}
+    for s in splits:
+        for k in tot:
+            tot[k] += s["parts"].get(k, 0)
+        won["you" if s["gap"] > 0 else "ai" if s["gap"] < 0 else "level"] += 1
+    return {"n": len(splits), "parts": tot, "gap": sum(s["gap"] for s in splits), "won": won}

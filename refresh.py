@@ -1666,7 +1666,15 @@ def main(team_id=TEAM_ID, out_path=None):
         uwins, risk, _live = inputs or ({}, {}, None)
         played = max(1, sum(1 for e in boot["events"] if e.get("finished")))
         vals = ai_team.player_values(boot, fixture_scan(gw, teams_by_id), {}, played, uwins, risk)
-        return vs_ai.build(vals, (data.get("plan") or {}).get("squad_ids"), (data.get("ai_team") or {}).get("plan"), gw)
+        ids = (data.get("plan") or {}).get("squad_ids") or []
+        els = {e["id"]: e for e in boot["elements"]}
+        starts = {}
+        for i in ids:
+            try:
+                starts[i] = player_start(els[i], vals.get(i), risk, played)["p"]
+            except Exception:
+                pass                       # a player without a start figure just shows none
+        return vs_ai.build(vals, ids, (data.get("ai_team") or {}).get("plan"), gw, starts)
     data["vs_ai"] = section("vs_ai", _vs_ai, fallback=None)
     data["_health"] = health
     tmp = data_file.with_name(data_file.name + ".tmp")

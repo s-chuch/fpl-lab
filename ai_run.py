@@ -157,7 +157,8 @@ def run_ai_team(data, boot, team_id, ds, chips_used, gws, teams_by_id, team_reco
                 scan_cache[gw] = fixture_scan(gw, teams_by_id)
             return scan_cache[gw]
         ctx = {"now": datetime.now(timezone.utc), "boot": boot, "deadline_state": ds, "fix_scan": fix_scan, "live": live, "risk": risk,
-               "clone": clone, "user_points": {g["gw"]: g["points"] - (g.get("hits") or 0) for g in gws}, "uwins": uwins, "signals": signals, "model_ref": _model_ref(), "elite": data.get("elite")}
+               "clone": clone, "user_points": {g["gw"]: g["points"] - (g.get("hits") or 0) for g in gws}, "uwins": uwins, "signals": signals, "model_ref": _model_ref(), "elite": data.get("elite"),
+               "user_picks": lambda g: get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{g}/picks/")}
         return ai_team.update(data.get("ai_team"), ctx)
     except Exception as e:
         _warn(f"ai_team: update failed, keeping the previous state: {e}")

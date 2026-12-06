@@ -51,3 +51,31 @@ class VsAi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Split(unittest.TestCase):
+    """vs_ai.split: parts always add up to the gap (checked on real GW7-13 data for both teams: other was 0 every week)."""
+    def test_parts(self):
+        picks = {"entry_history": {"points": 60, "event_transfers_cost": 4}, "picks": [
+            {"element": 1, "multiplier": 2, "is_captain": True}, {"element": 2, "multiplier": 1}, {"element": 3, "multiplier": 0},
+            {"element": 5, "multiplier": 1}]}
+        plan = {"captain": 2, "squad": [{"id": 1, "name": "A"}, {"id": 2, "name": "B"}, {"id": 3, "name": "C"}, {"id": 4, "name": "D"}]}
+        result = {"points": 40, "hits": 0, "lines": [{"id": 1, "mult": 1}, {"id": 2, "mult": 2}, {"id": 3, "mult": 1}, {"id": 4, "mult": 1}]}
+        live = {1: {"points": 10}, 2: {"points": 3}, 3: {"points": 6}, 4: {"points": 2}, 5: {"points": 5}}
+        s = vs_ai.split(picks, plan, result, live, {5: "E"})
+        self.assertEqual(s["gap"], 16)
+        self.assertEqual(s["parts"]["captain"], 10 - 3)
+        self.assertEqual(s["parts"]["lineup"], -6)            # C: both own, only the AI started him
+        self.assertEqual(s["parts"]["squad"], 5 - 2)          # E only yours, D only the AI's
+        self.assertEqual(s["parts"]["hits"], -4)
+        self.assertEqual(sum(s["parts"].values()), s["gap"])
+        self.assertIn("E", [i["name"] for i in s["items"]])
+        t = vs_ai.split_totals([s, {**s, "gap": -2, "parts": {"captain": -2}}])
+        self.assertEqual((t["won"]["you"], t["won"]["ai"], t["parts"]["captain"]), (1, 1, 5))
+
+    def test_close_call_start_flag(self):
+        v = squad()
+        xi, bench = __import__("ai_team").pick_xi(list(range(1, 16)), v, "xp")
+        rows = vs_ai.close_calls(xi, bench, v, starts={1: 0.6, 2: 0.95})
+        gk = next(r for r in rows if r["start"]["id"] == 1)
+        self.assertEqual(gk["likelier"], "bench")
