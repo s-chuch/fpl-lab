@@ -14,7 +14,7 @@ from fplbase import _warn, _fixtures_for, _fixtures_cache, _memo
 from chips import *
 from chips import _chip_week_facts, _best_xi_hindsight, _pair_squads, _rank_text
 from signals import *
-from signals import (_imminent_returns, _imminent_understat, _imminent_fpl, _load_theme_file, load_fresh_themes,
+from signals import (backfill_volume_log_espn, _imminent_returns, _imminent_understat, _imminent_fpl, _load_theme_file, load_fresh_themes,
                      _rotation_flagged_players, _comp_abbrev)
 from ai_run import *
 from ai_run import _clone_user_team
@@ -1407,7 +1407,7 @@ def main(team_id=TEAM_ID, out_path=None):
         last = max([e["id"] for e in boot["events"] if e.get("finished")] or [0])
         return regression.build_regression(boot, data.get("xg_signal") or {}, get, last)
     data["regression"] = section("regression", _regression, fallback={})
-    data["volume_log"] = section("volume_log", lambda: update_volume_log(backfill_volume_log(data.get("volume_log"), boot, team_id), (data.get("xg_signal") or {}).get("imminent"), ds, boot), fallback={})
+    data["volume_log"] = section("volume_log", lambda: update_volume_log(backfill_volume_log_espn(backfill_volume_log(data.get("volume_log"), boot, team_id), boot, team_id), (data.get("xg_signal") or {}).get("imminent"), ds, boot), fallback={})
     if ((data.get("xg_signal") or {}).get("imminent") or {}).get("source") != "understat":
         # optional source: the XGA lists, the model's last-4 blend and the penalty-taker boost fall back without it; say so, never fail the run
         _ok, _note = __import__("understat").available()
