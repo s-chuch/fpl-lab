@@ -42,3 +42,22 @@ class FactorCap(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CaptainMargin(unittest.TestCase):
+    def v(self):
+        return {1: {"xp": 6.6, "pos": "DEF"}, 2: {"xp": 6.1, "pos": "FWD"}, 3: {"xp": 5.0, "pos": "MID"}, 4: {"xp": 4.0, "pos": "GKP"}}
+
+    def test_defender_needs_margin(self):
+        self.assertEqual(ai_team.captain_order([1, 2, 3, 4], self.v())[:2], [2, 1])      # GW11: Gabriel 6.61 vs Haaland 6.12
+
+    def test_clear_defender_keeps_it(self):
+        v = self.v(); v[1]["xp"] = 7.2
+        self.assertEqual(ai_team.captain_order([1, 2, 3, 4], v)[0], 1)
+
+    def test_attacker_on_top_unchanged(self):
+        v = self.v(); v[2]["xp"] = 7.0
+        self.assertEqual(ai_team.captain_order([1, 2, 3, 4], v), [2, 1, 3, 4])
+
+    def test_bonus_counts(self):
+        self.assertEqual(ai_team.captain_order([1, 2], self.v(), bonus={1: 1.0})[0], 1)

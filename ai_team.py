@@ -47,6 +47,9 @@ MINUTES_BENCHED_BELOW = 45      # ...or whose last appearance was shorter than t
 REST_FACTOR = 0.93              # next match is within CONGESTION_DAYS of the last one, or followed by another soon
 CONGESTION_DAYS = 3
 ROTATION_REPORTED_FACTOR = 0.8  # news says he is being rotated
+CAPTAIN_DEF_MARGIN = 1.0       # a defender / keeper only wears the armband when this many xP ahead of the best attacker in the XI
+                                # (calibrate_captain.py: +0.13-0.20 captain points a gameweek in both seasons and every seed; high-xP
+                                # defenders score 0.73-0.78 of their xP, attackers 0.85-1.01)
 COMBINED_FACTOR_FLOOR = 0.85    # rest x minutes x rotation together never cut a player below this (GW13: 0.92 x 0.92 x 0.8 = 0.68 put Haaland at 3.6 xP
                                 # at home to Leeds, below Barry; the start-model backtest found rest days add nothing to whether a player starts)
 EP_NEXT_WEIGHT = 0.2            # FPL's ep_next mostly repeats form, so it only gets a light weight
@@ -387,6 +390,19 @@ def pick_xi(ids, vals, key="value"):
     return xi, bench_gk + bench_out
 
 
+def captain_order(xi, vals, key="xp", bonus=None):
+    """XI ids best captain first: highest `key` (plus an optional per-id `bonus`), except that a defender / keeper at the top yields to the
+    best MID / FWD unless he is CAPTAIN_DEF_MARGIN ahead. The one captain rule for the AI, the Plan tab, logged lineups and You vs AI."""
+    sc = lambda i: vals[i][key] + ((bonus or {}).get(i) or 0)
+    ranked = sorted(xi, key=lambda i: -sc(i))
+    if len(ranked) > 1 and vals[ranked[0]]["pos"] in ("GKP", "DEF"):
+        att = next((i for i in ranked if vals[i]["pos"] in ("MID", "FWD")), None)
+        if att is not None and sc(ranked[0]) - sc(att) < CAPTAIN_DEF_MARGIN:
+            ranked.remove(att)
+            ranked.insert(0, att)
+    return ranked
+
+
 def squad_score(ids, vals):
     xi, bench = pick_xi(ids, vals)
     ranked = sorted(xi, key=lambda i: -vals[i]["value"])
@@ -637,7 +653,7 @@ def make_plan(gw, deadline, vals, state, uwins, now, signals=None, forced=None):
             squad, moves, bank, hits, buys = plan_transfers([int(i) for i in state["squad"]], buys, state["bank"], ft_before, vals, signals)
     xi, bench = pick_xi(squad, vals, "xp")          # the lineup played is chosen on this gameweek's expected points
     cw = captain_elite_weight()       # 0 until this season's results show the top managers' captain choice adds something (learn.fit_elite)
-    ranked = sorted(xi, key=lambda i: -(vals[i]["xp"] + cw * (vals[i].get("e_cap") or 0)))
+    ranked = captain_order(xi, vals, "xp", {i: cw * (vals[i].get("e_cap") or 0) for i in xi})
     captain = ranked[0]
     vice = next((i for i in ranked[1:] if vals[i]["team"] != vals[captain]["team"]), ranked[1])
     ft_after = None if ft_before is None else max(0, ft_before - len(moves))

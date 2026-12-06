@@ -293,3 +293,11 @@
   0.3 xP when the bench player is 10/15/25 points likelier to start fired 3 / 1 / 0 times (-6 / +8 / 0 points; the -7 cases were Haaland, whose
   start chance was lowered by the rotation flag step 1 removed). Instead `vs_ai.close_calls(..., starts=)` shows both start chances and
   `likelier` (`START_EDGE` 0.15) on the YOU VS AI card; `refresh._vs_ai` gets them from `ai_run.player_start`.
+- **Step 3 of the You vs AI plan (6 Dec).** (1) Captain margin: `ai_team.captain_order(xi, vals, key, bonus)` ranks the XI for the armband; a DEF / GKP at
+  the top yields to the best MID / FWD unless `CAPTAIN_DEF_MARGIN` (1.0) ahead. Used everywhere a captain is picked (AI `make_plan` with the elite
+  bonus, `refresh._lineup_by_xp` / `_armband_by_xp`, `my_transfers` lineups, `vs_ai.build`, `wildcard_recommend`); `ai_decisions` explains a
+  moved armband. Evidence: `calibrate_captain.py` (ownership-weighted squads, two seasons, `docs/captain_backtest.json`, write-up in
+  `docs/decision_backtest.md`): +0.13-0.20 captain points per gameweek in every season and seed (about 2 SE pooled); high-xP defenders score
+  ~75% of their xP. On this season's saved AI plans it changes GW11 (+1) and GW12 (-5). (2) Transfer lag measured (docs/decision_backtest.md):
+  the AI made exactly one move every week (never banked, never a hit) while you made two from banked transfers; your early buys were mostly
+  already top-6 in the model (Tavernier #1 MID), Jackson / Hill rose two weeks later. Nothing changed; banking-to-double-up is untested.

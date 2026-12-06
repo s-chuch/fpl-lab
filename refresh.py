@@ -153,7 +153,7 @@ def _lineup_by_xp(boot, gw, players, teams, inputs=None):
         if len(ids) != 15 or any(i not in vals for i in ids):
             return None
         xi, bench = ai_team.pick_xi(ids, vals, "xp")
-        ranked = sorted(xi, key=lambda i: -vals[i]["xp"])
+        ranked = ai_team.captain_order(xi, vals)
         cap, vice = ranked[0], ranked[1]
         name = {p["id"]: p["name"] for p in players}
         tag = lambda i: name[i] + (" (C)" if i == cap else " (VC)" if i == vice else "")
@@ -177,7 +177,11 @@ def _armband_by_xp(boot, gw, xi, players, teams, inputs=None):
         vals = ai_team.player_values(boot, fixture_scan(gw, teams), {}, played, uwins, risk)
         by_name = {p["name"]: p["id"] for p in players}
         clean = [bare(x) for x in xi]
-        ranked = sorted(clean, key=lambda n: -(vals.get(by_name.get(n), {}).get("xp") or 0))
+        ids = [by_name[n] for n in clean if by_name.get(n) in vals]
+        if len(ids) == len(clean):
+            ranked = [next(n for n in clean if by_name[n] == i) for i in ai_team.captain_order(ids, vals)]
+        else:
+            ranked = sorted(clean, key=lambda n: -(vals.get(by_name.get(n), {}).get("xp") or 0))
         cap, vice = ranked[0], ranked[1] if len(ranked) > 1 else None
         return [n + (" (C)" if n == cap else " (VC)" if n == vice else "") for n in clean]
     except Exception as e:

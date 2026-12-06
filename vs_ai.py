@@ -85,7 +85,7 @@ def build(vals, my_ids, ai_plan, gw, starts=None):
     if len(my_ids) != 15:
         return None
     xi, bench = ai_team.pick_xi(my_ids, vals, "xp")
-    ranked = sorted(xi, key=lambda i: -vals[i]["xp"])
+    ranked = ai_team.captain_order(xi, vals)
     you_c = ranked[0]
     out = {"gw": gw, "you": {"captain": _row(vals[you_c]), "vice": _row(vals[ranked[1]])},
            "close_calls": close_calls(xi, bench, vals, starts=starts)}

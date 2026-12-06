@@ -74,6 +74,9 @@ def build(plan, vals, state, signals=None):
         why = [f"{c['name']} has the highest expected points in the XI: {_fmt(c['xp'])} xP, {c['fixture']}" + (f" (FDR {c['fdr']})" if c.get("fdr") else "") + "."]
         if len(by_xp) > 1 and by_xp[0] == cap:
             why.append(f"Margin over {name(by_xp[1])}: {c['xp'] - vals[by_xp[1]]['xp']:.2f} points. The armband doubles the player, so a small margin is a coin flip.")
+        elif by_xp[0] != cap and vals[by_xp[0]]["pos"] in ("GKP", "DEF") and vals[cap]["pos"] in ("MID", "FWD") and vals[by_xp[0]]["xp"] - c["xp"] < T.CAPTAIN_DEF_MARGIN:
+            why.append(f"{name(by_xp[0])} is {vals[by_xp[0]]['xp'] - c['xp']:.2f} higher on xP, but a defender or keeper needs {T.CAPTAIN_DEF_MARGIN:g} to take the armband from an attacker: "
+                       "over two past seasons the model's highest-rated defenders scored about 75% of their xP (calibrate_captain.py).")
         elif by_xp[0] != cap:
             why.append(f"{name(by_xp[0])} is higher on pure xP; the top managers' captain choice broke the tie (weight {T.captain_elite_weight():.2f}, learned from results).")
         sq = {p["id"]: p for p in plan["squad"]}

@@ -1,0 +1,95 @@
+{
+ "method": "Question (You vs AI review, Dec 2026): the AI captained defenders (Gabriel, Van Hecke) on small expected-points edges over Haaland and\nlost captaincy points to you. Should a defender / keeper / cheaper player need a clear margin before taking the armband from the top\nattacker?",
+ "squads_per_gw": 300,
+ "premium": 9.5,
+ "seasons": [
+  {
+   "season": "2024-25",
+   "gameweeks": 33,
+   "squads": 9900,
+   "max_xp_defender_captain_share": 0.083,
+   "rules": {
+    "max_xp": {
+     "captain_pts": 6.376,
+     "vs_max_xp": 0.0,
+     "se": 0.0,
+     "changed_share": 0.0
+    },
+    "att_margin_0.5": {
+     "captain_pts": 6.507,
+     "vs_max_xp": 0.131,
+     "se": 0.078,
+     "changed_share": 0.039
+    },
+    "att_margin_1.0": {
+     "captain_pts": 6.512,
+     "vs_max_xp": 0.136,
+     "se": 0.097,
+     "changed_share": 0.056
+    },
+    "prem_margin_0.5": {
+     "captain_pts": 6.481,
+     "vs_max_xp": 0.105,
+     "se": 0.115,
+     "changed_share": 0.087
+    },
+    "prem_margin_1.0": {
+     "captain_pts": 6.46,
+     "vs_max_xp": 0.083,
+     "se": 0.146,
+     "changed_share": 0.141
+    },
+    "best_attacker": {
+     "captain_pts": 6.472,
+     "vs_max_xp": 0.096,
+     "se": 0.105,
+     "changed_share": 0.083
+    }
+   }
+  },
+  {
+   "season": "2025-26",
+   "gameweeks": 33,
+   "squads": 9900,
+   "max_xp_defender_captain_share": 0.269,
+   "rules": {
+    "max_xp": {
+     "captain_pts": 5.036,
+     "vs_max_xp": 0.0,
+     "se": 0.0,
+     "changed_share": 0.0
+    },
+    "att_margin_0.5": {
+     "captain_pts": 5.164,
+     "vs_max_xp": 0.128,
+     "se": 0.098,
+     "changed_share": 0.131
+    },
+    "att_margin_1.0": {
+     "captain_pts": 5.197,
+     "vs_max_xp": 0.161,
+     "se": 0.13,
+     "changed_share": 0.194
+    },
+    "prem_margin_0.5": {
+     "captain_pts": 5.173,
+     "vs_max_xp": 0.137,
+     "se": 0.079,
+     "changed_share": 0.069
+    },
+    "prem_margin_1.0": {
+     "captain_pts": 5.238,
+     "vs_max_xp": 0.202,
+     "se": 0.106,
+     "changed_share": 0.125
+    },
+    "best_attacker": {
+     "captain_pts": 5.171,
+     "vs_max_xp": 0.136,
+     "se": 0.169,
+     "changed_share": 0.269
+    }
+   }
+  }
+ ]
+}
