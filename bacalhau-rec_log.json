@@ -1472,13 +1472,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "7c6923f83a42",
+  "code_sha": "1f9740453cc9",
   "ft": 1,
   "gw": 15,
-  "hit_cost": 0,
-  "hits": 0,
-  "saved_at": "2026-12-06T13:56:29+00:00",
-  "saved_at_et": "2026-12-06 8:56 AM ET",
+  "hit_cost": 4,
+  "hits": 1,
+  "saved_at": "2026-12-06T14:36:18+00:00",
+  "saved_at_et": "2026-12-06 9:36 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1545,18 +1545,18 @@
     "xp": 5.08
    },
    {
+    "club": "EVE",
+    "id": 249,
+    "name": "Barry",
+    "pos": "FWD",
+    "xp": 5.0
+   },
+   {
     "club": "LIV",
     "id": 379,
     "name": "Isak",
     "pos": "FWD",
     "xp": 4.01
-   },
-   {
-    "club": "BOU",
-    "id": 79,
-    "name": "Evanilson",
-    "pos": "FWD",
-    "xp": 3.72
    },
    {
     "club": "ARS",
@@ -1577,7 +1577,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.4
+    "xp": 3.48
    },
    {
     "club": "LEE",
@@ -1594,6 +1594,12 @@
     "in_id": 480,
     "out": "Schade",
     "out_id": 94
+   },
+   {
+    "in": "Barry",
+    "in_id": 249,
+    "out": "Evanilson",
+    "out_id": 79
    }
   ],
   "vice": 572,
@@ -1608,10 +1614,10 @@
    124,
    95,
    411,
-   379,
-   79
+   249,
+   379
   ],
-  "xp": 51.0
+  "xp": 48.3
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
