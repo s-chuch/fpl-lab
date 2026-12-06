@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Isak",
         "bench_ep": 4.01,
         "starter": "Evanilson",
-        "starter_ep": 3.74
+        "starter_ep": 3.72
       }
     ],
     "bench_order": [
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.74,
+        "ep_next": 3.72,
         "status": "ok"
       }
     ],
@@ -253,10 +253,10 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-05",
-      "total_cost": 102.1,
+      "total_cost": 102.2,
       "prices": {
         "Raya": 6.2,
-        "De Cuyper": 5.6,
+        "De Cuyper": 5.7,
         "Van Hecke": 5.3,
         "Hill": 5.8,
         "Vuskovic": 5.4,
@@ -281,7 +281,7 @@ window.FPL_WILDCARD_WATCH = {
       "Bogle": 4.9,
       "O.Dango": 6.2
     },
-    "total_delta": 9.5,
+    "total_delta": 9.6,
     "players": [
       {
         "name": "Tavernier",
@@ -295,8 +295,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "baseline_cost": 4.9,
-        "current_cost": 5.6,
-        "delta": 0.7,
+        "current_cost": 5.7,
+        "delta": 0.8,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -474,12 +474,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-06",
-        "event": "removed",
-        "player": "Hall",
-        "price_at_change": 5.3
-      },
       {
         "date": "2026-11-06",
         "event": "removed",
@@ -767,6 +761,14 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "O.Dango",
         "price_at_change": 6.2
+      },
+      {
+        "date": "2026-12-05",
+        "event": "price_change",
+        "player": "De Cuyper",
+        "from": 5.6,
+        "to": 5.7,
+        "delta": 0.1
       }
     ]
   },
