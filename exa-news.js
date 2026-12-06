@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-05T23:31:12Z",
+ "generated_at": "2026-12-06T06:05:02Z",
  "gw": 15,
  "searches_used": 10,
- "last_attempt": "2026-12-05T23:31:12Z",
+ "last_attempt": "2026-12-06T06:05:02Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 150,
-  "cost_usd": 1.05
+  "searches": 160,
+  "cost_usd": 1.12
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea handed major injury boost as Joao Pedro closes in on return The Standard",
-   "snippet": "Should Joao Pedro make the squad to face City or Villa, it remains unclear whether he will be fit enough to start in either of those matches.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-04",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-joao-pedro-injury-latest-b1307770.html",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Chelsea Player Injury Latest --- --- --- Joao Pedro Thigh Details Aaron Anselmino - Details Reece James Knee Details Jorrel Hato Back Details Maxence Lacroix Hamstring Details",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-05",
+   "url": "https://www.premierleague.com/en/news/4450606/ultimas-lesiones-de-jugadores-de-la-premier-league-noticias-club-por-club",
    "yours": []
   },
   {
@@ -42,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Calf injury - Expected back 5 Dec",
-   "headline": "Liverpool hit with new fitness worry as surprise absence for Chelsea clash explained The Standard",
-   "snippet": "Through much of that spell, though, they have been without two more Dutch stars in Cody Gakpo and Ryan Gravenberch, who are both recovering from lower-leg injuries.",
-   "source_domain": "standard.co.uk",
+   "headline": "Liverpool's injury list, suspensions and availability - Liverpool FC",
+   "snippet": "Cody Gakpo The attacker has been ruled out since the November international break with a muscle injury.",
+   "source_domain": "liverpoolfc.com",
    "published": "2026-12-05",
-   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-frimpong-latest-chelsea-b1307791.html",
+   "url": "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
    "yours": []
   },
   {
@@ -56,7 +56,7 @@ window.EXA_NEWS = {
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
    "headline": "Alarming Bukayo Saka message with Arsenal star's 'career in jeopardy' Football London",
-   "snippet": "Saka is a talismanic figure in Mikel Arteta's squad, but the reigning Premier League champions have been without him for over six weeks after he sustained a quad injury in a 2-2 draw against Bayern Munich.",
+   "snippet": "Bukayo Saka remains sidelined for Arsenal as they prepare ...",
    "source_domain": "football.london",
    "published": "2026-12-05",
    "url": "https://www.football.london/arsenal-fc/news/alarming-bukayo-saka-message-arsenal-35016348",
@@ -125,19 +125,6 @@ window.EXA_NEWS = {
    "source_domain": "chroniclelive.co.uk",
    "published": "2026-12-05",
    "url": "https://www.chroniclelive.co.uk/sport/football/football-news/matthias-jaissle-wary-brian-brobbey-35014749",
-   "yours": []
-  },
-  {
-   "player": "James",
-   "team": "CHE",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Knee injury - Unknown return date",
-   "headline": "Premier League team news, build-up and news conferences: Pochettino, Alonso, Arteta & more - BBC Sport",
-   "snippet": "Norgaard close to Toffees return published at 14:42 GMT 4 December 14:42 GMT 4 December Everton v Fulham (Sun, 14:00 GMT) Everton Everton will be without centre-back James Tarkowski on Sunday as he is serving the final…",
-   "source_domain": "bbc.com",
-   "published": "2026-12-04",
-   "url": "https://www.bbc.com/sport/football/live/crp3ezq41l94t?page=2",
    "yours": []
   }
  ]
