@@ -31,3 +31,48 @@ class EspnStats(unittest.TestCase):
             res = signals._imminent_espn(BOOT, [], 10, None, cache={"events": ev}, save=False)
         self.assertEqual(res["source"], "espn"); self.assertEqual(res["rule"], 4)
         self.assertEqual([x["name"] for x in res["goal"]], ["Haaland"])     # both have 12 shots in four appearances; Foden scored in each match (4 goals), so he is out
+
+
+class FetchNew(unittest.TestCase):
+    FX = [{"kickoff_time": "2026-11-21T15:00:00Z", "finished": True}]
+
+    def _scoreboard(self, n):
+        return {"events": [{"id": str(i), "date": "2026-11-21T15:00Z", "status": {"type": {"completed": True}}} for i in range(n)]}
+
+    def test_matches_over_the_per_run_cap_are_fetched_on_the_next_run(self):
+        def fake(url):
+            return self._scoreboard(5) if "scoreboard" in url else {"rosters": SUMMARY["rosters"]}
+        with mock.patch.object(espn_stats, "_get", side_effect=fake) as g:
+            cache, n1, missing1 = espn_stats.fetch_new(self.FX, {"v": 1, "days": {}, "events": {}}, max_fetch=3)
+            self.assertEqual((n1, missing1, len(cache["events"])), (3, 2, 3))
+            cache, n2, missing2 = espn_stats.fetch_new(self.FX, cache, max_fetch=3)
+            self.assertEqual((n2, missing2, len(cache["events"])), (2, 0, 5))
+            calls = [c.args[0] for c in g.call_args_list if "scoreboard" in c.args[0]]
+            self.assertEqual(len(calls), 1)                      # the finished day was not asked for twice
+            cache, n3, _ = espn_stats.fetch_new(self.FX, cache, max_fetch=3)
+            self.assertEqual(n3, 0)                              # nothing left to fetch
+
+
+class FallbackChain(unittest.TestCase):
+    ESPN = {"source": "espn", "rule": 4, "goal": [{"name": "A"}], "assist": [], "assist_rule": "x"}
+    PL = {"source": "pl", "rule": 3, "goal": [{"name": "P"}], "assist": [{"name": "Q"}], "assist_rule": "y"}
+
+    def run_chain(self, espn, pl):
+        with mock.patch("understat.match_to_fpl", side_effect=RuntimeError("down")), mock.patch.object(signals, "_imminent_understat", side_effect=RuntimeError("down")), \
+             mock.patch.object(signals, "_imminent_espn", side_effect=espn if isinstance(espn, Exception) else None, return_value=None if isinstance(espn, Exception) else espn), \
+             mock.patch.object(signals, "_imminent_pl", side_effect=pl if isinstance(pl, Exception) else None, return_value=None if isinstance(pl, Exception) else pl), \
+             mock.patch.object(signals, "_imminent_fpl", return_value={"source": "fpl"}):
+            return signals._imminent_returns({}, [], [], [], 10)
+
+    def test_espn_goals_with_pl_assists(self):
+        r = self.run_chain(dict(self.ESPN), self.PL)
+        self.assertEqual((r["source"], r["assist_source"], r["assist"][0]["name"]), ("espn", "pl", "Q"))
+
+    def test_espn_alone(self):
+        self.assertEqual(self.run_chain(dict(self.ESPN), None)["assist"], [])
+
+    def test_pl_when_espn_fails(self):
+        self.assertEqual(self.run_chain(OSError("blocked"), self.PL)["source"], "pl")
+
+    def test_fpl_when_both_fail(self):
+        self.assertEqual(self.run_chain(OSError("blocked"), OSError("blocked"))["source"], "fpl")

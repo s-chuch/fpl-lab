@@ -63,7 +63,9 @@ def fetch_new(allfx, cache, today=None, max_fetch=MAX_FETCH):
     days = sorted({str(f["kickoff_time"])[:10] for f in allfx if f.get("kickoff_time") and (f.get("finished") or f.get("finished_provisional"))})
     ids = []
     for day in days:
-        if day in cache["days"]:
+        known = cache["days"].get(day)
+        if known and all(isinstance(x, list) for x in known):          # a finished day is not asked for again, but its matches still count as wanted
+            ids += [(x[0], x[1]) for x in known]
             continue
         try:
             ev = _get(f"{BASE}/scoreboard?dates={day.replace('-', '')}").get("events") or []
@@ -72,7 +74,7 @@ def fetch_new(allfx, cache, today=None, max_fetch=MAX_FETCH):
             continue
         done = [e for e in ev if (e.get("status") or {}).get("type", {}).get("completed")]
         if len(done) == len(ev):
-            cache["days"][day] = [e["id"] for e in done]
+            cache["days"][day] = [[e["id"], e["date"]] for e in done]
         ids += [(e["id"], e["date"]) for e in done]
     todo = [(i, d) for i, d in ids if i not in cache["events"]]
     todo = list(dict.fromkeys(todo))[:max_fetch]
