@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-06T12:37:57Z",
+ "generated_at": "2026-12-06T18:40:51Z",
  "gw": 15,
  "searches_used": 10,
- "last_attempt": "2026-12-06T12:37:57Z",
+ "last_attempt": "2026-12-06T18:40:51Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 170,
-  "cost_usd": 1.19
+  "searches": 180,
+  "cost_usd": 1.26
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,24 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Chelsea Player Injury Latest --- --- --- Joao Pedro Thigh Details Aaron Anselmino - Details Reece James Knee Details Jorrel Hato Back Details Maxence Lacroix Hamstring Details",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-05",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news/",
-   "yours": []
-  },
-  {
-   "player": "Tarkowski",
-   "team": "EVE",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 13 Dec",
-   "headline": "Which players are suspended or close to a ban in Premier League matches?",
-   "snippet": "Suspended for Chema Andres BHA MID GW15 James Tarkowski EVE DEF GW14 ...",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-06",
-   "url": "https://www.premierleague.com/es/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+   "headline": "Chelsea handed major injury boost as Joao Pedro closes in on return The Standard",
+   "snippet": "Should Joao Pedro make the squad to face City or Villa, it remains unclear whether he will be fit enough to start in either of those matches.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-04",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-joao-pedro-injury-latest-b1307770.html",
    "yours": []
   },
   {
@@ -41,12 +28,12 @@ window.EXA_NEWS = {
    "team": "LIV",
    "fpl_status": "i",
    "fpl_chance": 0,
-   "fpl_news": "Calf injury - Expected back 5 Dec",
-   "headline": "Liverpool's injury list, suspensions and availability - Liverpool FC",
-   "snippet": "Cody Gakpo The attacker has been ruled out since the November international break with a muscle injury.",
-   "source_domain": "liverpoolfc.com",
-   "published": "2026-12-05",
-   "url": "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
+   "fpl_news": "Calf injury - Expected back 12 Dec",
+   "headline": "Andoni Iraola warns Liverpool to brace for brutal run across three competitions despite mounting injury crisis Goal.com UK",
+   "snippet": "Matters were only complicated further ahead of kick-off, as the absence of key duo Ryan Gravenberch and Cody Gakpo was compounded by a late illness that ruled Jeremie Frimpong out of contention, leaving the team far…",
+   "source_domain": "goal.com",
+   "published": "2026-12-06",
+   "url": "https://www.goal.com/en-gb/news/andoni-iraola-liverpool-brutal-run-three-competitions-injury-crisis/blte7da24e23be1779d",
    "yours": []
   },
   {
@@ -55,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Alarming Bukayo Saka message with Arsenal star's 'career in jeopardy' Football London",
-   "snippet": "Saka is a talismanic figure in Mikel Arteta's squad, but the reigning Premier League champions have been without him for over six weeks after he sustained a quad injury in a 2-2 draw against Bayern Munich.",
-   "source_domain": "football.london",
-   "published": "2026-12-05",
-   "url": "https://www.football.london/arsenal-fc/news/alarming-bukayo-saka-message-arsenal-35016348",
+   "headline": "Mikel Arteta vows to strengthen Arsenal squad in January transfer window after four successive draws Goal.com",
+   "snippet": "Summer exits and Saka injury take toll ...",
+   "source_domain": "goal.com",
+   "published": "2026-12-06",
+   "url": "https://www.goal.com/en/news/mikel-arteta-arsenal-january-transfer-window-plans-antonio-nusa/blt811cdf194fe1e373",
    "yours": []
   },
   {
@@ -68,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Unspecified injury - 50% chance of playing",
-   "headline": "Manchester United stars left out of Coventry win as Mauricio Pochettino explains Luke Shaw substitution The Standard",
-   "snippet": "Furthermore, Luke Shaw went off at half-time and Harry Maguire followed in the second half, though fears the former has suffered a fresh injury have been allayed.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-05",
-   "url": "https://www.standard.co.uk/sport/football/man-utd-mainoo-martinez-coventry-shaw-pochettino-b1307827.html",
+   "headline": "Pochettino blames rushed warm-up for Yoro injury - ESPN",
+   "snippet": "Pochettino downplayed concerns over Luke Shaw after the left-back went off at half-time of a match against Coventry that Harry Maguire would later limp out of.",
+   "source_domain": "espn.com",
+   "published": "2026-12-06",
+   "url": "https://www.espn.com/football/story/_/id/50702448/man-united-leny-yoro-injury-pochettino-protests",
    "yours": []
   },
   {
@@ -86,19 +73,6 @@ window.EXA_NEWS = {
    "source_domain": "football.london",
    "published": "2026-12-05",
    "url": "https://www.football.london/chelsea-fc/transfer-news/xabi-alonso-january-transfer-window-35014359",
-   "yours": []
-  },
-  {
-   "player": "Barcola",
-   "team": "LIV",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 19 Dec",
-   "headline": "Virgil van Dijk plans Bradley Barcola talks as Liverpool captain admits there's 'no excuse' - Liverpool Echo",
-   "snippet": "Barcola picked up a yellow card for kicking the ball away before being dismissed nine minutes later for a foul on Chelsea full-back Pep Chavarria.",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-06",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/virgil-van-dijk-plans-bradley-35017699",
    "yours": []
   },
   {
@@ -120,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "Newcastle United vs Sunderland LIVE: Early Tyne-Wear derby team news Chronicle Live",
-   "snippet": "Head coach Matthias Jaissle has a strong squad to pick from with only Joelinton a doubt, whereas Sunderland have up to nine players out, and will make a late call on striker Brian Brobbey.",
+   "headline": "The moment that angered Regis Le Bris in Sunderland derby win as big issue remains - Chronicle Live",
+   "snippet": "Brobbey was left out of the squad entirely, leaving Wilson Isidor to lead the line.",
    "source_domain": "chroniclelive.co.uk",
    "published": "2026-12-06",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/newcastle-united-vs-sunderland-live-35011592",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/moment-angered-regis-le-bris-35019137.amp",
    "yours": []
   },
   {
@@ -133,11 +107,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Knee injury - Unknown return date",
-   "headline": "Premier League team news, build-up and news conferences: Pochettino, Alonso, Arteta & more - BBC Sport",
-   "snippet": "Norgaard close to Toffees return published at 14:42 GMT 4 December 14:42 GMT 4 December Everton v Fulham (Sun, 14:00 GMT) Everton Everton will be without centre-back James Tarkowski on Sunday as he is serving the final…",
-   "source_domain": "bbc.com",
+   "headline": "Chelsea v Liverpool: Team news - Liverpool FC",
+   "snippet": "We are working on the other ones, but for sure he does that very well.\" Attacker Joao Pedro remains sidelined, alongside Maxence Lacroix, Reece James and Jorrel Hato.",
+   "source_domain": "liverpoolfc.com",
    "published": "2026-12-04",
-   "url": "https://www.bbc.com/sport/football/live/crp3ezq41l94t?page=2",
+   "url": "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
    "yours": []
   }
  ]

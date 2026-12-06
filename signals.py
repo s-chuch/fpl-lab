@@ -139,8 +139,166 @@ def _imminent_returns(boot, all_rows, squad_rows, pool, top_n, next_fixture_map=
         if res:
             return res
     except Exception as e:
-        _warn(f"imminent: Understat unavailable, falling back to FPL xG/xA: {e}")
+        _warn(f"imminent: Understat unavailable: {e}")
+    espn = pl = None
+    try:
+        espn = _imminent_espn(boot, squad_rows, top_n, next_fixture_map)
+    except Exception as e:
+        _warn(f"imminent: ESPN match stats unavailable: {e}")
+    try:
+        pl = _imminent_pl(boot, squad_rows, top_n, next_fixture_map)
+    except Exception as e:
+        _warn(f"imminent: Premier League stats unavailable: {e}")
+    if espn:                                   # goals from per-appearance shots (can be backfilled); assists need the PL feed's chances created
+        if pl and pl.get("assist"):
+            espn["assist"], espn["assist_rule"], espn["assist_source"] = pl["assist"], pl["assist_rule"], "pl"
+        return espn
+    if pl:
+        return pl
     return _imminent_fpl(boot, all_rows, squad_rows, pool, top_n)
+
+ESPN_RULE = 4               # volume_log flags from ESPN match stats: shots over the last four appearances (goal list only), its own track record
+
+def _imminent_espn(boot, squad_rows, top_n, next_fixture_map=None, before=None, cache=None, allfx=None, save=True):
+    """The Scout-style goal screen (10+ shots and at most one goal over the last four appearances) from ESPN's per-match player shots
+    (espn_stats.py). Backfillable: `before` (ISO time) rebuilds what the list showed at an earlier deadline. No chances created, so no assist list."""
+    import espn_stats
+    if cache is None:
+        allfx = allfx if allfx is not None else get("https://fantasy.premierleague.com/api/fixtures/")
+        cache, fetched, missing = espn_stats.fetch_new(allfx, espn_stats.load_cache())
+        if save and fetched:
+            espn_stats.save_cache(cache)
+        if missing:
+            _warn(f"imminent: {missing} finished match(es) not yet in the ESPN cache")
+    if len(cache.get("events") or {}) < 10:
+        return None
+    wins = espn_stats.player_windows(cache, boot, before=before, n=IMMINENT_WINDOW)
+    teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+    els = {e["id"]: e for e in boot["elements"]}
+    owned = {(r["name"], r["club"]) for r in squad_rows}
+    goal = []
+    for eid, w in wins.items():
+        el = els.get(eid)
+        if not el or el["element_type"] == 1 or w["apps"] < 2 or w["shots"] < UNDERSTAT_GOAL_SHOTS or w["goals"] > UNDERSTAT_GOAL_MAX:
+            continue
+        share = starter_share(el, boot)
+        if share is not None and share < STARTER_SHARE:
+            continue
+        key = (el["web_name"], teams[el["team"]])
+        fx = next_fixture_map.get(el["team"]) if next_fixture_map else None
+        goal.append({"name": key[0], "pos": POS[el["element_type"]], "club": key[1], "cost": el["now_cost"] / 10, "owned_pct": float(el.get("selected_by_percent") or 0),
+                     "gws": w["apps"], "shots": w["shots"], "sot": w["sot"], "big": "–", "goals": w["goals"], "cc": "–", "big_cc": "–", "assists": w["assists"], "eid": eid,
+                     "next": f"{fx['opp']} ({fx['side']})" if fx else "Blank", "fdr": fx["fdr"] if fx else None})
+    goal.sort(key=lambda x: (x["goals"] - x["shots"] / 8, -x["shots"]))
+    return {"source": "espn", "rule": ESPN_RULE, "window": IMMINENT_WINDOW,
+            "goal_rule": f"{UNDERSTAT_GOAL_SHOTS}+ shots and no more than {UNDERSTAT_GOAL_MAX} goal in the last {IMMINENT_WINDOW} appearances",
+            "assist_rule": "chances created are not in ESPN's match stats", "starter_rule": f"regular starters only ({round(STARTER_SHARE * 100)}%+ of available minutes); ESPN match stats, no xG",
+            "goal": [x for x in goal if (x["name"], x["club"]) not in owned][:top_n], "assist": []}
+
+def backfill_volume_log_espn(log, boot, team_id, first_gw=11, top_n=10):
+    """Rebuild the ESPN goal list as it would have looked at each past gameweek's deadline (matches before it only), for gameweeks with no entry
+    (the Understat outage left GW11 on empty). Marked backfilled; update_volume_log grades them once FPL settles the gameweek."""
+    import espn_stats
+    log = dict(log or {})
+    finished = sorted(e["id"] for e in boot["events"] if e.get("finished"))
+    todo = [g for g in finished if g >= first_gw and f"gw{g}" not in log]
+    if not todo:
+        return log
+    cache = espn_stats.load_cache()
+    if len(cache.get("events") or {}) < 10:
+        return log
+    teams = {t["id"]: t for t in boot["teams"]}
+    els = {e["id"]: e for e in boot["elements"]}
+    for g in todo:
+        ev = next(e for e in boot["events"] if e["id"] == g)
+        cutoff = (ev.get("deadline_time") or "")[:16]
+        if not cutoff:
+            continue
+        try:
+            fx = fixture_map(g, teams)
+            pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{g}/picks/")
+            owned = {(els[p["element"]]["web_name"], teams[els[p["element"]]["team"]]["short_name"]) for p in pk.get("picks", []) if p["element"] in els}
+            res = _imminent_espn(boot, [], top_n, fx, before=cutoff, cache=cache, save=False)
+        except Exception as e:
+            _warn(f"volume_log ESPN backfill GW{g}: {e}")
+            continue
+        if not res:
+            continue
+        flags = [{"eid": x["eid"], "name": x["name"], "club": x["club"], "pos": x["pos"], "kind": "goal"} for x in res["goal"] if (x["name"], x["club"]) not in owned]
+        log[f"gw{g}"] = {"gw": g, "flags": flags, "graded": False, "backfilled": True, "rule": ESPN_RULE}
+    return log
+
+MIN_PL_MATCHED = 250        # players matched to FPL before the Premier League feed is trusted (about 400 are in its tables)
+PL_RULE = 3                 # volume_log flags from the Premier League stats feed (shots / chances over the last gameweeks, no xG): its own track record
+
+def _imminent_pl(boot, squad_rows, top_n, next_fixture_map=None, totals=None, allfx=None, log=None, save=True):
+    """Same screen as the Understat one (10+ shots with at most one goal, 8+ chances created with at most one assist over four gameweeks,
+    prorated when fewer gameweeks of history exist) on the Premier League feed's season totals: the volume is the difference between the
+    snapshots stored at gameweek ends (pl_stats.py); goals, assists and minutes in that span come from FPL's element history.
+    Returns None until two snapshots at least two gameweeks apart exist."""
+    import pl_stats
+    from concurrent.futures import ThreadPoolExecutor
+    totals = totals if totals is not None else pl_stats.fetch_totals()
+    matched = pl_stats.match_to_fpl(totals, boot)
+    if len(matched) < MIN_PL_MATCHED:
+        _warn(f"imminent: only {len(matched)} Premier League players matched to FPL; not using it")
+        return None
+    allfx = allfx if allfx is not None else get("https://fantasy.premierleague.com/api/fixtures/")
+    end = pl_stats.gw_done(allfx)
+    log = log if log is not None else pl_stats.load_log()
+    if end:
+        log = pl_stats.add_snapshot(log, end, matched)
+        if save:
+            pl_stats.save_log(log)
+    win = pl_stats.window(log, end, IMMINENT_WINDOW) if end else None
+    if not win:
+        return None
+    start, end, delta = win
+    span = end - start
+    need_shots = max(4, round(UNDERSTAT_GOAL_SHOTS * span / IMMINENT_WINDOW))
+    need_cc = max(3, round(UNDERSTAT_ASSIST_CC * span / IMMINENT_WINDOW))
+    teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+    els = {e["id"]: e for e in boot["elements"]}
+    owned = {(r["name"], r["club"]) for r in squad_rows}
+    cand = {eid: d for eid, d in delta.items() if eid in els and els[eid]["element_type"] != 1 and (d[0] >= need_shots or d[4] >= need_cc)}
+    def history(eid):
+        try:
+            hist = get(f"https://fantasy.premierleague.com/api/element-summary/{eid}/").get("history", [])
+        except Exception as e:
+            _warn(f"imminent: could not load element {eid}: {e}")
+            return eid, None
+        rows = [h for h in hist if start < int(h.get("round") or 0) <= end]
+        return eid, {"apps": sum(1 for h in rows if int(h.get("minutes") or 0) > 0), "mins": sum(int(h.get("minutes") or 0) for h in rows),
+                     "goals": sum(int(h.get("goals_scored") or 0) for h in rows), "assists": sum(int(h.get("assists") or 0) for h in rows)}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        hist = dict(ex.map(history, list(cand)))
+    goal, assist = [], []
+    for eid, d in cand.items():
+        h = hist.get(eid)
+        if not h or h["apps"] < 2:
+            continue
+        el = els[eid]
+        share = starter_share(el, boot)
+        if share is not None and share < STARTER_SHARE:
+            continue
+        key = (el["web_name"], teams[el["team"]])
+        fx = next_fixture_map.get(el["team"]) if next_fixture_map else None
+        item = {"name": key[0], "pos": POS[el["element_type"]], "club": key[1], "cost": el["now_cost"] / 10,
+                "owned_pct": float(el.get("selected_by_percent") or 0), "gws": h["apps"], "mins": h["mins"], "shots": d[0], "sot": d[1], "big": d[2],
+                "goals": h["goals"], "cc": d[4], "big_cc": d[3], "assists": h["assists"], "eid": eid,
+                "next": f"{fx['opp']} ({fx['side']})" if fx else "Blank", "fdr": fx["fdr"] if fx else None}
+        if d[0] >= need_shots and h["goals"] <= UNDERSTAT_GOAL_MAX and el["element_type"] in (3, 4):
+            goal.append(item)
+        if d[4] >= need_cc and h["assists"] <= UNDERSTAT_ASSIST_MAX:
+            assist.append(item)
+    goal.sort(key=lambda x: (x["goals"] - x["shots"] / 8, -x["shots"]))
+    assist.sort(key=lambda x: (x["assists"] - x["cc"] / 5, -x["cc"]))
+    return {"source": "pl", "rule": PL_RULE, "window": span, "from_gw": start + 1, "to_gw": end,
+            "goal_rule": f"{need_shots}+ shots and no more than {UNDERSTAT_GOAL_MAX} goal over GW{start + 1}-{end}",
+            "assist_rule": f"{need_cc}+ chances created and no more than {UNDERSTAT_ASSIST_MAX} assist over GW{start + 1}-{end}",
+            "starter_rule": f"regular starters only ({round(STARTER_SHARE * 100)}%+ of available minutes); Premier League stats feed, no xG",
+            "goal": [x for x in goal if (x["name"], x["club"]) not in owned][:top_n],
+            "assist": [x for x in assist if (x["name"], x["club"]) not in owned][:top_n]}
 
 UNDERSTAT_GOAL_SHOTS = 10   # the Fantasy Football Scout rule: 10+ shots over the last four appearances...
 
@@ -314,7 +472,7 @@ def update_volume_log(log, imminent, ds, boot):
     log = dict(log or {})
     gw = ds.get("next_gw")
     els = {e["id"]: e for e in boot["elements"]}
-    if imminent and imminent.get("source") == "understat" and gw:
+    if imminent and imminent.get("source") in ("understat", "pl", "espn") and gw:
         flags = [{"eid": x["eid"], "name": x["name"], "club": x["club"], "pos": x.get("pos") or POS.get((els.get(x["eid"]) or {}).get("element_type")), "kind": kind}
                  for kind in ("goal", "assist") for x in imminent.get(kind, [])]
         log[f"gw{gw}"] = {"gw": gw, "flags": flags, "graded": False, "rule": imminent.get("rule", 1)}
