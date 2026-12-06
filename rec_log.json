@@ -1459,20 +1459,20 @@
   "bench": [
    1,
    68,
-   154,
-   53
+   166,
+   154
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "5f2a5f27a7cc",
+  "code_sha": "ec66912d46d4",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-06T00:49:24+00:00",
-  "saved_at_et": "2026-12-05 7:49 PM ET",
+  "saved_at": "2026-12-06T01:29:10+00:00",
+  "saved_at_et": "2026-12-05 8:29 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1494,7 +1494,7 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.1
+    "xp": 4.13
    },
    {
     "club": "BOU",
@@ -1518,6 +1518,13 @@
     "xp": 3.58
    },
    {
+    "club": "NFO",
+    "id": 480,
+    "name": "Gibbs-White",
+    "pos": "MID",
+    "xp": 4.5
+   },
+   {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
@@ -1537,13 +1544,6 @@
     "name": "Haaland",
     "pos": "FWD",
     "xp": 5.08
-   },
-   {
-    "club": "LEE",
-    "id": 346,
-    "name": "Calvert-Lewin",
-    "pos": "FWD",
-    "xp": 4.6
    },
    {
     "club": "BOU",
@@ -1567,27 +1567,27 @@
     "xp": 3.51
    },
    {
+    "club": "AVL",
+    "id": 166,
+    "name": "N.Jackson",
+    "pos": "FWD",
+    "xp": 3.34
+   },
+   {
     "club": "CHE",
     "id": 154,
     "name": "Palmer",
     "pos": "MID",
     "xp": 3.14
-   },
-   {
-    "club": "AVL",
-    "id": 53,
-    "name": "Manzambi",
-    "pos": "MID",
-    "xp": 2.92
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "Calvert-Lewin",
-    "in_id": 346,
-    "out": "N.Jackson",
-    "out_id": 166
+    "in": "Gibbs-White",
+    "in_id": 480,
+    "out": "Manzambi",
+    "out_id": 53
    }
   ],
   "vice": 572,
@@ -1599,10 +1599,10 @@
    566,
    87,
    112,
+   480,
    453,
    124,
    411,
-   346,
    79
   ],
   "xp": 51.7

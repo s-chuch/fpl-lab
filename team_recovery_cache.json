@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-06T00:48:53.487769+00:00",
+    "fetched_at": "2026-12-06T01:28:20.389314+00:00",
     "target_gw": 15,
     "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
@@ -43,7 +43,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Man Utd",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-13",
@@ -64,7 +64,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Bournemouth",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-14",
@@ -166,7 +166,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Leeds",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",
@@ -219,7 +219,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Brighton",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-13",
@@ -240,7 +240,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Ipswich",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",
@@ -261,7 +261,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Man City",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",
@@ -498,7 +498,7 @@
           "date": "2026-12-05",
           "competition": "Premier League",
           "opponent": "Liverpool",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",
