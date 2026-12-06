@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tzolakis",
         "bench_ep": 4.98,
         "starter": "Raya",
-        "starter_ep": 3.8
+        "starter_ep": 3.84
       },
       {
         "bench": "Palmer",
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.8,
+        "ep_next": 3.84,
         "status": "ok"
       },
       {

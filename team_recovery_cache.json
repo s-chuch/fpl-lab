@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-06T16:33:56.754805+00:00",
+    "fetched_at": "2026-12-06T17:13:36.477281+00:00",
     "target_gw": 15,
     "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
@@ -125,13 +125,7 @@
           "opponent": "Fleetwood Town",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-12-06",
-            "competition": "Premier League",
-            "opponent": "Fulham"
-          }
-        ]
+        "between": []
       },
       "CRY": {
         "rest_days": 3,
@@ -201,11 +195,6 @@
           "days_after": 3
         },
         "between": [
-          {
-            "date": "2026-12-06",
-            "competition": "Premier League",
-            "opponent": "Newcastle"
-          },
           {
             "date": "2026-12-10",
             "competition": "Europa League",
@@ -430,13 +419,7 @@
           "opponent": "Brentford",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-06",
-            "competition": "Premier League",
-            "opponent": "Sunderland"
-          }
-        ]
+        "between": []
       },
       "LIV": {
         "rest_days": 3,
@@ -484,13 +467,7 @@
           "opponent": "Leeds",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-06",
-            "competition": "Premier League",
-            "opponent": "Everton"
-          }
-        ]
+        "between": []
       },
       "CHE": {
         "rest_days": 7,
