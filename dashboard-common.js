@@ -1227,7 +1227,9 @@ function labVsAi(D,they){
   let cap=`<p class="note" data-keep>Captain: ${Y} <b>${esc(V.you.captain.name)}</b> (${labNum(V.you.captain.xp,1)} xP)`;
   if(A.captain&&C) cap+=` · AI <b>${esc(A.captain.name)}</b> (${labNum(A.captain.xp,1)} xP) ${callPill(C.call)}${C.same?"":` <span class="note">gap ${labNum(Math.abs(C.gap),1)}</span>`}`;
   cap+=`</p>`;
-  if(C&&!C.same) cap+=`<p class="note" data-keep>${C.call==="clear"?"A clear difference: go with the higher one unless you know something the model does not.":C.call==="lean"?"A lean, not a certainty: either is defensible.":"A coin flip on expected points: pick on ceiling (the player likelier to haul)."}</p>`;
+  if(C&&!C.same) cap+=`<p class="note" data-keep>${C.call==="clear"?"A clear difference: go with the higher one unless you know something the model does not.":C.call==="lean"?"A lean, not a certainty: either is defensible.":"A coin flip on expected points: either is fine. Haul chance below shows who is likelier to reach 10+, but picking on it did not score more over two seasons."}</p>`;
+  const pc=x=>x==null?"–":Math.round(100*x)+"%";
+  if((V.captains||[]).length) cap+=`<table class="lab-tbl"><thead><tr><th>Armband options</th><th>xP</th><th>Haul</th></tr></thead><tbody>${V.captains.map((r,i)=>`<tr><td>${nm(r)}${i===0?' <span class="lab-pill ok">C</span>':i===1?' <span class="lab-pill vc">V</span>':""}</td><td><b>${labNum(r.xp,1)}</b></td><td>${pc(r.haul)}</td></tr>`).join("")}</tbody></table><p class="note" data-keep>Haul = the model's chance of 10+ points (20+ as captain). Calibrated on two seasons: a figure of 20% happened about 20% of the time. The pick stays on expected points: adding haul chance to it changed captain points by under 0.1 a week.</p>`;
   const list=(rows,flag,lbl)=>rows&&rows.length?`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${nm(r)}${r[flag]?` <span class="lab-pill ok">${lbl}</span>`:""}${r.ai_buy?' <span class="lab-pill vc">AI buy</span>':""}</td><td><b>${labNum(r.xp,1)}</b></td></tr>`).join("")}</tbody></table>`:'<p class="note" data-keep>None.</p>';
   const squads=A.captain!==undefined?`<h3 class="lab-vh">AI holds, ${y} do${they?"es":""}n't</h3>${list(V.ai_only,"ai_xi","AI XI")}<h3 class="lab-vh">${Y} hold${they?"s":""}, the AI doesn't</h3>${list(V.you_only,"you_xi","XI")}`
     :`<p class="note" data-keep>The AI team has no plan for GW${V.gw} yet.</p>`;
@@ -1241,6 +1243,23 @@ function labVsAi(D,they){
   const when=A.lock_at?` · AI ${A.locked?"locked":"locks "+esc(aiWhen(A.lock_at))}`:"";
   return labAcc("labVsAi","YOU VS AI",`GW${V.gw}: where ${y} and the AI team differ${when}`,
     `${cap}${squads}<h3 class="lab-vh">Close bench calls</h3>${close}<h3 class="lab-vh">Why expected points were cut</h3>${cuts}`);
+}
+function labMovers(D,they){
+  const M=D.movers; if(!M) return "";
+  const y=they?"Bacalhau":"you", yr=they?"Bacalhau's":"your";
+  const pc=x=>(x>0?"+":x<0?"−":"")+Math.trunc(Math.abs(100*x))+"%";
+  const net=n=>(n>0?"+":"")+(Math.abs(n)>=1000?Math.round(n/1000)+"k":n);
+  const tags=r=>`${r.ai?' <span class="lab-pill vc">AI has</span>':""}${r.strong?' <span class="lab-pill ok">15%+</span>':""}`;
+  const nm=r=>`${esc(r.name)} <span class="note">${esc(r.club)} · £${labNum(r.cost,1)} · #${r.rank||"–"} ${esc(r.pos)} by xP</span>`;
+  const tbl=(rows,last,cell)=>`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th><th>${last}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${nm(r)}${tags(r)}</td><td><b>${labNum(r.xp,1)}</b></td><td>${cell(r)}</td></tr>`).join("")}</tbody></table>`;
+  const buy=(M.buying||[]).length?tbl(M.buying,"Net buys",r=>`${pc(r.crowd)}<div class="note">${net(r.net)}</div>`)+`<p class="note" data-keep>Net transfers since the GW${M.gw-1} deadline as a share of each player's owners (counts restart at every deadline, so early in the week they are small). In two seasons, players bought by 15%+ of their owners scored 0.5-0.8 points more than the model said that week (partly team news the crowd had seen); 5-15% made no difference.</p>`
+    :`<p class="note" data-keep>No player the model rates 3+ xP has been bought by 5%+ of his owners since the deadline.</p>`;
+  const sell=(M.selling_mine||[]).length?tbl(M.selling_mine,"Net sales",r=>`${pc(r.crowd)}<div class="note">${net(r.net)}</div>`)+`<p class="note" data-keep>Sold by 5%+ of owners: such players scored 0.6-1.1 points below the model that week in two seasons. Check the news before the deadline.</p>`
+    :`<p class="note" data-keep>Nobody in ${yr} squad is being sold by 5%+ of his owners.</p>`;
+  const rise=(M.rising||[]).length?tbl(M.rising,`GW${M.gw_before} → now`,r=>`${labNum(r.before,1)} → <b>${labNum(r.xp,1)}</b>`)+`<p class="note" data-keep>Expected points up 0.8+ since GW${M.gw_before}. This is where the AI looks next, not a hidden edge: in two seasons a rising xP did not go on to beat the model.</p>`
+    :`<p class="note" data-keep>${M.gw_before?`Nobody outside ${yr} squad has risen 0.8+ xP since GW${M.gw_before}.`:"Needs the model's saved figures from two gameweeks ago."}</p>`;
+  return labAcc("labMovers","EARLY MOVERS",`GW${M.gw}: who the crowd is buying, what ${y} hold${they?"s":""} that is being sold, who the model is warming to`,
+    `<h3 class="lab-vh">Crowd is buying</h3>${buy}<h3 class="lab-vh">${they?"Bacalhau's":"Your"} players being sold</h3>${sell}<h3 class="lab-vh">Model warming to</h3>${rise}`);
 }
 function labAcc(id,title,sub,body){
   return `<details class="lab-acc" id="${id}"><summary><div><b>${title}</b><span>${sub}</span></div><i>${LAB_SVG.chev}</i></summary><div class="lab-acc-body">${body}</div></details>`;
@@ -1573,6 +1592,7 @@ function labShell(D,opt){
 ${labLoggedCard(D,they)}${labAcc("labLog","LOG MY TRANSFERS","Tell the program what you changed",labLogForm(D,they,opt.team||(D.team||{}).name||""))}
 ${labPitch(D,they,KEY)}
 ${labVsAi(D,they)}
+${labMovers(D,they)}
 ${labAcc("labChips","CHIPS","View chip status and strategy",labChips(D,they))}
 ${labAcc("labLeague","LEAGUE","Current standings and rivals",labLeague(D,they))}
 ${labAcc("labNews","FPL NEWS","Injuries, suspensions &amp; key updates",labNews(D,they))}

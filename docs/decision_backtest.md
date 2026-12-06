@@ -66,3 +66,37 @@ Vuskovic #5 DEF, Silva #6 DEF; slower: Jackson #6 -> #3 FWD by the AI's buy, Hil
 while there is always a +1.5 move to make), partly the model warming to a player over two weeks. Not changed: `FREE_HURDLE` was calibrated
 on two seasons (a banked transfer realises 2.1-2.7 points next week). Worth testing later: whether banking when the best move is barely over
 the hurdle, to make two moves the week after, beats one move a week.
+
+## Step 4: haul chance, early movers, banking (6 Dec 2026, `calibrate_upside.py`, `docs/upside_backtest.json`)
+
+**Haul chance.** `ai_team.haul_chance` turns the model's expected goals / assists, clean-sheet and DEFCON chance into the chance of a 10+ point
+gameweek (Poisson goals and assists, bonus guessed from the line), calibrated per position (`HAUL_CAL`; raw figure was too high for defenders,
+8% said vs 4-6% happened; keepers get their base rate, saves are not modelled). Top decile after calibration: MID 21% said / 22% happened,
+FWD 20 / 22, DEF 9 / 9. Captain rule "xP + k x haul chance" on ownership squads (150 per gameweek), k = 2 / 4 / 8:
+
+| k | 2024-25 captain pts vs max xP | 2025-26 | haul rate change |
+|---|---|---|---|
+| 2 | +0.07 (se 0.06) | -0.03 (0.02) | +0.1 to +0.3% |
+| 4 | +0.03 (0.07) | +0.00 (0.04) | 0 to +0.3% |
+| 8 | +0.01 (0.07) | +0.02 (0.06) | -0.1 to +0.2% |
+
+No gain: the captain stays on expected points; haul chance is shown on the YOU VS AI armband options.
+
+**Early movers** (residual = actual minus blended xP, players rated 3+ xP). A rise of 0.8+ xP over two gameweeks: residual -0.2 to +0.4 that
+gameweek and negative over the next four, i.e. the model is not slow on average. Crowd: net buys of 15%+ of owners +0.78 (se 0.26) and
++0.49 (0.21) that gameweek, nothing clear over four; 5-15% about 0; net sales of 5%+ -0.56 (0.19) and -1.08 (0.16). The history has no injury
+flags, so the crowd signal partly carries team news the live model already has: shown on the Plan tab (EARLY MOVERS), logged as `crowd` in
+`player_log.json`, not added to the model.
+
+**Banking.** 40 ownership-drawn squads per season played GW6-38 with greedy free transfers (no hits, bank to 5), XI and captain by xP:
+
+| free-transfer hurdle | 2024-25 season pts vs 1.5 | 2025-26 |
+|---|---|---|
+| 0.6 | -11 (se 8) | -21 (5) |
+| 1.0 | -3 (8) | -4 (5) |
+| 1.5 (live) | 0 | 0 |
+| 2.0 | -2 (12) | -6 (5) |
+| 2.5 | -1 (11) | -26 (8) |
+| 3.0 | -18 (13) | -38 (9) |
+
+Holding out for bigger moves (banking, then two at once) does not beat the 1.5 hurdle; `FREE_HURDLE` stays.

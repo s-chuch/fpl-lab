@@ -47,7 +47,9 @@ def rows_for(season):
             m_recent = ai_team.model_xp(el, fixtures, t - 1, uw, None) if uw else None
             last_gw = max(int(r["round"]) for r in prior)
             last_pts = sum(C._f(r["total_points"]) for r in prior if int(r["round"]) == last_gw)
-            out[(el_id, t)] = {"pos": C.norm_pos(cur[0]["position"]), "last_pts": last_pts, "xp_recent": m_recent, "price": C._f(cur[0].get("value")) / 10.0,
+            out[(el_id, t)] = {"pos": C.norm_pos(cur[0]["position"]), "last_pts": last_pts, "team": cur[0].get("team"),
+                               "sel": C._f(cur[0].get("selected")), "tb": sum(C._f(r.get("transfers_balance")) for r in cur[:1]),
+                               "out": ai_team.model_outlook(el, fixtures, t - 1, uw, None), "xp_recent": m_recent, "price": C._f(cur[0].get("value")) / 10.0,
                                "xp": ai_team.model_xp(el, fixtures, t - 1, None, None), "form4": form4,
                                "fpl": sum(C._f(r["xP"]) for r in cur), "act": sum(C._f(r["total_points"]) for r in cur)}
     return out

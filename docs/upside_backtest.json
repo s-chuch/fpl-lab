@@ -1,0 +1,583 @@
+{
+ "method": "1. Haul chance (ai_team.haul_chance): is the model's chance of a 10+ point gameweek calibrated, and does a captain rule that adds\n   upside (xP + k x haul chance) beat plain \"max xP\" on mean captain points or on how often the captain hauls? Squads are drawn by\n   ownership as in calibrate_captain.py; the captain rule is ai_team.captain_order (defender margin included).\n2. Early movers: does a player whose expected points rose over the last two gameweeks, or whom the crowd is buying (net transfers\n   as a share of ownership), then score more than the model says? If yes, the model is slow and should take the signal in; if no,\n   the signal is only worth showing.\n3. Banking: one simulated season per ownership-drawn squad (GW6 on), greedy free transfers on this + 0.35 x next gameweek, no hits,\n   transfers bank to 5, played XI and captain by xP, actual points. Compared across free-transfer hurdles (the AI uses 1.5): does\n   holding out for bigger moves (banking, then two moves) beat one move a week?",
+ "haul": [
+  {
+   "season": "2024-25",
+   "calibration": [
+    {
+     "bin": "0.00-0.05",
+     "n": 700,
+     "pred": 0.019,
+     "actual": 0.044
+    },
+    {
+     "bin": "0.05-0.10",
+     "n": 784,
+     "pred": 0.074,
+     "actual": 0.066
+    },
+    {
+     "bin": "0.10-0.15",
+     "n": 421,
+     "pred": 0.12,
+     "actual": 0.086
+    },
+    {
+     "bin": "0.15-0.20",
+     "n": 154,
+     "pred": 0.17,
+     "actual": 0.136
+    },
+    {
+     "bin": "0.20-0.30",
+     "n": 73,
+     "pred": 0.236,
+     "actual": 0.178
+    },
+    {
+     "bin": "0.30-1.01",
+     "n": 31,
+     "pred": 0.366,
+     "actual": 0.387
+    }
+   ],
+   "squads": 4950,
+   "rules": {
+    "k=0": {
+     "captain_pts": 6.528,
+     "vs_max_xp": 0.0,
+     "se": 0.0,
+     "haul_rate": 0.2572,
+     "haul_vs_max_xp": 0.0,
+     "haul_se": 0.0,
+     "changed_share": 0.0
+    },
+    "k=2": {
+     "captain_pts": 6.595,
+     "vs_max_xp": 0.067,
+     "se": 0.057,
+     "haul_rate": 0.2606,
+     "haul_vs_max_xp": 0.0034,
+     "haul_se": 0.0033,
+     "changed_share": 0.042
+    },
+    "k=4": {
+     "captain_pts": 6.561,
+     "vs_max_xp": 0.033,
+     "se": 0.068,
+     "haul_rate": 0.2572,
+     "haul_vs_max_xp": -0.0,
+     "haul_se": 0.0051,
+     "changed_share": 0.064
+    },
+    "k=8": {
+     "captain_pts": 6.533,
+     "vs_max_xp": 0.005,
+     "se": 0.068,
+     "haul_rate": 0.2558,
+     "haul_vs_max_xp": -0.0014,
+     "haul_se": 0.0053,
+     "changed_share": 0.088
+    }
+   }
+  },
+  {
+   "season": "2025-26",
+   "calibration": [
+    {
+     "bin": "0.00-0.05",
+     "n": 1140,
+     "pred": 0.022,
+     "actual": 0.054
+    },
+    {
+     "bin": "0.05-0.10",
+     "n": 1087,
+     "pred": 0.072,
+     "actual": 0.078
+    },
+    {
+     "bin": "0.10-0.15",
+     "n": 463,
+     "pred": 0.122,
+     "actual": 0.117
+    },
+    {
+     "bin": "0.15-0.20",
+     "n": 169,
+     "pred": 0.168,
+     "actual": 0.095
+    },
+    {
+     "bin": "0.20-0.30",
+     "n": 63,
+     "pred": 0.231,
+     "actual": 0.238
+    },
+    {
+     "bin": "0.30-1.01",
+     "n": 11,
+     "pred": 0.343,
+     "actual": 0.182
+    }
+   ],
+   "squads": 4950,
+   "rules": {
+    "k=0": {
+     "captain_pts": 5.325,
+     "vs_max_xp": 0.0,
+     "se": 0.0,
+     "haul_rate": 0.2059,
+     "haul_vs_max_xp": 0.0,
+     "haul_se": 0.0,
+     "changed_share": 0.0
+    },
+    "k=2": {
+     "captain_pts": 5.297,
+     "vs_max_xp": -0.028,
+     "se": 0.02,
+     "haul_rate": 0.2071,
+     "haul_vs_max_xp": 0.0012,
+     "haul_se": 0.0018,
+     "changed_share": 0.032
+    },
+    "k=4": {
+     "captain_pts": 5.329,
+     "vs_max_xp": 0.003,
+     "se": 0.039,
+     "haul_rate": 0.2089,
+     "haul_vs_max_xp": 0.003,
+     "haul_se": 0.0042,
+     "changed_share": 0.06
+    },
+    "k=8": {
+     "captain_pts": 5.344,
+     "vs_max_xp": 0.019,
+     "se": 0.063,
+     "haul_rate": 0.2075,
+     "haul_vs_max_xp": 0.0016,
+     "haul_se": 0.0051,
+     "changed_share": 0.107
+    }
+   }
+  }
+ ],
+ "movers": [
+  {
+   "season": "2024-25",
+   "rise": [
+    {
+     "bin": "-99 to -0.8",
+     "n": 155,
+     "resid_gw": [
+      0.019,
+      0.28
+     ],
+     "resid_4gw": [
+      0.956,
+      0.67
+     ]
+    },
+    {
+     "bin": "-0.8 to -0.3",
+     "n": 301,
+     "resid_gw": [
+      -0.308,
+      0.195
+     ],
+     "resid_4gw": [
+      -0.107,
+      0.487
+     ]
+    },
+    {
+     "bin": "-0.3 to 0.3",
+     "n": 772,
+     "resid_gw": [
+      0.006,
+      0.123
+     ],
+     "resid_4gw": [
+      -0.273,
+      0.277
+     ]
+    },
+    {
+     "bin": "0.3 to 0.8",
+     "n": 429,
+     "resid_gw": [
+      -0.383,
+      0.16
+     ],
+     "resid_4gw": [
+      -1.354,
+      0.356
+     ]
+    },
+    {
+     "bin": "0.8 to 1.5",
+     "n": 173,
+     "resid_gw": [
+      -0.234,
+      0.286
+     ],
+     "resid_4gw": [
+      -0.754,
+      0.591
+     ]
+    },
+    {
+     "bin": "1.5 to 99",
+     "n": 135,
+     "resid_gw": [
+      0.446,
+      0.438
+     ],
+     "resid_4gw": [
+      1.025,
+      0.884
+     ]
+    }
+   ],
+   "crowd": [
+    {
+     "bin": "-99 to -0.05",
+     "n": 395,
+     "resid_gw": [
+      -0.558,
+      0.185
+     ],
+     "resid_4gw": [
+      -0.794,
+      0.424
+     ]
+    },
+    {
+     "bin": "-0.05 to 0",
+     "n": 465,
+     "resid_gw": [
+      -0.351,
+      0.151
+     ],
+     "resid_4gw": [
+      -0.692,
+      0.353
+     ]
+    },
+    {
+     "bin": "0 to 0.02",
+     "n": 238,
+     "resid_gw": [
+      -0.122,
+      0.232
+     ],
+     "resid_4gw": [
+      -0.294,
+      0.551
+     ]
+    },
+    {
+     "bin": "0.02 to 0.05",
+     "n": 230,
+     "resid_gw": [
+      -0.105,
+      0.213
+     ],
+     "resid_4gw": [
+      -0.537,
+      0.529
+     ]
+    },
+    {
+     "bin": "0.05 to 0.15",
+     "n": 375,
+     "resid_gw": [
+      0.006,
+      0.178
+     ],
+     "resid_4gw": [
+      0.086,
+      0.408
+     ]
+    },
+    {
+     "bin": "0.15 to 99",
+     "n": 262,
+     "resid_gw": [
+      0.78,
+      0.261
+     ],
+     "resid_4gw": [
+      0.19,
+      0.457
+     ]
+    }
+   ]
+  },
+  {
+   "season": "2025-26",
+   "rise": [
+    {
+     "bin": "-99 to -0.8",
+     "n": 168,
+     "resid_gw": [
+      -0.897,
+      0.273
+     ],
+     "resid_4gw": [
+      -1.8,
+      0.655
+     ]
+    },
+    {
+     "bin": "-0.8 to -0.3",
+     "n": 483,
+     "resid_gw": [
+      -0.366,
+      0.155
+     ],
+     "resid_4gw": [
+      -1.371,
+      0.321
+     ]
+    },
+    {
+     "bin": "-0.3 to 0.3",
+     "n": 1118,
+     "resid_gw": [
+      -0.037,
+      0.104
+     ],
+     "resid_4gw": [
+      -0.94,
+      0.219
+     ]
+    },
+    {
+     "bin": "0.3 to 0.8",
+     "n": 593,
+     "resid_gw": [
+      -0.291,
+      0.139
+     ],
+     "resid_4gw": [
+      -1.121,
+      0.306
+     ]
+    },
+    {
+     "bin": "0.8 to 1.5",
+     "n": 197,
+     "resid_gw": [
+      -0.126,
+      0.255
+     ],
+     "resid_4gw": [
+      -1.296,
+      0.551
+     ]
+    },
+    {
+     "bin": "1.5 to 99",
+     "n": 110,
+     "resid_gw": [
+      0.151,
+      0.429
+     ],
+     "resid_4gw": [
+      -1.994,
+      1.261
+     ]
+    }
+   ],
+   "crowd": [
+    {
+     "bin": "-99 to -0.05",
+     "n": 511,
+     "resid_gw": [
+      -1.077,
+      0.156
+     ],
+     "resid_4gw": [
+      -2.784,
+      0.338
+     ]
+    },
+    {
+     "bin": "-0.05 to 0",
+     "n": 716,
+     "resid_gw": [
+      -0.175,
+      0.121
+     ],
+     "resid_4gw": [
+      -0.513,
+      0.28
+     ]
+    },
+    {
+     "bin": "0 to 0.02",
+     "n": 307,
+     "resid_gw": [
+      0.028,
+      0.194
+     ],
+     "resid_4gw": [
+      -0.423,
+      0.42
+     ]
+    },
+    {
+     "bin": "0.02 to 0.05",
+     "n": 309,
+     "resid_gw": [
+      -0.255,
+      0.193
+     ],
+     "resid_4gw": [
+      -0.92,
+      0.411
+     ]
+    },
+    {
+     "bin": "0.05 to 0.15",
+     "n": 486,
+     "resid_gw": [
+      0.061,
+      0.161
+     ],
+     "resid_4gw": [
+      -1.379,
+      0.34
+     ]
+    },
+    {
+     "bin": "0.15 to 99",
+     "n": 340,
+     "resid_gw": [
+      0.492,
+      0.214
+     ],
+     "resid_4gw": [
+      -0.564,
+      0.405
+     ]
+    }
+   ]
+  }
+ ],
+ "banking": [
+  {
+   "season": "2024-25",
+   "gameweeks": "GW6-38",
+   "squads": 40,
+   "hurdles": {
+    "0.6": {
+     "season_pts": 1805.8,
+     "vs_1.5": -11.2,
+     "se": 8.4,
+     "moves": 33.0
+    },
+    "1": {
+     "season_pts": 1814.5,
+     "vs_1.5": -2.6,
+     "se": 7.5,
+     "moves": 32.5
+    },
+    "1.5": {
+     "season_pts": 1817.0,
+     "vs_1.5": 0.0,
+     "se": 0.0,
+     "moves": 31.7
+    },
+    "2": {
+     "season_pts": 1815.6,
+     "vs_1.5": -1.5,
+     "se": 12.3,
+     "moves": 30.8
+    },
+    "2.5": {
+     "season_pts": 1815.7,
+     "vs_1.5": -1.4,
+     "se": 11.2,
+     "moves": 29.4
+    },
+    "3": {
+     "season_pts": 1799.0,
+     "vs_1.5": -18.1,
+     "se": 12.7,
+     "moves": 28.9
+    }
+   }
+  },
+  {
+   "season": "2025-26",
+   "gameweeks": "GW6-38",
+   "squads": 40,
+   "hurdles": {
+    "0.6": {
+     "season_pts": 1733.9,
+     "vs_1.5": -20.7,
+     "se": 5.4,
+     "moves": 32.8
+    },
+    "1": {
+     "season_pts": 1750.3,
+     "vs_1.5": -4.3,
+     "se": 5.1,
+     "moves": 32.4
+    },
+    "1.5": {
+     "season_pts": 1754.6,
+     "vs_1.5": 0.0,
+     "se": 0.0,
+     "moves": 31.2
+    },
+    "2": {
+     "season_pts": 1748.8,
+     "vs_1.5": -5.8,
+     "se": 5.4,
+     "moves": 31.3
+    },
+    "2.5": {
+     "season_pts": 1728.9,
+     "vs_1.5": -25.7,
+     "se": 8.2,
+     "moves": 30.9
+    },
+    "3": {
+     "season_pts": 1717.1,
+     "vs_1.5": -37.5,
+     "se": 8.7,
+     "moves": 30.6
+    }
+   }
+  }
+ ],
+ "haul_fit": {
+  "MID": {
+   "a": 0.026,
+   "b": 0.805,
+   "n": 1985,
+   "rate": 0.104
+  },
+  "FWD": {
+   "a": 0.039,
+   "b": 0.696,
+   "n": 598,
+   "rate": 0.102
+  },
+  "DEF": {
+   "a": 0.031,
+   "b": 0.333,
+   "n": 1763,
+   "rate": 0.057
+  },
+  "GKP": {
+   "a": 0.028,
+   "b": 16.212,
+   "n": 750,
+   "rate": 0.041
+  }
+ }
+}

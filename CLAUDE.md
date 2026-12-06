@@ -301,3 +301,12 @@
   ~75% of their xP. On this season's saved AI plans it changes GW11 (+1) and GW12 (-5). (2) Transfer lag measured (docs/decision_backtest.md):
   the AI made exactly one move every week (never banked, never a hit) while you made two from banked transfers; your early buys were mostly
   already top-6 in the model (Tavernier #1 MID), Jackson / Hill rose two weeks later. Nothing changed; banking-to-double-up is untested.
+- **Step 4 of the You vs AI plan (6 Dec, `calibrate_upside.py`, `docs/upside_backtest.json`, write-up in `docs/decision_backtest.md`).** (1) Haul chance:
+  `ai_team.haul_chance(outlook, pos)` (chance of 10+ points from `model_outlook`) calibrated per position by `haul_cal` / `HAUL_CAL`, stored as `haul` in
+  `player_values` (x fitness and the rest / minutes / rotation factor), on Predictions rows and in `player_log.json`; YOU VS AI shows the top five
+  armband options with xP and haul (`vs_ai.build` -> `captains`). A captain rule adding haul chance gained nothing in two seasons, so the pick is
+  unchanged. (2) Early movers: `movers.py` -> `data["movers"]` and the Plan tab EARLY MOVERS accordion (`labMovers`): crowd buying (net transfers
+  since the deadline / owners, `crowd_share`, 5%+ listed, 15%+ marked), your players sold by 5%+, and players whose xP rose 0.8+ since two
+  gameweeks ago (from `player_log.json`). Evidence: 15%+ buys beat the model by 0.5-0.8 that week, 5%+ sales missed by 0.6-1.1 (partly team news),
+  a rising xP did not beat the model; `crowd` is logged so learn.py can test it this season before it enters the model. (3) Banking: free-transfer
+  hurdles 0.6-3.0 simulated over full seasons; 1.5 is best or tied in both, so `FREE_HURDLE` stays.

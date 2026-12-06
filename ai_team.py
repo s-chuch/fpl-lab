@@ -311,6 +311,60 @@ def model_outlook(el, fixtures, gws_played, uwin=None, recent=None):
     return {"mp": mp, "goals": goals, "assists": assists, "cs": 1 - p_cs_none, "defcon": 1 - p_dc_none}
 
 
+HAUL_POINTS = 10     # a "haul": 10+ points in the gameweek (doubled as captain: 20+)
+# actual = a + b x raw chance per position, fitted on two seasons of players rated 3+ xP (calibrate_upside.py, "haul_fit"): the raw Poisson
+# figure was too low for small chances and too high for defenders (8% said, 4-6% happened). Keepers: saves are not in the raw figure, so
+# it is their base rate (about 4%).
+HAUL_CAL = {"GKP": (0.041, 0.0), "DEF": (0.031, 0.333), "MID": (0.026, 0.805), "FWD": (0.039, 0.696)}
+
+
+def _poisson(lam, kmax=4):
+    p = [math.exp(-lam) * lam ** k / math.factorial(k) for k in range(kmax)]
+    return p + [max(0.0, 1.0 - sum(p))]          # last bucket = kmax or more
+
+
+def _bonus_guess(pos, g, a, cs):
+    """Rough bonus for a match line (FPL's BPS rewards goals most, then assists; a defender's clean sheet earns some)."""
+    if g >= 2 or (g >= 1 and a >= 1):
+        return 3
+    if g == 1:
+        return 2 if pos in ("GKP", "DEF", "MID") else 1
+    if a >= 1:
+        return 1
+    return 1 if (cs and pos in ("GKP", "DEF")) else 0
+
+
+def haul_chance(outlook, pos, scale=1.0):
+    """Chance of HAUL_POINTS+ in the gameweek from model_outlook (expected goals / assists, clean sheet and DEFCON chance, share of the
+    game): he plays with probability mp, then goals and assists are Poisson at their per-appearance rate, clean sheet and DEFCON are
+    yes/no, and bonus is guessed from the line. A double gameweek is treated as one long match (rates added), which slightly understates
+    it. `scale` is the backtest's calibration (calibrate_upside.py). None without an outlook."""
+    if not outlook:
+        return None
+    mp = max(0.0, min(1.0, outlook.get("mp") or 0.0))
+    if mp <= 0:
+        return 0.0
+    pg, pa = _poisson(outlook["goals"] / mp), _poisson(outlook["assists"] / mp)
+    cs, dc = outlook.get("cs") or 0.0, min(1.0, (outlook.get("defcon") or 0.0) / mp)
+    p = 0.0
+    for g, qg in enumerate(pg):
+        for a, qa in enumerate(pa):
+            for c, qc in ((1, cs), (0, 1 - cs)):
+                for d, qd in ((1, dc), (0, 1 - dc)):
+                    pts = 2 + g * GOAL_PTS[pos] + 3 * a + c * CS_PTS[pos] + 2 * d + _bonus_guess(pos, g, a, c)
+                    if pts >= HAUL_POINTS:
+                        p += qg * qa * qc * qd
+    return max(0.0, min(1.0, p * mp * scale))
+
+
+def haul_cal(raw, pos):
+    """The calibrated haul chance shown on the pages (None = no figure: not available or no fixture)."""
+    if raw is None:
+        return 0.0
+    a, b = HAUL_CAL[pos]
+    return max(0.0, min(1.0, a + b * raw))
+
+
 def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
     """{element id: {xp, xp2, value, fixture label...}} for everyone; value = xp + weight * xp2."""
     out = {}
@@ -356,6 +410,8 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
             xp1 = 0.0
         xp2 = model_xp(el, f2, gws_played, uw, recent) * (1.0 if av > 0.5 else av) * factor
         raw1 = xp1
+        pos_ = POS[el["element_type"]]
+        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent), pos_) * factor, pos_) * av if (f1 and av > 0) else 0.0
         xp1, xp2 = adjust_xp(POS[el["element_type"]], xp1), adjust_xp(POS[el["element_type"]], xp2)
         label = " + ".join(f"{fx['opp']} ({fx['side']})" for fx in f1) or "Blank"
         out[el["id"]] = {
@@ -363,7 +419,7 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
             "club": teams[el["team"]], "cost": el["now_cost"] / 10, "xp": round(xp1, 2), "xp_raw": round(raw1, 2), "xp2": round(xp2, 2),
             "value": xp1 + NEXT_WEIGHT * xp2, "fixture": label, "fdr": (f1[0].get("fdr") if f1 else None),
             "avail": av, "status": el.get("status"), "news": el.get("news") or "", "owned": _f(el.get("selected_by_percent")),
-            "risks": flags, "adj_factors": adjf,
+            "risks": flags, "adj_factors": adjf, "haul": round(haul, 3),
         }
     return out
 

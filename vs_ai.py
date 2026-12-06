@@ -6,6 +6,7 @@ do not, and both sides' lineups were decided on gaps of a few tenths of a point)
 * captain: the model's captain for your squad against the AI's, with the expected-points gap labelled clear / lean / coin flip;
 * ai_only / you_only: players one side holds and the other does not;
 * close_calls: bench decisions in your model lineup that are within CLOSE_CALL expected points (a coin flip, your call);
+* captains: your top five armband options with xP and the chance of a 10+ point haul;
 * cuts: players whose expected points were cut by the rest / minutes / rotation multipliers, with each factor, so a cut you
   disagree with can be overruled.
 
@@ -27,7 +28,7 @@ def call_of(gap):
 
 
 def _row(v, extra=None):
-    r = {"id": v["id"], "name": v["name"], "club": v["club"], "pos": v["pos"], "xp": round(v["xp"], 2), "fixture": v.get("fixture")}
+    r = {"id": v["id"], "name": v["name"], "club": v["club"], "pos": v["pos"], "xp": round(v["xp"], 2), "fixture": v.get("fixture"), "haul": v.get("haul")}
     r.update(extra or {})
     return r
 
@@ -88,7 +89,10 @@ def build(vals, my_ids, ai_plan, gw, starts=None):
     ranked = ai_team.captain_order(xi, vals)
     you_c = ranked[0]
     out = {"gw": gw, "you": {"captain": _row(vals[you_c]), "vice": _row(vals[ranked[1]])},
-           "close_calls": close_calls(xi, bench, vals, starts=starts)}
+           "close_calls": close_calls(xi, bench, vals, starts=starts),
+           # captain options with the chance of a 10+ point haul (ai_team.haul_chance): shown, not used to pick: a backtest of
+           # "xP + k x haul chance" captains changed mean captain points by under 0.07 and the haul rate by under 0.4% (calibrate_upside.py)
+           "captains": [_row(vals[i]) for i in ranked[:5]]}
     ai = ai_plan if (ai_plan and ai_plan.get("gw") == gw and ai_plan.get("squad")) else None
     ai_ids = [p["id"] for p in ai["squad"]] if ai else []
     if ai:
