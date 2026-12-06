@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-06T06:05:02Z",
+ "generated_at": "2026-12-06T12:37:57Z",
  "gw": 15,
  "searches_used": 10,
- "last_attempt": "2026-12-06T06:05:02Z",
+ "last_attempt": "2026-12-06T12:37:57Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 160,
-  "cost_usd": 1.12
+  "searches": 170,
+  "cost_usd": 1.19
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -20,7 +20,7 @@ window.EXA_NEWS = {
    "snippet": "Chelsea Player Injury Latest --- --- --- Joao Pedro Thigh Details Aaron Anselmino - Details Reece James Knee Details Jorrel Hato Back Details Maxence Lacroix Hamstring Details",
    "source_domain": "premierleague.com",
    "published": "2026-12-05",
-   "url": "https://www.premierleague.com/en/news/4450606/ultimas-lesiones-de-jugadores-de-la-premier-league-noticias-club-por-club",
+   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news/",
    "yours": []
   },
   {
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 13 Dec",
-   "headline": "David Moyes could face Everton nightmare as two players at risk of disciplinary action - Liverpool Echo",
-   "snippet": "Tarkowski will sit out the final match of a three-game ban when Everton host Fulham on Sunday, having been sent off for serious foul play when the Blues lost away at Brentford last month.",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-05",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/david-moyes-could-face-everton-35015143",
+   "headline": "Which players are suspended or close to a ban in Premier League matches?",
+   "snippet": "Suspended for Chema Andres BHA MID GW15 James Tarkowski EVE DEF GW14 ...",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-06",
+   "url": "https://www.premierleague.com/es/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
    "yours": []
   },
   {
@@ -56,7 +56,7 @@ window.EXA_NEWS = {
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
    "headline": "Alarming Bukayo Saka message with Arsenal star's 'career in jeopardy' Football London",
-   "snippet": "Bukayo Saka remains sidelined for Arsenal as they prepare ...",
+   "snippet": "Saka is a talismanic figure in Mikel Arteta's squad, but the reigning Premier League champions have been without him for over six weeks after he sustained a quad injury in a 2-2 draw against Bayern Munich.",
    "source_domain": "football.london",
    "published": "2026-12-05",
    "url": "https://www.football.london/arsenal-fc/news/alarming-bukayo-saka-message-arsenal-35016348",
@@ -76,19 +76,6 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
-   "player": "Barcola",
-   "team": "LIV",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 19 Dec",
-   "headline": "Bradley Barcola is becoming a £125m problem for Liverpool The Independent",
-   "snippet": "That missing man was none other than Barcola, whose early-career Liverpool struggles reached an all time low.",
-   "source_domain": "independent.co.uk",
-   "published": "2026-12-05",
-   "url": "https://www.independent.co.uk/sport/football/bradley-barcola-liverpool-chelsea-red-card-andoni-iraola-b3097345.html",
-   "yours": []
-  },
-  {
    "player": "Lacroix",
    "team": "CHE",
    "fpl_status": "i",
@@ -99,6 +86,19 @@ window.EXA_NEWS = {
    "source_domain": "football.london",
    "published": "2026-12-05",
    "url": "https://www.football.london/chelsea-fc/transfer-news/xabi-alonso-january-transfer-window-35014359",
+   "yours": []
+  },
+  {
+   "player": "Barcola",
+   "team": "LIV",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 19 Dec",
+   "headline": "Virgil van Dijk plans Bradley Barcola talks as Liverpool captain admits there's 'no excuse' - Liverpool Echo",
+   "snippet": "Barcola picked up a yellow card for kicking the ball away before being dismissed nine minutes later for a foul on Chelsea full-back Pep Chavarria.",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-06",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/virgil-van-dijk-plans-bradley-35017699",
    "yours": []
   },
   {
@@ -120,11 +120,24 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "Matthias Jaissle wary of Brian Brobbey mind games as Newcastle enter final hours of derby prep Chronicle Live",
-   "snippet": "Brobbey, of course, pounced in the dying moments of last season's 2-1 win for the Wearsiders with Newcastle desperate to avoid any type of repeat.",
+   "headline": "Newcastle United vs Sunderland LIVE: Early Tyne-Wear derby team news Chronicle Live",
+   "snippet": "Head coach Matthias Jaissle has a strong squad to pick from with only Joelinton a doubt, whereas Sunderland have up to nine players out, and will make a late call on striker Brian Brobbey.",
    "source_domain": "chroniclelive.co.uk",
-   "published": "2026-12-05",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/matthias-jaissle-wary-brian-brobbey-35014749",
+   "published": "2026-12-06",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/newcastle-united-vs-sunderland-live-35011592",
+   "yours": []
+  },
+  {
+   "player": "James",
+   "team": "CHE",
+   "fpl_status": "i",
+   "fpl_chance": 0,
+   "fpl_news": "Knee injury - Unknown return date",
+   "headline": "Premier League team news, build-up and news conferences: Pochettino, Alonso, Arteta & more - BBC Sport",
+   "snippet": "Norgaard close to Toffees return published at 14:42 GMT 4 December 14:42 GMT 4 December Everton v Fulham (Sun, 14:00 GMT) Everton Everton will be without centre-back James Tarkowski on Sunday as he is serving the final…",
+   "source_domain": "bbc.com",
+   "published": "2026-12-04",
+   "url": "https://www.bbc.com/sport/football/live/crp3ezq41l94t?page=2",
    "yours": []
   }
  ]
