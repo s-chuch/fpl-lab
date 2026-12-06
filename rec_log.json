@@ -1466,13 +1466,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "8ec66353617d",
+  "code_sha": "6689cd871dcc",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-06T16:34:28+00:00",
-  "saved_at_et": "2026-12-06 11:34 AM ET",
+  "saved_at": "2026-12-06T16:54:00+00:00",
+  "saved_at_et": "2026-12-06 11:54 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1515,7 +1515,7 @@
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 3.58
+    "xp": 3.63
    },
    {
     "club": "NEW",
@@ -1557,7 +1557,7 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.75
+    "xp": 3.8
    },
    {
     "club": "BOU",
@@ -1605,7 +1605,7 @@
    411,
    79
   ],
-  "xp": 52.4
+  "xp": 52.5
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

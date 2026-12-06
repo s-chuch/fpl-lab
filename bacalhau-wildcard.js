@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tzolakis",
         "bench_ep": 4.98,
         "starter": "Raya",
-        "starter_ep": 3.75
+        "starter_ep": 3.8
       },
       {
         "bench": "Isak",
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.75,
+        "ep_next": 3.8,
         "status": "ok"
       },
       {
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.58,
+        "ep_next": 3.63,
         "status": "ok"
       },
       {
