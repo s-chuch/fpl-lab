@@ -1,10 +1,74 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-06 21:10 UTC",
+  "generated_at": "2026-12-06 21:49 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
+    {
+      "text": "Bassey (FUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Bassey",
+      "club": "FUL",
+      "tags": [
+        "injury/doubt"
+      ],
+      "id": 257,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "The point came at a cost for Fulham, however, with three players injured and Calvin Bassey (\u00a34.5m) suspended for Saturday\u2019s home clash with Brentford, having picked up his fifth caution of the season.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-king-injury-kdh-haul-moyes-on-barrys-fitness",
+          "title": "FPL notes: King injury, KDH haul + Moyes on Barry\u2019s fitness"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "The point came at a cost for Fulham, however, with three players injured and Calvin Bassey (\u00a34.5m) suspended for Saturday\u2019s home clash with Brentford, having picked up his fifth caution of the season.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-king-injury-kdh-haul-moyes-on-barrys-fitness",
+          "title": "FPL notes: King injury, KDH haul + Moyes on Barry\u2019s fitness"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Branthwaite",
+      "club": "EVE",
+      "tags": [],
+      "id": 230,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Prior to Dewsbury-Hall\u2019s strike, Barry struck the opener with a trademark finish, prodding home from a few yards out after Jarrad Branthwaite \u2019s (\u00a35.5m) header was blocked.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-king-injury-kdh-haul-moyes-on-barrys-fitness",
+          "title": "FPL notes: King injury, KDH haul + Moyes on Barry\u2019s fitness"
+        }
+      ],
+      "tone": "neutral"
+    },
     {
       "text": "Konsa (ARS) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
@@ -113,6 +177,31 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Mykolenko (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Mykolenko",
+      "club": "EVE",
+      "tags": [],
+      "id": 233,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Larsson and his replacement, Josh King (\u00a35.2m), also had to be subbed off, the latter after getting clattered by Vitalii Mykolenko (\u00a34.5m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-king-injury-kdh-haul-moyes-on-barrys-fitness",
+          "title": "FPL notes: King injury, KDH haul + Moyes on Barry\u2019s fitness"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
       "text": "Rudoni (COV) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
@@ -141,6 +230,31 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-bruno-haul-mbuemo-back-in-xi-rudoni-still-on-pens",
           "title": "FPL notes: Bruno haul, Mbuemo back in XI + Rudoni still on pens"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Tarkowski (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Tarkowski",
+      "club": "EVE",
+      "tags": [],
+      "id": 229,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "good",
+          "text": "We\u2019re trying to be a bit more offensive, creating more chances, score more goals and be a bit more exciting in our game and sometimes that leads to some areas where you could do with filling in defensively.\u201d \u2013 David Moyes Moyes will at least have James Tarkows...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-king-injury-kdh-haul-moyes-on-barrys-fitness",
+          "title": "FPL notes: King injury, KDH haul + Moyes on Barry\u2019s fitness"
         }
       ],
       "tone": "good"
@@ -175,8 +289,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: King injury, KDH haul + Moyes on Barry\u2019s fitness",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-king-injury-kdh-haul-moyes-on-barrys-fitness"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 2
 };
