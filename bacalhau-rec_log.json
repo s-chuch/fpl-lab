@@ -1464,21 +1464,21 @@
   "backfilled": false,
   "bench": [
    1,
+   79,
    68,
-   330,
-   94
+   330
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "883228f80e60",
+  "code_sha": "ef9b34998b87",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-06T19:52:40+00:00",
-  "saved_at_et": "2026-12-06 2:52 PM ET",
+  "saved_at": "2026-12-06T20:32:08+00:00",
+  "saved_at_et": "2026-12-06 3:32 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1517,6 +1517,13 @@
     "xp": 3.87
    },
    {
+    "club": "NFO",
+    "id": 480,
+    "name": "Gibbs-White",
+    "pos": "MID",
+    "xp": 4.5
+   },
+   {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
@@ -1528,7 +1535,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 4.05
+    "xp": 3.92
    },
    {
     "club": "BRE",
@@ -1536,13 +1543,6 @@
     "name": "O.Dango",
     "pos": "MID",
     "xp": 3.72
-   },
-   {
-    "club": "EVE",
-    "id": 249,
-    "name": "Barry",
-    "pos": "FWD",
-    "xp": 5.1
    },
    {
     "club": "MCI",
@@ -1567,6 +1567,13 @@
    },
    {
     "club": "BOU",
+    "id": 79,
+    "name": "Evanilson",
+    "pos": "FWD",
+    "xp": 3.72
+   },
+   {
+    "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
@@ -1578,22 +1585,15 @@
     "name": "Bogle",
     "pos": "DEF",
     "xp": 3.33
-   },
-   {
-    "club": "BRE",
-    "id": 94,
-    "name": "Schade",
-    "pos": "MID",
-    "xp": 2.57
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "Barry",
-    "in_id": 249,
-    "out": "Evanilson",
-    "out_id": 79
+    "in": "Gibbs-White",
+    "in_id": 480,
+    "out": "Schade",
+    "out_id": 94
    }
   ],
   "vice": 572,
@@ -1604,14 +1604,14 @@
    60,
    504,
    112,
+   480,
    124,
    236,
    95,
-   249,
    411,
    379
   ],
-  "xp": 52.2
+  "xp": 51.5
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
