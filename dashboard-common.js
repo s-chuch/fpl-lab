@@ -1194,6 +1194,30 @@ function labPred(D){
   const lastBlock=L?`<h3 class="lab-ph3">How GW${L.gw} went</h3>`+CAT.map(([k,l])=>`<h4 class="lab-ph4">${l}</h4><div class="lab-prs">${((L.picks||{})[k]||[]).map(p=>row(p.name||p.club,p.name?p.club:"",`<b>${p.p}%</b>`,esc(p.why||""),p.hit?"y":"n")).join("")}</div>`).join(""):"";
   return `<div id="labPredLive">${labPredLiveHtml()}</div><p class="note" data-keep>These lists are for GW${P.gw}, the next gameweek, from the program's own model (xG/xA, minutes, fixtures, news).</p>`+rec+leg+lists+lastBlock;
 }
+// You vs the AI team before the deadline (vs_ai.py -> D.vs_ai): captain gap, players only one side holds, close bench calls
+// and the multiplier cuts behind any player's expected points (so a cut you disagree with can be overruled).
+function labVsAi(D,they){
+  const V=D.vs_ai; if(!V||!V.you) return "";
+  const Y=they?"Bacalhau":"You", y=they?"Bacalhau":"you", yr=they?"Bacalhau's":"your";
+  const nm=r=>`${esc(r.name)} <span class="note">${esc(r.club)} · ${esc(r.fixture||"")}</span>`;
+  const callPill=c=>c==="same pick"?'<span class="lab-pill ok">same pick</span>':c==="clear"?'<span class="lab-pill bad">clear call</span>':c==="lean"?'<span class="lab-pill warn">lean</span>':'<span class="lab-pill used">coin flip</span>';
+  const A=V.ai||{}, C=V.captain;
+  let cap=`<p class="note" data-keep>Captain: ${Y} <b>${esc(V.you.captain.name)}</b> (${labNum(V.you.captain.xp,1)} xP)`;
+  if(A.captain&&C) cap+=` · AI <b>${esc(A.captain.name)}</b> (${labNum(A.captain.xp,1)} xP) ${callPill(C.call)}${C.same?"":` <span class="note">gap ${labNum(Math.abs(C.gap),1)}</span>`}`;
+  cap+=`</p>`;
+  if(C&&!C.same) cap+=`<p class="note" data-keep>${C.call==="clear"?"A clear difference: go with the higher one unless you know something the model does not.":C.call==="lean"?"A lean, not a certainty: either is defensible.":"A coin flip on expected points: pick on ceiling (the player likelier to haul)."}</p>`;
+  const list=(rows,flag,lbl)=>rows&&rows.length?`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${nm(r)}${r[flag]?` <span class="lab-pill ok">${lbl}</span>`:""}${r.ai_buy?' <span class="lab-pill vc">AI buy</span>':""}</td><td><b>${labNum(r.xp,1)}</b></td></tr>`).join("")}</tbody></table>`:'<p class="note" data-keep>None.</p>';
+  const squads=A.captain!==undefined?`<h3 class="lab-vh">AI holds, ${y} do${they?"es":""}n't</h3>${list(V.ai_only,"ai_xi","AI XI")}<h3 class="lab-vh">${Y} hold${they?"s":""}, the AI doesn't</h3>${list(V.you_only,"you_xi","XI")}`
+    :`<p class="note" data-keep>The AI team has no plan for GW${V.gw} yet.</p>`;
+  const close=(V.close_calls||[]).length?`<table class="lab-tbl"><thead><tr><th>Start</th><th>Bench</th><th>Gap</th></tr></thead><tbody>${V.close_calls.map(c=>`<tr><td>${esc(c.start.name)} <span class="note">${labNum(c.start.xp,1)}</span></td><td>${esc(c.bench.name)} <span class="note">${labNum(c.bench.xp,1)}</span></td><td>${labNum(c.gap,2)}</td></tr>`).join("")}</tbody></table><p class="note" data-keep>Under ${0.3} xP apart is a coin flip for the model: use what you know (team news, who is on penalties, home form).</p>`
+    :`<p class="note" data-keep>No bench decision is closer than 0.3 xP in ${yr} model lineup.</p>`;
+  const lbl={rest:"rest",minutes:"minutes falling",rotation:"rotation news"};
+  const cuts=(V.cuts||[]).length?`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th></tr></thead><tbody>${V.cuts.map(c=>`<tr><td>${esc(c.name)}${c.mine?"":' <span class="lab-pill vc">AI C</span>'}<div class="note">${c.factors.map(f=>f.label==="cap"?`capped: total ×${labNum(c.mult,2)}`:`${esc(lbl[f.label]||f.label)} ×${labNum(f.factor,2)}${f.why?" ("+esc(f.why)+")":""}`).join(" · ")}</div></td><td>${labNum(c.before,1)} → <b>${labNum(c.after,1)}</b></td></tr>`).join("")}</tbody></table><p class="note" data-keep>The cuts together never go below ×0.85. If you know a cut is wrong (the player is nailed on), add the difference back in your head.</p>`
+    :`<p class="note" data-keep>No player in ${yr} squad has his expected points cut by rest, minutes or rotation news this gameweek.</p>`;
+  const when=A.lock_at?` · AI ${A.locked?"locked":"locks "+esc(aiWhen(A.lock_at))}`:"";
+  return labAcc("labVsAi","YOU VS AI",`GW${V.gw}: where ${y} and the AI team differ${when}`,
+    `${cap}${squads}<h3 class="lab-vh">Close bench calls</h3>${close}<h3 class="lab-vh">Why expected points were cut</h3>${cuts}`);
+}
 function labAcc(id,title,sub,body){
   return `<details class="lab-acc" id="${id}"><summary><div><b>${title}</b><span>${sub}</span></div><i>${LAB_SVG.chev}</i></summary><div class="lab-acc-body">${body}</div></details>`;
 }
@@ -1524,6 +1548,7 @@ function labShell(D,opt){
 <div class="lab-panel" id="labCap" hidden>${C.html}</div><div class="lab-panel" id="labTr" hidden>${((D.plan||{}).transfer||{}).reason?`<p class="note">${esc(D.plan.transfer.reason)}</p>`:""}${typeof plannerCardCompact==="function"?plannerCardCompact(D):""}</div>${labDecLast(D,they)}</div>
 ${labLoggedCard(D,they)}${labAcc("labLog","LOG MY TRANSFERS","Tell the program what you changed",labLogForm(D,they,opt.team||(D.team||{}).name||""))}
 ${labPitch(D,they,KEY)}
+${labVsAi(D,they)}
 ${labAcc("labChips","CHIPS","View chip status and strategy",labChips(D,they))}
 ${labAcc("labLeague","LEAGUE","Current standings and rivals",labLeague(D,they))}
 ${labAcc("labNews","FPL NEWS","Injuries, suspensions &amp; key updates",labNews(D,they))}

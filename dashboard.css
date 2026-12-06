@@ -577,3 +577,7 @@ table.lab-lt tr.me td{background:rgba(59,130,246,.12);font-weight:700}table.lab-
 .lab-lin{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.lab-lin input{flex:1 1 140px;min-width:0;background:#0d1626;border:1px solid var(--line);color:inherit;border-radius:10px;padding:7px 9px;font:inherit;font-size:13px}
 .lab-save{display:block;text-align:center;background:var(--blue);color:#fff;font-weight:700;border-radius:12px;padding:11px;margin:10px 0;text-decoration:none}
 .lab-logged em{font-style:normal;color:var(--muted);font-size:11px}.lab-logged small{color:var(--muted)}
+
+/* You vs AI accordion (labVsAi) */
+.lab-vh{font-size:13px;font-weight:700;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+#labVsAi .lab-tbl .note{font-size:12px}

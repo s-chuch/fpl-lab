@@ -47,6 +47,8 @@ MINUTES_BENCHED_BELOW = 45      # ...or whose last appearance was shorter than t
 REST_FACTOR = 0.93              # next match is within CONGESTION_DAYS of the last one, or followed by another soon
 CONGESTION_DAYS = 3
 ROTATION_REPORTED_FACTOR = 0.8  # news says he is being rotated
+COMBINED_FACTOR_FLOOR = 0.85    # rest x minutes x rotation together never cut a player below this (GW13: 0.92 x 0.92 x 0.8 = 0.68 put Haaland at 3.6 xP
+                                # at home to Leeds, below Barry; the start-model backtest found rest days add nothing to whether a player starts)
 EP_NEXT_WEIGHT = 0.2            # FPL's ep_next mostly repeats form, so it only gets a light weight
 FDR_CS_BASE, FDR_CS_SLOPE, FDR_CS_RANGE = 0.40, 0.07, (0.08, 0.6)   # clean-sheet chance by difficulty rating
 FDR_ATT_BASE, FDR_ATT_SLOPE = 1.12, 0.06                            # attacking returns by difficulty rating
@@ -325,16 +327,21 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
                 flags.append(f"minutes falling ({' → '.join(str(m) for m in recent)})"); mf = learned_factor("minutes", MINUTES_FALLING_FACTOR); factor *= mf
                 adjf.append({"why": flags[-1], "factor": mf, "label": "minutes"})
         cr = club_rest.get(el["team"]) or {}
+        rest_why = []
         if cr.get("rest_days") is not None and cr["rest_days"] <= CONGESTION_DAYS:
-            flags.append(f"only {cr['rest_days']}d rest before its next match"); rf = learned_factor("rest", REST_FACTOR); factor *= rf
-            adjf.append({"why": flags[-1], "factor": rf, "label": "rest"})
+            rest_why.append(f"only {cr['rest_days']}d rest before its next match")
         if cr.get("turnaround") is not None and cr["turnaround"] <= CONGESTION_DAYS:
-            flags.append(f"plays again {cr['turnaround']}d after its next match"); rf = learned_factor("rest", REST_FACTOR); factor *= rf
-            adjf.append({"why": flags[-1], "factor": rf, "label": "rest"})
+            rest_why.append(f"plays again {cr['turnaround']}d after its next match")
+        if rest_why:            # one congested gameweek is one rest cut, however many sides of it are tight
+            flags.extend(rest_why); rf = learned_factor("rest", REST_FACTOR); factor *= rf
+            adjf.append({"why": " · ".join(rest_why), "factor": rf, "label": "rest"})
         rot_txt = rot_names.get(f"id:{el['id']}") or rot_names.get(el["web_name"])
         if rot_txt:
             flags.append(f"rotation reported: {str(rot_txt)[:90]}"); of = learned_factor("rotation", ROTATION_REPORTED_FACTOR); factor *= of
             adjf.append({"why": flags[-1], "factor": of, "label": "rotation"})
+        if adjf and factor < COMBINED_FACTOR_FLOOR:   # recorded as its own factor so the product of adj_factors is still what was applied
+            adjf.append({"why": f"combined cut capped at ×{COMBINED_FACTOR_FLOOR:g}", "factor": round(COMBINED_FACTOR_FLOOR / factor, 4), "label": "cap"})
+            factor = COMBINED_FACTOR_FLOOR
         f1, f2 = fix_next.get(el["team"], []), fix_after.get(el["team"], [])
         uw = (uwins or {}).get(el["id"])
         m1 = model_xp(el, f1, gws_played, uw, recent) * av * factor

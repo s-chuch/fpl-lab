@@ -18,11 +18,21 @@ class RotationFromNews(unittest.TestCase):
         d = tempfile.mkdtemp()
         news = {"generated_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "agreed": [
             {"player": "Haaland", "id": 1, "tags": ["rotation risk"], "verdict": "Captain candidate (1 buy)", "text": "x"},
-            {"player": "Saka", "id": 2, "tags": ["rotation risk"], "verdict": "Fitness or rotation doubts (3)", "text": "y"}], "split": []}
+            {"player": "Saka", "id": 2, "tags": ["rotation risk"], "verdict": "Fitness or rotation doubts (3)", "stance": {"risk": 3}, "text": "y"},
+            # GW13: 2 doubt mentions inside a captain write-up (7 captain mentions) is not a rotation report
+            {"player": "Haaland", "id": 3, "tags": ["rotation risk"], "verdict": "Fitness or rotation doubts", "stance": {"risk": 2, "captain": 7}, "text": "z"}], "split": []}
         pathlib.Path(d, "news.js").write_text("window.FPL_NEWS = " + json.dumps(news) + ";\n")
         got = signals._rotation_flagged_players(pathlib.Path(d))
         self.assertNotIn("id:1", got)
         self.assertIn("id:2", got)
+        self.assertNotIn("id:3", got)
+
+    def test_evidence_rule(self):
+        ok = signals.rotation_evidence_ok
+        self.assertTrue(ok({"verdict": "Fitness or rotation doubts", "stance": {"risk": 3, "captain": 3}}))
+        self.assertFalse(ok({"verdict": "Fitness or rotation doubts", "stance": {"risk": 2}}))
+        self.assertFalse(ok({"verdict": "Fitness or rotation doubts", "stance": {"risk": 3, "captain": 4}}))
+        self.assertFalse(ok({"verdict": "Captain candidate", "stance": {"risk": 5}}))
 
 
 class Outlook(unittest.TestCase):

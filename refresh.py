@@ -1657,6 +1657,17 @@ def main(team_id=TEAM_ID, out_path=None):
         view = MT.build_view({**entry, "gw": gw}, ids, vals, (_rl or {}).get(f"gw{gw}"), ft, ai_team.pick_xi)
         return view
     data["logged_transfers"] = section("logged_transfers", _logged_transfers, fallback=None)
+    def _vs_ai():
+        """Plan tab "You vs AI": captain gap, players only one side holds, close bench calls, multiplier cuts (vs_ai.py)."""
+        import ai_team, vs_ai
+        gw = (data.get("deadline") or {}).get("next_gw")
+        if not gw:
+            return None
+        uwins, risk, _live = inputs or ({}, {}, None)
+        played = max(1, sum(1 for e in boot["events"] if e.get("finished")))
+        vals = ai_team.player_values(boot, fixture_scan(gw, teams_by_id), {}, played, uwins, risk)
+        return vs_ai.build(vals, (data.get("plan") or {}).get("squad_ids"), (data.get("ai_team") or {}).get("plan"), gw)
+    data["vs_ai"] = section("vs_ai", _vs_ai, fallback=None)
     data["_health"] = health
     tmp = data_file.with_name(data_file.name + ".tmp")
     tmp.write_text("window.FPL_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
