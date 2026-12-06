@@ -100,6 +100,9 @@ def check(name, d):
         if not h.get("ok"):
             problems.append(f"{name}: section '{sec}' failed since {h.get('since')}: {h.get('error')}")
     problems += check_ai_squad(name, d)
+    u = (d.get("_health") or {}).get("understat")
+    if u and u.get("empty"):                     # optional source, so a warning in the log, not a failed run
+        print(f"::warning::{name}: Understat has returned nothing since {u.get('since')} ({u.get('note')}); XGA volume lists and the model's last-4 blend use FPL numbers")
     # points reconciliation: the gameweek rows must add up to FPL's overall points (hits are taken off)
     gws = d.get("gameweeks") or []
     total = (d.get("team") or {}).get("overall_points")

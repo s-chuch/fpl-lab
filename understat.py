@@ -36,7 +36,21 @@ def _get(path, referer):
         raw = r.read()
         if r.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
             raw = gzip.decompress(raw)
-    return json.loads(raw.decode())
+    try:
+        return json.loads(raw.decode())
+    except ValueError:
+        # Understat answers its maintenance page ("We will come back soon") with HTTP 200 and HTML; say so instead of a bare JSON error
+        text = raw.decode("utf8", "ignore")
+        raise RuntimeError("Understat is not serving data (" + ("maintenance page" if "come back soon" in text else "reply was not JSON") + ")")
+
+
+def available(timeout=15):
+    """(ok, note): can Understat's league endpoint be read right now? Never raises; used for the health flag."""
+    try:
+        _get("/getLeagueData/EPL/2026", "/league/EPL/2026")
+        return True, ""
+    except Exception as e:
+        return False, str(e)[:160]
 
 
 def _norm(s):

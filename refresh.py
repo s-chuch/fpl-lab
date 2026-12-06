@@ -1408,6 +1408,12 @@ def main(team_id=TEAM_ID, out_path=None):
         return regression.build_regression(boot, data.get("xg_signal") or {}, get, last)
     data["regression"] = section("regression", _regression, fallback={})
     data["volume_log"] = section("volume_log", lambda: update_volume_log(backfill_volume_log(data.get("volume_log"), boot, team_id), (data.get("xg_signal") or {}).get("imminent"), ds, boot), fallback={})
+    if ((data.get("xg_signal") or {}).get("imminent") or {}).get("source") != "understat":
+        # optional source: the XGA lists, the model's last-4 blend and the penalty-taker boost fall back without it; say so, never fail the run
+        _ok, _note = __import__("understat").available()
+        if not _ok:
+            _prev = (existing.get("_health") or {}).get("understat") or {}
+            health["understat"] = {"ok": True, "empty": True, "note": _note or "no data", "since": _prev.get("since") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     data["defcon"] = section("defcon", build_defcon, boot, team_id, plan.get("squad_from_gw"), exclude=owned, fallback={})
     data["rotation_risk"] = section("rotation_risk", build_rotation_risk, boot, team_id, plan.get("squad_from_gw"), team_recovery=team_recovery.get("teams"), target_gw=team_recovery.get("target_gw"), fallback={})
     data["team_recovery"] = team_recovery
