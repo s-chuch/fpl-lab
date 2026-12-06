@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tzolakis",
         "bench_ep": 4.98,
         "starter": "Raya",
-        "starter_ep": 3.89
+        "starter_ep": 3.95
       },
       {
         "bench": "Palmer",
@@ -128,8 +128,8 @@ window.FPL_WILDCARD_WATCH = {
     ],
     "bench_order": [
       "Tzolakis",
-      "Van Hecke",
       "Ajer",
+      "Van Hecke",
       "Palmer"
     ],
     "bench_order_changed": true,
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.89,
+        "ep_next": 3.95,
         "status": "ok"
       },
       {
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.9,
+        "ep_next": 3.87,
         "status": "ok"
       },
       {
