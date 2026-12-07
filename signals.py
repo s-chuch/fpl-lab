@@ -700,6 +700,20 @@ def load_fresh_themes(root, filename="news.js", max_age_days=3):
     file when it is at most `max_age_days` old, else {} so stale or undated themes feed nothing."""
     return _load_theme_file(root, filename, max_age_days) or {}
 
+ROTATION_MIN_RISK = 3    # fitness/rotation mentions a news theme needs before it cuts expected points (GW13 Haaland: 2, with 7 captain mentions)
+
+
+def rotation_evidence_ok(item):
+    """A news theme counts as reported rotation only when the doubt is the story: a "Fitness or rotation doubts" verdict, at least
+    ROTATION_MIN_RISK fitness/rotation mentions, and no more captain mentions than doubt mentions (a captain write-up that also
+    mentions Europe is not a rotation report). This season the flagged players outscored the model (learned.json rotation raw 1.14)."""
+    if not str(item.get("verdict", "")).startswith("Fitness or rotation"):
+        return False
+    st = item.get("stance") or {}
+    risk = st.get("risk", 0)
+    return risk >= ROTATION_MIN_RISK and risk >= st.get("captain", 0)
+
+
 def _rotation_flagged_players(root):
     """Players already reported (news.js themes) as rotated for
     another competition — {web_name: explanatory text}. Both files carry the
@@ -714,7 +728,7 @@ def _rotation_flagged_players(root):
         for item in (data.get("agreed") or []) + (data.get("split") or []):
             # The "rotation risk" tag fires on any mention of Europe or a cup, so a captain pick written up for 11 sentences and
             # mentioned once with the Champions League was being cut 20%. Only a theme whose verdict is fitness/rotation doubts counts.
-            if item.get("player") and "rotation risk" in (item.get("tags") or []) and str(item.get("verdict", "")).startswith("Fitness or rotation"):
+            if item.get("player") and "rotation risk" in (item.get("tags") or []) and rotation_evidence_ok(item):
                 # keyed on the element id when the theme carries one (two players can share a web_name), else on the name
                 flagged.setdefault(f"id:{item['id']}" if item.get("id") is not None else item["player"], item.get("text"))
     return flagged

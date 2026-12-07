@@ -246,6 +246,9 @@ def main(watch_path=DEFAULT_WATCH_PATH):
     # partly discounts it. Fall back to them only if nobody safer is left.
     safe_xi = [p for p in fit_xi if p["status"] != "doubt" or (p.get("chance") or 0) >= 75]
     ranked = sorted(safe_xi if len(safe_xi) >= 2 else fit_xi, key=lambda p: -p["ep_next"])
+    if ranked:          # the one captain rule (ai_team.captain_order): a defender / keeper needs CAPTAIN_DEF_MARGIN over the best attacker
+        idx = {n: {"xp": p["ep_next"], "pos": p["pos"]} for n, p in enumerate(ranked)}
+        ranked = [ranked[n] for n in ai_team.captain_order(list(idx), idx)]
     captain = ranked[0] if ranked else None
     vice = ranked[1] if len(ranked) > 1 else None
 

@@ -129,7 +129,8 @@ def build_view(logged, squad_ids, vals, rec, ft, pick_xi):
 
     def lineup(ids):
         xi, bench = pick_xi(ids, vals, "xp")
-        ranked = sorted(xi, key=lambda i: -vals[i]["xp"])
+        import ai_team
+        ranked = ai_team.captain_order(xi, vals)
         order = {"GKP": 0, "DEF": 1, "MID": 2, "FWD": 3}
         row = lambda i: {"name": vals[i]["name"], "pos": vals[i]["pos"], "club": vals[i]["club"], "xp": vals[i]["xp"]}
         xi_sorted = sorted(xi, key=lambda i: (order[vals[i]["pos"]], -vals[i]["xp"]))

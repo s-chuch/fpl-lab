@@ -47,6 +47,11 @@ MINUTES_BENCHED_BELOW = 45      # ...or whose last appearance was shorter than t
 REST_FACTOR = 0.93              # next match is within CONGESTION_DAYS of the last one, or followed by another soon
 CONGESTION_DAYS = 3
 ROTATION_REPORTED_FACTOR = 0.8  # news says he is being rotated
+CAPTAIN_DEF_MARGIN = 1.0       # a defender / keeper only wears the armband when this many xP ahead of the best attacker in the XI
+                                # (calibrate_captain.py: +0.13-0.20 captain points a gameweek in both seasons and every seed; high-xP
+                                # defenders score 0.73-0.78 of their xP, attackers 0.85-1.01)
+COMBINED_FACTOR_FLOOR = 0.85    # rest x minutes x rotation together never cut a player below this (GW13: 0.92 x 0.92 x 0.8 = 0.68 put Haaland at 3.6 xP
+                                # at home to Leeds, below Barry; the start-model backtest found rest days add nothing to whether a player starts)
 EP_NEXT_WEIGHT = 0.2            # FPL's ep_next mostly repeats form, so it only gets a light weight
 FDR_CS_BASE, FDR_CS_SLOPE, FDR_CS_RANGE = 0.40, 0.07, (0.08, 0.6)   # clean-sheet chance by difficulty rating
 FDR_ATT_BASE, FDR_ATT_SLOPE = 1.12, 0.06                            # attacking returns by difficulty rating
@@ -306,6 +311,60 @@ def model_outlook(el, fixtures, gws_played, uwin=None, recent=None):
     return {"mp": mp, "goals": goals, "assists": assists, "cs": 1 - p_cs_none, "defcon": 1 - p_dc_none}
 
 
+HAUL_POINTS = 10     # a "haul": 10+ points in the gameweek (doubled as captain: 20+)
+# actual = a + b x raw chance per position, fitted on two seasons of players rated 3+ xP (calibrate_upside.py, "haul_fit"): the raw Poisson
+# figure was too low for small chances and too high for defenders (8% said, 4-6% happened). Keepers: saves are not in the raw figure, so
+# it is their base rate (about 4%).
+HAUL_CAL = {"GKP": (0.041, 0.0), "DEF": (0.031, 0.333), "MID": (0.026, 0.805), "FWD": (0.039, 0.696)}
+
+
+def _poisson(lam, kmax=4):
+    p = [math.exp(-lam) * lam ** k / math.factorial(k) for k in range(kmax)]
+    return p + [max(0.0, 1.0 - sum(p))]          # last bucket = kmax or more
+
+
+def _bonus_guess(pos, g, a, cs):
+    """Rough bonus for a match line (FPL's BPS rewards goals most, then assists; a defender's clean sheet earns some)."""
+    if g >= 2 or (g >= 1 and a >= 1):
+        return 3
+    if g == 1:
+        return 2 if pos in ("GKP", "DEF", "MID") else 1
+    if a >= 1:
+        return 1
+    return 1 if (cs and pos in ("GKP", "DEF")) else 0
+
+
+def haul_chance(outlook, pos, scale=1.0):
+    """Chance of HAUL_POINTS+ in the gameweek from model_outlook (expected goals / assists, clean sheet and DEFCON chance, share of the
+    game): he plays with probability mp, then goals and assists are Poisson at their per-appearance rate, clean sheet and DEFCON are
+    yes/no, and bonus is guessed from the line. A double gameweek is treated as one long match (rates added), which slightly understates
+    it. `scale` is the backtest's calibration (calibrate_upside.py). None without an outlook."""
+    if not outlook:
+        return None
+    mp = max(0.0, min(1.0, outlook.get("mp") or 0.0))
+    if mp <= 0:
+        return 0.0
+    pg, pa = _poisson(outlook["goals"] / mp), _poisson(outlook["assists"] / mp)
+    cs, dc = outlook.get("cs") or 0.0, min(1.0, (outlook.get("defcon") or 0.0) / mp)
+    p = 0.0
+    for g, qg in enumerate(pg):
+        for a, qa in enumerate(pa):
+            for c, qc in ((1, cs), (0, 1 - cs)):
+                for d, qd in ((1, dc), (0, 1 - dc)):
+                    pts = 2 + g * GOAL_PTS[pos] + 3 * a + c * CS_PTS[pos] + 2 * d + _bonus_guess(pos, g, a, c)
+                    if pts >= HAUL_POINTS:
+                        p += qg * qa * qc * qd
+    return max(0.0, min(1.0, p * mp * scale))
+
+
+def haul_cal(raw, pos):
+    """The calibrated haul chance shown on the pages (None = no figure: not available or no fixture)."""
+    if raw is None:
+        return 0.0
+    a, b = HAUL_CAL[pos]
+    return max(0.0, min(1.0, a + b * raw))
+
+
 def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
     """{element id: {xp, xp2, value, fixture label...}} for everyone; value = xp + weight * xp2."""
     out = {}
@@ -325,16 +384,21 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
                 flags.append(f"minutes falling ({' → '.join(str(m) for m in recent)})"); mf = learned_factor("minutes", MINUTES_FALLING_FACTOR); factor *= mf
                 adjf.append({"why": flags[-1], "factor": mf, "label": "minutes"})
         cr = club_rest.get(el["team"]) or {}
+        rest_why = []
         if cr.get("rest_days") is not None and cr["rest_days"] <= CONGESTION_DAYS:
-            flags.append(f"only {cr['rest_days']}d rest before its next match"); rf = learned_factor("rest", REST_FACTOR); factor *= rf
-            adjf.append({"why": flags[-1], "factor": rf, "label": "rest"})
+            rest_why.append(f"only {cr['rest_days']}d rest before its next match")
         if cr.get("turnaround") is not None and cr["turnaround"] <= CONGESTION_DAYS:
-            flags.append(f"plays again {cr['turnaround']}d after its next match"); rf = learned_factor("rest", REST_FACTOR); factor *= rf
-            adjf.append({"why": flags[-1], "factor": rf, "label": "rest"})
+            rest_why.append(f"plays again {cr['turnaround']}d after its next match")
+        if rest_why:            # one congested gameweek is one rest cut, however many sides of it are tight
+            flags.extend(rest_why); rf = learned_factor("rest", REST_FACTOR); factor *= rf
+            adjf.append({"why": " · ".join(rest_why), "factor": rf, "label": "rest"})
         rot_txt = rot_names.get(f"id:{el['id']}") or rot_names.get(el["web_name"])
         if rot_txt:
             flags.append(f"rotation reported: {str(rot_txt)[:90]}"); of = learned_factor("rotation", ROTATION_REPORTED_FACTOR); factor *= of
             adjf.append({"why": flags[-1], "factor": of, "label": "rotation"})
+        if adjf and factor < COMBINED_FACTOR_FLOOR:   # recorded as its own factor so the product of adj_factors is still what was applied
+            adjf.append({"why": f"combined cut capped at ×{COMBINED_FACTOR_FLOOR:g}", "factor": round(COMBINED_FACTOR_FLOOR / factor, 4), "label": "cap"})
+            factor = COMBINED_FACTOR_FLOOR
         f1, f2 = fix_next.get(el["team"], []), fix_after.get(el["team"], [])
         uw = (uwins or {}).get(el["id"])
         m1 = model_xp(el, f1, gws_played, uw, recent) * av * factor
@@ -346,6 +410,8 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
             xp1 = 0.0
         xp2 = model_xp(el, f2, gws_played, uw, recent) * (1.0 if av > 0.5 else av) * factor
         raw1 = xp1
+        pos_ = POS[el["element_type"]]
+        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent), pos_) * factor, pos_) * av if (f1 and av > 0) else 0.0
         xp1, xp2 = adjust_xp(POS[el["element_type"]], xp1), adjust_xp(POS[el["element_type"]], xp2)
         label = " + ".join(f"{fx['opp']} ({fx['side']})" for fx in f1) or "Blank"
         out[el["id"]] = {
@@ -353,7 +419,7 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
             "club": teams[el["team"]], "cost": el["now_cost"] / 10, "xp": round(xp1, 2), "xp_raw": round(raw1, 2), "xp2": round(xp2, 2),
             "value": xp1 + NEXT_WEIGHT * xp2, "fixture": label, "fdr": (f1[0].get("fdr") if f1 else None),
             "avail": av, "status": el.get("status"), "news": el.get("news") or "", "owned": _f(el.get("selected_by_percent")),
-            "risks": flags, "adj_factors": adjf,
+            "risks": flags, "adj_factors": adjf, "haul": round(haul, 3),
         }
     return out
 
@@ -378,6 +444,19 @@ def pick_xi(ids, vals, key="value"):
     bench_gk = [i for i in by["GKP"][1:]]
     bench_out = sorted([i for i in ids if i not in xi and vals[i]["pos"] != "GKP"], key=lambda i: -vals[i][key])
     return xi, bench_gk + bench_out
+
+
+def captain_order(xi, vals, key="xp", bonus=None):
+    """XI ids best captain first: highest `key` (plus an optional per-id `bonus`), except that a defender / keeper at the top yields to the
+    best MID / FWD unless he is CAPTAIN_DEF_MARGIN ahead. The one captain rule for the AI, the Plan tab, logged lineups and You vs AI."""
+    sc = lambda i: vals[i][key] + ((bonus or {}).get(i) or 0)
+    ranked = sorted(xi, key=lambda i: -sc(i))
+    if len(ranked) > 1 and vals[ranked[0]]["pos"] in ("GKP", "DEF"):
+        att = next((i for i in ranked if vals[i]["pos"] in ("MID", "FWD")), None)
+        if att is not None and sc(ranked[0]) - sc(att) < CAPTAIN_DEF_MARGIN:
+            ranked.remove(att)
+            ranked.insert(0, att)
+    return ranked
 
 
 def squad_score(ids, vals):
@@ -630,7 +709,7 @@ def make_plan(gw, deadline, vals, state, uwins, now, signals=None, forced=None):
             squad, moves, bank, hits, buys = plan_transfers([int(i) for i in state["squad"]], buys, state["bank"], ft_before, vals, signals)
     xi, bench = pick_xi(squad, vals, "xp")          # the lineup played is chosen on this gameweek's expected points
     cw = captain_elite_weight()       # 0 until this season's results show the top managers' captain choice adds something (learn.fit_elite)
-    ranked = sorted(xi, key=lambda i: -(vals[i]["xp"] + cw * (vals[i].get("e_cap") or 0)))
+    ranked = captain_order(xi, vals, "xp", {i: cw * (vals[i].get("e_cap") or 0) for i in xi})
     captain = ranked[0]
     vice = next((i for i in ranked[1:] if vals[i]["team"] != vals[captain]["team"]), ranked[1])
     ft_after = None if ft_before is None else max(0, ft_before - len(moves))
@@ -859,6 +938,22 @@ def update(state, ctx):
         res["v"] = RESULT_VERSION
         p["result"] = res
         p["user_points"] = (ctx.get("user_points") or {}).get(gw)
+    # 3a. you vs the AI for every settled gameweek: captain / squad / lineup / hits (vs_ai.split), once per gameweek
+    try:
+        import vs_ai
+        if ctx.get("user_picks"):
+            el_names = {e["id"]: e["web_name"] for e in (ctx.get("boot") or {}).get("elements") or []}
+            for p in state["history"].values():
+                res = p.get("result") or {}
+                if res.get("final") and (p.get("vs_you") or {}).get("v") != vs_ai.SPLIT_VERSION:
+                    try:
+                        p["vs_you"] = vs_ai.split(ctx["user_picks"](p["gw"]), p, res, ctx["live"](p["gw"]), el_names)
+                    except Exception:
+                        pass            # no picks for that gameweek (yet): try again next run
+            done = [p["vs_you"] for p in sorted(state["history"].values(), key=lambda q: q["gw"]) if p.get("vs_you")]
+            state["vs_you_totals"] = vs_ai.split_totals(done)
+    except Exception as e:                                   # an add-on: never breaks the plan
+        state["vs_you_error"] = f"{type(e).__name__}: {str(e)[:120]}"
     # 3b. look back at every settled gameweek once (and again if the top managers' picks only became public later)
     try:
         import ai_review

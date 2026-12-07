@@ -153,7 +153,7 @@ def _lineup_by_xp(boot, gw, players, teams, inputs=None):
         if len(ids) != 15 or any(i not in vals for i in ids):
             return None
         xi, bench = ai_team.pick_xi(ids, vals, "xp")
-        ranked = sorted(xi, key=lambda i: -vals[i]["xp"])
+        ranked = ai_team.captain_order(xi, vals)
         cap, vice = ranked[0], ranked[1]
         name = {p["id"]: p["name"] for p in players}
         tag = lambda i: name[i] + (" (C)" if i == cap else " (VC)" if i == vice else "")
@@ -177,7 +177,11 @@ def _armband_by_xp(boot, gw, xi, players, teams, inputs=None):
         vals = ai_team.player_values(boot, fixture_scan(gw, teams), {}, played, uwins, risk)
         by_name = {p["name"]: p["id"] for p in players}
         clean = [bare(x) for x in xi]
-        ranked = sorted(clean, key=lambda n: -(vals.get(by_name.get(n), {}).get("xp") or 0))
+        ids = [by_name[n] for n in clean if by_name.get(n) in vals]
+        if len(ids) == len(clean):
+            ranked = [next(n for n in clean if by_name[n] == i) for i in ai_team.captain_order(ids, vals)]
+        else:
+            ranked = sorted(clean, key=lambda n: -(vals.get(by_name.get(n), {}).get("xp") or 0))
         cap, vice = ranked[0], ranked[1] if len(ranked) > 1 else None
         return [n + (" (C)" if n == cap else " (VC)" if n == vice else "") for n in clean]
     except Exception as e:
@@ -1554,13 +1558,19 @@ def main(team_id=TEAM_ID, out_path=None):
                 return [round(fac, 4), sum(1 for a in fl if a.get("label") == "rest"), int(any(a.get("label") == "minutes" for a in fl)),
                         int(any(a.get("label") == "rotation" for a in fl)),
                         round((own.get(k) or own.get(r["id"]) or 0) / n, 3) if n else None, round((cap.get(k) or cap.get(r["id"]) or 0) / n, 3) if n else None]
+            import movers as _mv
+            _els = {e["id"]: e for e in boot["elements"]}
+            def _crowd_haul(r):
+                """net buys since the deadline as a share of owners (movers.py) and the model's haul chance, so learn.py can test both later"""
+                el = _els.get(r["id"]) or {}
+                return [round(_mv.crowd_share(el, boot.get("total_players")), 3) if el else None, r.get("haul")]
             for r in rows:
                 tr = trank.get((r["name"], r["club"]), (None, None))
                 pcols.append([r["id"], r["team"], r["pos"], r["cost"], r["own"], r["form"], r["minutes"], round(r["xg90"], 2), round(r["xa90"], 2), r["fdr"], r["home"],
                               round(r["mp"], 2), round(r["avail"], 2), r.get("xp_raw", r["xp"]), round(r["goals"], 3), round(r["assists"], 3), round(r["goals"] + r["assists"], 3),
                               round(r["cs"], 3), round(r["defcon"], 3), tr[0], tr[1],
                               r["vol"]["shots"], r["vol"]["sot"], r["vol"]["big"], r["vol"]["cc"], r["vol"]["big_cc"], round(r.get("start_raw", r.get("start", 0)), 3)]
-                             + _ingredients(r, _el_log))
+                             + _ingredients(r, _el_log) + _crowd_haul(r))
             pl = pred_track.load(pred_track.PLAYER_FILE)
             pred_track.player_record(pl, preds["gw"], pcols, datetime.now(timezone.utc))
             pred_track.player_grade(pl, boot, get)
@@ -1657,6 +1667,39 @@ def main(team_id=TEAM_ID, out_path=None):
         view = MT.build_view({**entry, "gw": gw}, ids, vals, (_rl or {}).get(f"gw{gw}"), ft, ai_team.pick_xi)
         return view
     data["logged_transfers"] = section("logged_transfers", _logged_transfers, fallback=None)
+    def _vs_ai():
+        """Plan tab "You vs AI": captain gap, players only one side holds, close bench calls, multiplier cuts (vs_ai.py)."""
+        import ai_team, vs_ai
+        gw = (data.get("deadline") or {}).get("next_gw")
+        if not gw:
+            return None
+        uwins, risk, _live = inputs or ({}, {}, None)
+        played = max(1, sum(1 for e in boot["events"] if e.get("finished")))
+        vals = ai_team.player_values(boot, fixture_scan(gw, teams_by_id), {}, played, uwins, risk)
+        ids = (data.get("plan") or {}).get("squad_ids") or []
+        els = {e["id"]: e for e in boot["elements"]}
+        starts = {}
+        for i in ids:
+            try:
+                starts[i] = player_start(els[i], vals.get(i), risk, played)["p"]
+            except Exception:
+                pass                       # a player without a start figure just shows none
+        return vs_ai.build(vals, ids, (data.get("ai_team") or {}).get("plan"), gw, starts)
+    data["vs_ai"] = section("vs_ai", _vs_ai, fallback=None)
+    def _movers():
+        """Plan tab "Early movers": crowd buying / selling since the deadline and players the model is warming to (movers.py)."""
+        import ai_team, movers
+        gw = (data.get("deadline") or {}).get("next_gw")
+        if not gw:
+            return None
+        uwins, risk, _live = inputs or ({}, {}, None)
+        played = max(1, sum(1 for e in boot["events"] if e.get("finished")))
+        vals = ai_team.player_values(boot, fixture_scan(gw, teams_by_id), {}, played, uwins, risk)
+        ids = (data.get("plan") or {}).get("squad_ids") or []
+        ai_plan = (data.get("ai_team") or {}).get("plan") or {}
+        before = _gw_xp(gw - 2)
+        return movers.build(boot, vals, ids, [p["id"] for p in ai_plan.get("squad") or []], gw, before or None, gw - 2)
+    data["movers"] = section("movers", _movers, fallback=None)
     data["_health"] = health
     tmp = data_file.with_name(data_file.name + ".tmp")
     tmp.write_text("window.FPL_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")

@@ -566,7 +566,29 @@ function aiResultsCard(D,who){
     <p class="note" data-keep>The AI started with the ${A.baseline_points??0} points you had at GW${A.cloned_from_gw??"?"}. ${state} ${when?`Data as of ${when}.`:""}${r.final?"":" Points show as each match is played; auto-subs and a vice-captain swap are only applied once the gameweek is settled."}</p>
     <div class="lab-stabs" id="labAiGw">${pills}</div>
     <div class="lab-pitch"><div class="lab-lines"><i class="box"></i><i class="six"></i><i class="half"></i><i class="circ"></i></div>${rows}</div>
-    <div class="lab-bench">${bench}</div>${subs}${cmp}</div>`;
+    <div class="lab-bench">${bench}</div>${subs}${cmp}${aiGapHtml(A,W2,p.gw)}</div>`;
+}
+// Why you and the AI differ, gameweek by gameweek (vs_ai.split -> history[gw].vs_you, totals in A.vs_you_totals):
+// captain (armband's extra multiple), squad (players only one side owned), lineup (both owned, one side started), hits.
+function aiGapHtml(A,W2,selGw){
+  const T=A.vs_you_totals; const H=Object.values(A.history||{}).filter(h=>h.vs_you).sort((a,b)=>a.gw-b.gw);
+  if(!T||!H.length) return "";
+  const me=/^you$/i.test(W2), Y=me?"You":esc(W2), yo=me?"you":Y, yp=me?"your":Y+"'s", PARTS=[["captain","Captain"],["squad","Squad"],["lineup","Lineup"],["hits","Hits"]];
+  const sg=v=>`<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":""}${v}</span>`;
+  const hasOther=H.some(h=>h.vs_you.parts.other);
+  const row=h=>{const S=h.vs_you; return `<tr class="${h.gw===selGw?"on":""}"><td>GW${h.gw}</td><td><b>${sg(S.gap)}</b></td>${PARTS.map(([k])=>`<td>${sg(S.parts[k]||0)}</td>`).join("")}${hasOther?`<td>${sg(S.parts.other||0)}</td>`:""}</tr>`;};
+  const tot=`<tr class="tot"><td>Season</td><td><b>${sg(T.gap)}</b></td>${PARTS.map(([k])=>`<td>${sg(T.parts[k]||0)}</td>`).join("")}${hasOther?`<td>${sg(T.parts.other||0)}</td>`:""}</tr>`;
+  const ranked=PARTS.map(([k,l])=>[l,T.parts[k]||0]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  const says=ranked.length?ranked.map(([l,v])=>`${l.toLowerCase()} ${v>0?yo+" +"+v:"AI +"+(-v)}`).join(" · "):"no difference yet";
+  const small=T.n<8?` Only ${T.n} settled gameweek${T.n===1?"":"s"}: a single big haul moves these numbers, so read them as patterns, not proof.`:"";
+  const sel=H.find(h=>h.gw===selGw)||H[H.length-1];     // the selected gameweek, or the latest settled one while it is still open
+  const what=it=>{const nm=esc(it.name||"?"), pt=`${it.pts} pt${Math.abs(it.pts)===1?"":"s"}`;
+    if(it.part==="captain") return `${nm} (${pt}) ${it.you>1&&it.ai>1?"captained by both, different multiple":it.you>1?"captained by "+yo:"captained by the AI"}`;
+    if(it.part==="lineup") return `${nm} (${pt}) in both squads, started by ${it.you?yo:"the AI"} only`;
+    return `${nm} (${pt}) only in ${it.you?yp:"the AI's"} XI`;};
+  const items=sel&&sel.vs_you.items.length?`<p class="note" data-keep><b>GW${sel.gw}</b>: ${sel.vs_you.items.slice(0,6).map(it=>`${what(it)} ${sg(it.d)}`).join("; ")}.</p>`:"";
+  return `<h3 class="lab-ph3">Why the gap · ${Y} vs AI</h3><table class="lab-tbl lab-cmp lab-gap"><thead><tr><th>GW</th><th>Gap</th>${PARTS.map(([,l])=>`<th>${l}</th>`).join("")}${hasOther?"<th>Other</th>":""}</tr></thead><tbody>${H.map(row).join("")}${tot}</tbody></table>
+<p class="note" data-keep>+ = points ${yo} gained over the AI. Captain = the armband's extra points; Squad = players only one side owned and started; Lineup = players both owned but only one side started; Hits = transfer costs. Settled gameweeks: ${yo} won ${T.won.you}, the AI ${T.won.ai}${T.won.level?`, level ${T.won.level}`:""}. Biggest parts: ${says}.${small}</p>${items}`;
 }
 function aiDecisionCard(D,who){
   const A=D.ai_team; if(!A) return `<div class="card"><h2>AI decisions</h2><p class="note" data-keep>Nothing yet.</p></div>`;
@@ -1194,6 +1216,51 @@ function labPred(D){
   const lastBlock=L?`<h3 class="lab-ph3">How GW${L.gw} went</h3>`+CAT.map(([k,l])=>`<h4 class="lab-ph4">${l}</h4><div class="lab-prs">${((L.picks||{})[k]||[]).map(p=>row(p.name||p.club,p.name?p.club:"",`<b>${p.p}%</b>`,esc(p.why||""),p.hit?"y":"n")).join("")}</div>`).join(""):"";
   return `<div id="labPredLive">${labPredLiveHtml()}</div><p class="note" data-keep>These lists are for GW${P.gw}, the next gameweek, from the program's own model (xG/xA, minutes, fixtures, news).</p>`+rec+leg+lists+lastBlock;
 }
+// You vs the AI team before the deadline (vs_ai.py -> D.vs_ai): captain gap, players only one side holds, close bench calls
+// and the multiplier cuts behind any player's expected points (so a cut you disagree with can be overruled).
+function labVsAi(D,they){
+  const V=D.vs_ai; if(!V||!V.you) return "";
+  const Y=they?"Bacalhau":"You", y=they?"Bacalhau":"you", yr=they?"Bacalhau's":"your";
+  const nm=r=>`${esc(r.name)} <span class="note">${esc(r.club)} · ${esc(r.fixture||"")}</span>`;
+  const callPill=c=>c==="same pick"?'<span class="lab-pill ok">same pick</span>':c==="clear"?'<span class="lab-pill bad">clear call</span>':c==="lean"?'<span class="lab-pill warn">lean</span>':'<span class="lab-pill used">coin flip</span>';
+  const A=V.ai||{}, C=V.captain;
+  let cap=`<p class="note" data-keep>Captain: ${Y} <b>${esc(V.you.captain.name)}</b> (${labNum(V.you.captain.xp,1)} xP)`;
+  if(A.captain&&C) cap+=` · AI <b>${esc(A.captain.name)}</b> (${labNum(A.captain.xp,1)} xP) ${callPill(C.call)}${C.same?"":` <span class="note">gap ${labNum(Math.abs(C.gap),1)}</span>`}`;
+  cap+=`</p>`;
+  if(C&&!C.same) cap+=`<p class="note" data-keep>${C.call==="clear"?"A clear difference: go with the higher one unless you know something the model does not.":C.call==="lean"?"A lean, not a certainty: either is defensible.":"A coin flip on expected points: either is fine. Haul chance below shows who is likelier to reach 10+, but picking on it did not score more over two seasons."}</p>`;
+  const pc=x=>x==null?"–":Math.round(100*x)+"%";
+  if((V.captains||[]).length) cap+=`<table class="lab-tbl"><thead><tr><th>Armband options</th><th>xP</th><th>Haul</th></tr></thead><tbody>${V.captains.map((r,i)=>`<tr><td>${nm(r)}${i===0?' <span class="lab-pill ok">C</span>':i===1?' <span class="lab-pill vc">V</span>':""}</td><td><b>${labNum(r.xp,1)}</b></td><td>${pc(r.haul)}</td></tr>`).join("")}</tbody></table><p class="note" data-keep>Haul = the model's chance of 10+ points (20+ as captain). Calibrated on two seasons: a figure of 20% happened about 20% of the time. The pick stays on expected points: adding haul chance to it changed captain points by under 0.1 a week.</p>`;
+  const list=(rows,flag,lbl)=>rows&&rows.length?`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${nm(r)}${r[flag]?` <span class="lab-pill ok">${lbl}</span>`:""}${r.ai_buy?' <span class="lab-pill vc">AI buy</span>':""}</td><td><b>${labNum(r.xp,1)}</b></td></tr>`).join("")}</tbody></table>`:'<p class="note" data-keep>None.</p>';
+  const squads=A.captain!==undefined?`<h3 class="lab-vh">AI holds, ${y} do${they?"es":""}n't</h3>${list(V.ai_only,"ai_xi","AI XI")}<h3 class="lab-vh">${Y} hold${they?"s":""}, the AI doesn't</h3>${list(V.you_only,"you_xi","XI")}`
+    :`<p class="note" data-keep>The AI team has no plan for GW${V.gw} yet.</p>`;
+  const close=(V.close_calls||[]).length?`<table class="lab-tbl"><thead><tr><th>Start</th><th>Bench</th><th>Gap</th></tr></thead><tbody>${V.close_calls.map(c=>{const st=x=>x.p_start!=null?` · starts ${Math.round(100*x.p_start)}%`:"";
+      const lk=c.likelier==="bench"?`<div class="note"><span class="lab-pill warn">${esc(c.bench.name)} likelier to start</span></div>`:c.likelier==="start"?`<div class="note"><span class="lab-pill ok">${esc(c.start.name)} likelier to start</span></div>`:"";
+      return `<tr><td>${esc(c.start.name)} <span class="note">${labNum(c.start.xp,1)}${st(c.start)}</span>${lk}</td><td>${esc(c.bench.name)} <span class="note">${labNum(c.bench.xp,1)}${st(c.bench)}</span></td><td>${labNum(c.gap,2)}</td></tr>`;}).join("")}</tbody></table><p class="note" data-keep>Under 0.3 xP apart is a coin flip for the model: use what you know (team news, who is on penalties, home form). "Likelier to start" = 15+ points higher start chance; the AI does not use it to pick its XI (too few past cases to show it helps).</p>`
+    :`<p class="note" data-keep>No bench decision is closer than 0.3 xP in ${yr} model lineup.</p>`;
+  const lbl={rest:"rest",minutes:"minutes falling",rotation:"rotation news"};
+  const cuts=(V.cuts||[]).length?`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th></tr></thead><tbody>${V.cuts.map(c=>`<tr><td>${esc(c.name)}${c.mine?"":' <span class="lab-pill vc">AI C</span>'}<div class="note">${c.factors.map(f=>f.label==="cap"?`capped: total ×${labNum(c.mult,2)}`:`${esc(lbl[f.label]||f.label)} ×${labNum(f.factor,2)}${f.why?" ("+esc(f.why)+")":""}`).join(" · ")}</div></td><td>${labNum(c.before,1)} → <b>${labNum(c.after,1)}</b></td></tr>`).join("")}</tbody></table><p class="note" data-keep>The cuts together never go below ×0.85. If you know a cut is wrong (the player is nailed on), add the difference back in your head.</p>`
+    :`<p class="note" data-keep>No player in ${yr} squad has his expected points cut by rest, minutes or rotation news this gameweek.</p>`;
+  const when=A.lock_at?` · AI ${A.locked?"locked":"locks "+esc(aiWhen(A.lock_at))}`:"";
+  return labAcc("labVsAi","YOU VS AI",`GW${V.gw}: where ${y} and the AI team differ${when}`,
+    `${cap}${squads}<h3 class="lab-vh">Close bench calls</h3>${close}<h3 class="lab-vh">Why expected points were cut</h3>${cuts}`);
+}
+function labMovers(D,they){
+  const M=D.movers; if(!M) return "";
+  const y=they?"Bacalhau":"you", yr=they?"Bacalhau's":"your";
+  const pc=x=>(x>0?"+":x<0?"−":"")+Math.trunc(Math.abs(100*x))+"%";
+  const net=n=>(n>0?"+":"")+(Math.abs(n)>=1000?Math.round(n/1000)+"k":n);
+  const tags=r=>`${r.ai?' <span class="lab-pill vc">AI has</span>':""}${r.strong?' <span class="lab-pill ok">15%+</span>':""}`;
+  const nm=r=>`${esc(r.name)} <span class="note">${esc(r.club)} · £${labNum(r.cost,1)} · #${r.rank||"–"} ${esc(r.pos)} by xP</span>`;
+  const tbl=(rows,last,cell)=>`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th><th>${last}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${nm(r)}${tags(r)}</td><td><b>${labNum(r.xp,1)}</b></td><td>${cell(r)}</td></tr>`).join("")}</tbody></table>`;
+  const buy=(M.buying||[]).length?tbl(M.buying,"Net buys",r=>`${pc(r.crowd)}<div class="note">${net(r.net)}</div>`)+`<p class="note" data-keep>Net transfers since the GW${M.gw-1} deadline as a share of each player's owners (counts restart at every deadline, so early in the week they are small). In two seasons, players bought by 15%+ of their owners scored 0.5-0.8 points more than the model said that week (partly team news the crowd had seen); 5-15% made no difference.</p>`
+    :`<p class="note" data-keep>No player the model rates 3+ xP has been bought by 5%+ of his owners since the deadline.</p>`;
+  const sell=(M.selling_mine||[]).length?tbl(M.selling_mine,"Net sales",r=>`${pc(r.crowd)}<div class="note">${net(r.net)}</div>`)+`<p class="note" data-keep>Sold by 5%+ of owners: such players scored 0.6-1.1 points below the model that week in two seasons. Check the news before the deadline.</p>`
+    :`<p class="note" data-keep>Nobody in ${yr} squad is being sold by 5%+ of his owners.</p>`;
+  const rise=(M.rising||[]).length?tbl(M.rising,`GW${M.gw_before} → now`,r=>`${labNum(r.before,1)} → <b>${labNum(r.xp,1)}</b>`)+`<p class="note" data-keep>Expected points up 0.8+ since GW${M.gw_before}. This is where the AI looks next, not a hidden edge: in two seasons a rising xP did not go on to beat the model.</p>`
+    :`<p class="note" data-keep>${M.gw_before?`Nobody outside ${yr} squad has risen 0.8+ xP since GW${M.gw_before}.`:"Needs the model's saved figures from two gameweeks ago."}</p>`;
+  return labAcc("labMovers","EARLY MOVERS",`GW${M.gw}: who the crowd is buying, what ${y} hold${they?"s":""} that is being sold, who the model is warming to`,
+    `<h3 class="lab-vh">Crowd is buying</h3>${buy}<h3 class="lab-vh">${they?"Bacalhau's":"Your"} players being sold</h3>${sell}<h3 class="lab-vh">Model warming to</h3>${rise}`);
+}
 function labAcc(id,title,sub,body){
   return `<details class="lab-acc" id="${id}"><summary><div><b>${title}</b><span>${sub}</span></div><i>${LAB_SVG.chev}</i></summary><div class="lab-acc-body">${body}</div></details>`;
 }
@@ -1524,6 +1591,8 @@ function labShell(D,opt){
 <div class="lab-panel" id="labCap" hidden>${C.html}</div><div class="lab-panel" id="labTr" hidden>${((D.plan||{}).transfer||{}).reason?`<p class="note">${esc(D.plan.transfer.reason)}</p>`:""}${typeof plannerCardCompact==="function"?plannerCardCompact(D):""}</div>${labDecLast(D,they)}</div>
 ${labLoggedCard(D,they)}${labAcc("labLog","LOG MY TRANSFERS","Tell the program what you changed",labLogForm(D,they,opt.team||(D.team||{}).name||""))}
 ${labPitch(D,they,KEY)}
+${labVsAi(D,they)}
+${labMovers(D,they)}
 ${labAcc("labChips","CHIPS","View chip status and strategy",labChips(D,they))}
 ${labAcc("labLeague","LEAGUE","Current standings and rivals",labLeague(D,they))}
 ${labAcc("labNews","FPL NEWS","Injuries, suspensions &amp; key updates",labNews(D,they))}

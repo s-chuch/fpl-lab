@@ -31,3 +31,72 @@ the player's season average about 50% of the time. Nothing there is a rigorous o
 ## What it means for Calafiori -> Gabriel (GW9)
 Gain +3.7 clears the new 1.5 hurdle, so that move still happens: it rests on Calafiori's 75% hip doubt and Gabriel's defensive-contribution rate (9.0 vs 4.0 per 90),
 not on chasing his 17-point week. What stops changing is the 0.6-1.5 band of marginal swaps.
+
+## Captain margin for defenders (6 Dec 2026, `calibrate_captain.py`, `docs/captain_backtest.json`)
+
+Question from the You vs AI review: the AI captained Gabriel (GW11) and Van Hecke (GW12) on small expected-points edges. Should a defender
+or keeper need a margin before taking the armband from the best attacker?
+
+Method: every gameweek from GW6 of 2024-25 and 2025-26, 300 squads drawn the way managers own players (ownership-weighted, 2/5/5/3, max 3
+per club, £100m); live expected-points blend (0.8 model with a last-4 xG/xA window + 0.2 form), FDR 3 for every fixture; XI by `pick_xi`;
+captain points = the captain's actual points. Differences are paired by squad, averaged per gameweek, SE across gameweeks.
+
+| Rule (vs "max xP") | 2024-25 | 2025-26 |
+|---|---|---|
+| DEF/GKP needs 0.5 over the best attacker | +0.13 (se 0.08) | +0.13 (0.10) |
+| DEF/GKP needs 1.0 over the best attacker | +0.14 (0.10) | +0.16 (0.13) |
+| anyone needs 0.5 over the best premium (£9.5m+) attacker | +0.11 (0.12) | +0.14 (0.08) |
+| anyone needs 1.0 over the best premium attacker | +0.08 (0.15) | +0.20 (0.11) |
+| never a defender | +0.10 (0.11) | +0.14 (0.17) |
+
+Two more seeds gave the same picture (DEF margin 1.0: +0.13 / +0.20 / +0.17 / +0.16). Mechanism: among players the model rates at 5+ xP,
+defenders and keepers scored 0.73-0.78 of their xP, attackers 0.85-1.01. Adopted: `ai_team.CAPTAIN_DEF_MARGIN` = 1.0 in
+`ai_team.captain_order`, used by the AI plan, the Plan tab captain, logged-transfer lineups, You vs AI and Wildcard watch. On this
+season's saved AI plans it changes two picks per team: GW11 Gabriel -> Haaland (+1), GW12 Van Hecke -> Barry (-5): -4, a two-pick sample.
+Caveat: the backtest has no fixture difficulty or odds, which is where live defender captaincy edges come from; re-run when this season's
+`player_log.json` has enough graded weeks.
+
+## Why the AI buys form players later than you (6 Dec 2026, scratch analysis)
+
+Every one of your buys GW7-14 that the AI bought later (Jackson, Tavernier, Silva for Shaaland; Hill for Bacalhau) or never bought. The AI
+started every gameweek GW7-15 with 1 free transfer and made exactly one move every week: it never banked one and never took a hit. You often
+made two moves in a week from banked transfers (Shaaland GW9, GW10; Bacalhau GW10, GW13). The model's own rating of your buy in the week you
+made it (`player_log.json` xp rank in position): Tavernier #1 MID (GW9; listed by the AI as a +3.7 alternative in GW9 and GW10), Evanilson #3 FWD,
+Vuskovic #5 DEF, Silva #6 DEF; slower: Jackson #6 -> #3 FWD by the AI's buy, Hill #5 -> #2 DEF. So the lag is mostly capacity (one move a week
+while there is always a +1.5 move to make), partly the model warming to a player over two weeks. Not changed: `FREE_HURDLE` was calibrated
+on two seasons (a banked transfer realises 2.1-2.7 points next week). Worth testing later: whether banking when the best move is barely over
+the hurdle, to make two moves the week after, beats one move a week.
+
+## Step 4: haul chance, early movers, banking (6 Dec 2026, `calibrate_upside.py`, `docs/upside_backtest.json`)
+
+**Haul chance.** `ai_team.haul_chance` turns the model's expected goals / assists, clean-sheet and DEFCON chance into the chance of a 10+ point
+gameweek (Poisson goals and assists, bonus guessed from the line), calibrated per position (`HAUL_CAL`; raw figure was too high for defenders,
+8% said vs 4-6% happened; keepers get their base rate, saves are not modelled). Top decile after calibration: MID 21% said / 22% happened,
+FWD 20 / 22, DEF 9 / 9. Captain rule "xP + k x haul chance" on ownership squads (150 per gameweek), k = 2 / 4 / 8:
+
+| k | 2024-25 captain pts vs max xP | 2025-26 | haul rate change |
+|---|---|---|---|
+| 2 | +0.07 (se 0.06) | -0.03 (0.02) | +0.1 to +0.3% |
+| 4 | +0.03 (0.07) | +0.00 (0.04) | 0 to +0.3% |
+| 8 | +0.01 (0.07) | +0.02 (0.06) | -0.1 to +0.2% |
+
+No gain: the captain stays on expected points; haul chance is shown on the YOU VS AI armband options.
+
+**Early movers** (residual = actual minus blended xP, players rated 3+ xP). A rise of 0.8+ xP over two gameweeks: residual -0.2 to +0.4 that
+gameweek and negative over the next four, i.e. the model is not slow on average. Crowd: net buys of 15%+ of owners +0.78 (se 0.26) and
++0.49 (0.21) that gameweek, nothing clear over four; 5-15% about 0; net sales of 5%+ -0.56 (0.19) and -1.08 (0.16). The history has no injury
+flags, so the crowd signal partly carries team news the live model already has: shown on the Plan tab (EARLY MOVERS), logged as `crowd` in
+`player_log.json`, not added to the model.
+
+**Banking.** 40 ownership-drawn squads per season played GW6-38 with greedy free transfers (no hits, bank to 5), XI and captain by xP:
+
+| free-transfer hurdle | 2024-25 season pts vs 1.5 | 2025-26 |
+|---|---|---|
+| 0.6 | -11 (se 8) | -21 (5) |
+| 1.0 | -3 (8) | -4 (5) |
+| 1.5 (live) | 0 | 0 |
+| 2.0 | -2 (12) | -6 (5) |
+| 2.5 | -1 (11) | -26 (8) |
+| 3.0 | -18 (13) | -38 (9) |
+
+Holding out for bigger moves (banking, then two at once) does not beat the 1.5 hurdle; `FREE_HURDLE` stays.

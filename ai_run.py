@@ -157,7 +157,8 @@ def run_ai_team(data, boot, team_id, ds, chips_used, gws, teams_by_id, team_reco
                 scan_cache[gw] = fixture_scan(gw, teams_by_id)
             return scan_cache[gw]
         ctx = {"now": datetime.now(timezone.utc), "boot": boot, "deadline_state": ds, "fix_scan": fix_scan, "live": live, "risk": risk,
-               "clone": clone, "user_points": {g["gw"]: g["points"] - (g.get("hits") or 0) for g in gws}, "uwins": uwins, "signals": signals, "model_ref": _model_ref(), "elite": data.get("elite")}
+               "clone": clone, "user_points": {g["gw"]: g["points"] - (g.get("hits") or 0) for g in gws}, "uwins": uwins, "signals": signals, "model_ref": _model_ref(), "elite": data.get("elite"),
+               "user_picks": lambda g: get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{g}/picks/")}
         return ai_team.update(data.get("ai_team"), ctx)
     except Exception as e:
         _warn(f"ai_team: update failed, keeping the previous state: {e}")
@@ -530,7 +531,7 @@ def build_predictions(boot, ds, teams_by_id, inputs, top_n=10, scale=None):
         playing = v["avail"] > 0.5 and o["mp"] >= 0.5
         rows.append({"id": el["id"], "team": el["team"], "name": v["name"], "club": v["club"], "pos": pos, "fixture": v["fixture"], "avail": v["avail"],
                      "goals": o["goals"] * v["avail"], "assists": o["assists"] * v["avail"], "cs": o["cs"], "defcon": o["defcon"] * v["avail"],
-                     "mp": o["mp"], "playing": playing, "risks": v["risks"], "news": v.get("news") or "", "start": sp["p"], "start_raw": sp["raw"], "factors": v.get("adj_factors") or [], "xp": v["xp"], "xp_raw": v.get("xp_raw", v["xp"]),
+                     "mp": o["mp"], "playing": playing, "risks": v["risks"], "news": v.get("news") or "", "start": sp["p"], "start_raw": sp["raw"], "factors": v.get("adj_factors") or [], "xp": v["xp"], "xp_raw": v.get("xp_raw", v["xp"]), "haul": v.get("haul"),
                      "cost": v["cost"], "own": float(el.get("selected_by_percent") or 0), "form": float(el.get("form") or 0), "minutes": int(el.get("minutes") or 0),
                      "xg90": float(el.get("expected_goals_per_90") or 0), "xa90": float(el.get("expected_assists_per_90") or 0),
                      "fdr": (fx[0].get("fdr") if fx else None), "home": 1 if fx and fx[0].get("side") == "H" else 0,
