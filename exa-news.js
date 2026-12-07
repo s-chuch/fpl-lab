@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-07T07:40:43Z",
+ "generated_at": "2026-12-07T21:33:53Z",
  "gw": 15,
- "searches_used": 10,
- "last_attempt": "2026-12-07T07:40:43Z",
+ "searches_used": 9,
+ "last_attempt": "2026-12-07T21:33:53Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 200,
-  "cost_usd": 1.4
+  "searches": 209,
+  "cost_usd": 1.463
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -55,11 +55,24 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Unspecified injury - 50% chance of playing",
-   "headline": "Manchester United injury update: Leny Yoro, Kobbie Mainoo, Luke Shaw latest news and return dates The Standard",
-   "snippet": "If you don’t have a window you don’t have the possibility to make a change, which can weaken the team.” Potential return date: Tuesday, December 8 vs RB Leipzig (h) Harry Maguire Harry Maguire returned to the…",
+   "headline": "Manchester United handed new triple injury boost as five youngsters called up The Standard",
+   "snippet": "George Flood, Senior Sport Editor @GeorgeFlood24 1 minute ago Manchester United have been handed a new triple injury boost over Marcus Rashford, Luke Shaw and Harry Maguire.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-07",
-   "url": "https://www.standard.co.uk/sport/football/man-utd-injury-update-yoro-mainoo-shaw-latest-news-return-dates-b1307831.html",
+   "url": "https://www.standard.co.uk/sport/football/man-utd-injury-boost-rashford-maguire-shaw-b1308053.html",
+   "yours": []
+  },
+  {
+   "player": "Barcola",
+   "team": "LIV",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 19 Dec",
+   "headline": "Liverpool news: Barcola discipline a concern - BBC Sport",
+   "snippet": "Including the red card, Barcola has been booked six times in the Premier League this season but will miss just one game for Liverpool.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-07",
+   "url": "https://www.bbc.com/sport/football/articles/ckyvd9851vj2o",
    "yours": []
   },
   {
@@ -68,11 +81,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Crystal Palace Player Injury Latest --- --- --- Takehiro Tomiyasu Calf Details Tyrick Mitchell - Details Chadi Riad - Details Ismaila Sarr Groin Details",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-06",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news/",
+   "headline": "Team news: Frank awards first Premier League start at Villa Park Crystal Palace F.C.",
+   "snippet": "Chilwell replaced the injured Tyrick Mitchell during Wednesday’s game at Chelsea and retains his place with Mitchell still absent.",
+   "source_domain": "cpfc.co.uk",
+   "published": "2026-12-05",
+   "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-awards-first-premier-league-start-at-villa-park/",
    "yours": []
   },
   {
@@ -81,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "Sunderland analysis: Springboard for Black Cats? - BBC Sport",
-   "snippet": "They were once again missing Brian Brobbey and Enzo le Fee, who had scored six of their nine league goals this season.",
-   "source_domain": "bbc.co.uk",
-   "published": "2026-12-06",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cry491px14xno",
+   "headline": "'We needed great players' - Regis Le Bris hails Sunderland star who stepped up in derby Chronicle Live",
+   "snippet": "No wonder Regis Le Bris was delighted with the outcome given the injuries that have decimated his squad, most notably Granit Xhaka, Brian Brobbey and Dan Ballard.",
+   "source_domain": "chroniclelive.co.uk",
+   "published": "2026-12-07",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/we-needed-great-players-regis-35021678",
    "yours": []
   }
  ]
