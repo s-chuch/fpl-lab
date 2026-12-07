@@ -110,20 +110,20 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Haaland",
     "captain_ep": 5.08,
-    "vice": "Groß",
-    "vice_ep": 4.23,
+    "vice": "Hill",
+    "vice_ep": 4.28,
     "bench_swaps": [
       {
         "bench": "Tzolakis",
         "bench_ep": 4.98,
         "starter": "Raya",
-        "starter_ep": 3.95
+        "starter_ep": 3.96
       },
       {
         "bench": "Isak",
         "bench_ep": 4.01,
         "starter": "Evanilson",
-        "starter_ep": 3.72
+        "starter_ep": 3.94
       }
     ],
     "bench_order": [
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.95,
+        "ep_next": 3.96,
         "status": "ok"
       },
       {
@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.05,
+        "ep_next": 4.28,
         "status": "ok"
       },
       {
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.51,
+        "ep_next": 3.69,
         "status": "ok"
       },
       {
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.72,
+        "ep_next": 3.94,
         "status": "ok"
       }
     ],

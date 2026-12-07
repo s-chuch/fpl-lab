@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-06T18:40:51Z",
+ "generated_at": "2026-12-07T01:04:35Z",
  "gw": 15,
  "searches_used": 10,
- "last_attempt": "2026-12-06T18:40:51Z",
+ "last_attempt": "2026-12-07T01:04:35Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 180,
-  "cost_usd": 1.26
+  "searches": 190,
+  "cost_usd": 1.33
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -42,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Mikel Arteta vows to strengthen Arsenal squad in January transfer window after four successive draws Goal.com",
-   "snippet": "Summer exits and Saka injury take toll ...",
-   "source_domain": "goal.com",
-   "published": "2026-12-06",
-   "url": "https://www.goal.com/en/news/mikel-arteta-arsenal-january-transfer-window-plans-antonio-nusa/blt811cdf194fe1e373",
+   "headline": "Alarming Bukayo Saka message with Arsenal star's 'career in jeopardy' Football London",
+   "snippet": "Saka is a talismanic figure in Mikel Arteta's squad, but the reigning Premier League champions have been without him for over six weeks after he sustained a quad injury in a 2-2 draw against Bayern Munich.",
+   "source_domain": "football.london",
+   "published": "2026-12-05",
+   "url": "https://www.football.london/arsenal-fc/news/alarming-bukayo-saka-message-arsenal-35016348",
    "yours": []
   },
   {
@@ -57,9 +57,9 @@ window.EXA_NEWS = {
    "fpl_news": "Unspecified injury - 50% chance of playing",
    "headline": "Pochettino blames rushed warm-up for Yoro injury - ESPN",
    "snippet": "Pochettino downplayed concerns over Luke Shaw after the left-back went off at half-time of a match against Coventry that Harry Maguire would later limp out of.",
-   "source_domain": "espn.com",
+   "source_domain": "espn.co.uk",
    "published": "2026-12-06",
-   "url": "https://www.espn.com/football/story/_/id/50702448/man-united-leny-yoro-injury-pochettino-protests",
+   "url": "https://www.espn.co.uk/football/story/_/id/50702448/man-united-leny-yoro-injury-pochettino-protests",
    "yours": []
   },
   {
@@ -94,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "The moment that angered Regis Le Bris in Sunderland derby win as big issue remains - Chronicle Live",
-   "snippet": "Brobbey was left out of the squad entirely, leaving Wilson Isidor to lead the line.",
-   "source_domain": "chroniclelive.co.uk",
+   "headline": "Sunderland analysis: Springboard for Black Cats? - BBC Sport",
+   "snippet": "They were once again missing Brian Brobbey and Enzo le Fee, who had scored six of their nine league goals this season.",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-06",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/moment-angered-regis-le-bris-35019137.amp",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cry491px14xno",
    "yours": []
   },
   {

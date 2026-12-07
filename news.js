@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-07 00:26 UTC",
+  "generated_at": "2026-12-07 01:03 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
@@ -82,8 +82,17 @@ window.FPL_NEWS = {
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "FPL notes: Gabriel set-piece goal, Arteta on Konsa, Saliba + early subs  Plus, \u00a34.4m midfielder starts again",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-gabriel-goal-arteta-on-konsa-saliba-early-subs",
+          "title": "FPL notes: Gabriel set-piece goal, Arteta on Konsa, Saliba + early subs"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Maguire (MUN) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
@@ -289,8 +298,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Gabriel set-piece goal, Arteta on Konsa, Saliba + early subs",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-gabriel-goal-arteta-on-konsa-saliba-early-subs"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 2
 };
