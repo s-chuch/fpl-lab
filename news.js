@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-07 10:56 UTC",
+  "generated_at": "2026-12-07 11:35 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -37,6 +37,14 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "GW15 coverage is talking about a wildcard window \u2014 mentioned by 3/3 sites.",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ]
     }
   ],
   "split": [
@@ -236,20 +244,41 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Cunha (MUN) \u2014 Leaning buy (2 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Cunha (MUN) \u2014 Leaning buy (3 buy, 1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
       ],
       "player": "Cunha",
       "club": "MUN",
-      "tags": [],
+      "tags": [
+        "rotation risk"
+      ],
       "id": 428,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 2
+        "risk": 1,
+        "buy": 3
       },
       "quotes": [
+        {
+          "source": "Fix",
+          "text": "Our AI Rotation Planner favours Cunha against Sunderland and Everton in GW15\u201316.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
+        {
+          "source": "Fix",
+          "text": "If you\u2019d need to start Cunha every week, GW19 is the better time to buy him for those back-to-back home fixtures.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
         {
           "source": "Fix",
           "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
@@ -272,11 +301,19 @@ window.FPL_NEWS = {
       "facts": [
         {
           "topic": "role",
+          "tone": "bad",
+          "text": "Our AI Rotation Planner favours Cunha against Sunderland and Everton in GW15\u201316.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
+        {
+          "topic": "role",
           "tone": "neutral",
-          "text": "Cunha, leading the line, struck twice within 10 minutes, while Mbeumo was a real menace from the right, going close to scoring on three occasions.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-bruno-haul-mbuemo-back-in-xi-rudoni-still-on-pens",
-          "title": "FPL notes: Bruno haul, Mbuemo back in XI + Rudoni still on pens"
+          "text": "Like Cunha, he\u2019s played all 450 minutes, adding 32 defensive contributions along the way.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
         },
         {
           "topic": "fixture",
@@ -287,12 +324,28 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
         },
         {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Cunha then comes back in for home games against Fulham and Hull in GW19\u201320.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
+        {
           "topic": "form",
           "tone": "good",
           "text": "Two assists for Matheus Cunha (\u00a37.7m), the first from a sublime pass, were followed by a goal of his own from a tight angle.",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/06/fpl-notes-bruno-haul-mbuemo-back-in-xi-rudoni-still-on-pens",
           "title": "FPL notes: Bruno haul, Mbuemo back in XI + Rudoni still on pens"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Jair Cunha (\u00a34.4m) has played every minute of Forest\u2019s last five league games, scoring once and recording 38 defensive contributions.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
         }
       ],
       "tone": "mixed"
@@ -314,29 +367,40 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Maxim De Cuyper\u2019s six points could have been more Maxim De Cuyper returned six points against Nottingham Forest, but the Brighton defender had chances to add to his total.",
+          "text": "Maxim De Cuyper (\u00a35.7m) gives you a different way to score from the same fixtures.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
         }
       ],
       "tone": "neutral"
     },
     {
-      "text": "Dewsbury-Hall (EVE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Dewsbury-Hall (EVE) \u2014 Leaning buy (2 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
       ],
       "player": "Dewsbury-Hall",
       "club": "EVE",
-      "tags": [],
+      "tags": [
+        "transfer target"
+      ],
       "id": 236,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 1
+        "buy": 2
       },
       "quotes": [
+        {
+          "source": "Fix",
+          "text": "See how Ouattara compares with Barnes and Kiernan Dewsbury-Hall in Who to Target for GW15.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
         {
           "source": "Fix",
           "text": "No player registered more shots on target than Dewsbury-Hall\u2019s four in Gameweek 14.",
@@ -398,15 +462,31 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [
         {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Brighton \u2013 Pascal Gro\u00df for creativity, Diego G\u00f3mez for value GW15\u201320: Everton (H), Ipswich (H), Fulham (A), Spurs (A), Man Utd (H), Bournemouth (H).",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
+        {
           "topic": "form",
           "tone": "bad",
           "text": "Brighton\u2019s Maxim De Cuyper and Pascal Gro\u00df posted impressive underlying numbers, but the Seagulls continued to struggle in front of goal.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
           "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Pascal Gro\u00df (\u00a36.4m) is still our first choice in Brighton\u2019s attack.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
         }
       ],
-      "tone": "bad"
+      "tone": "mixed"
     },
     {
       "text": "Jacquet (LIV) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
@@ -424,6 +504,14 @@ window.FPL_NEWS = {
       "stance": {},
       "quotes": [],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "J\u00e9r\u00e9my Jacquet (\u00a35.2m) and Virgil van Dijk (\u00a36.5m) have each played 450 minutes and registered 44 defensive contributions.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -466,8 +554,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Fix",
+      "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };

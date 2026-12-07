@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-07T10:56:26.395166+00:00",
+    "fetched_at": "2026-12-07T11:35:39.987517+00:00",
     "target_gw": 15,
     "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
@@ -107,7 +107,7 @@
           "date": "2026-12-06",
           "competition": "Premier League",
           "opponent": "Fulham",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-13",
@@ -266,7 +266,7 @@
           "date": "2026-12-06",
           "competition": "Premier League",
           "opponent": "Arsenal",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-14",
@@ -395,7 +395,7 @@
           "date": "2026-12-06",
           "competition": "Premier League",
           "opponent": "Sunderland",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",
@@ -443,7 +443,7 @@
           "date": "2026-12-06",
           "competition": "Premier League",
           "opponent": "Everton",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",
