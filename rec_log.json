@@ -1460,19 +1460,19 @@
    1,
    68,
    166,
-   154
+   53
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "3b0a154ad814",
+  "code_sha": "f7696c068263",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-07T07:40:12+00:00",
-  "saved_at_et": "2026-12-07 2:40 AM ET",
+  "saved_at": "2026-12-07T08:19:30+00:00",
+  "saved_at_et": "2026-12-07 3:19 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1518,18 +1518,18 @@
     "xp": 3.87
    },
    {
+    "club": "MUN",
+    "id": 426,
+    "name": "B.Fernandes",
+    "pos": "MID",
+    "xp": 4.8
+   },
+   {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
     "xp": 4.53
-   },
-   {
-    "club": "NFO",
-    "id": 480,
-    "name": "Gibbs-White",
-    "pos": "MID",
-    "xp": 4.5
    },
    {
     "club": "BHA",
@@ -1574,20 +1574,20 @@
     "xp": 3.34
    },
    {
-    "club": "CHE",
-    "id": 154,
-    "name": "Palmer",
+    "club": "AVL",
+    "id": 53,
+    "name": "Manzambi",
     "pos": "MID",
-    "xp": 3.14
+    "xp": 2.92
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "Gibbs-White",
-    "in_id": 480,
-    "out": "Manzambi",
-    "out_id": 53
+    "in": "B.Fernandes",
+    "in_id": 426,
+    "out": "Palmer",
+    "out_id": 154
    }
   ],
   "vice": 572,
@@ -1599,13 +1599,13 @@
    115,
    87,
    112,
+   426,
    453,
-   480,
    124,
    411,
    79
   ],
-  "xp": 52.5
+  "xp": 52.9
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
