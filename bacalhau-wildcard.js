@@ -264,12 +264,12 @@ window.FPL_WILDCARD_WATCH = {
         "Dewsbury-Hall": 6.7,
         "Tavernier": 7.0,
         "O.Dango": 6.2,
-        "Haaland": 15.7,
+        "Haaland": 15.8,
         "Evanilson": 6.8,
         "Tzolakis": 4.7,
         "Schade": 5.9,
         "Bogle": 4.9,
-        "Isak": 9.5
+        "Isak": 9.4
       }
     },
     "entry_prices": {
@@ -320,18 +320,18 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
-        "name": "Dewsbury-Hall",
-        "baseline_cost": 6.6,
-        "current_cost": 6.7,
-        "delta": 0.1,
+        "name": "Haaland",
+        "baseline_cost": 15.6,
+        "current_cost": 15.8,
+        "delta": 0.2,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
       },
       {
-        "name": "Haaland",
-        "baseline_cost": 15.6,
-        "current_cost": 15.7,
+        "name": "Dewsbury-Hall",
+        "baseline_cost": 6.6,
+        "current_cost": 6.7,
         "delta": 0.1,
         "entry_cost": null,
         "delta_since_added": null,
@@ -412,10 +412,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Isak",
         "baseline_cost": null,
-        "current_cost": 9.5,
+        "current_cost": 9.4,
         "delta": null,
         "entry_cost": 9.5,
-        "delta_since_added": 0.0,
+        "delta_since_added": -0.1,
         "status": "added"
       },
       {
@@ -474,18 +474,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-06",
-        "event": "removed",
-        "player": "Kostoulas",
-        "price_at_change": 5.8
-      },
-      {
-        "date": "2026-11-06",
-        "event": "added",
-        "player": "Evanilson",
-        "price_at_change": 6.5
-      },
       {
         "date": "2026-11-06",
         "event": "added",
@@ -769,6 +757,22 @@ window.FPL_WILDCARD_WATCH = {
         "from": 5.6,
         "to": 5.7,
         "delta": 0.1
+      },
+      {
+        "date": "2026-12-06",
+        "event": "price_change",
+        "player": "Haaland",
+        "from": 15.7,
+        "to": 15.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-06",
+        "event": "price_change",
+        "player": "Isak",
+        "from": 9.5,
+        "to": 9.4,
+        "delta": -0.1
       }
     ]
   },

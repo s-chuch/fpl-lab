@@ -1459,20 +1459,20 @@
   "bench": [
    1,
    68,
-   154,
+   166,
    53
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "9688db7e0e72",
+  "code_sha": "66f0f3eea8e0",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-06T23:48:19+00:00",
-  "saved_at_et": "2026-12-06 6:48 PM ET",
+  "saved_at": "2026-12-07T00:27:36+00:00",
+  "saved_at_et": "2026-12-06 7:27 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1518,6 +1518,13 @@
     "xp": 3.87
    },
    {
+    "club": "MUN",
+    "id": 426,
+    "name": "B.Fernandes",
+    "pos": "MID",
+    "xp": 4.8
+   },
+   {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
@@ -1537,13 +1544,6 @@
     "name": "Haaland",
     "pos": "FWD",
     "xp": 5.08
-   },
-   {
-    "club": "EVE",
-    "id": 249,
-    "name": "Barry",
-    "pos": "FWD",
-    "xp": 4.6
    },
    {
     "club": "BOU",
@@ -1567,11 +1567,11 @@
     "xp": 3.51
    },
    {
-    "club": "CHE",
-    "id": 154,
-    "name": "Palmer",
-    "pos": "MID",
-    "xp": 3.14
+    "club": "AVL",
+    "id": 166,
+    "name": "N.Jackson",
+    "pos": "FWD",
+    "xp": 3.34
    },
    {
     "club": "AVL",
@@ -1584,10 +1584,10 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Barry",
-    "in_id": 249,
-    "out": "N.Jackson",
-    "out_id": 166
+    "in": "B.Fernandes",
+    "in_id": 426,
+    "out": "Palmer",
+    "out_id": 154
    }
   ],
   "vice": 572,
@@ -1599,13 +1599,13 @@
    566,
    87,
    112,
+   426,
    453,
    124,
    411,
-   249,
    79
   ],
-  "xp": 52.2
+  "xp": 52.4
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
