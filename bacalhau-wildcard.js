@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.22,
     "vice": "Hill",
-    "vice_ep": 4.21,
+    "vice_ep": 4.3,
     "bench_swaps": [
       {
         "bench": "Tzolakis",
@@ -121,9 +121,9 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "Isak",
-        "bench_ep": 4.03,
+        "bench_ep": 3.84,
         "starter": "Evanilson",
-        "starter_ep": 3.95
+        "starter_ep": 3.77
       }
     ],
     "bench_order": [
@@ -144,7 +144,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.06,
+        "ep_next": 3.99,
         "status": "ok"
       },
       {
@@ -156,19 +156,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.21,
+        "ep_next": 4.3,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.9,
+        "ep_next": 3.65,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.14,
+        "ep_next": 3.94,
         "status": "ok"
       },
       {
@@ -180,13 +180,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.62,
+        "ep_next": 3.68,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.67,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.95,
+        "ep_next": 3.77,
         "status": "ok"
       }
     ],
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Schade",
         "pos": "MID",
-        "ep_next": 2.53,
+        "ep_next": 2.58,
         "status": "ok"
       },
       {
@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 4.03,
+        "ep_next": 3.84,
         "status": "ok"
       }
     ]

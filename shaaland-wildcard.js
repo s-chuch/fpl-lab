@@ -121,9 +121,15 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "Palmer",
-        "bench_ep": 3.11,
+        "bench_ep": 3.14,
         "starter": "Manzambi",
-        "starter_ep": 2.9
+        "starter_ep": 2.93
+      },
+      {
+        "bench": "Ajer",
+        "bench_ep": 3.98,
+        "starter": "Muharemović",
+        "starter_ep": 3.95
       }
     ],
     "bench_order": [
@@ -144,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.08,
+        "ep_next": 4.15,
         "status": "ok"
       },
       {
@@ -156,19 +162,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.06,
+        "ep_next": 3.99,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.62,
+        "ep_next": 3.68,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.14,
+        "ep_next": 3.94,
         "status": "ok"
       },
       {
@@ -180,13 +186,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Manzambi",
         "pos": "MID",
-        "ep_next": 2.9,
+        "ep_next": 2.93,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.95,
+        "ep_next": 3.77,
         "status": "ok"
       },
       {
@@ -198,7 +204,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 3.38,
+        "ep_next": 3.03,
         "status": "ok"
       }
     ],
@@ -212,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 3.11,
+        "ep_next": 3.14,
         "status": "ok"
       },
       {
@@ -224,7 +230,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.85,
+        "ep_next": 3.98,
         "status": "ok"
       }
     ]
