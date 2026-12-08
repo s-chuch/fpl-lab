@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-08 18:43 UTC",
+  "generated_at": "2026-12-08 20:07 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -939,64 +939,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "5 FPL Gameweek 15 Differentials Under 10% Owned",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-differentials/"
-    },
-    {
-      "source": "Fix",
-      "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/"
-    },
-    {
-      "source": "Hub",
-      "title": "Best FPL captain for Gameweek 15 and fixtures analysis",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-15-article-26-27"
-    },
-    {
-      "source": "Hub",
-      "title": "Best FPL players for Gameweek 15",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27"
-    },
-    {
-      "source": "Scout",
-      "title": "Gakpo, van Dijk + more: Latest FPL team news pre-Gameweek 15",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/gakpo-van-dijk-more-latest-fpl-team-news-pre-gameweek-15"
-    },
-    {
-      "source": "Scout",
-      "title": "Who is close to a ban or suspended in FPL Gameweek 15?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/who-is-close-to-a-ban-or-suspended-in-fpl-gameweek-15-2"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Predicted Matchday 6 line-ups for all 36 teams",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/ucl-fantasy-predicted-matchday-6-line-ups-for-all-36-teams"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Expert team reveals for Matchday 6",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/ucl-fantasy-expert-team-reveals-for-matchday-6"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Matchday 6 Scout Picks",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/ucl-fantasy-matchday-6-early-scout-picks"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Matchday 6 best captains",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/ucl-fantasy-matchday-6-best-captains-2"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Matchday 6 projected team goals",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/ucl-fantasy-matchday-6-projected-team-goals"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 4
 };
