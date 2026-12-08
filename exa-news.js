@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-07T21:33:53Z",
+ "generated_at": "2026-12-08T06:02:11Z",
  "gw": 15,
  "searches_used": 9,
- "last_attempt": "2026-12-07T21:33:53Z",
+ "last_attempt": "2026-12-08T06:02:11Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 209,
-  "cost_usd": 1.463
+  "searches": 218,
+  "cost_usd": 1.526
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -68,11 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 19 Dec",
-   "headline": "Liverpool news: Barcola discipline a concern - BBC Sport",
-   "snippet": "Including the red card, Barcola has been booked six times in the Premier League this season but will miss just one game for Liverpool.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-07",
-   "url": "https://www.bbc.com/sport/football/articles/ckyvd9851vj2o",
+   "headline": "Liverpool told Bradley Barcola is 'soft' and still suffering from the same problem - Liverpool Echo",
+   "snippet": "Not only was Barcola brainless ...",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-08",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/liverpool-told-bradley-barcola-soft-35020971",
    "yours": []
   },
   {
