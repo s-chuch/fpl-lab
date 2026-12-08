@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-07 21:32 UTC",
+  "generated_at": "2026-12-08 02:14 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -62,7 +62,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Barnes (NEW) \u2014 Fitness or rotation doubts (2 buy, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Barnes (NEW) \u2014 Leaning buy (2 buy, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -74,10 +74,10 @@ window.FPL_NEWS = {
         "transfer target"
       ],
       "id": 453,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Leaning buy",
       "stance": {
         "buy": 2,
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -106,15 +106,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
           "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: DCL joy, Okafor injury + Barnes to face leaky Ipswich",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -689,43 +680,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL notes: DCL joy, Okafor injury + Barnes to face leaky Ipswich",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-dcl-joy-okafor-injury-barnes-to-face-leaky-ipswich"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: De Cuyper, Gross + Gibbs-White blank but threaten",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-de-cuyper-gross-gibbs-white-blank-but-threaten"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Early subs for Jackson + Manzambi, Palace implode again",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-early-subs-for-jackson-manzambi-palace-implode-again"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: \u00a34.1m \u2018OOP\u2019 defender on pens \u2013 but likely not for long",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-4-1m-oop-defender-on-pens-but-not-for-long"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Matchday 6 clean sheet odds",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/ucl-fantasy-matchday-6-clean-sheet-odds"
-    },
-    {
-      "source": "Scout",
-      "title": "UCL Fantasy: Matchday 6 best differentials",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/ucl-fantasy-matchday-6-best-differentials-2"
-    },
-    {
-      "source": "Ingenuity",
-      "title": "Premier League Goal Involvement Breakdown: Gameweek 15",
-      "url": "https://ingenuityfantasy.com/game-week-tips/premier-league-goal-involvement-breakdown-gameweek-15/"
+      "title": "Cherki, Rashford, Shaw: Latest FPL team news pre-Gameweek 15",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/cherki-rashford-shaw-latest-fpl-team-news-pre-gameweek-15"
     }
   ],
   "no_new": false,
