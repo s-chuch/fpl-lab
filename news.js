@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-08 20:07 UTC",
+  "generated_at": "2026-12-09 03:29 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -97,63 +97,6 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Gibbs-White (NFO) \u2014 Leaning buy (1 buy mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Gibbs-White",
-      "club": "NFO",
-      "tags": [
-        "differential"
-      ],
-      "id": 480,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Other targets include Dominik Szoboszlai, Matheus Cunha and Morgan Gibbs-White.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Morgan Rogers faces a trip to Manchester City, and Morgan Gibbs-White has emerged as his most popular replacement.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
-        },
-        {
-          "topic": "form",
-          "tone": "bad",
-          "text": "FPL notes: De Cuyper, Gross + Gibbs-White blank but threaten  It's four games without a goal for Brighton - but a league-best nine clean sheets",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-de-cuyper-gross-gibbs-white-blank-but-threaten",
-          "title": "FPL notes: De Cuyper, Gross + Gibbs-White blank but threaten"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Could Morgan Gibbs-White replace Rogers in the template?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
-        }
-      ],
-      "tone": "bad"
-    },
-    {
       "text": "Haaland (MCI) \u2014 Leaning keep / hold (1 keep, 1 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -197,10 +140,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "neutral",
-          "text": "Right before half-time, Erling Haaland (\u00a315.8m) slotted home a penalty.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
+          "text": "Haaland managed just one shot and one touch inside the penalty area, highlighting City's continued difficulty creating opportunities for their striker.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-15-article-26-27",
+          "title": "Best FPL captain for Gameweek 15 and fixtures analysis"
         },
         {
           "topic": "fixture",
@@ -220,63 +163,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Thiago (BRE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Thiago",
-      "club": "BRE",
-      "tags": [
-        "differential"
-      ],
-      "id": 106,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "SCHADE BENCHED AGAIN Brentford\u2019s only lineup change brought Thiago in for Kevin Schade (\u00a35.9m).",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "SCHADE BENCHED AGAIN Brentford\u2019s only lineup change brought Thiago in for Kevin Schade (\u00a35.9m).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Thiago is currently this campaign\u2019s fourth-biggest xG underachiever (-2.39), and attractive upcoming fixtures against Fulham, Newcastle United, Ipswich Town, Coventry City and Crystal Palace could help him remedy that.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The ball bounced towards the goal line for Igor Thiago (\u00a37.7m) to tap in a 0.9899 effort, according to expected goals (xG).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
-        }
-      ],
-      "tone": "bad"
     },
     {
       "text": "Wirtz (LIV) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
@@ -368,54 +254,52 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Gibbs-White (NFO) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Hub",
-        "Scout"
+        "Ingenuity"
       ],
-      "player": "De Cuyper",
-      "club": "BHA",
-      "tags": [],
-      "id": 115,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [
+        "differential"
+      ],
+      "id": 480,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Other targets include Dominik Szoboszlai, Matheus Cunha and Morgan Gibbs-White.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
       "facts": [
         {
-          "topic": "role",
-          "tone": "bad",
-          "text": "Jan Paul van Hecke could come off the template bench to join Maxim De Cuyper in defence, while Pascal Gro\u00df looks a natural swap for Tavernier in midfield.",
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Morgan Rogers faces a trip to Manchester City, and Morgan Gibbs-White has emerged as his most popular replacement.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
           "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
         },
         {
-          "topic": "fixture",
+          "topic": "price",
           "tone": "neutral",
-          "text": "Maxim De Cuyper (\u00a35.7m) gives you a different way to score from the same fixtures.",
+          "text": "Could Morgan Gibbs-White replace Rogers in the template?",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
-          "topic": "form",
-          "tone": "bad",
-          "text": "FPL notes: De Cuyper, Gross + Gibbs-White blank but threaten  It's four games without a goal for Brighton - but a league-best nine clean sheets",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-de-cuyper-gross-gibbs-white-blank-but-threaten",
-          "title": "FPL notes: De Cuyper, Gross + Gibbs-White blank but threaten"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "This also gives De Cuyper points at both ends of the pitch as Brighton are also the second-highest for projected goals (2.01) this week.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
-          "title": "Best FPL players for Gameweek 15"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
         }
       ],
-      "tone": "bad"
+      "tone": "neutral"
     },
     {
       "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -476,40 +360,6 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Konsa (ARS) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Konsa",
-      "club": "ARS",
-      "tags": [],
-      "id": 31,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "READ MORE: FPL notes \u2013 Bruno haul, Mbuemo back in XI + Rudoni still on pens READ MORE: FPL notes \u2013 Gabriel set-piece goal, Arteta on Konsa, Saliba + early subs THE RISK + REWARD OF THIAGO It was a freakish leveller.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Most popular FPL defender transfers Nine of the top 10 defensive transfer combinations involve selling either Riccardo Calafiori or Ezri Konsa, with uncertainty over both players\u2019 minutes during the festive period.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "tone": "good"
-    },
-    {
       "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -518,20 +368,14 @@ window.FPL_NEWS = {
       ],
       "player": "N.Jackson",
       "club": "AVL",
-      "tags": [],
+      "tags": [
+        "fade/sell"
+      ],
       "id": 166,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
       "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "FPL notes: Early subs for Jackson + Manzambi, Palace implode again  Alysson, Madjo and Mbaye all came off the bench to score",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-early-subs-for-jackson-manzambi-palace-implode-again",
-          "title": "FPL notes: Early subs for Jackson + Manzambi, Palace implode again"
-        },
         {
           "topic": "fixture",
           "tone": "bad",
@@ -539,59 +383,9 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
           "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "On paper, he should be a strong contender to replace the constantly disappointing Nicolas Jackson (\u00a37.1m) .",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
         }
       ],
-      "tone": "mixed"
-    },
-    {
-      "text": "Rudoni (COV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Rudoni",
-      "club": "COV",
-      "tags": [],
-      "id": 183,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "READ MORE: FPL notes \u2013 Bruno haul, Mbuemo back in XI + Rudoni still on pens READ MORE: FPL notes \u2013 Gabriel set-piece goal, Arteta on Konsa, Saliba + early subs THE RISK + REWARD OF THIAGO It was a freakish leveller.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Jack Rudoni \u2013 FPL\u2019s fifth-highest-scoring midfielder faces Villa \u00a35.1m midfielder | 3.8% owned | 4.6 predicted points Jack Rudoni has been one of this season\u2019s surprise packages.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-differentials/",
-          "title": "5 FPL Gameweek 15 Differentials Under 10% Owned"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Rudoni has four goals and three FPL assists in 14 appearances.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-differentials/",
-          "title": "5 FPL Gameweek 15 Differentials Under 10% Owned"
-        }
-      ],
-      "tone": "good"
+      "tone": "bad"
     },
     {
       "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -626,6 +420,34 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Thiago (BRE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Thiago",
+      "club": "BRE",
+      "tags": [
+        "differential"
+      ],
+      "id": 106,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Those final three fixtures are the strongest argument for giving Thiago a festive run in your front line.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-differentials/",
+          "title": "5 FPL Gameweek 15 Differentials Under 10% Owned"
+        }
+      ],
+      "tone": "neutral"
     },
     {
       "text": "GW15 coverage is talking about a wildcard window \u2014 mentioned by 3/4 sites.",
@@ -707,17 +529,49 @@ window.FPL_NEWS = {
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [],
+      "id": 115,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
       "facts": [
         {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Jan Paul van Hecke could come off the template bench to join Maxim De Cuyper in defence, while Pascal Gro\u00df looks a natural swap for Tavernier in midfield.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Maxim De Cuyper (\u00a35.7m) gives you a different way to score from the same fixtures.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
+        {
           "topic": "form",
-          "tone": "good",
-          "text": "A brilliant talent, Rayan Cherki (\u00a37.5m) boasts five goals from seven starts and is Man City\u2019s leader for chances created (20).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/fpl-notes-thiago-risk-v-reward-1000-fpl-points-for-haaland",
-          "title": "FPL notes: Thiago risk v reward, 1,000 FPL points for Haaland"
+          "tone": "neutral",
+          "text": "This also gives De Cuyper points at both ends of the pitch as Brighton are also the second-highest for projected goals (2.01) this week.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
+          "title": "Best FPL players for Gameweek 15"
         }
       ],
-      "tone": "good"
+      "tone": "bad"
     },
     {
       "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -811,6 +665,31 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Konsa (ARS) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub"
+      ],
+      "player": "Konsa",
+      "club": "ARS",
+      "tags": [],
+      "id": 31,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Most popular FPL defender transfers Nine of the top 10 defensive transfer combinations involve selling either Riccardo Calafiori or Ezri Konsa, with uncertainty over both players\u2019 minutes during the festive period.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
       "text": "McBurnie (HUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
@@ -841,80 +720,6 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
-    },
-    {
-      "text": "Mukiele (SUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub"
-      ],
-      "player": "Mukiele",
-      "club": "SUN",
-      "tags": [],
-      "id": 533,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "He\u2019s played every minute, scored a penalty, supplied an assist and finished just one point behind Mukiele.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Nordi Mukiele (\u00a35.3m) is the standout for defensive contributions.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "O.Dango (BRE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "O.Dango",
-      "club": "BRE",
-      "tags": [],
-      "id": 95,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "Do Dango Ouattara\u2019s fixtures outweigh his minutes risk?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Brentford \u2013 Dango Ouattara stands out for GW17\u201319 GW15\u201320: Fulham (A), Newcastle (H), Ipswich (A), Coventry (A), Crystal Palace (H), Arsenal (A).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Dango Ouattara (\u00a36.2m) has delivered 30 points in five matches, with a goal, three FPL assists and five bonus points.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        }
-      ],
-      "tone": "mixed"
     }
   ],
   "links": [
@@ -939,8 +744,24 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "Jackson, DCL, Rogers, Bruno: Buy, keep or sell in Gameweek 15?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/jackson-dcl-rogers-bruno-buy-keep-or-sell-in-gameweek-15"
+    },
+    {
+      "source": "Scout",
+      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 8",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/the-fpl-cult-heroes-advent-calendar-december-7"
+    },
+    {
+      "source": "Scout",
+      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 7",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/07/the-fpl-cult-heroes-advent-calendar-december-7-2"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 4
 };

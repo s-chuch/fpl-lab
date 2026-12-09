@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-08T20:07:28.217224+00:00",
+    "fetched_at": "2026-12-09T03:29:16.595711+00:00",
     "target_gw": 15,
     "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
@@ -93,13 +93,7 @@
           "opponent": "Arsenal",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-08",
-            "competition": "Champions League",
-            "opponent": "Leipzig"
-          }
-        ]
+        "between": []
       },
       "EVE": {
         "rest_days": 7,
@@ -327,13 +321,7 @@
           "opponent": "Chelsea",
           "days_after": 8
         },
-        "between": [
-          {
-            "date": "2026-12-08",
-            "competition": "Champions League",
-            "opponent": "Paris"
-          }
-        ]
+        "between": []
       },
       "MCI": {
         "rest_days": 4,
@@ -354,13 +342,7 @@
           "opponent": "Bradford City",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-08",
-            "competition": "Champions League",
-            "opponent": "Barcelona"
-          }
-        ]
+        "between": []
       },
       "BOU": {
         "rest_days": 3,
