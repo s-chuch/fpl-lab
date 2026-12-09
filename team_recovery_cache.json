@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-09T04:38:24.198383+00:00",
+    "fetched_at": "2026-12-09T11:38:59.325862+00:00",
     "target_gw": 15,
     "anchor": "2026-12-12T13:30:00+00:00",
     "teams": {
@@ -80,7 +80,7 @@
           "date": "2026-12-08",
           "competition": "Champions League",
           "opponent": "Leipzig",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-13",
@@ -308,7 +308,7 @@
           "date": "2026-12-08",
           "competition": "Champions League",
           "opponent": "Paris",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-13",
@@ -329,7 +329,7 @@
           "date": "2026-12-08",
           "competition": "Champions League",
           "opponent": "Barcelona",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-12",

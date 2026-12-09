@@ -1625,21 +1625,21 @@
   "backfilled": false,
   "bench": [
    1,
-   68,
    504,
-   330
+   330,
+   94
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "a40137a7e86e",
+  "code_sha": "e6c2a920cf32",
   "ft": 1,
   "gw": 15,
-  "hit_cost": 4,
-  "hits": 1,
-  "saved_at": "2026-12-09T04:39:42+00:00",
-  "saved_at_et": "2026-12-08 11:39 PM ET",
+  "hit_cost": 0,
+  "hits": 0,
+  "saved_at": "2026-12-09T11:40:17+00:00",
+  "saved_at_et": "2026-12-09 6:40 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1671,13 +1671,6 @@
     "xp": 3.84
    },
    {
-    "club": "NFO",
-    "id": 480,
-    "name": "Gibbs-White",
-    "pos": "MID",
-    "xp": 4.5
-   },
-   {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
@@ -1697,6 +1690,13 @@
     "name": "O.Dango",
     "pos": "MID",
     "xp": 3.85
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.68
    },
    {
     "club": "MCI",
@@ -1727,13 +1727,6 @@
     "xp": 3.8
    },
    {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
-    "xp": 3.68
-   },
-   {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
@@ -1746,16 +1739,17 @@
     "name": "Bogle",
     "pos": "DEF",
     "xp": 3.18
+   },
+   {
+    "club": "BRE",
+    "id": 94,
+    "name": "Schade",
+    "pos": "MID",
+    "xp": 2.58
    }
   ],
   "status": "pending",
   "transfers": [
-   {
-    "in": "Gibbs-White",
-    "in_id": 480,
-    "out": "Schade",
-    "out_id": 94
-   },
    {
     "in": "Calvert-Lewin",
     "in_id": 346,
@@ -1770,15 +1764,15 @@
    60,
    115,
    112,
-   480,
    124,
    236,
    95,
+   68,
    411,
    346,
    379
   ],
-  "xp": 48.5
+  "xp": 51.6
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
