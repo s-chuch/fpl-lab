@@ -1,9 +1,70 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-09 11:38 UTC",
+  "generated_at": "2026-12-09 23:12 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [
+        "transfer target"
+      ],
+      "id": 115,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Jan Paul van Hecke could come off the template bench to join Maxim De Cuyper in defence, while Pascal Gro\u00df looks a natural swap for Tavernier in midfield.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "\u201cIf Saliba starts for Arsenal against Real Madrid, then I might get a start out of Konsa at home to Bournemouth.\u201d A Konsa start would allow Dan to save his transfer and field him alongside De Cuyper and Tarik Muharemovi\u0107.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Maxim De Cuyper (\u00a35.7m) gives you a different way to score from the same fixtures.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Over the last six Gameweeks, no defender has attempted more assists (11) or created more big chances (four) than De Cuyper.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "This also gives De Cuyper points at both ends of the pitch as Brighton are also the second-highest for projected goals (2.01) this week.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
+          "title": "Best FPL players for Gameweek 15"
+        }
+      ],
+      "tone": "mixed"
+    },
     {
       "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
       "sources": [
@@ -64,7 +125,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (1 keep, 5 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (5 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Hub",
@@ -80,8 +141,7 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 5,
-        "hold": 1
+        "captain": 5
       },
       "quotes": [
         {
@@ -103,17 +163,17 @@ window.FPL_NEWS = {
           "title": "Best FPL captain for Gameweek 15 and fixtures analysis"
         },
         {
-          "source": "Scout",
-          "text": "The lack of convincing forward options this week is one reason to stick with Erling Haaland (\u20ac11.2m).",
+          "source": "Fix",
+          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
           "stance": [
-            "hold"
+            "captain"
           ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/ucl-fantasy-matchday-6-early-scout-picks",
-          "title": "UCL Fantasy: Matchday 6 Scout Picks"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
         },
         {
           "source": "Fix",
-          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
+          "text": "Gameweek 15 captain picks: Erling Haaland or Bruno Fernandes?",
           "stance": [
             "captain"
           ],
@@ -125,10 +185,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "neutral",
-          "text": "Haaland managed just one shot and one touch inside the penalty area, highlighting City's continued difficulty creating opportunities for their striker.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-15-article-26-27",
-          "title": "Best FPL captain for Gameweek 15 and fixtures analysis"
+          "text": "FPL notes: Haaland scores again + why Anderson was subbed  Champions League notes from Barcelona 2-1 Man City",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-notes-haaland-scores-again-why-anderson-was-subbed",
+          "title": "FPL notes: Haaland scores again + why Anderson was subbed"
         },
         {
           "topic": "fixture",
@@ -238,71 +298,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Wirtz",
-      "club": "LIV",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 366,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "\u201cHaaland at home to a leaky Chelsea defence gets the armband, with Wirtz as vice-captain.\u201d Dan Bennett has finished in the top 10,000 ten times , and it is Manchester United\u2019s trip to Crystal Palace that could tempt him away from ...",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "bad",
-          "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "\u201cHaaland at home to a leaky Chelsea defence gets the armband, with Wirtz as vice-captain.\u201d Dan Bennett has finished in the top 10,000 ten times , and it is Manchester United\u2019s trip to Crystal Palace that could tempt him away from Haaland.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Wirtz can score and assist and he is the most creative player for Liverpool this season by a long shot.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
-          "title": "Best FPL players for Gameweek 15"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "He has also created five big chances, a tally bettered only by Florian Wirtz (six).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
       "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 buy, 3 captain mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "Fix",
@@ -361,12 +356,28 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Bruno Fernandes vs CRY (A) Another player whose minutes you can bank on.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
+        },
+        {
           "topic": "fixture",
           "tone": "bad",
           "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
           "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Bruno Fernandes went even better, with a goal and 2 assists against Coventry for 16.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
         },
         {
           "topic": "fixture",
@@ -402,6 +413,32 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
+    },
+    {
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Barcola",
+      "club": "LIV",
+      "tags": [],
+      "id": 627,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "That came against 10 men, though, after Bradley Barcola was sent off.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
+        }
+      ],
+      "tone": "neutral"
     },
     {
       "text": "Barnes (NEW) \u2014 Leaning buy (5 buy, 2 sell/avoid mentions) \u00b7 3/5 sites with fresh articles",
@@ -505,18 +542,16 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "text": "Dedi\u0107 (NEW) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
-        "Fix",
-        "Hub"
+        "Hub",
+        "Ingenuity"
       ],
-      "player": "De Cuyper",
-      "club": "BHA",
-      "tags": [
-        "transfer target"
-      ],
-      "id": 115,
+      "player": "Dedi\u0107",
+      "club": "NEW",
+      "tags": [],
+      "id": 593,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
@@ -524,45 +559,13 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "bad",
-          "text": "Jan Paul van Hecke could come off the template bench to join Maxim De Cuyper in defence, while Pascal Gro\u00df looks a natural swap for Tavernier in midfield.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "\u201cIf Saliba starts for Arsenal against Real Madrid, then I might get a start out of Konsa at home to Bournemouth.\u201d A Konsa start would allow Dan to save his transfer and field him alongside De Cuyper and Tarik Muharemovi\u0107.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Maxim De Cuyper (\u00a35.7m) gives you a different way to score from the same fixtures.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Over the last six Gameweeks, no defender has attempted more assists (11) or created more big chances (four) than De Cuyper.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "This also gives De Cuyper points at both ends of the pitch as Brighton are also the second-highest for projected goals (2.01) this week.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
-          "title": "Best FPL players for Gameweek 15"
+          "text": "Newcastle lost 1-0 to Sunderland after Amar Dedic came off the bench and was sent off before half-time (pillock).",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
         }
       ],
-      "tone": "mixed"
+      "tone": "bad"
     },
     {
       "text": "Gibbs-White (NFO) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 3/5 sites with fresh articles",
@@ -573,9 +576,7 @@ window.FPL_NEWS = {
       ],
       "player": "Gibbs-White",
       "club": "NFO",
-      "tags": [
-        "fade/sell"
-      ],
+      "tags": [],
       "id": 480,
       "verdict": "Mixed: some say buy, some say sell",
       "stance": {
@@ -805,20 +806,76 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Wirtz (LIV) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Wirtz",
+      "club": "LIV",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 366,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "\u201cHaaland at home to a leaky Chelsea defence gets the armband, with Wirtz as vice-captain.\u201d Dan Bennett has finished in the top 10,000 ten times , and it is Manchester United\u2019s trip to Crystal Palace that could tempt him away from ...",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "bad",
+          "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "\u201cHaaland at home to a leaky Chelsea defence gets the armband, with Wirtz as vice-captain.\u201d Dan Bennett has finished in the top 10,000 ten times , and it is Manchester United\u2019s trip to Crystal Palace that could tempt him away from Haaland.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Wirtz can score and assist and he is the most creative player for Liverpool this season by a long shot.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
+          "title": "Best FPL players for Gameweek 15"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "He has also created five big chances, a tally bettered only by Florian Wirtz (six).",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
       "text": "GW15 coverage is talking about a wildcard window \u2014 mentioned by 4/5 sites.",
       "sources": [
         "AAFPL",
         "Fix",
         "Hub",
         "Scout"
-      ]
-    },
-    {
-      "text": "GW15 coverage is talking about a free hit window \u2014 mentioned by 3/5 sites.",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub"
       ]
     }
   ],
@@ -856,6 +913,33 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Anderson (MCI) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Anderson",
+      "club": "MCI",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 481,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "FPL notes: Haaland scores again + why Anderson was subbed  Champions League notes from Barcelona 2-1 Man City",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-notes-haaland-scores-again-why-anderson-was-subbed",
+          "title": "FPL notes: Haaland scores again + why Anderson was subbed"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
       "text": "Andr\u00e9s (BHA) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -881,22 +965,6 @@ window.FPL_NEWS = {
       "club": "LIV",
       "tags": [],
       "id": 579,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Hub"
-      ],
-      "player": "Barcola",
-      "club": "LIV",
-      "tags": [],
-      "id": 627,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
@@ -945,7 +1013,9 @@ window.FPL_NEWS = {
       ],
       "player": "Calvert-Lewin",
       "club": "LEE",
-      "tags": [],
+      "tags": [
+        "captain talk"
+      ],
       "id": 346,
       "verdict": "Mentioned, no clear view",
       "stance": {},
@@ -954,10 +1024,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "good",
-          "text": "Dominic Calvert-Lewin is also in demand after his brace against Ipswich, although a trip to Liverpool looks a sterner test.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+          "text": "Dominic Calvert-Lewin, our top choice, scored twice against Ipswich for 13 points.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
         },
         {
           "topic": "fixture",
@@ -979,22 +1049,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Dedi\u0107 (NEW) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Hub"
-      ],
-      "player": "Dedi\u0107",
-      "club": "NEW",
-      "tags": [],
-      "id": 593,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "Enciso (IPS) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -1004,6 +1058,22 @@ window.FPL_NEWS = {
       "club": "IPS",
       "tags": [],
       "id": 591,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "Evanilson",
+      "club": "BOU",
+      "tags": [],
+      "id": 79,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
@@ -1035,24 +1105,39 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "Best FPL Players for Gameweek 15: Top Five Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/"
-    },
-    {
-      "source": "Fix",
-      "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/"
+      "source": "Scout",
+      "title": "Hurzeler + Rose on resting Gross + Bournemouth centre-halves",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/hurzeler-rose-on-resting-gross-bournemouth-centre-halves"
     },
     {
       "source": "Scout",
-      "title": "Goals + assists imminent! Who is \u2018due\u2019 in FPL Gameweek 15?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/goals-assists-imminent-who-is-due-in-fpl-gameweek-15-2"
+      "title": "FPL notes: Jackson 90 mins + a good advert for Palace attackers?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-notes-jackson-90-mins-a-good-advert-for-palace-attackers"
     },
     {
-      "source": "AAFPL",
-      "title": "FPL GW15 Ultimate Guide: Tips, Captaincy, Differentials & More",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw15-ultimate-guide-tips-captaincy-differentials-more/"
+      "source": "Scout",
+      "title": "FPL notes: Haaland scores again + why Anderson was subbed",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-notes-haaland-scores-again-why-anderson-was-subbed"
+    },
+    {
+      "source": "Scout",
+      "title": "Is it time to buy Brentford players in FPL \u2013 and which ones?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/is-it-time-to-buy-brentford-players-in-fpl-and-which-ones"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 15: Best clean sheet odds",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-gameweek-15-best-clean-sheet-odds-2"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 15: Which teams are projected to score the most goals?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-gameweek-15-which-teams-are-projected-to-score-the-most-goals"
+    },
+    {
+      "source": "Ingenuity",
+      "title": "The Best FPL Gameweek 15 Captains",
+      "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/"
     }
   ],
   "no_new": false,
