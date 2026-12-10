@@ -1,11 +1,11 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-10 07:27 UTC",
+  "generated_at": "2026-12-10 08:46 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "B.Fernandes (MUN) \u2014 Captain candidate (3 buy, 1 keep, 3 captain mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (4 buy, 1 keep, 4 captain mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -21,20 +21,20 @@ window.FPL_NEWS = {
       "id": 426,
       "verdict": "Captain candidate",
       "stance": {
-        "buy": 3,
-        "captain": 3,
+        "buy": 4,
+        "captain": 4,
         "hold": 1
       },
       "quotes": [
         {
           "source": "Fix",
-          "text": "\u201cCaptain will be Bruno or Haaland, let\u2019s assess nearer the deadline but I am tempted by Bruno again.\u201d Will Dan give Fernandes the armband, and which midfielder will Corey buy if he makes his move?",
+          "text": "Bruno Fernandes (cpl) \u2014 The Differential Captain Bruno Fernandes ranks sixth among midfielders with four FPL assists this season.",
           "stance": [
             "buy",
             "captain"
           ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-captaincy-2026/",
+          "title": "fpl-gameweek-15-captaincy-2026"
         },
         {
           "source": "AAFPL",
@@ -48,21 +48,22 @@ window.FPL_NEWS = {
         },
         {
           "source": "Fix",
+          "text": "\u201cCaptain will be Bruno or Haaland, let\u2019s assess nearer the deadline but I am tempted by Bruno again.\u201d Will Dan give Fernandes the armband, and which midfielder will Corey buy if he makes his move?",
+          "stance": [
+            "buy",
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        },
+        {
+          "source": "Fix",
           "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
           "stance": [
             "buy"
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
           "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "source": "Fix",
-          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
         }
       ],
       "facts": [
@@ -126,7 +127,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Barnes (NEW) \u2014 Leaning buy (5 buy, 2 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Barnes (NEW) \u2014 Leaning buy (4 buy, 2 sell/avoid, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -136,13 +137,14 @@ window.FPL_NEWS = {
       "player": "Barnes",
       "club": "NEW",
       "tags": [
-        "transfer target"
+        "captain talk"
       ],
       "id": 453,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 5,
-        "sell": 2
+        "buy": 4,
+        "sell": 2,
+        "captain": 1
       },
       "quotes": [
         {
@@ -157,12 +159,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "Fix",
-          "text": "See how Ouattara compares with Barnes and Kiernan Dewsbury-Hall in Who to Target for GW15.",
+          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
           "stance": [
-            "buy"
+            "captain"
           ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-captaincy-2026/",
+          "title": "fpl-gameweek-15-captaincy-2026"
         },
         {
           "source": "Fix",
@@ -264,10 +266,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Maxim De Cuyper (\u00a35.7m) gives you a different way to score from the same fixtures.",
+          "text": "Maxim De Cuyper\u2019s six points could have been more Maxim De Cuyper returned six points against Nottingham Forest, but the Brighton defender had chances to add to his total.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
         },
         {
           "topic": "form",
@@ -313,14 +315,6 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
         },
         {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Brighton \u2013 Pascal Gro\u00df for creativity, Diego G\u00f3mez for value GW15\u201320: Everton (H), Ipswich (H), Fulham (A), Spurs (A), Man Utd (H), Bournemouth (H).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
           "topic": "form",
           "tone": "bad",
           "text": "Brighton\u2019s Maxim De Cuyper and Pascal Gro\u00df posted impressive underlying numbers, but the Seagulls continued to struggle in front of goal.",
@@ -339,16 +333,16 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "Pascal Gro\u00df (\u00a36.4m) is still our first choice in Brighton\u2019s attack.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
+          "text": "Pascal Gro\u00df (\u00a36.4m) \u2013 MID, Brighton \u2013 48.0% TSB Not so long ago, Pascal Gro\u00df was the talk of the FPL town.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-15-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 15 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
-      "tone": "mixed"
+      "tone": "bad"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (5 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 5 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Hub",
@@ -364,7 +358,8 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 5
+        "captain": 5,
+        "buy": 1
       },
       "quotes": [
         {
@@ -518,6 +513,72 @@ window.FPL_NEWS = {
           "topic": "price",
           "tone": "neutral",
           "text": "2026 FPL Gameweek 15 team reveals: Why elite managers could save a transfer Nicolas Jackson was the most-sold player in Fantasy Premier League on Tuesday morning.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Rogers (CHE) \u2014 Leaning sell / avoid (2 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Rogers",
+      "club": "CHE",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 40,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 2
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "But anyone selling Rogers is also giving up Chelsea\u2019s next three fixtures: Aston Villa at home, then Coventry and Ipswich away.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
+        },
+        {
+          "source": "Fix",
+          "text": "He can sell Martin \u00d8degaard for Barnes or Morgan Rogers for Gibbs-White.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Of the outfield substitutes, Jan Paul van Hecke is first on the bench, Morgan Rogers second and Pascal Gro\u00df third .",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Morgan Rogers faces a trip to Manchester City, and Morgan Gibbs-White has emerged as his most popular replacement.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Gibbs-White accounted for 24.1% of the transfer combinations out of Rogers in our Gameweek 15 top 1,000 template analysis .",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
           "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
@@ -784,89 +845,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Rogers (CHE) \u2014 Mixed: some say buy, some say sell (1 buy, 2 sell/avoid mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Rogers",
-      "club": "CHE",
-      "tags": [
-        "fade/sell"
-      ],
-      "id": 40,
-      "verdict": "Mixed: some say buy, some say sell",
-      "stance": {
-        "buy": 1,
-        "sell": 2
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Over Chelsea\u2019s last five league games, he leads the team for expected goals (3.6) and shares top spot with Rogers for shots on target (seven), according to Match Stats .",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
-          "source": "Fix",
-          "text": "But anyone selling Rogers is also giving up Chelsea\u2019s next three fixtures: Aston Villa at home, then Coventry and Ipswich away.",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
-        },
-        {
-          "source": "Fix",
-          "text": "He can sell Martin \u00d8degaard for Barnes or Morgan Rogers for Gibbs-White.",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "Of the outfield substitutes, Jan Paul van Hecke is first on the bench, Morgan Rogers second and Pascal Gro\u00df third .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Morgan Rogers faces a trip to Manchester City, and Morgan Gibbs-White has emerged as his most popular replacement.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 15 Top 1k Template Team and Player Ownership"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Over Chelsea\u2019s last five league games, he leads the team for expected goals (3.6) and shares top spot with Rogers for shots on target (seven), according to Match Stats .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw15-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW15\u201320 Transfer Guide"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Gibbs-White accounted for 24.1% of the transfer combinations out of Rogers in our Gameweek 15 top 1,000 template analysis .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
       "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -1111,9 +1089,14 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "AAFPL",
-      "title": "FPL Gameweek 15 Transfer Tips: Players to Buy, Avoid, Sell & Hold",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-15-transfer-tips-players-to-buy-avoid-sell-hold/"
+      "source": "Fix",
+      "title": "fpl-gameweek-15-captaincy-2026",
+      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-captaincy-2026/"
+    },
+    {
+      "source": "Hub",
+      "title": "Best FPL Wildcard and team of the week for Gameweek 15",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-15-article-26-27"
     }
   ],
   "no_new": false,
