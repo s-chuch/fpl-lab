@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-10T07:28:28Z",
+ "generated_at": "2026-12-10T23:02:26Z",
  "gw": 15,
  "searches_used": 8,
- "last_attempt": "2026-12-10T07:28:28Z",
+ "last_attempt": "2026-12-10T23:02:26Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 258,
-  "cost_usd": 1.806
+  "searches": 266,
+  "cost_usd": 1.862
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Xabi Alonso to consider one big change and Estevao decision for Chelsea's Enzo Maresca reunion Football London",
-   "snippet": "There was no sign of Joao Pedro in the first 15 minutes of Chelsea's open training session on Tuesday afternoon.",
-   "source_domain": "football.london",
-   "published": "2026-12-09",
-   "url": "https://www.football.london/chelsea-fc/news/xabi-alonso-consider-one-big-35025807",
+   "headline": "Man City vs. Chelsea team news, injury updates - ESPN",
+   "snippet": "Chelsea team news Manchester City Mateo Kovačić, M - muscle injury, DOUBT Chelsea Aaron Anselmino, D - knock, OUT Jorrel Hato, D - knock, OUT Maxence Lacroix, D - hamstring injury, OUT Reece James, D - knee injury, OUT…",
+   "source_domain": "espn.com",
+   "published": "2026-12-10",
+   "url": "https://www.espn.com/soccer/story/_/id/50740391/manchester-city-vs-chelsea-team-news-injury-updates",
    "yours": []
   },
   {
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "Rio Ngumoha needs to learn from Porto lesson as Liverpool get taste of life without Virgil van Dijk - Liverpool Echo",
-   "snippet": "Sport Ian Doyle Chief Liverpool FC Correspondent 05:00, 10 Dec 2026 This was ultimately an inauspicious taste of life without Virgil van Dijk for Liverpool.",
+   "headline": "Liverpool could be without seven players vs Leeds as fresh Virgil van Dijk injury update emerges - Liverpool Echo",
+   "snippet": "Reds head coach Andoni Iraola is not being helped by injuries with captain Virgil van Dijk the latest player to be sidelined.",
    "source_domain": "liverpoolecho.co.uk",
    "published": "2026-12-10",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/rio-ngumoha-needs-learn-porto-35033490",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/liverpool-could-without-seven-players-35037058",
    "yours": []
   },
   {
@@ -50,42 +50,16 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
-   "player": "Lacroix",
-   "team": "CHE",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Hamstring injury - Unknown return date",
-   "headline": "What has helped Maxence Lacroix after Chelsea injury blow - 'Totally convinced' Football London",
-   "snippet": "Lacroix told Chelsea's official website: \"For a football player, of course to be injured is not a good moment, but I don't take it like a bad moment.",
-   "source_domain": "football.london",
-   "published": "2026-12-09",
-   "url": "https://www.football.london/chelsea-fc/news/maxence-lacroix-injury-premier-league-35031265",
-   "yours": []
-  },
-  {
    "player": "Mitchell",
    "team": "CRY",
    "fpl_status": "d",
    "fpl_chance": 75,
-   "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Team news: The latest from Thomas Frank ahead of Jagiellonia Crystal Palace F.C.",
-   "snippet": "Frank confirmed that Tyrick Mitchell, who missed the trip to Aston Villa last weekend, will not be available for selection.",
+   "fpl_news": "Knee injury - 75% chance of playing",
+   "headline": "Team news: Frank makes eight changes as Palace return to European action Crystal Palace F.C.",
+   "snippet": "Ben Chilwell and Tyrick Mitchell have not travelled to Poland, due to illness and injury.",
    "source_domain": "cpfc.co.uk",
-   "published": "2026-12-09",
-   "url": "https://www.cpfc.co.uk/news/first-team/team-news-thomas-frank-ahead-of-jagiellonia/",
-   "yours": []
-  },
-  {
-   "player": "Barcola",
-   "team": "LIV",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 19 Dec",
-   "headline": "Team news: Confirmed Liverpool line-up v FC Porto - Liverpool FC",
-   "snippet": "Liverpool: Alisson, Gomez, Jacquet, Wirtz, Mac Allister, Tsimikas, Barcola, Araujo, Nyoni, Koumas, Ngumoha.",
-   "source_domain": "liverpoolfc.com",
-   "published": "2026-12-09",
-   "url": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-fc-porto",
+   "published": "2026-12-10",
+   "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-makes-changes-as-palace-return-to-european-action-jagiellonia/",
    "yours": []
   },
   {
@@ -94,11 +68,24 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Sunderland Player Injury Latest --- --- --- Enzo Le Fee - Details Brian Brobbey - Details Granit Xhaka Calf Details Omar Alderete Illness Details Dan Ballard Hamstring Details Romaine Mundle Knee Details Habib Diarra…",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-08",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
+   "headline": "Sunderland analysis: Attention turns back to relegation fight - BBC Sport",
+   "snippet": "Yet the loss of Noah Sadiki will be a concern especially as they have had to do without some key players to injury, including Dan Ballard, Enzo Le Fee, Brian Brobbey and captain Granit Xhaka.",
+   "source_domain": "bbc.co.uk",
+   "published": "2026-12-10",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cq62p1ng0kz7o",
+   "yours": []
+  },
+  {
+   "player": "Barcola",
+   "team": "LIV",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 19 Dec",
+   "headline": "Liverpool told Bradley Barcola can reach Sadio Mane and Mohamed Salah level with one key change - Liverpool Echo",
+   "snippet": "Yet Barcola still has some way to go to earn back the trust of Liverpool fans, having gone from hero to zero last week when he followed up a stoppage-time winner against Sunderland with a dire display and red card…",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-10",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/liverpool-told-bradley-barcola-can-35039008",
    "yours": []
   }
  ]
