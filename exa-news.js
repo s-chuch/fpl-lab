@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-09T23:14:19Z",
+ "generated_at": "2026-12-10T07:28:28Z",
  "gw": 15,
- "searches_used": 7,
- "last_attempt": "2026-12-09T23:14:19Z",
+ "searches_used": 8,
+ "last_attempt": "2026-12-10T07:28:28Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 250,
-  "cost_usd": 1.75
+  "searches": 258,
+  "cost_usd": 1.806
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -24,16 +24,29 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
+   "player": "Virgil",
+   "team": "LIV",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Knee injury - 75% chance of playing",
+   "headline": "Rio Ngumoha needs to learn from Porto lesson as Liverpool get taste of life without Virgil van Dijk - Liverpool Echo",
+   "snippet": "Sport Ian Doyle Chief Liverpool FC Correspondent 05:00, 10 Dec 2026 This was ultimately an inauspicious taste of life without Virgil van Dijk for Liverpool.",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-10",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/rio-ngumoha-needs-learn-porto-35033490",
+   "yours": []
+  },
+  {
    "player": "Saka",
    "team": "ARS",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 20 Dec",
-   "headline": "Arsenal XI vs Real Madrid: Starting lineup, confirmed team news, injury latest for Champions League today The Standard",
-   "snippet": "Injured: Saka, Zubimendi Time and date: 8pm GMT on Wednesday December 9, 2026",
+   "headline": "Arsenal FC injury update: Martin Zubimendi and Bukayo Saka latest return dates The Standard",
+   "snippet": "Updates on Saka have been few and far between since reports that he was expected to be sidelined for up to eight weeks.",
    "source_domain": "standard.co.uk",
-   "published": "2026-12-09",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-real-madrid-starting-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1308193.html",
+   "published": "2026-12-10",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-zubimendi-saka-latest-news-return-dates-b1308401.html",
    "yours": []
   },
   {
@@ -81,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Muscular injury - 50% chance of playing",
-   "headline": "'We needed great players' - Regis Le Bris hails Sunderland star who stepped up in derby Chronicle Live",
-   "snippet": "No wonder Regis Le Bris was delighted with the outcome given the injuries that have decimated his squad, most notably Granit Xhaka, Brian Brobbey and Dan Ballard.",
-   "source_domain": "chroniclelive.co.uk",
-   "published": "2026-12-07",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/we-needed-great-players-regis-35021678",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Sunderland Player Injury Latest --- --- --- Enzo Le Fee - Details Brian Brobbey - Details Granit Xhaka Calf Details Omar Alderete Illness Details Dan Ballard Hamstring Details Romaine Mundle Knee Details Habib Diarra…",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-08",
+   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": []
   }
  ]
