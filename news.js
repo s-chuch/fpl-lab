@@ -1,9 +1,127 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-09 23:12 UTC",
+  "generated_at": "2026-12-10 03:17 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 buy, 3 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 426,
+      "verdict": "Captain candidate",
+      "stance": {
+        "buy": 2,
+        "captain": 3
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "\u201cCaptain will be Bruno or Haaland, let\u2019s assess nearer the deadline but I am tempted by Bruno again.\u201d Will Dan give Fernandes the armband, and which midfielder will Corey buy if he makes his move?",
+          "stance": [
+            "buy",
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        },
+        {
+          "source": "Fix",
+          "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "source": "Fix",
+          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        },
+        {
+          "source": "Fix",
+          "text": "Gameweek 15 captain picks: Erling Haaland or Bruno Fernandes?",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Bruno Fernandes vs CRY (A) Another player whose minutes you can bank on.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
+        },
+        {
+          "topic": "fixture",
+          "tone": "bad",
+          "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Bruno Fernandes went even better, with a goal and 2 assists against Coventry for 16.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
+          "title": "The Best FPL Gameweek 15 Captains"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "No player has attempted more assists than Fernandes (24) over that period.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "As the image below from our Opta Stats Sandbox shows, Fernandes also ranks first for shots (26) and second for xG (2.81) among midfielders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Gameweek 15 captain picks: Erling Haaland or Bruno Fernandes?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
+          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
+        }
+      ],
+      "tone": "mixed"
+    },
     {
       "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
       "sources": [
@@ -296,123 +414,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "B.Fernandes (MUN) \u2014 Captain candidate (2 buy, 3 captain mentions) \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity"
-      ],
-      "player": "B.Fernandes",
-      "club": "MUN",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 426,
-      "verdict": "Captain candidate",
-      "stance": {
-        "buy": 2,
-        "captain": 3
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "\u201cCaptain will be Bruno or Haaland, let\u2019s assess nearer the deadline but I am tempted by Bruno again.\u201d Will Dan give Fernandes the armband, and which midfielder will Corey buy if he makes his move?",
-          "stance": [
-            "buy",
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        },
-        {
-          "source": "Fix",
-          "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "source": "Fix",
-          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        },
-        {
-          "source": "Fix",
-          "text": "Gameweek 15 captain picks: Erling Haaland or Bruno Fernandes?",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Bruno Fernandes vs CRY (A) Another player whose minutes you can bank on.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
-          "title": "The Best FPL Gameweek 15 Captains"
-        },
-        {
-          "topic": "fixture",
-          "tone": "bad",
-          "text": "Managers are still buying Florian Wirtz despite his blank against Chelsea, while Manchester United\u2019s Bruno Fernandes and Matheus Cunha are popular targets.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 15 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Bruno Fernandes went even better, with a goal and 2 assists against Coventry for 16.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/",
-          "title": "The Best FPL Gameweek 15 Captains"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "While Lari Ahti is backing Erling Haaland against Chelsea, Dan is tempted to give Bruno Fernandes the armband at Crystal Palace.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "No player has attempted more assists than Fernandes (24) over that period.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "As the image below from our Opta Stats Sandbox shows, Fernandes also ranks first for shots (26) and second for xG (2.81) among midfielders.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 15: Top Five Picks"
-        },
-        {
-          "topic": "captain",
-          "tone": "neutral",
-          "text": "Gameweek 15 captain picks: Erling Haaland or Bruno Fernandes?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 15 Team Reveals | Elite Transfers and Captain Picks"
-        }
-      ],
-      "tone": "mixed"
     },
     {
       "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
@@ -1106,38 +1107,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Hurzeler + Rose on resting Gross + Bournemouth centre-halves",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/hurzeler-rose-on-resting-gross-bournemouth-centre-halves"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Jackson 90 mins + a good advert for Palace attackers?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-notes-jackson-90-mins-a-good-advert-for-palace-attackers"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Haaland scores again + why Anderson was subbed",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-notes-haaland-scores-again-why-anderson-was-subbed"
-    },
-    {
-      "source": "Scout",
-      "title": "Is it time to buy Brentford players in FPL \u2013 and which ones?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/is-it-time-to-buy-brentford-players-in-fpl-and-which-ones"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 15: Best clean sheet odds",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-gameweek-15-best-clean-sheet-odds-2"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 15: Which teams are projected to score the most goals?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/09/fpl-gameweek-15-which-teams-are-projected-to-score-the-most-goals"
-    },
-    {
-      "source": "Ingenuity",
-      "title": "The Best FPL Gameweek 15 Captains",
-      "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-15-captains/"
+      "title": "The latest FFS Cup results + fourth-round draws",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/10/the-latest-ffs-cup-results-fourth-round-draws"
     }
   ],
   "no_new": false,
