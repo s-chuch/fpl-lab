@@ -1627,13 +1627,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "fdd8f412744f",
+  "code_sha": "bdee9fec2b46",
   "ft": 1,
   "gw": 15,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-11T10:03:35+00:00",
-  "saved_at_et": "2026-12-11 5:03 AM ET",
+  "saved_at": "2026-12-11T15:21:21+00:00",
+  "saved_at_et": "2026-12-11 10:21 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1641,77 +1641,77 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.98
-   },
-   {
-    "club": "BOU",
-    "id": 566,
-    "name": "Silva",
-    "pos": "DEF",
-    "xp": 4.15
+    "xp": 4.76
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 3.99
+    "xp": 4.23
    },
    {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 3.98
+    "xp": 3.97
    },
    {
-    "club": "LEE",
-    "id": 334,
-    "name": "Muharemović",
+    "club": "BOU",
+    "id": 566,
+    "name": "Silva",
     "pos": "DEF",
-    "xp": 3.95
+    "xp": 3.94
    },
    {
     "club": "TOT",
     "id": 112,
     "name": "Van Hecke",
     "pos": "DEF",
-    "xp": 3.84
+    "xp": 3.86
+   },
+   {
+    "club": "LEE",
+    "id": 334,
+    "name": "Muharemović",
+    "pos": "DEF",
+    "xp": 3.74
    },
    {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
-    "xp": 4.63
+    "xp": 4.73
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 3.94
+    "xp": 4.18
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.22
+    "xp": 5.97
    },
    {
     "club": "LEE",
     "id": 346,
     "name": "Calvert-Lewin",
     "pos": "FWD",
-    "xp": 4.9
+    "xp": 4.8
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.77
+    "xp": 3.66
    },
    {
     "club": "ARS",
@@ -1725,7 +1725,7 @@
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.68
+    "xp": 3.56
    },
    {
     "club": "CHE",
@@ -1739,7 +1739,7 @@
     "id": 53,
     "name": "Manzambi",
     "pos": "MID",
-    "xp": 2.93
+    "xp": 3.01
    }
   ],
   "status": "pending",
@@ -1755,18 +1755,18 @@
   "vice_name": "Tzolakis",
   "xi": [
    572,
-   566,
    115,
    87,
-   334,
+   566,
    112,
+   334,
    453,
    124,
    411,
    346,
    79
   ],
-  "xp": 52.6
+  "xp": 53.8
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
