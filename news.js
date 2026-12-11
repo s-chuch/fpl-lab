@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 15,
   "cutoff": "2026-12-05 11:00 UTC",
-  "generated_at": "2026-12-11 09:01 UTC",
+  "generated_at": "2026-12-11 10:02 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1684,24 +1684,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 15 Transfers: Top 5 Moves & Replacements",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-15-transfer-trends-2026-27/"
-    },
-    {
       "source": "Scout",
-      "title": "FPL Gameweek 15 Free Hit: Tom Hadley\u2019s team",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/11/fpl-gameweek-15-free-hit-tom-hadleys-team"
-    },
-    {
-      "source": "Scout",
-      "title": "Time to sell Konsa in FPL? Here are the best replacements\u2026",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/11/time-to-sell-konsa-in-fpl-here-are-the-best-replacements"
-    },
-    {
-      "source": "Scout",
-      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 10",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/10/the-fpl-cult-heroes-advent-calendar-december-10"
+      "title": "FPL Gameweek 15 team news: Friday\u2019s live injury updates",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/11/fpl-gameweek-15-team-news-fridays-live-injury-updates-2"
     }
   ],
   "no_new": false,
