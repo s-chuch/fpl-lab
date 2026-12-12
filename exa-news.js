@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-12T01:20:03Z",
+ "generated_at": "2026-12-12T08:37:04Z",
  "gw": 15,
  "searches_used": 6,
- "last_attempt": "2026-12-12T01:20:03Z",
+ "last_attempt": "2026-12-12T08:37:04Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 287,
-  "cost_usd": 2.009
+  "searches": 293,
+  "cost_usd": 2.051
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Xabi Alonso issues Joao Pedro injury update as Chelsea confirm three stars will miss Man City clash Goal.com",
-   "snippet": "Chelsea have been dealt a major blow ahead of their Premier League trip to Manchester City, with Xabi Alonso confirming Joao Pedro remains unavailable.",
-   "source_domain": "goal.com",
-   "published": "2026-12-11",
-   "url": "https://www.goal.com/en/news/chelsea-injury-joao-pedro-man-city-xabi-alonso/blt9c55a86007f917a0",
+   "headline": "Chelsea FC XI vs Man City: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "Joao Pedro, however, will not be involved, which Chelsea hoping he trains more next week ahead of his return.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-12",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-man-city-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1308622.html",
    "yours": []
   },
   {
@@ -42,24 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Premier League team news: predicted lineups for the weekend action Premier League The Guardian",
-   "snippet": "Doubtful Zubimendi (hamstring) Injured Saka (thigh, unknown) ...",
-   "source_domain": "theguardian.com",
-   "published": "2026-12-11",
-   "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-team-news-predicted-lineups-for-weekend-action",
-   "yours": []
-  },
-  {
-   "player": "Mitchell",
-   "team": "CRY",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "Thomas Frank press conference: Crystal Palace vs Man Utd - BBC Sport",
-   "snippet": "Meanwhile, Frank said Tyrick Mitchell is the \"closest one\" of his injured players to making a return.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-11",
-   "url": "https://www.bbc.com/sport/football/articles/ck98728yz969o",
+   "headline": "Arsenal line-ups vs Bournemouth decided as Max Dowman and William Saliba agreement reached Football London",
+   "snippet": "The Gunners have everyone but Bukayo Saka available, a major boost for Mikel Arteta.",
+   "source_domain": "football.london",
+   "published": "2026-12-12",
+   "url": "https://www.football.london/arsenal-fc/fixtures-results/arsenal-lineup-bournemouth-dowman-saliba-35044927",
    "yours": []
   },
   {
@@ -73,6 +60,19 @@ window.EXA_NEWS = {
    "source_domain": "goal.com",
    "published": "2026-12-11",
    "url": "https://www.goal.com/en/news/sunderland-offer-brobbey-boost-a-day-after-europa-league-defeat/bltda491669a36bba43",
+   "yours": []
+  },
+  {
+   "player": "Mitchell",
+   "team": "CRY",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Knee injury - 75% chance of playing",
+   "headline": "The 11 players set to miss Crystal Palace vs Man United as Marcus Rashford decision looms - Manchester Evening News",
+   "snippet": "Tyrick Mitchell (knee) is the \"closest one\" among the injured players to returning, according to Frank.",
+   "source_domain": "manchestereveningnews.co.uk",
+   "published": "2026-12-12",
+   "url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/man-united-injury-news-palace-35045976",
    "yours": []
   }
  ]
