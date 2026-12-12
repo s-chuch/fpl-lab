@@ -259,8 +259,8 @@ window.FPL_WILDCARD_WATCH = {
         "De Cuyper": 5.7,
         "Van Hecke": 5.3,
         "Hill": 5.8,
-        "Vuskovic": 5.4,
-        "Groß": 6.4,
+        "Vuskovic": 5.5,
+        "Groß": 6.3,
         "Dewsbury-Hall": 6.7,
         "Tavernier": 7.0,
         "O.Dango": 6.2,
@@ -304,8 +304,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "baseline_cost": 5.8,
-        "current_cost": 6.4,
-        "delta": 0.6,
+        "current_cost": 6.3,
+        "delta": 0.5,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -457,10 +457,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "baseline_cost": null,
-        "current_cost": 5.4,
+        "current_cost": 5.5,
         "delta": null,
         "entry_cost": 5.2,
-        "delta_since_added": 0.2,
+        "delta_since_added": 0.3,
         "status": "added"
       },
       {
@@ -474,18 +474,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-06",
-        "event": "added",
-        "player": "Van Hecke",
-        "price_at_change": 5.0
-      },
-      {
-        "date": "2026-11-06",
-        "event": "added",
-        "player": "Vuskovic",
-        "price_at_change": 5.2
-      },
       {
         "date": "2026-11-07",
         "event": "price_change",
@@ -773,6 +761,22 @@ window.FPL_WILDCARD_WATCH = {
         "from": 9.5,
         "to": 9.4,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-11",
+        "event": "price_change",
+        "player": "Groß",
+        "from": 6.4,
+        "to": 6.3,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-12-11",
+        "event": "price_change",
+        "player": "Vuskovic",
+        "from": 5.4,
+        "to": 5.5,
+        "delta": 0.1
       }
     ]
   },

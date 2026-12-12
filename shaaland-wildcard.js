@@ -259,14 +259,14 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-11",
-      "total_cost": 102.3,
+      "total_cost": 102.2,
       "prices": {
         "Raya": 6.2,
         "Silva": 5.2,
         "Muharemović": 5.3,
         "De Cuyper": 5.7,
         "Tavernier": 7.0,
-        "Groß": 6.4,
+        "Groß": 6.3,
         "Barnes": 6.4,
         "Manzambi": 6.3,
         "Evanilson": 6.8,
@@ -289,7 +289,7 @@ window.FPL_WILDCARD_WATCH = {
       "Evanilson": 6.7,
       "Ajer": 4.6
     },
-    "total_delta": 3.5,
+    "total_delta": 3.4,
     "players": [
       {
         "name": "De Cuyper",
@@ -303,8 +303,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "baseline_cost": 5.8,
-        "current_cost": 6.4,
-        "delta": 0.6,
+        "current_cost": 6.3,
+        "delta": 0.5,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -518,14 +518,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-17",
-        "event": "price_change",
-        "player": "Barnes",
-        "from": 6.1,
-        "to": 6.0,
-        "delta": -0.1
-      },
       {
         "date": "2026-11-19",
         "event": "price_change",
@@ -820,6 +812,14 @@ window.FPL_WILDCARD_WATCH = {
         "player": "N.Jackson",
         "from": 7.2,
         "to": 7.1,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-12-11",
+        "event": "price_change",
+        "player": "Groß",
+        "from": 6.4,
+        "to": 6.3,
         "delta": -0.1
       }
     ]

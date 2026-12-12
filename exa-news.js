@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-11T15:21:55Z",
+ "generated_at": "2026-12-12T01:20:03Z",
  "gw": 15,
- "searches_used": 7,
- "last_attempt": "2026-12-11T15:21:55Z",
+ "searches_used": 6,
+ "last_attempt": "2026-12-12T01:20:03Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 281,
-  "cost_usd": 1.967
+  "searches": 287,
+  "cost_usd": 2.009
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea boss Alonso says star striker is closing in on return from injury The Independent",
-   "snippet": "Striker Joao Pedro is expected to resume full team training next week after missing eight matches with a thigh injury, though he remains unavailable for Saturday's fixture.",
-   "source_domain": "independent.co.uk",
+   "headline": "Xabi Alonso issues Joao Pedro injury update as Chelsea confirm three stars will miss Man City clash Goal.com",
+   "snippet": "Chelsea have been dealt a major blow ahead of their Premier League trip to Manchester City, with Xabi Alonso confirming Joao Pedro remains unavailable.",
+   "source_domain": "goal.com",
    "published": "2026-12-11",
-   "url": "https://www.independent.co.uk/bulletin/sport/chelsea-joao-pedro-injury-update-lacroix-b3101201.html",
+   "url": "https://www.goal.com/en/news/chelsea-injury-joao-pedro-man-city-xabi-alonso/blt9c55a86007f917a0",
    "yours": []
   },
   {
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Iraola: Van Dijk doubtful for Leeds clash - ESPN",
-   "snippet": "Dec 11, 2026, 07:51 AM ET Virgil van Dijk remains a major injury doubt for Liverpool's Premier League match against Leeds after sitting out training on Thursday.",
-   "source_domain": "espn.com",
+   "headline": "Andoni Iraola says Virgil van Dijk 'fundamental' at Liverpool as potential free transfer exit looms - Liverpool Echo",
+   "snippet": "Obviously I will prefer it if Virgil is available and we can use him because he is a big help, and not only in set plays.",
+   "source_domain": "liverpoolecho.co.uk",
    "published": "2026-12-11",
-   "url": "https://www.espn.com/soccer/story/_/id/50751232/virgil-van-dijk-liverpool-leeds-team-news",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/andoni-iraola-says-virgil-van-35045199",
    "yours": []
   },
   {
@@ -42,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Bukayo Saka injury update provided by Mikel Arteta as Arsenal look to break winless run The Independent",
-   "snippet": "England international Saka has missed the Gunners’ last 11 matches due to a quad injury, sustaining the problem in Arsenal’s 2-2 draw at Bayern Munich in October.",
-   "source_domain": "independent.co.uk",
+   "headline": "Premier League team news: predicted lineups for the weekend action Premier League The Guardian",
+   "snippet": "Doubtful Zubimendi (hamstring) Injured Saka (thigh, unknown) ...",
+   "source_domain": "theguardian.com",
    "published": "2026-12-11",
-   "url": "https://www.independent.co.uk/sport/football/bukayo-saka-injury-update-arsenal-mikel-arteta-b3101200.html",
+   "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-team-news-predicted-lineups-for-weekend-action",
    "yours": []
   },
   {
@@ -55,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Crystal Palace Player Injury Latest --- --- --- Tyrick Mitchell - Details Chadi Riad - Details Ismaila Sarr Groin Details",
-   "source_domain": "premierleague.com",
+   "headline": "Thomas Frank press conference: Crystal Palace vs Man Utd - BBC Sport",
+   "snippet": "Meanwhile, Frank said Tyrick Mitchell is the \"closest one\" of his injured players to making a return.",
+   "source_domain": "bbc.com",
    "published": "2026-12-11",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
+   "url": "https://www.bbc.com/sport/football/articles/ck98728yz969o",
    "yours": []
   },
   {
@@ -68,24 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Muscular injury - 75% chance of playing",
-   "headline": "Brobbey set for Sunderland return against Nottingham Forest - ESPN",
-   "snippet": "Brian Brobbey set to return for Sunderland against Nottingham Forest ...",
-   "source_domain": "espn.com",
+   "headline": "Sunderland offer Brobbey boost a day after Europa League defeat Goal.com",
+   "snippet": "The injury ruled Brobbey out of the international break.",
+   "source_domain": "goal.com",
    "published": "2026-12-11",
-   "url": "https://www.espn.com/soccer/story/_/id/50751691/brian-brobbey-sunderland-nottingham-forest",
-   "yours": []
-  },
-  {
-   "player": "Barcola",
-   "team": "LIV",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 19 Dec",
-   "headline": "Andoni Iraola gives Virgil van Dijk injury update ahead of Liverpool’s clash with Leeds The Independent",
-   "snippet": "Iraola also confirmed that Ryan Gravenberch is still out injured, while Alexis MacAllister (five yellow cards) and Bradley Barcola (red card against Chelsea) are both suspended.",
-   "source_domain": "independent.co.uk",
-   "published": "2026-12-11",
-   "url": "https://www.independent.co.uk/sport/football/virgil-van-dijk-injury-update-liverpool-leeds-andoni-iraola-b3101089.html",
+   "url": "https://www.goal.com/en/news/sunderland-offer-brobbey-boost-a-day-after-europa-league-defeat/bltda491669a36bba43",
    "yours": []
   }
  ]
