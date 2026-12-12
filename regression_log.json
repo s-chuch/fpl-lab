@@ -216,6 +216,12 @@
    "name": "Bogle",
    "side": "over"
   },
+  "331": {
+   "back_gw": null,
+   "flag_gw": 5,
+   "name": "Gudmundsson",
+   "side": "over"
+  },
   "332": {
    "back_gw": null,
    "flag_gw": 3,
@@ -491,6 +497,12 @@
    "flag_gw": 12,
    "name": "O.Dango",
    "side": "over"
+  },
+  "96": {
+   "back_gw": null,
+   "flag_gw": 14,
+   "name": "Damsgaard",
+   "side": "under"
   }
  },
  "gw": 14

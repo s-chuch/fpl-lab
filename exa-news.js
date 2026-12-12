@@ -1,26 +1,41 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-12T08:37:04Z",
- "gw": 15,
- "searches_used": 6,
- "last_attempt": "2026-12-12T08:37:04Z",
+ "generated_at": "2026-12-12T23:51:19Z",
+ "gw": 16,
+ "searches_used": 7,
+ "last_attempt": "2026-12-12T23:51:19Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 293,
-  "cost_usd": 2.051
+  "searches": 300,
+  "cost_usd": 2.1
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
+  {
+   "player": "Ajer",
+   "team": "BRE",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Illness - 75% chance of playing",
+   "headline": "Confirmed Fulham v Brentford team news: Yarmoliuk starts, Milambo in squad Brentford FC",
+   "snippet": "On Ajer, Andrews said: \"Kris has been amazing this season.",
+   "source_domain": "brentfordfc.com",
+   "published": "2026-12-12",
+   "url": "https://www.brentfordfc.com/en/news/first-team-confirmed-team-news-fulham-v-brentford-antoni-milambo-12-12-2026",
+   "yours": [
+    "1360999"
+   ]
+  },
   {
    "player": "João Pedro",
    "team": "CHE",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea FC XI vs Man City: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "Joao Pedro, however, will not be involved, which Chelsea hoping he trains more next week ahead of his return.",
-   "source_domain": "standard.co.uk",
+   "headline": "Man City vs. Chelsea team news, injury updates - ESPN",
+   "snippet": "Chelsea team news Manchester City Mateo Kovačić, M - muscle injury, DOUBT Chelsea Aaron Anselmino, D - knock, OUT Jorrel Hato, D - knock, OUT Maxence Lacroix, D - hamstring injury, OUT Reece James, D - knee injury, OUT…",
+   "source_domain": "espn.com",
    "published": "2026-12-12",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-man-city-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1308622.html",
+   "url": "https://www.espn.com/soccer/story/_/id/50740391/manchester-city-vs-chelsea-team-news-injury-updates",
    "yours": []
   },
   {
@@ -29,11 +44,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Andoni Iraola says Virgil van Dijk 'fundamental' at Liverpool as potential free transfer exit looms - Liverpool Echo",
-   "snippet": "Obviously I will prefer it if Virgil is available and we can use him because he is a big help, and not only in set plays.",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-11",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/andoni-iraola-says-virgil-van-35045199",
+   "headline": "Van Dijk's 53-game streak over as captain out for Liverpool - ESPN",
+   "snippet": "Virgil van Dijk was left out of the squad for Liverpool's 0-0 draw with Leeds on Saturday.",
+   "source_domain": "espn.com",
+   "published": "2026-12-12",
+   "url": "https://www.espn.com/soccer/story/_/id/50760364/virgil-van-dijk-streak-liverpool-leeds-injured",
    "yours": []
   },
   {
@@ -42,11 +57,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal line-ups vs Bournemouth decided as Max Dowman and William Saliba agreement reached Football London",
-   "snippet": "The Gunners have everyone but Bukayo Saka available, a major boost for Mikel Arteta.",
+   "headline": "Arsenal guaranteed to be without four players vs Bournemouth as squad confirmed Football London",
+   "snippet": "Bukayo Saka has not played since the 2-2 draw with Bayern Munich in October after suffering a quad injury in the Champions League clash.",
    "source_domain": "football.london",
    "published": "2026-12-12",
-   "url": "https://www.football.london/arsenal-fc/fixtures-results/arsenal-lineup-bournemouth-dowman-saliba-35044927",
+   "url": "https://www.football.london/arsenal-fc/news/arsenal-guaranteed-without-four-players-35041453",
    "yours": []
   },
   {

@@ -13,121 +13,115 @@ window.FPL_WILDCARD_WATCH = {
   "xi": [
     {
       "pos": "GKP",
-      "name": "Raya",
-      "club": "ARS",
-      "fixture": "BOU (H)"
+      "name": "Tzolakis",
+      "club": "HUL",
+      "fixture": "MCI (A)",
+      "captain": true
     },
     {
       "pos": "DEF",
       "name": "De Cuyper",
       "club": "BHA",
-      "fixture": "EVE (H)"
+      "fixture": "IPS (H)"
     },
     {
       "pos": "DEF",
       "name": "Van Hecke",
       "club": "TOT",
-      "fixture": "HUL (A)"
+      "fixture": "LIV (A)"
     },
     {
       "pos": "DEF",
       "name": "Hill",
       "club": "BOU",
-      "fixture": "ARS (A)"
+      "fixture": "COV (H)"
     },
     {
       "pos": "DEF",
       "name": "Vuskovic",
       "club": "BHA",
-      "fixture": "EVE (H)"
+      "fixture": "IPS (H)"
     },
     {
       "pos": "MID",
       "name": "Groß",
       "club": "BHA",
-      "fixture": "EVE (H)"
+      "fixture": "IPS (H)"
     },
     {
       "pos": "MID",
       "name": "Dewsbury-Hall",
       "club": "EVE",
-      "fixture": "BHA (A)"
+      "fixture": "NFO (A)"
     },
     {
       "pos": "MID",
       "name": "Tavernier",
       "club": "BOU",
-      "fixture": "ARS (A)",
-      "vice": true
+      "fixture": "COV (H)"
     },
     {
       "pos": "MID",
       "name": "O.Dango",
       "club": "BRE",
-      "fixture": "FUL (A)",
-      "captain": true
+      "fixture": "NEW (H)"
     },
     {
       "pos": "FWD",
       "name": "Haaland",
       "club": "MCI",
-      "fixture": "CHE (H)"
+      "fixture": "HUL (H)",
+      "vice": true
     },
     {
       "pos": "FWD",
       "name": "Evanilson",
       "club": "BOU",
-      "fixture": "ARS (A)"
+      "fixture": "COV (H)"
     }
   ],
   "bench": [
     {
       "pos": "GKP",
-      "name": "Tzolakis",
-      "club": "HUL",
-      "fixture": "TOT (H)"
+      "name": "Raya",
+      "club": "ARS",
+      "fixture": "MUN (H)"
     },
     {
       "pos": "MID",
       "name": "Schade",
       "club": "BRE",
-      "fixture": "FUL (A)"
+      "fixture": "NEW (H)"
     },
     {
       "pos": "DEF",
       "name": "Bogle",
       "club": "LEE",
-      "fixture": "LIV (A)"
+      "fixture": "FUL (H)"
     },
     {
       "pos": "FWD",
       "name": "Isak",
       "club": "LIV",
-      "fixture": "LEE (H)"
+      "fixture": "TOT (H)"
     }
   ],
-  "note": "Confirmed GW14 squad — the GW14 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
+  "note": "Confirmed GW15 squad — the GW15 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.22,
-    "vice": "Hill",
-    "vice_ep": 4.3,
+    "captain_ep": 6.06,
+    "vice": "Tzolakis",
+    "vice_ep": 4.35,
     "bench_swaps": [
       {
-        "bench": "Tzolakis",
-        "bench_ep": 4.98,
-        "starter": "Raya",
-        "starter_ep": 3.8
-      },
-      {
-        "bench": "Isak",
-        "bench_ep": 3.84,
-        "starter": "Evanilson",
-        "starter_ep": 3.77
+        "bench": "Bogle",
+        "bench_ep": 3.5,
+        "starter": "Van Hecke",
+        "starter_ep": 3.21
       }
     ],
     "bench_order": [
-      "Tzolakis",
+      "Raya",
       "Isak",
       "Bogle",
       "Schade"
@@ -136,95 +130,95 @@ window.FPL_WILDCARD_WATCH = {
     "availability_flags": [],
     "xi_ep": [
       {
-        "name": "Raya",
+        "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.8,
+        "ep_next": 4.35,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 3.99,
+        "ep_next": 3.72,
         "status": "ok"
       },
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.84,
+        "ep_next": 3.21,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.3,
+        "ep_next": 4.25,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.65,
+        "ep_next": 3.83,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 3.94,
+        "ep_next": 3.82,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.87,
+        "ep_next": 3.55,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.68,
+        "ep_next": 3.42,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.85,
+        "ep_next": 3.63,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.22,
+        "ep_next": 6.06,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.77,
+        "ep_next": 3.74,
         "status": "ok"
       }
     ],
     "bench_ep": [
       {
-        "name": "Tzolakis",
+        "name": "Raya",
         "pos": "GKP",
-        "ep_next": 4.98,
+        "ep_next": 3.57,
         "status": "ok"
       },
       {
         "name": "Schade",
         "pos": "MID",
-        "ep_next": 2.58,
+        "ep_next": 2.41,
         "status": "ok"
       },
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.18,
+        "ep_next": 3.5,
         "status": "ok"
       },
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.84,
+        "ep_next": 3.63,
         "status": "ok"
       }
     ]
@@ -255,7 +249,7 @@ window.FPL_WILDCARD_WATCH = {
       "date": "2026-12-12",
       "total_cost": 102.2,
       "prices": {
-        "Raya": 6.2,
+        "Tzolakis": 4.7,
         "De Cuyper": 5.7,
         "Van Hecke": 5.3,
         "Hill": 5.8,
@@ -266,7 +260,7 @@ window.FPL_WILDCARD_WATCH = {
         "O.Dango": 6.2,
         "Haaland": 15.8,
         "Evanilson": 6.8,
-        "Tzolakis": 4.7,
+        "Raya": 6.2,
         "Schade": 5.9,
         "Bogle": 4.9,
         "Isak": 9.4
@@ -780,5 +774,5 @@ window.FPL_WILDCARD_WATCH = {
       }
     ]
   },
-  "squad_gw": 14
+  "squad_gw": 15
 };

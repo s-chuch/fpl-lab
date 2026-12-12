@@ -13,224 +13,230 @@ window.FPL_WILDCARD_WATCH = {
   "xi": [
     {
       "pos": "GKP",
-      "name": "Raya",
-      "club": "ARS",
-      "fixture": "BOU (H)"
-    },
-    {
-      "pos": "DEF",
-      "name": "Silva",
-      "club": "BOU",
-      "fixture": "ARS (A)"
-    },
-    {
-      "pos": "DEF",
-      "name": "Muharemović",
-      "club": "LEE",
-      "fixture": "LIV (A)"
+      "name": "Tzolakis",
+      "club": "HUL",
+      "fixture": "MCI (A)"
     },
     {
       "pos": "DEF",
       "name": "De Cuyper",
       "club": "BHA",
-      "fixture": "EVE (H)"
+      "fixture": "IPS (H)"
+    },
+    {
+      "pos": "DEF",
+      "name": "Van Hecke",
+      "club": "TOT",
+      "fixture": "LIV (A)"
+    },
+    {
+      "pos": "DEF",
+      "name": "Ajer",
+      "club": "BRE",
+      "fixture": "NEW (H)"
     },
     {
       "pos": "MID",
       "name": "Tavernier",
       "club": "BOU",
-      "fixture": "ARS (A)",
+      "fixture": "COV (H)",
       "vice": true
     },
     {
       "pos": "MID",
       "name": "Groß",
       "club": "BHA",
-      "fixture": "EVE (H)"
+      "fixture": "IPS (H)"
     },
     {
       "pos": "MID",
       "name": "Barnes",
       "club": "NEW",
-      "fixture": "IPS (A)"
+      "fixture": "BRE (A)"
     },
     {
       "pos": "MID",
-      "name": "Manzambi",
-      "club": "AVL",
-      "fixture": "COV (A)"
+      "name": "O.Dango",
+      "club": "BRE",
+      "fixture": "NEW (H)"
     },
     {
-      "pos": "FWD",
-      "name": "Evanilson",
-      "club": "BOU",
-      "fixture": "ARS (A)"
+      "pos": "MID",
+      "name": "Palmer",
+      "club": "CHE",
+      "fixture": "AVL (H)"
     },
     {
       "pos": "FWD",
       "name": "Haaland",
       "club": "MCI",
-      "fixture": "CHE (H)",
+      "fixture": "HUL (H)",
       "captain": true
     },
     {
       "pos": "FWD",
       "name": "N.Jackson",
       "club": "AVL",
-      "fixture": "COV (A)"
+      "fixture": "CHE (A)"
     }
   ],
   "bench": [
     {
       "pos": "GKP",
-      "name": "Tzolakis",
-      "club": "HUL",
-      "fixture": "TOT (H)"
+      "name": "Raya",
+      "club": "ARS",
+      "fixture": "MUN (H)"
     },
     {
-      "pos": "MID",
-      "name": "Palmer",
-      "club": "CHE",
-      "fixture": "MCI (A)"
-    },
-    {
-      "pos": "DEF",
-      "name": "Van Hecke",
-      "club": "TOT",
-      "fixture": "HUL (A)"
+      "pos": "FWD",
+      "name": "Evanilson",
+      "club": "BOU",
+      "fixture": "COV (H)"
     },
     {
       "pos": "DEF",
-      "name": "Ajer",
-      "club": "BRE",
-      "fixture": "FUL (A)"
+      "name": "Silva",
+      "club": "BOU",
+      "fixture": "COV (H)"
+    },
+    {
+      "pos": "DEF",
+      "name": "Muharemović",
+      "club": "LEE",
+      "fixture": "FUL (H)"
     }
   ],
-  "note": "Confirmed GW14 squad — the GW14 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
+  "note": "Confirmed GW15 squad — the GW15 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.22,
-    "vice": "Barnes",
-    "vice_ep": 4.63,
+    "captain_ep": 6.06,
+    "vice": "Tzolakis",
+    "vice_ep": 4.35,
     "bench_swaps": [
       {
-        "bench": "Tzolakis",
-        "bench_ep": 4.98,
-        "starter": "Raya",
-        "starter_ep": 3.8
+        "bench": "Muharemović",
+        "bench_ep": 4.39,
+        "starter": "Ajer",
+        "starter_ep": 2.46
       },
       {
-        "bench": "Palmer",
-        "bench_ep": 3.14,
-        "starter": "Manzambi",
-        "starter_ep": 2.93
+        "bench": "Evanilson",
+        "bench_ep": 3.74,
+        "starter": "N.Jackson",
+        "starter_ep": 2.59
       },
       {
-        "bench": "Ajer",
-        "bench_ep": 3.98,
-        "starter": "Muharemović",
-        "starter_ep": 3.95
+        "bench": "Silva",
+        "bench_ep": 4.21,
+        "starter": "Van Hecke",
+        "starter_ep": 3.21
       }
     ],
     "bench_order": [
-      "Tzolakis",
-      "Ajer",
-      "Van Hecke",
-      "Palmer"
+      "Raya",
+      "Muharemović",
+      "Silva",
+      "Evanilson"
     ],
     "bench_order_changed": true,
-    "availability_flags": [],
+    "availability_flags": [
+      {
+        "name": "Ajer",
+        "label": "DOUBT 75%",
+        "chance": 75
+      }
+    ],
     "xi_ep": [
       {
-        "name": "Raya",
+        "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.8,
-        "status": "ok"
-      },
-      {
-        "name": "Silva",
-        "pos": "DEF",
-        "ep_next": 4.15,
-        "status": "ok"
-      },
-      {
-        "name": "Muharemović",
-        "pos": "DEF",
-        "ep_next": 3.95,
+        "ep_next": 4.35,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 3.99,
-        "status": "ok"
-      },
-      {
-        "name": "Tavernier",
-        "pos": "MID",
-        "ep_next": 3.68,
-        "status": "ok"
-      },
-      {
-        "name": "Groß",
-        "pos": "MID",
-        "ep_next": 3.94,
-        "status": "ok"
-      },
-      {
-        "name": "Barnes",
-        "pos": "MID",
-        "ep_next": 4.63,
-        "status": "ok"
-      },
-      {
-        "name": "Manzambi",
-        "pos": "MID",
-        "ep_next": 2.93,
-        "status": "ok"
-      },
-      {
-        "name": "Evanilson",
-        "pos": "FWD",
-        "ep_next": 3.77,
-        "status": "ok"
-      },
-      {
-        "name": "Haaland",
-        "pos": "FWD",
-        "ep_next": 5.22,
-        "status": "ok"
-      },
-      {
-        "name": "N.Jackson",
-        "pos": "FWD",
-        "ep_next": 3.03,
-        "status": "ok"
-      }
-    ],
-    "bench_ep": [
-      {
-        "name": "Tzolakis",
-        "pos": "GKP",
-        "ep_next": 4.98,
-        "status": "ok"
-      },
-      {
-        "name": "Palmer",
-        "pos": "MID",
-        "ep_next": 3.14,
+        "ep_next": 3.72,
         "status": "ok"
       },
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.84,
+        "ep_next": 3.21,
         "status": "ok"
       },
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.98,
+        "ep_next": 2.46,
+        "status": "doubt"
+      },
+      {
+        "name": "Tavernier",
+        "pos": "MID",
+        "ep_next": 3.42,
+        "status": "ok"
+      },
+      {
+        "name": "Groß",
+        "pos": "MID",
+        "ep_next": 3.82,
+        "status": "ok"
+      },
+      {
+        "name": "Barnes",
+        "pos": "MID",
+        "ep_next": 4.16,
+        "status": "ok"
+      },
+      {
+        "name": "O.Dango",
+        "pos": "MID",
+        "ep_next": 3.63,
+        "status": "ok"
+      },
+      {
+        "name": "Palmer",
+        "pos": "MID",
+        "ep_next": 3.39,
+        "status": "ok"
+      },
+      {
+        "name": "Haaland",
+        "pos": "FWD",
+        "ep_next": 6.06,
+        "status": "ok"
+      },
+      {
+        "name": "N.Jackson",
+        "pos": "FWD",
+        "ep_next": 2.59,
+        "status": "ok"
+      }
+    ],
+    "bench_ep": [
+      {
+        "name": "Raya",
+        "pos": "GKP",
+        "ep_next": 3.57,
+        "status": "ok"
+      },
+      {
+        "name": "Evanilson",
+        "pos": "FWD",
+        "ep_next": 3.74,
+        "status": "ok"
+      },
+      {
+        "name": "Silva",
+        "pos": "DEF",
+        "ep_next": 4.21,
+        "status": "ok"
+      },
+      {
+        "name": "Muharemović",
+        "pos": "DEF",
+        "ep_next": 4.39,
         "status": "ok"
       }
     ]
@@ -259,37 +265,37 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-12",
-      "total_cost": 102.2,
+      "total_cost": 102.1,
       "prices": {
-        "Raya": 6.2,
-        "Silva": 5.2,
-        "Muharemović": 5.3,
+        "Tzolakis": 4.7,
         "De Cuyper": 5.7,
+        "Van Hecke": 5.3,
+        "Ajer": 4.6,
         "Tavernier": 7.0,
         "Groß": 6.3,
         "Barnes": 6.4,
-        "Manzambi": 6.3,
-        "Evanilson": 6.8,
+        "O.Dango": 6.2,
+        "Palmer": 9.5,
         "Haaland": 15.8,
         "N.Jackson": 7.1,
-        "Tzolakis": 4.7,
-        "Palmer": 9.5,
-        "Van Hecke": 5.3,
-        "Ajer": 4.6
+        "Raya": 6.2,
+        "Evanilson": 6.8,
+        "Silva": 5.2,
+        "Muharemović": 5.3
       }
     },
     "entry_prices": {
       "Palmer": 9.8,
       "N.Jackson": 6.9,
       "Tavernier": 6.5,
-      "Manzambi": 6.2,
       "Silva": 5.1,
       "Van Hecke": 5.1,
       "Muharemović": 5.2,
       "Evanilson": 6.7,
-      "Ajer": 4.6
+      "Ajer": 4.6,
+      "O.Dango": 6.2
     },
-    "total_delta": 3.4,
+    "total_delta": 3.3,
     "players": [
       {
         "name": "De Cuyper",
@@ -429,11 +435,11 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Manzambi",
         "baseline_cost": null,
-        "current_cost": 6.3,
+        "current_cost": null,
         "delta": null,
-        "entry_cost": 6.2,
-        "delta_since_added": 0.1,
-        "status": "added"
+        "entry_cost": null,
+        "delta_since_added": null,
+        "status": "removed"
       },
       {
         "name": "Muharemović",
@@ -451,6 +457,15 @@ window.FPL_WILDCARD_WATCH = {
         "delta": null,
         "entry_cost": 6.9,
         "delta_since_added": 0.2,
+        "status": "added"
+      },
+      {
+        "name": "O.Dango",
+        "baseline_cost": null,
+        "current_cost": 6.2,
+        "delta": null,
+        "entry_cost": 6.2,
+        "delta_since_added": 0.0,
         "status": "added"
       },
       {
@@ -518,22 +533,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-19",
-        "event": "price_change",
-        "player": "N.Jackson",
-        "from": 7.1,
-        "to": 7.2,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-11-20",
-        "event": "price_change",
-        "player": "Raya",
-        "from": 6.2,
-        "to": 6.3,
-        "delta": 0.1
-      },
       {
         "date": "2026-11-21",
         "event": "removed",
@@ -821,8 +820,20 @@ window.FPL_WILDCARD_WATCH = {
         "from": 6.4,
         "to": 6.3,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-12",
+        "event": "removed",
+        "player": "Manzambi",
+        "price_at_change": 6.3
+      },
+      {
+        "date": "2026-12-12",
+        "event": "added",
+        "player": "O.Dango",
+        "price_at_change": 6.2
       }
     ]
   },
-  "squad_gw": 14
+  "squad_gw": 15
 };
