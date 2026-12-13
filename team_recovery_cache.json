@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-13T16:55:29.032362+00:00",
+    "fetched_at": "2026-12-13T17:35:00.805677+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -24,13 +24,7 @@
           "opponent": "Crystal Palace",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Bournemouth"
-          }
-        ]
+        "between": []
       },
       "COV": {
         "rest_days": 6,
@@ -134,11 +128,6 @@
         },
         "between": [
           {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Brighton"
-          },
-          {
             "date": "2026-12-17",
             "competition": "EFL Cup",
             "opponent": "Fleetwood Town"
@@ -219,11 +208,6 @@
         },
         "between": [
           {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Nott'm Forest"
-          },
-          {
             "date": "2026-12-16",
             "competition": "EFL Cup",
             "opponent": "Crystal Palace"
@@ -249,13 +233,7 @@
           "opponent": "Man Utd",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Sunderland"
-          }
-        ]
+        "between": []
       },
       "LEE": {
         "rest_days": 7,
@@ -347,11 +325,6 @@
         },
         "between": [
           {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Everton"
-          },
-          {
             "date": "2026-12-17",
             "competition": "Conference League",
             "opponent": "Panathinaikos"
@@ -432,11 +405,6 @@
           "days_after": 7
         },
         "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Arsenal"
-          },
           {
             "date": "2026-12-16",
             "competition": "EFL Cup",
