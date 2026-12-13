@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-13T06:21:44Z",
+ "generated_at": "2026-12-13T12:59:41Z",
  "gw": 16,
  "searches_used": 7,
- "last_attempt": "2026-12-13T06:21:44Z",
+ "last_attempt": "2026-12-13T12:59:41Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 307,
-  "cost_usd": 2.149
+  "searches": 314,
+  "cost_usd": 2.198
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -31,11 +31,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Man City vs. Chelsea team news, injury updates - ESPN",
-   "snippet": "Chelsea team news Manchester City Mateo Kovačić, M - muscle injury, DOUBT Chelsea Aaron Anselmino, D - knock, OUT Jorrel Hato, D - knock, OUT Maxence Lacroix, D - hamstring injury, OUT Reece James, D - knee injury, OUT…",
-   "source_domain": "espn.com",
-   "published": "2026-12-12",
-   "url": "https://www.espn.com/soccer/story/_/id/50740391/manchester-city-vs-chelsea-team-news-injury-updates",
+   "headline": "Cole Palmer's pointed message, Joao Pedro injury boost and a huge Chelsea week for Xabi Alonso Football London",
+   "snippet": "Chelsea have nine days between City and Villa, so it gives Joao Pedro a big window to get himself fit.",
+   "source_domain": "football.london",
+   "published": "2026-12-13",
+   "url": "https://www.football.london/chelsea-fc/news/cole-palmers-pointed-message-joao-35048905",
    "yours": []
   },
   {
@@ -44,11 +44,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Van Dijk's 53-game streak over as captain out for Liverpool - ESPN",
-   "snippet": "Virgil van Dijk was left out of the squad for Liverpool's 0-0 draw with Leeds on Saturday.",
-   "source_domain": "espn.com",
+   "headline": "Liverpool 0-0 Leeds United: What Andoni Iraola said - BBC Sport",
+   "snippet": "On when he expects Virgil van Dijk to be back: \"We don't know with Virgil.",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-12",
-   "url": "https://www.espn.com/soccer/story/_/id/50760364/virgil-van-dijk-streak-liverpool-leeds-injured",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cw0k6me60123o",
    "yours": []
   },
   {
@@ -70,11 +70,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Muscular injury - 75% chance of playing",
-   "headline": "Sunderland offer Brobbey boost a day after Europa League defeat Goal.com",
-   "snippet": "The injury ruled Brobbey out of the international break.",
-   "source_domain": "goal.com",
-   "published": "2026-12-11",
-   "url": "https://www.goal.com/en/news/sunderland-offer-brobbey-boost-a-day-after-europa-league-defeat/bltda491669a36bba43",
+   "headline": "Sunderland v Nottingham Forest: Key stats and talking points - BBC Sport",
+   "snippet": "Sunderland have been hampered by key injuries, including to Brian Brobbey and Enzo le Fee, who between them have scored six of their side's 10 Premier League goals this season.",
+   "source_domain": "bbc.co.uk",
+   "published": "2026-12-12",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cwyvd2z09r50o",
    "yours": []
   },
   {
