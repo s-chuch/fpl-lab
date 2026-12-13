@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-13 12:58 UTC",
+  "generated_at": "2026-12-13 13:37 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [],
@@ -30,8 +30,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL notes: Emegha injury, why Semenyo was subbed + chances aplenty for Haaland",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/13/fpl-notes-emegha-injury-why-semenyo-was-subbed-chances-aplenty-for-haaland"
+      "title": "2pm team news: Konsa + Timber benched, Calafiori + Hinshelwood start",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/13/2pm-team-news-konsa-timber-benched-calafiori-hinshelwood-start"
     }
   ],
   "no_new": false,
