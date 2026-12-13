@@ -124,12 +124,6 @@ window.FPL_WILDCARD_WATCH = {
         "bench_ep": 4.31,
         "starter": "Van Hecke",
         "starter_ep": 3.21
-      },
-      {
-        "bench": "Evanilson",
-        "bench_ep": 3.79,
-        "starter": "N.Jackson",
-        "starter_ep": 3.05
       }
     ],
     "bench_order": [
@@ -210,7 +204,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 3.05,
+        "ep_next": 4.05,
         "status": "ok"
       }
     ],
