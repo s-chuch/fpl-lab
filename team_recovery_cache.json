@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-13T18:54:04.268130+00:00",
+    "fetched_at": "2026-12-13T19:33:37.619776+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -45,13 +45,7 @@
           "opponent": "Chelsea",
           "days_after": 8
         },
-        "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Aston Villa"
-          }
-        ]
+        "between": []
       },
       "HUL": {
         "rest_days": 5,
@@ -350,13 +344,7 @@
           "opponent": "Leeds",
           "days_after": 5
         },
-        "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Coventry"
-          }
-        ]
+        "between": []
       },
       "MCI": {
         "rest_days": 4,

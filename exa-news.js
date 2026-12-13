@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-13T12:59:41Z",
+ "generated_at": "2026-12-13T19:34:57Z",
  "gw": 16,
  "searches_used": 7,
- "last_attempt": "2026-12-13T12:59:41Z",
+ "last_attempt": "2026-12-13T19:34:57Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 314,
-  "cost_usd": 2.198
+  "searches": 321,
+  "cost_usd": 2.247
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -44,11 +44,24 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Liverpool 0-0 Leeds United: What Andoni Iraola said - BBC Sport",
-   "snippet": "On when he expects Virgil van Dijk to be back: \"We don't know with Virgil.",
-   "source_domain": "bbc.co.uk",
-   "published": "2026-12-12",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cw0k6me60123o",
+   "headline": "Van Dijk, Gravenberch, Leoni - Liverpool injury news and return dates before Bournemouth - Liverpool Echo",
+   "snippet": "Virgil van Dijk Captain Virgil van Dijk missed the draw with Leeds because of a swollen knee.",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-13",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/van-dijk-gravenberch-leoni-liverpool-35049648",
+   "yours": []
+  },
+  {
+   "player": "Cunha",
+   "team": "MUN",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Unspecified injury - 75% chance of playing",
+   "headline": "Why Matheus Cunha and Matthijs de Ligt are missing from Man United squad vs Crystal Palace - Manchester Evening News",
+   "snippet": "Why Matheus Cunha and Matthijs de Ligt are missing from Man United squad vs Crystal Palace Man Utd play Crystal Palace in the Premier League on Sunday night but they are without two important senior players.",
+   "source_domain": "manchestereveningnews.co.uk",
+   "published": "2026-12-13",
+   "url": "https://www.manchestereveningnews.co.uk/sport/football/matheus-cunha-matthijs-de-ligt-35049788",
    "yours": []
   },
   {
@@ -57,24 +70,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal guaranteed to be without four players vs Bournemouth as squad confirmed Football London",
-   "snippet": "Bukayo Saka has not played since the 2-2 draw with Bayern Munich in October after suffering a quad injury in the Champions League clash.",
-   "source_domain": "football.london",
-   "published": "2026-12-12",
-   "url": "https://www.football.london/arsenal-fc/news/arsenal-guaranteed-without-four-players-35041453",
-   "yours": []
-  },
-  {
-   "player": "Brobbey",
-   "team": "SUN",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Muscular injury - 75% chance of playing",
-   "headline": "Sunderland v Nottingham Forest: Key stats and talking points - BBC Sport",
-   "snippet": "Sunderland have been hampered by key injuries, including to Brian Brobbey and Enzo le Fee, who between them have scored six of their side's 10 Premier League goals this season.",
-   "source_domain": "bbc.co.uk",
-   "published": "2026-12-12",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cwyvd2z09r50o",
+   "headline": "Arsenal FC XI vs Bournemouth: Starting lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "Injured: Saka Time and date: 2pm GMT on Sunday, December 13, 2026",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-13",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-bournemouth-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1308663.html",
    "yours": []
   },
   {
