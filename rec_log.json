@@ -1780,13 +1780,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "8ea1b50457d3",
+  "code_sha": "ff0e8ee17041",
   "ft": 1,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-13T22:12:11+00:00",
-  "saved_at_et": "2026-12-13 5:12 PM ET",
+  "saved_at": "2026-12-13T22:51:54+00:00",
+  "saved_at_et": "2026-12-13 5:51 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1808,21 +1808,21 @@
     "id": 566,
     "name": "Silva",
     "pos": "DEF",
-    "xp": 4.31
+    "xp": 4.32
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.0
+    "xp": 4.03
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.34
+    "xp": 4.36
    },
    {
     "club": "NEW",
@@ -1832,18 +1832,18 @@
     "xp": 4.16
    },
    {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
-    "xp": 3.63
-   },
-   {
     "club": "BRE",
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
     "xp": 3.63
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.62
    },
    {
     "club": "MCI",
@@ -1913,13 +1913,13 @@
    115,
    124,
    453,
-   68,
    95,
+   68,
    411,
    346,
    166
   ],
-  "xp": 53.8
+  "xp": 53.9
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
