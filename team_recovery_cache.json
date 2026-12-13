@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-13T21:32:17.411517+00:00",
+    "fetched_at": "2026-12-13T22:11:33.824620+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -93,13 +93,7 @@
           "opponent": "Nott'm Forest",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Crystal Palace"
-          }
-        ]
+        "between": []
       },
       "EVE": {
         "rest_days": 3,
@@ -148,11 +142,6 @@
           "days_after": 7
         },
         "between": [
-          {
-            "date": "2026-12-13",
-            "competition": "Premier League",
-            "opponent": "Man Utd"
-          },
           {
             "date": "2026-12-16",
             "competition": "EFL Cup",
