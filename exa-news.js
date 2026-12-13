@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-12T23:51:19Z",
+ "generated_at": "2026-12-13T06:21:44Z",
  "gw": 16,
  "searches_used": 7,
- "last_attempt": "2026-12-12T23:51:19Z",
+ "last_attempt": "2026-12-13T06:21:44Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 300,
-  "cost_usd": 2.1
+  "searches": 307,
+  "cost_usd": 2.149
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
