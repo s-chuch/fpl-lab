@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW15 squad — the GW15 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 6.06,
+    "captain_ep": 5.99,
     "vice": "Tzolakis",
     "vice_ep": 4.35,
     "bench_swaps": [
@@ -204,7 +204,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 6.06,
+        "ep_next": 5.99,
         "status": "ok"
       },
       {
@@ -265,21 +265,21 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-12",
-      "total_cost": 102.1,
+      "total_cost": 102.2,
       "prices": {
         "Tzolakis": 4.7,
         "De Cuyper": 5.7,
         "Van Hecke": 5.3,
-        "Ajer": 4.6,
-        "Tavernier": 7.0,
+        "Ajer": 4.7,
+        "Tavernier": 6.9,
         "Groß": 6.3,
-        "Barnes": 6.4,
-        "O.Dango": 6.2,
+        "Barnes": 6.5,
+        "O.Dango": 6.3,
         "Palmer": 9.5,
         "Haaland": 15.8,
         "N.Jackson": 7.1,
         "Raya": 6.2,
-        "Evanilson": 6.8,
+        "Evanilson": 6.7,
         "Silva": 5.2,
         "Muharemović": 5.3
       }
@@ -295,7 +295,7 @@ window.FPL_WILDCARD_WATCH = {
       "Ajer": 4.6,
       "O.Dango": 6.2
     },
-    "total_delta": 3.3,
+    "total_delta": 3.4,
     "players": [
       {
         "name": "De Cuyper",
@@ -318,8 +318,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Barnes",
         "baseline_cost": 6.1,
-        "current_cost": 6.4,
-        "delta": 0.3,
+        "current_cost": 6.5,
+        "delta": 0.4,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -345,10 +345,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "baseline_cost": null,
-        "current_cost": 4.6,
+        "current_cost": 4.7,
         "delta": null,
         "entry_cost": 4.6,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -372,10 +372,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "baseline_cost": null,
-        "current_cost": 6.8,
+        "current_cost": 6.7,
         "delta": null,
         "entry_cost": 6.7,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.0,
         "status": "added"
       },
       {
@@ -433,15 +433,6 @@ window.FPL_WILDCARD_WATCH = {
         "status": "removed"
       },
       {
-        "name": "Manzambi",
-        "baseline_cost": null,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
-      },
-      {
         "name": "Muharemović",
         "baseline_cost": null,
         "current_cost": 5.3,
@@ -462,10 +453,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "baseline_cost": null,
-        "current_cost": 6.2,
+        "current_cost": 6.3,
         "delta": null,
         "entry_cost": 6.2,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -507,10 +498,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "baseline_cost": null,
-        "current_cost": 7.0,
+        "current_cost": 6.9,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.5,
+        "delta_since_added": 0.4,
         "status": "added"
       },
       {
@@ -533,42 +524,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-21",
-        "event": "removed",
-        "player": "Davis",
-        "price_at_change": 4.0
-      },
-      {
-        "date": "2026-11-21",
-        "event": "added",
-        "player": "Van Hecke",
-        "price_at_change": 5.1
-      },
-      {
-        "date": "2026-11-21",
-        "event": "price_change",
-        "player": "Van Hecke",
-        "from": 5.1,
-        "to": 5.2,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-11-22",
-        "event": "price_change",
-        "player": "Kostoulas",
-        "from": 5.8,
-        "to": 5.7,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-11-22",
-        "event": "price_change",
-        "player": "N.Jackson",
-        "from": 7.2,
-        "to": 7.3,
-        "delta": 0.1
-      },
       {
         "date": "2026-11-23",
         "event": "price_change",
@@ -832,6 +787,46 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "O.Dango",
         "price_at_change": 6.2
+      },
+      {
+        "date": "2026-12-12",
+        "event": "price_change",
+        "player": "Ajer",
+        "from": 4.6,
+        "to": 4.7,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-12",
+        "event": "price_change",
+        "player": "Barnes",
+        "from": 6.4,
+        "to": 6.5,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-12",
+        "event": "price_change",
+        "player": "Evanilson",
+        "from": 6.8,
+        "to": 6.7,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-12-12",
+        "event": "price_change",
+        "player": "O.Dango",
+        "from": 6.2,
+        "to": 6.3,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-12",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 7.0,
+        "to": 6.9,
+        "delta": -0.1
       }
     ]
   },
