@@ -1778,21 +1778,21 @@
   "backfilled": false,
   "bench": [
    1,
+   95,
    330,
-   68,
    112
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "8f929040a360",
+  "code_sha": "6549f15b86ac",
   "ft": 2,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-13T15:37:37+00:00",
-  "saved_at_et": "2026-12-13 10:37 AM ET",
+  "saved_at": "2026-12-13T16:17:17+00:00",
+  "saved_at_et": "2026-12-13 11:17 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1807,47 +1807,47 @@
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 4.59
+    "xp": 4.67
    },
    {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 4.02
+    "xp": 4.12
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 3.82
+    "xp": 4.0
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.31
+    "xp": 4.34
    },
    {
-    "club": "NFO",
-    "id": 480,
-    "name": "Gibbs-White",
+    "club": "LIV",
+    "id": 366,
+    "name": "Wirtz",
     "pos": "MID",
-    "xp": 4.3
+    "xp": 4.2
    },
    {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.65
+    "xp": 3.66
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
     "pos": "MID",
     "xp": 3.63
    },
@@ -1870,27 +1870,27 @@
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.89
+    "xp": 3.79
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.69
+    "xp": 3.7
+   },
+   {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.63
    },
    {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
-    "xp": 3.5
-   },
-   {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
     "xp": 3.5
    },
    {
@@ -1904,16 +1904,16 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Gibbs-White",
-    "in_id": 480,
-    "out": "Schade",
-    "out_id": 94
-   },
-   {
     "in": "Calvert-Lewin",
     "in_id": 346,
     "out": "Isak",
     "out_id": 379
+   },
+   {
+    "in": "Wirtz",
+    "in_id": 366,
+    "out": "Schade",
+    "out_id": 94
    }
   ],
   "vice": 60,
@@ -1924,14 +1924,14 @@
    504,
    115,
    124,
-   480,
+   366,
    236,
-   95,
+   68,
    411,
    346,
    79
   ],
-  "xp": 53.5
+  "xp": 53.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

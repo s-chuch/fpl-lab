@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.99,
     "vice": "Hill",
-    "vice_ep": 4.59,
+    "vice_ep": 4.67,
     "bench_swaps": [
       {
         "bench": "Bogle",
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 3.82,
+        "ep_next": 4.0,
         "status": "ok"
       },
       {
@@ -150,31 +150,31 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.59,
+        "ep_next": 4.67,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 4.02,
+        "ep_next": 4.12,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.31,
+        "ep_next": 4.34,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.65,
+        "ep_next": 3.66,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.5,
+        "ep_next": 3.63,
         "status": "ok"
       },
       {
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.89,
+        "ep_next": 3.79,
         "status": "ok"
       }
     ],
@@ -200,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.69,
+        "ep_next": 3.7,
         "status": "ok"
       },
       {

@@ -121,13 +121,13 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "Evanilson",
-        "bench_ep": 3.89,
+        "bench_ep": 3.79,
         "starter": "N.Jackson",
         "starter_ep": 2.59
       },
       {
         "bench": "Silva",
-        "bench_ep": 4.32,
+        "bench_ep": 4.31,
         "starter": "Van Hecke",
         "starter_ep": 3.21
       }
@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 3.82,
+        "ep_next": 4.0,
         "status": "ok"
       },
       {
@@ -174,13 +174,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.5,
+        "ep_next": 3.63,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.31,
+        "ep_next": 4.34,
         "status": "ok"
       },
       {
@@ -218,19 +218,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.69,
+        "ep_next": 3.7,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.89,
+        "ep_next": 3.79,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.32,
+        "ep_next": 4.31,
         "status": "ok"
       },
       {
