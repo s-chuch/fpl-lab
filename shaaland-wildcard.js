@@ -110,8 +110,8 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Haaland",
     "captain_ep": 5.84,
-    "vice": "Groß",
-    "vice_ep": 4.36,
+    "vice": "Tzolakis",
+    "vice_ep": 4.39,
     "bench_swaps": [
       {
         "bench": "Muharemović",
@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Silva",
         "bench_ep": 4.32,
         "starter": "Van Hecke",
-        "starter_ep": 3.21
+        "starter_ep": 2.62
       }
     ],
     "bench_order": [
@@ -135,6 +135,11 @@ window.FPL_WILDCARD_WATCH = {
     "bench_order_changed": true,
     "availability_flags": [
       {
+        "name": "Van Hecke",
+        "label": "DOUBT 75%",
+        "chance": 75
+      },
+      {
         "name": "Ajer",
         "label": "DOUBT 75%",
         "chance": 75
@@ -144,7 +149,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.35,
+        "ep_next": 4.39,
         "status": "ok"
       },
       {
@@ -156,8 +161,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.21,
-        "status": "ok"
+        "ep_next": 2.62,
+        "status": "doubt"
       },
       {
         "name": "Ajer",

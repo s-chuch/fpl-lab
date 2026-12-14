@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Bogle",
         "bench_ep": 3.5,
         "starter": "Van Hecke",
-        "starter_ep": 3.21
+        "starter_ep": 2.62
       }
     ],
     "bench_order": [
@@ -127,12 +127,18 @@ window.FPL_WILDCARD_WATCH = {
       "Schade"
     ],
     "bench_order_changed": true,
-    "availability_flags": [],
+    "availability_flags": [
+      {
+        "name": "Van Hecke",
+        "label": "DOUBT 75%",
+        "chance": 75
+      }
+    ],
     "xi_ep": [
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.35,
+        "ep_next": 4.39,
         "status": "ok"
       },
       {
@@ -144,8 +150,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 3.21,
-        "status": "ok"
+        "ep_next": 2.62,
+        "status": "doubt"
       },
       {
         "name": "Hill",
