@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-14 23:08 UTC",
+  "generated_at": "2026-12-14 23:47 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -407,8 +407,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups"
+      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 14",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/the-fpl-cult-heroes-advent-calendar-december-14"
     }
   ],
   "no_new": false,
