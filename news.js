@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-14 19:10 UTC",
+  "generated_at": "2026-12-14 19:50 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -81,6 +81,22 @@ window.FPL_NEWS = {
   ],
   "split": [
     {
+      "text": "Crooks (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Crooks",
+      "club": "HUL",
+      "tags": [],
+      "id": 289,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
@@ -156,6 +172,22 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Gourna-Douath",
+      "club": "HUL",
+      "tags": [],
+      "id": 589,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     },
     {
       "text": "Havertz (ARS) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
@@ -285,6 +317,47 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "McBurnie (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "McBurnie",
+      "club": "HUL",
+      "tags": [],
+      "id": 295,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "good",
+          "text": "Ollie McBurnie is back from a one-match suspension and takes the place of Mohamed-Ali Cho for the Tigers.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/hull-v-spurs-team-news-van-hecke-misses-out",
+          "title": "Hull v Spurs team news: Van Hecke misses out"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Mendy (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Mendy",
+      "club": "HUL",
+      "tags": [],
+      "id": 586,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Murillo (NFO) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
@@ -339,208 +412,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "O.Dango (BRE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "O.Dango",
-      "club": "BRE",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 95,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The next-best way into an attack that\u2019s joint-third for goals (28) is probably Dango Ouattara (\u00a36.3m).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Dango Ouattara (\u00a36.3m) offers an intriguing midfield alternative.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Ouattara (IPS) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Ouattara",
-      "club": "IPS",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 592,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "While Thiago remains the obvious pick, Ouattara could prove an excellent alternative for managers looking to target Brentford's fixtures without using a valuable forward slot.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The next-best way into an attack that\u2019s joint-third for goals (28) is probably Dango Ouattara (\u00a36.3m).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Dango Ouattara (\u00a36.3m) offers an intriguing midfield alternative.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Palmer (CHE) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Palmer",
-      "club": "CHE",
-      "tags": [
-        "fade/sell",
-        "rotation risk"
-      ],
-      "id": 154,
-      "verdict": "Mixed: some say buy, some say sell",
-      "stance": {
-        "buy": 1,
-        "sell": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Chelsea \u2013 Is it time to buy Cole Palmer or Morgan Rogers (again)?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "source": "Scout",
-          "text": "The desperation to sell Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) has turned 180 degrees, because the Blues are first for goals (30) and shots on target (84), soon visiting Coventry City, Ipswich Town and Crystal Palace \u2013 argu...",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Meanwhile, after no non-penalty attacking returns in seven outings, Palmer hit the post twice versus Liverpool and scored on Saturday.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "However, FPL managers may be even more interested in the fact that both Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) found the back of the net against City.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Palmer, meanwhile, has registered two big chances and 11 shots, although his underlying numbers suggest there is still room for improvement given his premium price tag.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Rogers (CHE) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Rogers",
-      "club": "CHE",
-      "tags": [
-        "fade/sell",
-        "rotation risk"
-      ],
-      "id": 40,
-      "verdict": "Mixed: some say buy, some say sell",
-      "stance": {
-        "buy": 1,
-        "sell": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Chelsea \u2013 Is it time to buy Cole Palmer or Morgan Rogers (again)?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "source": "Scout",
-          "text": "The desperation to sell Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) has turned 180 degrees, because the Blues are first for goals (30) and shots on target (84), soon visiting Coventry City, Ipswich Town and Crystal Palace \u2013 argu...",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "However, FPL managers may be even more interested in the fact that both Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) found the back of the net against City.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The desperation to sell Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) has turned 180 degrees, because the Blues are first for goals (30) and shots on target (84), soon visiting Coventry City, Ipswich Town and Crystal Palace \u2013 arguably the worst defences around...",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "tone": "neutral"
     }
   ],
   "links": [
@@ -565,8 +436,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "Hull v Spurs team news: Van Hecke misses out",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/hull-v-spurs-team-news-van-hecke-misses-out"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
