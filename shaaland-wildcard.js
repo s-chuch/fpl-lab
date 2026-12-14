@@ -3,7 +3,7 @@ window.FPL_WILDCARD_WATCH = {
   "gw": 6,
   "deadline": "2026-10-10 06:00 ET",
   "status": "confirmed",
-  "captured_at": "2026-12-13",
+  "captured_at": "2026-12-14",
   "chips": {
     "bboost": "played_gw1",
     "3xc": "played_gw3",
@@ -258,7 +258,7 @@ window.FPL_WILDCARD_WATCH = {
       }
     },
     "current": {
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "total_cost": 102.2,
       "prices": {
         "Tzolakis": 4.7,
