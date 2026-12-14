@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-13T19:34:57Z",
+ "generated_at": "2026-12-14T02:09:09Z",
  "gw": 16,
  "searches_used": 7,
- "last_attempt": "2026-12-13T19:34:57Z",
+ "last_attempt": "2026-12-14T02:09:09Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 321,
-  "cost_usd": 2.247
+  "searches": 328,
+  "cost_usd": 2.296
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Confirmed Fulham v Brentford team news: Yarmoliuk starts, Milambo in squad Brentford FC",
-   "snippet": "On Ajer, Andrews said: \"Kris has been amazing this season.",
-   "source_domain": "brentfordfc.com",
-   "published": "2026-12-12",
-   "url": "https://www.brentfordfc.com/en/news/first-team-confirmed-team-news-fulham-v-brentford-antoni-milambo-12-12-2026",
+   "headline": "FPL player price changes - risers, fallers and top transfers in Gameweek 15",
+   "snippet": "Price rises Gabriel Magalhaes (Arsenal) £8.3m Kristoffer Ajer (Brentford) £4.7m Dango Ouattara (Brentford) £6.3m Jean-Philippe Mateta",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-13",
+   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-rises-falls-and-top-transfers-in-gameweek-15",
    "yours": [
     "1360999"
    ]
