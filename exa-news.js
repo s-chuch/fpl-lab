@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-14T02:09:09Z",
+ "generated_at": "2026-12-14T08:42:10Z",
  "gw": 16,
  "searches_used": 7,
- "last_attempt": "2026-12-14T02:09:09Z",
+ "last_attempt": "2026-12-14T08:42:10Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 328,
-  "cost_usd": 2.296
+  "searches": 335,
+  "cost_usd": 2.345
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "FPL player price changes - risers, fallers and top transfers in Gameweek 15",
-   "snippet": "Price rises Gabriel Magalhaes (Arsenal) £8.3m Kristoffer Ajer (Brentford) £4.7m Dango Ouattara (Brentford) £6.3m Jean-Philippe Mateta",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-13",
-   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-rises-falls-and-top-transfers-in-gameweek-15",
+   "headline": "Confirmed Fulham v Brentford team news: Yarmoliuk starts, Milambo in squad Brentford FC",
+   "snippet": "On Ajer, Andrews said: \"Kris has been amazing this season.",
+   "source_domain": "brentfordfc.com",
+   "published": "2026-12-12",
+   "url": "https://www.brentfordfc.com/en/news/first-team-confirmed-team-news-fulham-v-brentford-antoni-milambo-12-12-2026",
    "yours": [
     "1360999"
    ]
@@ -31,11 +31,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Cole Palmer's pointed message, Joao Pedro injury boost and a huge Chelsea week for Xabi Alonso Football London",
-   "snippet": "Chelsea have nine days between City and Villa, so it gives Joao Pedro a big window to get himself fit.",
-   "source_domain": "football.london",
-   "published": "2026-12-13",
-   "url": "https://www.football.london/chelsea-fc/news/cole-palmers-pointed-message-joao-35048905",
+   "headline": "Chelsea FC injury update: Moises Caicedo, Joao Pedro, Emmanuel Emegha latest news and return dates The Standard",
+   "snippet": "Having recently suggested that Joao Pedro could be back to face Man City or Aston Villa, Alonso said ahead of the XX at the Etihad: “He will train more next week.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-14",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-update-caicedo-joao-pedro-emegha-james-latest-news-return-dates-b1308790.html",
    "yours": []
   },
   {
@@ -44,11 +44,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Van Dijk, Gravenberch, Leoni - Liverpool injury news and return dates before Bournemouth - Liverpool Echo",
-   "snippet": "Virgil van Dijk Captain Virgil van Dijk missed the draw with Leeds because of a swollen knee.",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-13",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/van-dijk-gravenberch-leoni-liverpool-35049648",
+   "headline": "Liverpool FC injury update: Virgil van Dijk, Ryan Gravenberch, Giovanni Leoni latest news and return dates The Standard",
+   "snippet": "Virgil van Dijk It is rare that Van Dijk misses Liverpool games through injury, but this has been the case for the loss to Porto and draw against Leeds.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-14",
+   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-update-van-dijk-gravenberch-leoni-latest-news-return-dates-b1308842.html",
    "yours": []
   },
   {
@@ -57,11 +57,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Why Matheus Cunha and Matthijs de Ligt are missing from Man United squad vs Crystal Palace - Manchester Evening News",
-   "snippet": "Why Matheus Cunha and Matthijs de Ligt are missing from Man United squad vs Crystal Palace Man Utd play Crystal Palace in the Premier League on Sunday night but they are without two important senior players.",
-   "source_domain": "manchestereveningnews.co.uk",
+   "headline": "Man Utd suffer huge injury blow as three stars miss Crystal Palace trip The Standard",
+   "snippet": "Speaking on Cunha and De Ligt’s absences, Pochettino told MUTV: “They are not available, both different issues, but small issues [that] we need to check day by day.",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-13",
-   "url": "https://www.manchestereveningnews.co.uk/sport/football/matheus-cunha-matthijs-de-ligt-35049788",
+   "url": "https://www.standard.co.uk/sport/football/man-utd-injury-blow-cunha-martinez-de-ligt-crystal-palace-b1308858.html",
    "yours": []
   },
   {
@@ -70,11 +70,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal FC XI vs Bournemouth: Starting lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "Injured: Saka Time and date: 2pm GMT on Sunday, December 13, 2026",
+   "headline": "Arsenal FC injury update: Bukayo Saka and Martin Zubimendi latest news and return dates The Standard",
+   "snippet": "Updates on Saka have been few and far between since initial reports that he was expected to be sidelined for up to eight weeks.",
    "source_domain": "standard.co.uk",
-   "published": "2026-12-13",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-bournemouth-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1308663.html",
+   "published": "2026-12-14",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-saka-zubimendi-latest-news-return-dates-b1308863.html",
    "yours": []
   },
   {
