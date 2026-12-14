@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-14 09:59 UTC",
+  "generated_at": "2026-12-14 10:39 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
@@ -46,14 +46,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 2
 };
