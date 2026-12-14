@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Bogle",
         "bench_ep": 3.5,
         "starter": "Van Hecke",
-        "starter_ep": 2.62
+        "starter_ep": 2.49
       }
     ],
     "bench_order": [
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.39,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 2.62,
+        "ep_next": 2.49,
         "status": "doubt"
       },
       {
