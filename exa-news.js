@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-14T08:42:10Z",
+ "generated_at": "2026-12-14T15:15:55Z",
  "gw": 16,
  "searches_used": 7,
- "last_attempt": "2026-12-14T08:42:10Z",
+ "last_attempt": "2026-12-14T15:15:55Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 335,
-  "cost_usd": 2.345
+  "searches": 342,
+  "cost_usd": 2.394
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Confirmed Fulham v Brentford team news: Yarmoliuk starts, Milambo in squad Brentford FC",
-   "snippet": "On Ajer, Andrews said: \"Kris has been amazing this season.",
+   "headline": "Analysis: Brentford the Premier League form's side Brentford FC",
+   "snippet": "With Kristoffer Ajer ruled out by illness, Andrews deployed Vitaly Janelt in central defence, with Yehor Yarmoliuk and Mamadou Sangaré paired together for the first time in midfield.",
    "source_domain": "brentfordfc.com",
-   "published": "2026-12-12",
-   "url": "https://www.brentfordfc.com/en/news/first-team-confirmed-team-news-fulham-v-brentford-antoni-milambo-12-12-2026",
+   "published": "2026-12-14",
+   "url": "https://www.brentfordfc.com/en/news/analysis-fulham-0-brentford-2-premier-league",
    "yours": [
     "1360999"
    ]
@@ -31,11 +31,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea FC injury update: Moises Caicedo, Joao Pedro, Emmanuel Emegha latest news and return dates The Standard",
-   "snippet": "Having recently suggested that Joao Pedro could be back to face Man City or Aston Villa, Alonso said ahead of the XX at the Etihad: “He will train more next week.",
-   "source_domain": "standard.co.uk",
+   "headline": "The huge Premier League boost Chelsea must take advantage of Football London",
+   "snippet": "With the likes of Joao Pedro, Reece James and Jorrel Hato nearing returns from injury, the squad will only get better ahead of what promises to be a busy festive period.",
+   "source_domain": "football.london",
    "published": "2026-12-14",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-update-caicedo-joao-pedro-emegha-james-latest-news-return-dates-b1308790.html",
+   "url": "https://www.football.london/chelsea-fc/news/huge-premier-league-boost-chelsea-35049796",
    "yours": []
   },
   {
@@ -45,7 +45,7 @@ window.EXA_NEWS = {
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
    "headline": "Liverpool FC injury update: Virgil van Dijk, Ryan Gravenberch, Giovanni Leoni latest news and return dates The Standard",
-   "snippet": "Virgil van Dijk It is rare that Van Dijk misses Liverpool games through injury, but this has been the case for the loss to Porto and draw against Leeds.",
+   "snippet": "Liverpool have been without Virgil van Dijk for their last two games Getty \"We've given him a couple of days off to see how the body reacts and see if he can help us in the next ones.\" Potential return date: Saturday…",
    "source_domain": "standard.co.uk",
    "published": "2026-12-14",
    "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-update-van-dijk-gravenberch-leoni-latest-news-return-dates-b1308842.html",
@@ -71,7 +71,7 @@ window.EXA_NEWS = {
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
    "headline": "Arsenal FC injury update: Bukayo Saka and Martin Zubimendi latest news and return dates The Standard",
-   "snippet": "Updates on Saka have been few and far between since initial reports that he was expected to be sidelined for up to eight weeks.",
+   "snippet": "Bukayo Saka Saka has now missed 12 Arsenal games in a row with a quad injury sustained after just 10 minutes against Bayern Munich in October.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-14",
    "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-saka-zubimendi-latest-news-return-dates-b1308863.html",
@@ -83,11 +83,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "The 11 players set to miss Crystal Palace vs Man United as Marcus Rashford decision looms - Manchester Evening News",
-   "snippet": "Tyrick Mitchell (knee) is the \"closest one\" among the injured players to returning, according to Frank.",
-   "source_domain": "manchestereveningnews.co.uk",
-   "published": "2026-12-12",
-   "url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/man-united-injury-news-palace-35045976",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Crystal Palace Player Injury Latest --- --- --- Tyrick Mitchell - Details Chadi Riad - Details Ismaila Sarr Groin Details",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-13",
+   "url": "https://www.premierleague.com/en/news/4450606",
    "yours": []
   }
  ]

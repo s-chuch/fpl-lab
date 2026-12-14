@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-14 14:35 UTC",
+  "generated_at": "2026-12-14 15:14 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
@@ -49,8 +49,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL notes: Cunha injury, Mateta in form + two poor defences",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-notes-cunha-injury-mateta-in-form-two-poor-defences"
+      "title": "City rotation + Sunderland injuries: Latest FPL team news ahead of the EFL Cup",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/city-rotation-sunderland-injuries-latest-fpl-team-news-ahead-of-the-efl-cup"
     }
   ],
   "no_new": false,
