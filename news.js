@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-14 22:28 UTC",
+  "generated_at": "2026-12-14 23:08 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -69,6 +69,14 @@ window.FPL_NEWS = {
       "facts": [
         {
           "topic": "role",
+          "tone": "good",
+          "text": "Igor Thiago (\u00a37.7m) is on penalties and typically guarantees you 90 minutes (unlike the Bees\u2019 wingers) but Newcastle United have made defensive strides in recent weeks, with the return of big Dan Burn (\u00a34.8m) really shoring things up at the back.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
+        },
+        {
+          "topic": "role",
           "tone": "neutral",
           "text": "Igor Thiago (\u00a37.7m) comes to mind, factoring in last season\u2019s numbers, his penalty-taking and tendency to play 90 minutes.",
           "source": "Scout",
@@ -76,10 +84,26 @@ window.FPL_NEWS = {
           "title": "Who has the best fixtures from FPL Gameweek 16?"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
     }
   ],
   "split": [
+    {
+      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Bogle",
+      "club": "LEE",
+      "tags": [],
+      "id": 330,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
     {
       "text": "Crooks (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
@@ -356,62 +380,6 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
-    },
-    {
-      "text": "Murillo (NFO) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Murillo",
-      "club": "NFO",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 472,
-      "verdict": "Fitness or rotation doubts",
-      "stance": {
-        "risk": 2
-      },
-      "quotes": [
-        {
-          "source": "Hub",
-          "text": "Murillo is the only suspended player heading into Gameweek 16, with one match of Gameweek 15 to go on Monday.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
-          "title": "FPL suspensions: Yellow and red cards tracker"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: \u00a34.4m DefCon king, Sunderland injuries + Murillo ban  Sunderland and Nottm Forest share the spoils on Wearside",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-notes-4-4m-defcon-king-sunderland-injuries-murillo-ban",
-          "title": "FPL notes: \u00a34.4m DefCon king, Sunderland injuries + Murillo ban"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Nottingham Forest defender Murillo became the latest player to reach the five yellow cards mark, meaning he will miss Gameweek 16.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
-          "title": "FPL suspensions: Yellow and red cards tracker"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Murillo \u2018s (\u00a35.5m) suspension against Everton isn\u2019t ideal, although the Toffees are winless in five and have lost three of these on the road.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "tone": "bad"
     }
   ],
   "links": [
@@ -436,8 +404,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
