@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.84,
     "vice": "Tzolakis",
-    "vice_ep": 4.4,
+    "vice_ep": 5.04,
     "bench_swaps": [
       {
         "bench": "Muharemović",
@@ -149,7 +149,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.4,
+        "ep_next": 5.04,
         "status": "ok"
       },
       {
