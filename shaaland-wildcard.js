@@ -116,14 +116,14 @@ window.FPL_WILDCARD_WATCH = {
       {
         "bench": "Muharemović",
         "bench_ep": 4.39,
-        "starter": "Ajer",
-        "starter_ep": 2.46
+        "starter": "Van Hecke",
+        "starter_ep": 2.19
       },
       {
         "bench": "Silva",
         "bench_ep": 4.32,
-        "starter": "Van Hecke",
-        "starter_ep": 2.49
+        "starter": "Ajer",
+        "starter_ep": 2.46
       }
     ],
     "bench_order": [
@@ -161,7 +161,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 2.49,
+        "ep_next": 2.19,
         "status": "doubt"
       },
       {

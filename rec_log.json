@@ -1773,20 +1773,20 @@
   "bench": [
    1,
    154,
-   112,
-   87
+   87,
+   112
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "944d8c772304",
+  "code_sha": "d7712ac3abba",
   "ft": 1,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-14T21:49:58+00:00",
-  "saved_at_et": "2026-12-14 4:49 PM ET",
+  "saved_at": "2026-12-14T22:29:12+00:00",
+  "saved_at_et": "2026-12-14 5:29 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1794,7 +1794,7 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 5.02
+    "xp": 5.04
    },
    {
     "club": "LEE",
@@ -1881,18 +1881,18 @@
     "xp": 3.39
    },
    {
-    "club": "TOT",
-    "id": 112,
-    "name": "Van Hecke",
-    "pos": "DEF",
-    "xp": 2.49
-   },
-   {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
     "xp": 2.46
+   },
+   {
+    "club": "TOT",
+    "id": 112,
+    "name": "Van Hecke",
+    "pos": "DEF",
+    "xp": 2.19
    }
   ],
   "status": "pending",

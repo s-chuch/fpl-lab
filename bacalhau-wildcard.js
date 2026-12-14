@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Bogle",
         "bench_ep": 3.5,
         "starter": "Van Hecke",
-        "starter_ep": 2.49
+        "starter_ep": 2.19
       }
     ],
     "bench_order": [
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 2.49,
+        "ep_next": 2.19,
         "status": "doubt"
       },
       {
