@@ -264,7 +264,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-14",
-      "total_cost": 102.2,
+      "total_cost": 102.3,
       "prices": {
         "Tzolakis": 4.7,
         "De Cuyper": 5.7,
@@ -280,7 +280,7 @@ window.FPL_WILDCARD_WATCH = {
         "Raya": 6.2,
         "Evanilson": 6.7,
         "Silva": 5.2,
-        "Muharemović": 5.3
+        "Muharemović": 5.4
       }
     },
     "entry_prices": {
@@ -294,7 +294,7 @@ window.FPL_WILDCARD_WATCH = {
       "Ajer": 4.6,
       "O.Dango": 6.2
     },
-    "total_delta": 3.4,
+    "total_delta": 3.5,
     "players": [
       {
         "name": "De Cuyper",
@@ -434,10 +434,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "baseline_cost": null,
-        "current_cost": 5.3,
+        "current_cost": 5.4,
         "delta": null,
         "entry_cost": 5.2,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.2,
         "status": "added"
       },
       {
@@ -523,14 +523,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-23",
-        "event": "price_change",
-        "player": "Tavernier",
-        "from": 6.7,
-        "to": 6.8,
-        "delta": 0.1
-      },
       {
         "date": "2026-11-25",
         "event": "price_change",
@@ -826,6 +818,14 @@ window.FPL_WILDCARD_WATCH = {
         "from": 7.0,
         "to": 6.9,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-14",
+        "event": "price_change",
+        "player": "Muharemović",
+        "from": 5.3,
+        "to": 5.4,
+        "delta": 0.1
       }
     ]
   },
