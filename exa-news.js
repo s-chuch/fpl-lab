@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-14T21:50:29Z",
+ "generated_at": "2026-12-15T04:24:23Z",
  "gw": 16,
  "searches_used": 9,
- "last_attempt": "2026-12-14T21:50:29Z",
+ "last_attempt": "2026-12-15T04:24:23Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 351,
-  "cost_usd": 2.457
+  "searches": 360,
+  "cost_usd": 2.52
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Tottenham: Roberto De Zerbi explains Jan Paul van Hecke and Sandro Tonali absences vs Hull The Standard",
-   "snippet": "Van Hecke misses out after struggling with a virus in recent days, while De Zerbi says he did not want to risk Tonali after he complained of an issue during last weekend’s 1-1 draw with Arsenal.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-14",
-   "url": "https://www.standard.co.uk/sport/football/tottenham-van-hecke-tonali-injury-latest-de-zerbi-b1309020.html",
+   "headline": "Roberto's update on Tosin's injury at Hull",
+   "snippet": "Roberto was also without the services of another centre-back, Jan Paul van Hecke, due to illness at the MKM Stadium, where an own goal from Antonin Kinsky and Oli McBurnie's penalty in the space of 10 minutes in the…",
+   "source_domain": "tottenhamhotspur.com",
+   "published": "2026-12-15",
+   "url": "https://www.tottenhamhotspur.com/news/1271167/robertos-update-on-tosins-injury-at-hull",
    "yours": [
     "1360920",
     "1360999"
@@ -61,7 +61,7 @@ window.EXA_NEWS = {
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
    "headline": "Liverpool FC injury update: Virgil van Dijk, Ryan Gravenberch, Giovanni Leoni latest news and return dates The Standard",
-   "snippet": "The Spaniard will be boosted by the returns of Alexis Mac Allister and Bradley Barcola after suspension, though there are doubts over captain Virgil van Dijk's availability after he sat out the draw with Leeds.",
+   "snippet": "Virgil van Dijk It is rare that Van Dijk misses Liverpool games through injury, but this has been the case for the loss to Porto and draw against Leeds.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-14",
    "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-update-van-dijk-gravenberch-leoni-latest-news-return-dates-b1308842.html",
@@ -98,12 +98,12 @@ window.EXA_NEWS = {
    "team": "HUL",
    "fpl_status": "d",
    "fpl_chance": 75,
-   "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Hull City vs Tottenham: Oli McBurnie scores pen after Mohammed Kudus handball Football News Sky Sports",
-   "snippet": "Hull City vs Tottenham: Oli McBurnie scores pen after Mohammed Kudus handball Monday 14 December 2026 20:36, UK Oli McBurnie scored a penalty to put Hull ahead after a Mohammed Kudus handball in their Premier League…",
-   "source_domain": "skysports.com",
-   "published": "2026-12-14",
-   "url": "https://www.skysports.com/watch/video/13623907/goal-o-mcburnie-pen-hull-2-0-tottenham-hotspur",
+   "fpl_news": "Thigh injury - 75% chance of playing",
+   "headline": "McBurnie forced off in Hull's match with Spurs",
+   "snippet": "McBurnie forced off in Hull's match with Spurs McBurnie forced off in Hull's match with Spurs 14 Dec 2026 © PREMIER LEAGUE 2026",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-15",
+   "url": "https://www.premierleague.com/en/news/4796110/mcburnie-goes-off-injured-in-hulls-match-with-spurs",
    "yours": []
   },
   {
