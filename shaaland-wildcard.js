@@ -25,28 +25,15 @@ window.FPL_WILDCARD_WATCH = {
     },
     {
       "pos": "DEF",
-      "name": "Van Hecke",
-      "club": "TOT",
-      "fixture": "LIV (A)"
+      "name": "Silva",
+      "club": "BOU",
+      "fixture": "COV (H)"
     },
     {
       "pos": "DEF",
-      "name": "Ajer",
-      "club": "BRE",
-      "fixture": "NEW (H)"
-    },
-    {
-      "pos": "MID",
-      "name": "Tavernier",
-      "club": "BOU",
-      "fixture": "COV (H)",
-      "vice": true
-    },
-    {
-      "pos": "MID",
-      "name": "Groß",
-      "club": "BHA",
-      "fixture": "IPS (H)"
+      "name": "Muharemović",
+      "club": "LEE",
+      "fixture": "FUL (H)"
     },
     {
       "pos": "MID",
@@ -62,9 +49,28 @@ window.FPL_WILDCARD_WATCH = {
     },
     {
       "pos": "MID",
+      "name": "Groß",
+      "club": "BHA",
+      "fixture": "IPS (H)"
+    },
+    {
+      "pos": "MID",
+      "name": "Tavernier",
+      "club": "BOU",
+      "fixture": "COV (H)",
+      "vice": true
+    },
+    {
+      "pos": "MID",
       "name": "Palmer",
       "club": "CHE",
       "fixture": "AVL (H)"
+    },
+    {
+      "pos": "FWD",
+      "name": "N.Jackson",
+      "club": "AVL",
+      "fixture": "CHE (A)"
     },
     {
       "pos": "FWD",
@@ -72,12 +78,6 @@ window.FPL_WILDCARD_WATCH = {
       "club": "MCI",
       "fixture": "HUL (H)",
       "captain": true
-    },
-    {
-      "pos": "FWD",
-      "name": "N.Jackson",
-      "club": "AVL",
-      "fixture": "CHE (A)"
     }
   ],
   "bench": [
@@ -95,15 +95,15 @@ window.FPL_WILDCARD_WATCH = {
     },
     {
       "pos": "DEF",
-      "name": "Silva",
-      "club": "BOU",
-      "fixture": "COV (H)"
+      "name": "Van Hecke",
+      "club": "TOT",
+      "fixture": "LIV (A)"
     },
     {
       "pos": "DEF",
-      "name": "Muharemović",
-      "club": "LEE",
-      "fixture": "FUL (H)"
+      "name": "Ajer",
+      "club": "BRE",
+      "fixture": "NEW (H)"
     }
   ],
   "note": "Confirmed GW15 squad — the GW15 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
@@ -112,25 +112,12 @@ window.FPL_WILDCARD_WATCH = {
     "captain_ep": 5.84,
     "vice": "Tzolakis",
     "vice_ep": 5.04,
-    "bench_swaps": [
-      {
-        "bench": "Muharemović",
-        "bench_ep": 4.39,
-        "starter": "Van Hecke",
-        "starter_ep": 2.19
-      },
-      {
-        "bench": "Silva",
-        "bench_ep": 4.32,
-        "starter": "Ajer",
-        "starter_ep": 2.46
-      }
-    ],
+    "bench_swaps": [],
     "bench_order": [
       "Raya",
-      "Muharemović",
-      "Silva",
-      "Evanilson"
+      "Evanilson",
+      "Ajer",
+      "Van Hecke"
     ],
     "bench_order_changed": true,
     "availability_flags": [
@@ -159,27 +146,15 @@ window.FPL_WILDCARD_WATCH = {
         "status": "ok"
       },
       {
-        "name": "Van Hecke",
+        "name": "Silva",
         "pos": "DEF",
-        "ep_next": 2.19,
-        "status": "doubt"
-      },
-      {
-        "name": "Ajer",
-        "pos": "DEF",
-        "ep_next": 2.46,
-        "status": "doubt"
-      },
-      {
-        "name": "Tavernier",
-        "pos": "MID",
-        "ep_next": 3.62,
+        "ep_next": 4.32,
         "status": "ok"
       },
       {
-        "name": "Groß",
-        "pos": "MID",
-        "ep_next": 4.36,
+        "name": "Muharemović",
+        "pos": "DEF",
+        "ep_next": 4.39,
         "status": "ok"
       },
       {
@@ -195,21 +170,33 @@ window.FPL_WILDCARD_WATCH = {
         "status": "ok"
       },
       {
+        "name": "Groß",
+        "pos": "MID",
+        "ep_next": 4.36,
+        "status": "ok"
+      },
+      {
+        "name": "Tavernier",
+        "pos": "MID",
+        "ep_next": 3.62,
+        "status": "ok"
+      },
+      {
         "name": "Palmer",
         "pos": "MID",
         "ep_next": 3.39,
         "status": "ok"
       },
       {
-        "name": "Haaland",
-        "pos": "FWD",
-        "ep_next": 5.84,
-        "status": "ok"
-      },
-      {
         "name": "N.Jackson",
         "pos": "FWD",
         "ep_next": 4.05,
+        "status": "ok"
+      },
+      {
+        "name": "Haaland",
+        "pos": "FWD",
+        "ep_next": 5.84,
         "status": "ok"
       }
     ],
@@ -227,16 +214,16 @@ window.FPL_WILDCARD_WATCH = {
         "status": "ok"
       },
       {
-        "name": "Silva",
+        "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 4.32,
-        "status": "ok"
+        "ep_next": 2.19,
+        "status": "doubt"
       },
       {
-        "name": "Muharemović",
+        "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 4.39,
-        "status": "ok"
+        "ep_next": 2.46,
+        "status": "doubt"
       }
     ]
   },
@@ -268,19 +255,19 @@ window.FPL_WILDCARD_WATCH = {
       "prices": {
         "Tzolakis": 4.7,
         "De Cuyper": 5.7,
-        "Van Hecke": 5.3,
-        "Ajer": 4.7,
-        "Tavernier": 6.9,
-        "Groß": 6.3,
+        "Silva": 5.2,
+        "Muharemović": 5.4,
         "Barnes": 6.5,
         "O.Dango": 6.3,
+        "Groß": 6.3,
+        "Tavernier": 6.9,
         "Palmer": 9.5,
-        "Haaland": 15.8,
         "N.Jackson": 7.1,
+        "Haaland": 15.8,
         "Raya": 6.2,
         "Evanilson": 6.7,
-        "Silva": 5.2,
-        "Muharemović": 5.4
+        "Van Hecke": 5.3,
+        "Ajer": 4.7
       }
     },
     "entry_prices": {

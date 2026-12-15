@@ -1780,19 +1780,19 @@
    1,
    236,
    330,
-   112
+   94
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "8c91b3567124",
+  "code_sha": "378e4ba9c860",
   "ft": 2,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-15T09:39:24+00:00",
-  "saved_at_et": "2026-12-15 4:39 AM ET",
+  "saved_at": "2026-12-15T10:19:09+00:00",
+  "saved_at_et": "2026-12-15 5:19 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1808,6 +1808,13 @@
     "name": "Hill",
     "pos": "DEF",
     "xp": 4.68
+   },
+   {
+    "club": "LEE",
+    "id": 334,
+    "name": "Muharemović",
+    "pos": "DEF",
+    "xp": 4.4
    },
    {
     "club": "BHA",
@@ -1829,13 +1836,6 @@
     "name": "Groß",
     "pos": "MID",
     "xp": 4.36
-   },
-   {
-    "club": "NFO",
-    "id": 480,
-    "name": "Gibbs-White",
-    "pos": "MID",
-    "xp": 4.3
    },
    {
     "club": "BRE",
@@ -1894,26 +1894,26 @@
     "xp": 3.5
    },
    {
-    "club": "TOT",
-    "id": 112,
-    "name": "Van Hecke",
-    "pos": "DEF",
-    "xp": 2.19
+    "club": "BRE",
+    "id": 94,
+    "name": "Schade",
+    "pos": "MID",
+    "xp": 2.41
    }
   ],
   "status": "pending",
   "transfers": [
    {
+    "in": "Muharemović",
+    "in_id": 334,
+    "out": "Van Hecke",
+    "out_id": 112
+   },
+   {
     "in": "Calvert-Lewin",
     "in_id": 346,
     "out": "Isak",
     "out_id": 379
-   },
-   {
-    "in": "Gibbs-White",
-    "in_id": 480,
-    "out": "Schade",
-    "out_id": 94
    }
   ],
   "vice": 572,
@@ -1921,17 +1921,17 @@
   "xi": [
    572,
    60,
+   334,
    504,
    115,
    124,
-   480,
    95,
    68,
    411,
    346,
    79
   ],
-  "xp": 54.2
+  "xp": 54.3
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

@@ -1,9 +1,109 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-15 09:38 UTC",
+  "generated_at": "2026-12-15 10:17 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "Jacquet (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Jacquet",
+      "club": "LIV",
+      "tags": [],
+      "id": 362,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Should the injury prove to be a short-term issue, J\u00e9r\u00e9my Jacquet (\u00a35.2m) looks the pick of the bunch.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Should the injury prove to be a short-term issue, J\u00e9r\u00e9my Jacquet (\u00a35.2m) looks the pick of the bunch.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "At \u00a35.2m, Jacquet offers an affordable route into the team with the best defensive fixtures, although we'd be keeping a close eye on Van Dijk's fitness before making a move.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "That\u2019s ideal for Jeremy Jacquet \u2018s (\u00a35.2m) owners, despite Andoni Iraola not knowing when Virgil van Dijk (\u00a36.5m) will recover from his knee problem.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Muharemovi\u0107",
+      "club": "LEE",
+      "tags": [],
+      "id": 334,
+      "verdict": "Leaning keep / hold",
+      "stance": {
+        "hold": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "Yet James Trafford (\u00a35.2m) and Tarik Muharemovic (\u00a35.3m) proved at Anfield that the Whites can keep out any opponent.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "\u00d8degaard is another popular acquisition following his brace against Bournemouth, while defensive duo James Hill and Tarik Muharemovi\u0107 are also attracting interest ahead of their favourable home fixtures in Gameweek 16.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Yet James Trafford (\u00a35.2m) and Tarik Muharemovic (\u00a35.3m) proved at Anfield that the Whites can keep out any opponent.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "tone": "good"
+    },
     {
       "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
       "sources": [
@@ -111,9 +211,59 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Virgil (LIV) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Virgil",
+      "club": "LIV",
+      "tags": [],
+      "id": 356,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "However, Virgil van Dijk's absence against Leeds at the weekend adds a degree of uncertainty.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "That\u2019s ideal for Jeremy Jacquet \u2018s (\u00a35.2m) owners, despite Andoni Iraola not knowing when Virgil van Dijk (\u00a36.5m) will recover from his knee problem.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "tone": "neutral"
     }
   ],
   "split": [
+    {
+      "text": "Ajayi (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Ajayi",
+      "club": "HUL",
+      "tags": [],
+      "id": 279,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
     {
       "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
@@ -346,94 +496,20 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Gomez (BHA) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
       ],
-      "player": "Gourna-Douath",
-      "club": "HUL",
+      "player": "Gomez",
+      "club": "BHA",
       "tags": [],
-      "id": 589,
+      "id": 127,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
       "facts": [],
       "tone": "neutral"
-    },
-    {
-      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Haaland",
-      "club": "MCI",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 411,
-      "verdict": "Captain candidate",
-      "stance": {
-        "captain": 2,
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "However, for FPL managers planning to regularly hand Erling Haaland the armband over the festive period, Rogers looks the better-value option of the two , combining superior goal threat with impressive security of minutes.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "source": "Scout",
-          "text": "Nobody beats his five double-digit hauls, and only Erling Haaland (\u00a315.8m) boasts more shots on target (19), so this run of three blanks shouldn\u2019t continue.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "source": "Scout",
-          "text": "But only Haaland \u2013 a great way to use the Triple Captain chip in Gameweek 16 \u2013 gets regular attacking starts.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Nobody beats his five double-digit hauls, and only Erling Haaland (\u00a315.8m) boasts more shots on target (19), so this run of three blanks shouldn\u2019t continue.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Let\u2019s cut to the chase: we\u2019re looking at Erling Haaland (\u00a315.8m) and triple-ups/double-ups from Bournemouth, Brighton and Hove Albion and Leeds United this week.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
-        },
-        {
-          "topic": "captain",
-          "tone": "good",
-          "text": "But only Haaland \u2013 a great way to use the Triple Captain chip in Gameweek 16 \u2013 gets regular attacking starts.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "links": [
@@ -458,14 +534,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "Isak, Jackson, Odegaard, Barnes: Buy, keep or sell in Gameweek 16?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/isak-jackson-odegaard-barnes-buy-keep-or-sell-in-gameweek-16"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 3
 };

@@ -20,27 +20,33 @@ window.FPL_WILDCARD_WATCH = {
     },
     {
       "pos": "DEF",
-      "name": "De Cuyper",
-      "club": "BHA",
-      "fixture": "IPS (H)"
-    },
-    {
-      "pos": "DEF",
-      "name": "Van Hecke",
-      "club": "TOT",
-      "fixture": "LIV (A)"
-    },
-    {
-      "pos": "DEF",
       "name": "Hill",
       "club": "BOU",
       "fixture": "COV (H)"
     },
     {
       "pos": "DEF",
+      "name": "De Cuyper",
+      "club": "BHA",
+      "fixture": "IPS (H)"
+    },
+    {
+      "pos": "DEF",
       "name": "Vuskovic",
       "club": "BHA",
       "fixture": "IPS (H)"
+    },
+    {
+      "pos": "MID",
+      "name": "Schade",
+      "club": "BRE",
+      "fixture": "NEW (H)"
+    },
+    {
+      "pos": "MID",
+      "name": "Tavernier",
+      "club": "BOU",
+      "fixture": "COV (H)"
     },
     {
       "pos": "MID",
@@ -53,12 +59,6 @@ window.FPL_WILDCARD_WATCH = {
       "name": "Dewsbury-Hall",
       "club": "EVE",
       "fixture": "NFO (A)"
-    },
-    {
-      "pos": "MID",
-      "name": "Tavernier",
-      "club": "BOU",
-      "fixture": "COV (H)"
     },
     {
       "pos": "MID",
@@ -88,10 +88,10 @@ window.FPL_WILDCARD_WATCH = {
       "fixture": "MUN (H)"
     },
     {
-      "pos": "MID",
-      "name": "Schade",
-      "club": "BRE",
-      "fixture": "NEW (H)"
+      "pos": "DEF",
+      "name": "Van Hecke",
+      "club": "TOT",
+      "fixture": "LIV (A)"
     },
     {
       "pos": "DEF",
@@ -112,19 +112,12 @@ window.FPL_WILDCARD_WATCH = {
     "captain_ep": 5.84,
     "vice": "Tzolakis",
     "vice_ep": 5.04,
-    "bench_swaps": [
-      {
-        "bench": "Bogle",
-        "bench_ep": 3.5,
-        "starter": "Van Hecke",
-        "starter_ep": 2.19
-      }
-    ],
+    "bench_swaps": [],
     "bench_order": [
       "Raya",
       "Isak",
       "Bogle",
-      "Schade"
+      "Van Hecke"
     ],
     "bench_order_changed": true,
     "availability_flags": [
@@ -142,27 +135,33 @@ window.FPL_WILDCARD_WATCH = {
         "status": "ok"
       },
       {
-        "name": "De Cuyper",
-        "pos": "DEF",
-        "ep_next": 4.03,
-        "status": "ok"
-      },
-      {
-        "name": "Van Hecke",
-        "pos": "DEF",
-        "ep_next": 2.19,
-        "status": "doubt"
-      },
-      {
         "name": "Hill",
         "pos": "DEF",
         "ep_next": 4.68,
         "status": "ok"
       },
       {
+        "name": "De Cuyper",
+        "pos": "DEF",
+        "ep_next": 4.03,
+        "status": "ok"
+      },
+      {
         "name": "Vuskovic",
         "pos": "DEF",
         "ep_next": 4.12,
+        "status": "ok"
+      },
+      {
+        "name": "Schade",
+        "pos": "MID",
+        "ep_next": 2.41,
+        "status": "ok"
+      },
+      {
+        "name": "Tavernier",
+        "pos": "MID",
+        "ep_next": 3.62,
         "status": "ok"
       },
       {
@@ -175,12 +174,6 @@ window.FPL_WILDCARD_WATCH = {
         "name": "Dewsbury-Hall",
         "pos": "MID",
         "ep_next": 3.59,
-        "status": "ok"
-      },
-      {
-        "name": "Tavernier",
-        "pos": "MID",
-        "ep_next": 3.62,
         "status": "ok"
       },
       {
@@ -210,10 +203,10 @@ window.FPL_WILDCARD_WATCH = {
         "status": "ok"
       },
       {
-        "name": "Schade",
-        "pos": "MID",
-        "ep_next": 2.41,
-        "status": "ok"
+        "name": "Van Hecke",
+        "pos": "DEF",
+        "ep_next": 2.19,
+        "status": "doubt"
       },
       {
         "name": "Bogle",
@@ -256,18 +249,18 @@ window.FPL_WILDCARD_WATCH = {
       "total_cost": 102.0,
       "prices": {
         "Tzolakis": 4.7,
-        "De Cuyper": 5.7,
-        "Van Hecke": 5.3,
         "Hill": 5.9,
+        "De Cuyper": 5.7,
         "Vuskovic": 5.5,
+        "Schade": 5.8,
+        "Tavernier": 6.9,
         "Groß": 6.3,
         "Dewsbury-Hall": 6.7,
-        "Tavernier": 6.9,
         "O.Dango": 6.3,
         "Haaland": 15.8,
         "Evanilson": 6.7,
         "Raya": 6.2,
-        "Schade": 5.8,
+        "Van Hecke": 5.3,
         "Bogle": 4.9,
         "Isak": 9.3
       }
