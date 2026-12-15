@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-15 14:06 UTC",
+  "generated_at": "2026-12-15 14:56 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -30,6 +30,90 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
+    },
+    {
+      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 411,
+      "verdict": "Captain candidate",
+      "stance": {
+        "captain": 2,
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "However, for FPL managers planning to regularly hand Erling Haaland the armband over the festive period, Rogers looks the better-value option of the two , combining superior goal threat with impressive security of minutes.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "source": "Scout",
+          "text": "Nobody beats his five double-digit hauls, and only Erling Haaland (\u00a315.8m) boasts more shots on target (19), so this run of three blanks shouldn\u2019t continue.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "source": "Scout",
+          "text": "But only Haaland \u2013 a great way to use the Triple Captain chip in Gameweek 16 \u2013 gets regular attacking starts.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Nobody beats his five double-digit hauls, and only Erling Haaland (\u00a315.8m) boasts more shots on target (19), so this run of three blanks shouldn\u2019t continue.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "According to market odds, their goals projection is 2.78 and Haaland is at a huge 71% to score at any time too.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-16-article-26-27",
+          "title": "Best FPL players for Gameweek 16"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Let\u2019s cut to the chase: we\u2019re looking at Erling Haaland (\u00a315.8m) and triple-ups/double-ups from Bournemouth, Brighton and Hove Albion and Leeds United this week.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
+        },
+        {
+          "topic": "captain",
+          "tone": "good",
+          "text": "But only Haaland \u2013 a great way to use the Triple Captain chip in Gameweek 16 \u2013 gets regular attacking starts.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Thiago (BRE) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
@@ -210,73 +294,49 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
-        "Fix",
+        "Hub",
         "Ingenuity",
         "Scout"
       ],
-      "player": "Haaland",
-      "club": "MCI",
-      "tags": [
-        "captain talk"
+      "player": "Gro\u00df",
+      "club": "BHA",
+      "tags": [],
+      "id": 124,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Hill (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
       ],
-      "id": 411,
-      "verdict": "Captain candidate",
-      "stance": {
-        "captain": 2,
-        "buy": 1
-      },
-      "quotes": [
+      "player": "Hill",
+      "club": "BOU",
+      "tags": [],
+      "id": 60,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
         {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "\u00d8degaard is another popular acquisition following his brace against Bournemouth, while defensive duo James Hill and Tarik Muharemovi\u0107 are also attracting interest ahead of their favourable home fixtures in Gameweek 16.",
           "source": "Fix",
-          "text": "However, for FPL managers planning to regularly hand Erling Haaland the armband over the festive period, Rogers looks the better-value option of the two , combining superior goal threat with impressive security of minutes.",
-          "stance": [
-            "captain"
-          ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
           "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
         },
         {
-          "source": "Scout",
-          "text": "Nobody beats his five double-digit hauls, and only Erling Haaland (\u00a315.8m) boasts more shots on target (19), so this run of three blanks shouldn\u2019t continue.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "source": "Scout",
-          "text": "But only Haaland \u2013 a great way to use the Triple Captain chip in Gameweek 16 \u2013 gets regular attacking starts.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Nobody beats his five double-digit hauls, and only Erling Haaland (\u00a315.8m) boasts more shots on target (19), so this run of three blanks shouldn\u2019t continue.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
           "topic": "price",
           "tone": "neutral",
-          "text": "Let\u2019s cut to the chase: we\u2019re looking at Erling Haaland (\u00a315.8m) and triple-ups/double-ups from Bournemouth, Brighton and Hove Albion and Leeds United this week.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
-        },
-        {
-          "topic": "captain",
-          "tone": "good",
-          "text": "But only Haaland \u2013 a great way to use the Triple Captain chip in Gameweek 16 \u2013 gets regular attacking starts.",
+          "text": "The centre-back is FPL\u2019s leader for defensive contributions (DefCon) points, pipping James Hill (\u00a35.9m) even though the latter has collected more DefCon actions (184).",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
           "title": "Who has the best fixtures from FPL Gameweek 16?"
@@ -651,58 +711,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Saka (ARS) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Saka",
-      "club": "ARS",
-      "tags": [],
-      "id": 12,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "He and Kai Havertz (\u00a37.4m) both took a penalty on Sunday, in Bukayo Saka \u2018s (\u00a39.4m) continued absence.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Silva",
-      "club": "BOU",
-      "tags": [],
-      "id": 566,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Both he and Antonio Silva (\u00a35.2m) are yet to receive a fifth yellow card, keeping them available for Gameweek 16.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "split": [
@@ -828,22 +836,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Gro\u00df",
-      "club": "BHA",
-      "tags": [],
-      "id": 124,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "Havertz (ARS) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -891,37 +883,86 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Hill (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Jo\u00e3o Pedro (CHE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
       ],
-      "player": "Hill",
-      "club": "BOU",
-      "tags": [],
-      "id": 60,
+      "player": "Jo\u00e3o Pedro",
+      "club": "CHE",
+      "tags": [
+        "injury/doubt"
+      ],
+      "id": 165,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
       "facts": [
         {
-          "topic": "fixture",
+          "topic": "role",
           "tone": "good",
-          "text": "\u00d8degaard is another popular acquisition following his brace against Bournemouth, while defensive duo James Hill and Tarik Muharemovi\u0107 are also attracting interest ahead of their favourable home fixtures in Gameweek 16.",
+          "text": "However, he remains on penalty duty , while the potential return of Jo\u00e3o Pedro could further boost his FPL appeal.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
           "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
         },
         {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "The centre-back is FPL\u2019s leader for defensive contributions (DefCon) points, pipping James Hill (\u00a35.9m) even though the latter has collected more DefCon actions (184).",
+          "topic": "form",
+          "tone": "good",
+          "text": "This return to form didn\u2019t even need Joao Pedro (\u00a37.5m) to come back.",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
           "title": "Who has the best fixtures from FPL Gameweek 16?"
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Konsa (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Konsa",
+      "club": "ARS",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 31,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "With Ezri Konsa (\u00a34.7m) and Riccardo Calafiori (\u00a35.6m) experiencing rotation, they\u2019re on many FPL chopping blocks.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "With Ezri Konsa (\u00a34.7m) and Riccardo Calafiori (\u00a35.6m) experiencing rotation, they\u2019re on many FPL chopping blocks.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Ezri Konsa\u2019s minutes look uncertain following William Saliba\u2019s return, prompting more than 150,000 FPL managers to sell the England international.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "bad"
     }
   ],
   "links": [
@@ -948,9 +989,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Ingenuity",
-      "title": "Premier League Goal Involvement Breakdown: Gameweek 16",
-      "url": "https://ingenuityfantasy.com/game-week-tips/premier-league-goal-involvement-breakdown-gameweek-16/"
+      "source": "Hub",
+      "title": "Best FPL players for Gameweek 16",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-16-article-26-27"
     }
   ],
   "no_new": false,
