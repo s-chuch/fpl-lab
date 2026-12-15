@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-15 08:58 UTC",
+  "generated_at": "2026-12-15 09:38 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -136,6 +136,33 @@ window.FPL_NEWS = {
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
           "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
         },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 453,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
         {
           "topic": "price",
           "tone": "neutral",
@@ -407,53 +434,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Havertz (ARS) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Havertz",
-      "club": "ARS",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 26,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Both \u00d8degaard and Kai Havertz converted from the spot against Bournemouth on Sunday, with the Arsenal captain subsequently explaining that the players discuss who feels most confident about taking them.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "He and Kai Havertz (\u00a37.4m) both took a penalty on Sunday, in Bukayo Saka \u2018s (\u00a39.4m) continued absence.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Both \u00d8degaard and Kai Havertz converted from the spot against Bournemouth on Sunday, with the Arsenal captain subsequently explaining that the players discuss who feels most confident about taking them.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "tone": "neutral"
     }
   ],
   "links": [
@@ -478,8 +458,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "Isak, Jackson, Odegaard, Barnes: Buy, keep or sell in Gameweek 16?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/isak-jackson-odegaard-barnes-buy-keep-or-sell-in-gameweek-16"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
