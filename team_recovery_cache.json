@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-15T12:15:32.020719+00:00",
+    "fetched_at": "2026-12-15T13:46:07.156611+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -53,7 +53,7 @@
           "date": "2026-12-14",
           "competition": "Premier League",
           "opponent": "Spurs",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-19",
@@ -260,7 +260,7 @@
           "date": "2026-12-14",
           "competition": "Premier League",
           "opponent": "Hull",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-19",
