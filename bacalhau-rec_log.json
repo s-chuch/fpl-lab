@@ -1640,6 +1640,165 @@
   "hits": 0,
   "saved_at": "2026-12-12T10:29:34+00:00",
   "saved_at_et": "2026-12-12 5:29 AM ET",
+  "score": {
+   "captain": {
+    "diff": 4,
+    "model": "Haaland",
+    "model_mult": 2,
+    "model_pts": 6,
+    "you": "Tzolakis",
+    "you_mult": 2,
+    "you_pts": 10
+   },
+   "chip": {
+    "model": null,
+    "you": null
+   },
+   "diff": 2,
+   "lineup": {
+    "diff": -2,
+    "model_autosubs": [
+     {
+      "in": "Tavernier",
+      "out": "Van Hecke"
+     }
+    ],
+    "model_bench_pts": 8,
+    "you_autosubs": [],
+    "you_bench_pts": 10
+   },
+   "model": 60,
+   "model_bench_lines": [
+    {
+     "name": "Raya",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "name": "Van Hecke",
+     "off": true,
+     "played": false,
+     "pts": 0
+    },
+    {
+     "name": "Bogle",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "name": "Schade",
+     "played": true,
+     "pts": 0
+    }
+   ],
+   "model_lines": [
+    {
+     "mult": 1,
+     "name": "Tzolakis",
+     "played": true,
+     "pts": 10
+    },
+    {
+     "mult": 1,
+     "name": "De Cuyper",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Hill",
+     "played": true,
+     "pts": 8
+    },
+    {
+     "mult": 1,
+     "name": "Tavernier",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Vuskovic",
+     "played": true,
+     "pts": 4
+    },
+    {
+     "mult": 1,
+     "name": "Groß",
+     "played": true,
+     "pts": 10
+    },
+    {
+     "mult": 1,
+     "name": "O.Dango",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 1,
+     "name": "Dewsbury-Hall",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 2,
+     "name": "Haaland",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 1,
+     "name": "Calvert-Lewin",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Isak",
+     "played": true,
+     "pts": 2
+    }
+   ],
+   "transfers": {
+    "diff": 0,
+    "model": [
+     {
+      "in": "Calvert-Lewin",
+      "in_pts": 2,
+      "net": 0,
+      "out": "Evanilson",
+      "out_pts": 2
+     }
+    ],
+    "model_hits": 0,
+    "model_net": 0,
+    "you": [],
+    "you_hits": 0,
+    "you_net": 0
+   },
+   "verdict": "You +2",
+   "you": 62,
+   "you_bench": [
+    "Raya",
+    "Van Hecke",
+    "Bogle",
+    "Isak"
+   ],
+   "you_xi": [
+    "Tzolakis",
+    "Hill",
+    "De Cuyper",
+    "Vuskovic",
+    "Schade",
+    "Tavernier",
+    "Groß",
+    "Dewsbury-Hall",
+    "O.Dango",
+    "Haaland",
+    "Evanilson"
+   ]
+  },
+  "scored_at_et": "2026-12-15 7:16 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1748,7 +1907,7 @@
     "xp": 2.62
    }
   ],
-  "status": "frozen",
+  "status": "scored",
   "transfers": [
    {
     "in": "Calvert-Lewin",
@@ -1786,13 +1945,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "66c5659ff3fc",
+  "code_sha": "3c43a0609c05",
   "ft": 2,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-15T11:37:34+00:00",
-  "saved_at_et": "2026-12-15 6:37 AM ET",
+  "saved_at": "2026-12-15T12:16:38+00:00",
+  "saved_at_et": "2026-12-15 7:16 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -1800,14 +1959,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 5.04
+    "xp": 4.96
    },
    {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 4.68
+    "xp": 4.69
    },
    {
     "club": "LEE",
@@ -1821,84 +1980,84 @@
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 4.12
+    "xp": 4.13
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.03
+    "xp": 4.04
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.36
+    "xp": 4.39
    },
    {
     "club": "BRE",
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.63
+    "xp": 3.69
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.62
+    "xp": 3.65
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.84
+    "xp": 5.8
    },
    {
     "club": "LEE",
     "id": 346,
     "name": "Calvert-Lewin",
     "pos": "FWD",
-    "xp": 5.0
+    "xp": 4.9
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.79
+    "xp": 3.75
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.81
+    "xp": 3.76
    },
    {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.59
+    "xp": 3.62
    },
    {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
-    "xp": 3.5
+    "xp": 3.53
    },
    {
     "club": "BRE",
     "id": 94,
     "name": "Schade",
     "pos": "MID",
-    "xp": 2.41
+    "xp": 2.5
    }
   ],
   "status": "pending",
@@ -1931,7 +2090,7 @@
    346,
    79
   ],
-  "xp": 54.3
+  "xp": 54.2
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

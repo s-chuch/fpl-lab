@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-15 11:36 UTC",
+  "generated_at": "2026-12-15 12:15 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -470,7 +470,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -480,31 +480,10 @@ window.FPL_NEWS = {
       "tags": [],
       "id": 249,
       "verdict": "Mentioned, no clear view",
-      "stance": {
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Barry injury, Gross strikes + Vuskovic ends DefCon drought  What we learned from the Amex as Brighton end the December hoodoo",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-notes-barry-injury-gross-strikes-vuskovic-ends-defcon-drought",
-          "title": "FPL notes: Barry injury, Gross strikes + Vuskovic ends DefCon drought"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Barry injury, Gross strikes + Vuskovic ends DefCon drought  What we learned from the Amex as Brighton end the December hoodoo",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-notes-barry-injury-gross-strikes-vuskovic-ends-defcon-drought",
-          "title": "FPL notes: Barry injury, Gross strikes + Vuskovic ends DefCon drought"
-        }
-      ],
-      "tone": "bad"
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     },
     {
       "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
@@ -673,8 +652,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Saudi Fantasy: Round 16 team reveals",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/saudi-fantasy-round-16-team-reveals-2"
+      "title": "FPL notes: McBurnie injury latest + why van Hecke missed out",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/fpl-notes-mcburnie-injury-latest-why-van-hecke-missed-out"
     }
   ],
   "no_new": false,
