@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-15T04:24:23Z",
+ "generated_at": "2026-12-15T10:58:04Z",
  "gw": 16,
  "searches_used": 9,
- "last_attempt": "2026-12-15T04:24:23Z",
+ "last_attempt": "2026-12-15T10:58:04Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 360,
-  "cost_usd": 2.52
+  "searches": 369,
+  "cost_usd": 2.583
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Roberto's update on Tosin's injury at Hull",
-   "snippet": "Roberto was also without the services of another centre-back, Jan Paul van Hecke, due to illness at the MKM Stadium, where an own goal from Antonin Kinsky and Oli McBurnie's penalty in the space of 10 minutes in the…",
-   "source_domain": "tottenhamhotspur.com",
+   "headline": "Tottenham injury update: Jan Paul van Hecke, Sandro Tonali, Tosin Adarabioyo latest news and return dates The Standard",
+   "snippet": "Jan Paul van Hecke was a surprise absentee for the trip to face Hull on Monday as he missed out with an illness.",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-15",
-   "url": "https://www.tottenhamhotspur.com/news/1271167/robertos-update-on-tosins-injury-at-hull",
+   "url": "https://www.standard.co.uk/sport/football/tottenham-injury-update-van-hecke-tonali-tosin-latest-news-return-dates-b1309012.html",
    "yours": [
     "1360920",
     "1360999"
@@ -86,11 +86,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Saka Goal.com",
-   "snippet": "Saka has been sidelined since picking up an injury early in the clash with Bayern Munich.",
-   "source_domain": "goal.com",
+   "headline": "Bukayo Saka return from injury to be delayed after Manchester United update Football London",
+   "snippet": "Bukayo Saka appears set to miss Arsenal's match with Manchester United despite initial hopes of a return ...",
+   "source_domain": "football.london",
    "published": "2026-12-14",
-   "url": "https://www.goal.com/en/news/united-clash-off-the-cards-saka-s-return-delayed/blt5852e6f35cfc5bce",
+   "url": "https://www.football.london/arsenal-fc/news/bukayo-saka-return-injury-arsenal-35054954",
    "yours": []
   },
   {
@@ -99,11 +99,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "McBurnie forced off in Hull's match with Spurs",
-   "snippet": "McBurnie forced off in Hull's match with Spurs McBurnie forced off in Hull's match with Spurs 14 Dec 2026 © PREMIER LEAGUE 2026",
-   "source_domain": "premierleague.com",
+   "headline": "Hull City 2-0 Tottenham analysis: McBurnie scores again but injury will concern - BBC Sport",
+   "snippet": "McBurnie scores again but injury will concern By Joe Rindl BBC Sport journalist Published 1 hour ago Hull City were just three points off the bottom three and winless since the second game of the season before they…",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-15",
-   "url": "https://www.premierleague.com/en/news/4796110/mcburnie-goes-off-injured-in-hulls-match-with-spurs",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cw987zeqp54jo",
    "yours": []
   },
   {
@@ -112,11 +112,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "Mauricio Pochettino holds emergency 'private talks' with Man Utd co-owner Sir Jim Ratcliffe to identify THREE January transfer targets Goal.",
-   "snippet": "Focusing on players entering the final six months of their deals is one potential workaround, with Fulham centre-back Calvin Bassey and Crystal Palace defenders Chris Richards and Tyrick Mitchell among the names…",
-   "source_domain": "goal.com",
-   "published": "2026-12-13",
-   "url": "https://www.goal.com/en/news/mauricio-pochettino-private-talks-man-utd-jim-ratcliffe-three-january-transfer-targets/blt95e97a2676998aea",
+   "headline": "FPL player price changes - risers, fallers and top transfers for Gameweek 16",
+   "snippet": "Price rises Tarik Muharemovic (Leeds) £5.4m Florian Wirtz (Liverpool) £8.1m Price falls Ezri Konsa (Arsenal) £4.6m Frank Onyeka (Coventry City) £4.7m Tyrick Mitchell (Crystal Palace) £4.2m Zian Flemming (Ipswich Town)…",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-15",
+   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-risers-fallers-and-top-transfers-for-gameweek-9",
    "yours": []
   }
  ]

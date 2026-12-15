@@ -1,9 +1,35 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-15 10:17 UTC",
+  "generated_at": "2026-12-15 10:56 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
+    {
+      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Calvert-Lewin",
+      "club": "LEE",
+      "tags": [],
+      "id": 346,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Dominic Calvert-Lewin is the most-bought player ahead of Gameweek 16 despite blanking against Liverpool.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "neutral"
+    },
     {
       "text": "Jacquet (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
       "sources": [
@@ -100,6 +126,125 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
           "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Rogers (CHE) \u2014 Mixed: some say buy, some say sell (2 buy, 1 sell/avoid, 2 captain mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Rogers",
+      "club": "CHE",
+      "tags": [
+        "captain talk",
+        "fade/sell",
+        "rotation risk"
+      ],
+      "id": 40,
+      "verdict": "Mixed: some say buy, some say sell",
+      "stance": {
+        "buy": 2,
+        "captain": 2,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Chelsea \u2013 Is it time to buy Cole Palmer or Morgan Rogers (again)?",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "source": "Scout",
+          "text": "The desperation to sell Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) has turned 180 degrees, because the Blues are first for goals (30) and shots on target (84), soon visiting Coventry City, Ipswich Town and Crystal Palace \u2013 argu...",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "source": "Fix",
+          "text": "But is Cole Palmer worth the premium over Morgan Rogers, or could \u00a36.5m differential Pedro Neto offer the best value?",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "source": "Fix",
+          "text": "If captaincy is a consideration, Palmer warrants the extra investment over Rogers, particularly given his penalty duties.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "His tally of five big chances created is particularly impressive, and he could offer excellent value with his starting spot looking secure, despite playing fewer minutes (441) than both Rogers and Palmer.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "If captaincy is a consideration, Palmer warrants the extra investment over Rogers, particularly given his penalty duties.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "However, FPL managers may be even more interested in the fact that both Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) found the back of the net against City.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Morgan Rogers Leads the Way for Goal Threat Rogers has played every minute of Chelsea\u2019s last six league matches and leads the comparison for both shots (17) and shots on target (eight) .",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "The desperation to sell Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) has turned 180 degrees, because the Blues are first for goals (30) and shots on target (84), soon visiting Coventry City, Ipswich Town and Crystal Palace \u2013 arguably the worst defences around...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "But is Cole Palmer worth the premium over Morgan Rogers, or could \u00a36.5m differential Pedro Neto offer the best value?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "The Morgan Rogers 10-pointer was perhaps the most satisfying, knowing so many had sold him.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
+          "title": "Gianni Buttice's FPL team reveal 2026/27"
         }
       ],
       "tone": "good"
@@ -378,31 +523,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Calvert-Lewin",
-      "club": "LEE",
-      "tags": [],
-      "id": 346,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Dominic Calvert-Lewin is the most-bought player ahead of Gameweek 16 despite blanking against Liverpool.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Crooks (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
@@ -505,6 +625,22 @@ window.FPL_NEWS = {
       "club": "BHA",
       "tags": [],
       "id": 127,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Gourna-Douath",
+      "club": "HUL",
+      "tags": [],
+      "id": 589,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
