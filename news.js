@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-16 08:41 UTC",
+  "generated_at": "2026-12-16 09:09 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -356,7 +356,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Evanilson (BOU) \u2014 Leaning buy (2 buy mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -369,7 +369,7 @@ window.FPL_NEWS = {
       "id": 79,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 1
+        "buy": 2
       },
       "quotes": [
         {
@@ -380,6 +380,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
           "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Evanilson could be a useful differential for the festive period.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
       "facts": [
@@ -505,6 +514,73 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Isak (LIV) \u2014 Leaning sell / avoid (1 keep, 1 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Isak",
+      "club": "LIV",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 379,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "hold": 1,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "That\u2019s five without a goal for tired-looking Alexander Isak (\u00a39.3m), but this upcoming schedule could be a reason to keep faith.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "source": "AAFPL",
+          "text": "FPL Gameweek 16 Transfer Tips: Players to SELL Alexander Isak (\u00a39.3m) \u2013 FWD, Liverpool \u2013 26.6% TSB It is becoming increasingly difficult to justify keeping Isak in our FPL squads.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Above: The teams with the best xGC totals in the last six Gameweeks You\u2019ll see Tottenham Hotspur riding high in the above table, too, which may count against the in-form Florian Wirtz (\u00a38.0m), and especially the toiling Alexander Isak (\u00a39.3m), for this week in...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "That\u2019s five without a goal for tired-looking Alexander Isak (\u00a39.3m), but this upcoming schedule could be a reason to keep faith.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "FPL Gameweek 16 Transfer Tips: Players to SELL Alexander Isak (\u00a39.3m) \u2013 FWD, Liverpool \u2013 26.6% TSB It is becoming increasingly difficult to justify keeping Isak in our FPL squads.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
       "text": "McBurnie (HUL) \u2014 Leaning sell / avoid (1 sell/avoid, 1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -606,7 +682,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "N.Jackson (AVL) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -619,9 +695,31 @@ window.FPL_NEWS = {
         "fade/sell"
       ],
       "id": 166,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "verdict": "Mixed: some say buy, some say sell",
+      "stance": {
+        "sell": 1,
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "FPL Gameweek 16 Transfer Tips: Players to AVOID Nicolas Jackson (\u00a37.1m) \u2013 FWD, Aston Villa \u2013 31.6% TSB Well, that was quite a parting gift!",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "AAFPL",
+          "text": "One massive Gameweek doesn\u2019t suddenly make Jackson a must-buy.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
       "facts": [
         {
           "topic": "fixture",
@@ -642,10 +740,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "Has Jackson rediscovered his form, or was his haul largely a product of the opposition?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+          "text": "After four consecutive blanks, Jackson punished more than 231,000 managers who sold him by delivering a spectacular 20-point haul, courtesy of a hat-trick and an assist.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
           "topic": "form",
@@ -657,6 +755,14 @@ window.FPL_NEWS = {
         },
         {
           "topic": "price",
+          "tone": "bad",
+          "text": "FPL Gameweek 16 Transfer Tips: Players to AVOID Nicolas Jackson (\u00a37.1m) \u2013 FWD, Aston Villa \u2013 31.6% TSB Well, that was quite a parting gift!",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
           "tone": "neutral",
           "text": "However, with both Calvert-Lewin and Jackson already in the template, who could actually replace the Aston Villa forward?",
           "source": "Fix",
@@ -664,7 +770,7 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
         }
       ],
-      "tone": "good"
+      "tone": "mixed"
     },
     {
       "text": "Rogers (CHE) \u2014 Mixed: some say buy, some say sell (2 buy, 1 sell/avoid, 2 captain mentions) \u00b7 4/5 sites with fresh articles",
@@ -790,33 +896,6 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/team-reveals/giannibuttice/team-reveal",
           "title": "Gianni Buttice's FPL team reveal 2026/27"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Silva",
-      "club": "BOU",
-      "tags": [],
-      "id": 566,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Both he and Antonio Silva (\u00a35.2m) are yet to receive a fifth yellow card, keeping them available for Gameweek 16.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
         }
       ],
       "tone": "good"
@@ -1031,8 +1110,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "AAFPL",
+      "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold",
+      "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
