@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-16T21:12:32.244074+00:00",
+    "fetched_at": "2026-12-16T23:52:25.652381+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -122,7 +122,7 @@
           "date": "2026-12-16",
           "competition": "EFL Cup",
           "opponent": "Sunderland",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-20",
@@ -135,13 +135,7 @@
           "opponent": "Arsenal",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-16",
-            "competition": "EFL Cup",
-            "opponent": "Sunderland"
-          }
-        ]
+        "between": []
       },
       "IPS": {
         "rest_days": 8,
@@ -170,7 +164,7 @@
           "date": "2026-12-16",
           "competition": "EFL Cup",
           "opponent": "Crystal Palace",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-20",
@@ -183,13 +177,7 @@
           "opponent": "Everton",
           "days_after": 6
         },
-        "between": [
-          {
-            "date": "2026-12-16",
-            "competition": "EFL Cup",
-            "opponent": "Crystal Palace"
-          }
-        ]
+        "between": []
       },
       "NFO": {
         "rest_days": 7,
@@ -350,7 +338,7 @@
           "date": "2026-12-16",
           "competition": "EFL Cup",
           "opponent": "Liverpool",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-19",
@@ -363,13 +351,7 @@
           "opponent": "Spurs",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-16",
-            "competition": "EFL Cup",
-            "opponent": "Liverpool"
-          }
-        ]
+        "between": []
       },
       "NEW": {
         "rest_days": 7,
@@ -398,7 +380,7 @@
           "date": "2026-12-16",
           "competition": "EFL Cup",
           "opponent": "Bournemouth",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-19",
@@ -411,13 +393,7 @@
           "opponent": "Hull",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-16",
-            "competition": "EFL Cup",
-            "opponent": "Bournemouth"
-          }
-        ]
+        "between": []
       },
       "FUL": {
         "rest_days": 7,
