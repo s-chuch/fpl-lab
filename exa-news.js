@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-16T03:35:02Z",
+ "generated_at": "2026-12-16T18:45:30Z",
  "gw": 16,
  "searches_used": 9,
- "last_attempt": "2026-12-16T03:35:02Z",
+ "last_attempt": "2026-12-16T18:45:30Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 378,
-  "cost_usd": 2.646
+  "searches": 387,
+  "cost_usd": 2.709
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Tottenham: Roberto De Zerbi handed timely selection boost ahead of Liverpool FC clash The Standard",
-   "snippet": "Jan Paul van Hecke missed Monday’s 2-0 defeat to Hull due to illness, while Tosin Adarabioyo was forced off at half-time after feeling discomfort in his calf.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-15",
-   "url": "https://www.standard.co.uk/sport/football/tottenham-selection-boost-de-zerbi-van-de-ven-liverpool-fc-b1309119.html",
+   "headline": "Two mystery absences from Tottenham squad explained Football London",
+   "snippet": "Spurs were without Sandro Tonali and Jan Paul van Hecke, £152million worth of summer signings, for their trip to Hull and Roberto De Zerbi's men missed the two key players.",
+   "source_domain": "football.london",
+   "published": "2026-12-16",
+   "url": "https://www.football.london/tottenham-hotspur-fc/fixtures-results/two-mystery-absences-tottenham-squad-35061110",
    "yours": [
     "1360920",
     "1360999"
@@ -73,11 +73,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Man Utd suffer huge injury blow as three stars miss Crystal Palace trip The Standard",
-   "snippet": "Speaking on Cunha and De Ligt’s absences, Pochettino told MUTV: “They are not available, both different issues, but small issues [that] we need to check day by day.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-13",
-   "url": "https://www.standard.co.uk/sport/football/man-utd-injury-blow-cunha-martinez-de-ligt-crystal-palace-b1308858.html",
+   "headline": "Matheus Cunha: Confidence issues behind Man Utd's nightmare season - but we can win at Arsenal Football News Sky Sports",
+   "snippet": "Manchester United forward Matheus Cunha believes self-doubt is behind the club's nightmare season but insists they are \"completely capable\" of upsetting Premier League leaders Arsenal at the Emirates on Sunday.",
+   "source_domain": "skysports.com",
+   "published": "2026-12-16",
+   "url": "https://www.skysports.com/football/news/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal",
    "yours": []
   },
   {
@@ -86,11 +86,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Saka Goal.com",
-   "snippet": "Saka has been sidelined since picking up an injury early in the clash with Bayern Munich.",
-   "source_domain": "goal.com",
-   "published": "2026-12-14",
-   "url": "https://www.goal.com/en/news/united-clash-off-the-cards-saka-s-return-delayed/blt5852e6f35cfc5bce",
+   "headline": "Arsenal's staggering injury problems laid bare after Mikel Arteta's intervention - The Mirror",
+   "snippet": "It was reported last month that, after losing Bukayo Saka and William Saliba to injuries this season, Arsenal had turned to NASA to help prevent and rehabilitate ACL damage.",
+   "source_domain": "mirror.co.uk",
+   "published": "2026-12-16",
+   "url": "https://www.mirror.co.uk/sport/football/news/arsenal-injuries-premier-league-trophy-37985449",
    "yours": []
   },
   {
@@ -112,11 +112,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "Crystal Palace news: Thomas Frank on Carabao Cup and Sunderland - BBC Sport",
-   "snippet": "Palace full-back Tyrick Mitchell will not be in action for the first match of the week against Sunderland, but could make a return for the league encounter at the Stadium of Light.",
-   "source_domain": "bbc.co.uk",
-   "published": "2026-12-15",
-   "url": "https://www.bbc.co.uk/sport/football/articles/ckregyq150njo",
+   "headline": "Frank on Carabao Cup glory, team news and Sunderland double-header Crystal Palace F.C.",
+   "snippet": "The Manager also offered an update on Tyrick Mitchell's fitness ahead of the game, with the wing-back having missed the last three games after picking up an injury in the defeat at Chelsea.",
+   "source_domain": "cpfc.co.uk",
+   "published": "2026-12-16",
+   "url": "https://www.cpfc.co.uk/news/first-team/frank-on-carabao-cup-glory-team-news-and-sunderland-double-header/",
    "yours": []
   }
  ]
