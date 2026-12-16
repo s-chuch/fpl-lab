@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-15T10:58:04Z",
+ "generated_at": "2026-12-16T03:35:02Z",
  "gw": 16,
  "searches_used": 9,
- "last_attempt": "2026-12-15T10:58:04Z",
+ "last_attempt": "2026-12-16T03:35:02Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 369,
-  "cost_usd": 2.583
+  "searches": 378,
+  "cost_usd": 2.646
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Tottenham injury update: Jan Paul van Hecke, Sandro Tonali, Tosin Adarabioyo latest news and return dates The Standard",
-   "snippet": "Jan Paul van Hecke was a surprise absentee for the trip to face Hull on Monday as he missed out with an illness.",
+   "headline": "Tottenham: Roberto De Zerbi handed timely selection boost ahead of Liverpool FC clash The Standard",
+   "snippet": "Jan Paul van Hecke missed Monday’s 2-0 defeat to Hull due to illness, while Tosin Adarabioyo was forced off at half-time after feeling discomfort in his calf.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-15",
-   "url": "https://www.standard.co.uk/sport/football/tottenham-injury-update-van-hecke-tonali-tosin-latest-news-return-dates-b1309012.html",
+   "url": "https://www.standard.co.uk/sport/football/tottenham-selection-boost-de-zerbi-van-de-ven-liverpool-fc-b1309119.html",
    "yours": [
     "1360920",
     "1360999"
@@ -33,7 +33,7 @@ window.EXA_NEWS = {
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
    "headline": "Analysis: Brentford the Premier League form's side Brentford FC",
-   "snippet": "With Kristoffer Ajer ruled out by illness, Andrews deployed Vitaly Janelt in central defence, with Yehor Yarmoliuk and Mamadou Sangaré paired together for the first time in midfield.",
+   "snippet": "We weren't as good as we wanted to be, but sometimes we have to do that.” With Kristoffer Ajer ruled out by illness, Andrews deployed Vitaly Janelt in central defence, with Yehor Yarmoliuk and Mamadou Sangaré paired…",
    "source_domain": "brentfordfc.com",
    "published": "2026-12-14",
    "url": "https://www.brentfordfc.com/en/news/analysis-fulham-0-brentford-2-premier-league",
@@ -47,11 +47,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea's £65m transfer decision and why Xabi Alonso could pay for it before Christmas Football London",
-   "snippet": "As for Chelsea, they will be desperate to welcome Joao Pedro back from a lengthy layoff due to a thigh injury, especially after Emegha limped off with a serious-looking hamstring issue in the weekend's 3-3 draw with…",
-   "source_domain": "football.london",
-   "published": "2026-12-14",
-   "url": "https://www.football.london/chelsea-fc/transfer-news/chelseas-65m-transfer-decision-xabi-35052740",
+   "headline": "Chelsea aumenta pressão por atacante de 100 milhões de euros após retorno promissor Goal.com Brasil",
+   "snippet": "Com a lesão de Emegha, João Pedro esperando voltar a jogar em breve e Danny Welbeck, de 36 anos, as opções de Alonso estão bastante limitadas no momento.",
+   "source_domain": "goal.com",
+   "published": "2026-12-15",
+   "url": "https://www.goal.com/br/not%C3%ADcias/chelsea-aumenta-pressao-por-atacante-de-100-milhoes-de-euros-apos-retorno-promissor/blt8474a5bd623b9e23",
    "yours": []
   },
   {
@@ -60,11 +60,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Liverpool FC injury update: Virgil van Dijk, Ryan Gravenberch, Giovanni Leoni latest news and return dates The Standard",
-   "snippet": "Virgil van Dijk It is rare that Van Dijk misses Liverpool games through injury, but this has been the case for the loss to Porto and draw against Leeds.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-14",
-   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-update-van-dijk-gravenberch-leoni-latest-news-return-dates-b1308842.html",
+   "headline": "Liverpool v Bournemouth: Carabao Cup team news - Liverpool FC",
+   "snippet": "During his pre-match press conference on Tuesday afternoon, Iraola said Virgil van Dijk and Ryan Gravenberch are again ruled out through injury, while Wataru Endo is also sidelined with a muscle issue.",
+   "source_domain": "liverpoolfc.com",
+   "published": "2026-12-15",
+   "url": "https://www.liverpoolfc.com/news/liverpool-v-bournemouth-carabao-cup-team-news",
    "yours": []
   },
   {
@@ -86,11 +86,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Bukayo Saka return from injury to be delayed after Manchester United update Football London",
-   "snippet": "Bukayo Saka appears set to miss Arsenal's match with Manchester United despite initial hopes of a return ...",
-   "source_domain": "football.london",
+   "headline": "Saka Goal.com",
+   "snippet": "Saka has been sidelined since picking up an injury early in the clash with Bayern Munich.",
+   "source_domain": "goal.com",
    "published": "2026-12-14",
-   "url": "https://www.football.london/arsenal-fc/news/bukayo-saka-return-injury-arsenal-35054954",
+   "url": "https://www.goal.com/en/news/united-clash-off-the-cards-saka-s-return-delayed/blt5852e6f35cfc5bce",
    "yours": []
   },
   {
@@ -99,11 +99,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Hull City 2-0 Tottenham analysis: McBurnie scores again but injury will concern - BBC Sport",
-   "snippet": "McBurnie scores again but injury will concern By Joe Rindl BBC Sport journalist Published 1 hour ago Hull City were just three points off the bottom three and winless since the second game of the season before they…",
-   "source_domain": "bbc.co.uk",
+   "headline": "McBurnie to miss Hull’s Christmas fixtures following injury minutes after mask stunt",
+   "snippet": "McBurnie scored his seventh goal in as many Premier League games in the defeat of Spurs, but was replaced shortly after a heavy challenge on his thigh from Marcos Senesi in the second half.",
+   "source_domain": "telegraph.co.uk",
    "published": "2026-12-15",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cw987zeqp54jo",
+   "url": "https://www.telegraph.co.uk/football/2026/12/15/oli-mcburnie-miss-hull-christmas-games-injured-mask-stunt/?ICID=continue_without_subscribing_reg_first&WT.mc_id=tmgoff_tw_post_christmas-games-injured-mask-stunt%2F",
    "yours": []
   },
   {
@@ -112,11 +112,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knee injury - 75% chance of playing",
-   "headline": "FPL player price changes - risers, fallers and top transfers for Gameweek 16",
-   "snippet": "Price rises Tarik Muharemovic (Leeds) £5.4m Florian Wirtz (Liverpool) £8.1m Price falls Ezri Konsa (Arsenal) £4.6m Frank Onyeka (Coventry City) £4.7m Tyrick Mitchell (Crystal Palace) £4.2m Zian Flemming (Ipswich Town)…",
-   "source_domain": "premierleague.com",
+   "headline": "Crystal Palace news: Thomas Frank on Carabao Cup and Sunderland - BBC Sport",
+   "snippet": "Palace full-back Tyrick Mitchell will not be in action for the first match of the week against Sunderland, but could make a return for the league encounter at the Stadium of Light.",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-15",
-   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-risers-fallers-and-top-transfers-for-gameweek-9",
+   "url": "https://www.bbc.co.uk/sport/football/articles/ckregyq150njo",
    "yours": []
   }
  ]

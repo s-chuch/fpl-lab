@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-15T14:56:34.513047+00:00",
+    "fetched_at": "2026-12-16T03:33:44.341817+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -329,7 +329,7 @@
           "date": "2026-12-15",
           "competition": "EFL Cup",
           "opponent": "Bradford City",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-19",
@@ -342,13 +342,7 @@
           "opponent": "Newcastle",
           "days_after": 7
         },
-        "between": [
-          {
-            "date": "2026-12-15",
-            "competition": "EFL Cup",
-            "opponent": "Bradford City"
-          }
-        ]
+        "between": []
       },
       "BOU": {
         "rest_days": 3,
