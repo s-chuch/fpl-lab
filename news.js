@@ -1,15 +1,16 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-16 08:25 UTC",
+  "generated_at": "2026-12-16 08:41 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
         "Hub",
+        "Ingenuity",
         "Scout"
       ],
       "player": "Calvert-Lewin",
@@ -48,46 +49,12 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
         "Hub",
-        "Scout"
-      ],
-      "player": "De Cuyper",
-      "club": "BHA",
-      "tags": [],
-      "id": 115,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "There has also been a significant shift towards Brighton assets, with Bart Verbruggen joining Maxim De Cuyper and Pascal Gro\u00df to complete a Seagulls triple-up ahead of their home fixture against Ipswich.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "As shown in our Match Stats tool , G\u00f3mez ranks first among Brighton players over their last five matches for: Expected Goals (xG) \u2013 2.2 Attempted assists \u2013 15 FPL assists \u2013 2 Despite failing to find the back of the net during that period, his xG is comfortably...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
-          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Haaland (MCI) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
+        "Ingenuity",
         "Scout"
       ],
       "player": "Haaland",
@@ -167,7 +134,430 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Murillo (NFO) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Thiago (BRE) \u2014 Leaning buy (1 buy mentions) \u00b7 5/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Thiago",
+      "club": "BRE",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 106,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "For anyone already owning Calvert-Lewin, Evanilson looks the more appealing immediate replacement, while Thiago could be worth targeting from Gameweek 17.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Igor Thiago (\u00a37.7m) is on penalties and typically guarantees you 90 minutes (unlike the Bees\u2019 wingers) but Newcastle United have made defensive strides in recent weeks, with the return of big Dan Burn (\u00a34.8m) really shoring things up at the back.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Igor Thiago (\u00a37.7m) comes to mind, factoring in last season\u2019s numbers, his penalty-taking and tendency to play 90 minutes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Kristoffer Ajer \u2013 Get ahead of Brentford's fixture swing \u00a34.7m | Brentford | 6.1% owned | Newcastle (H) | 3.1 predicted points While much of the attention surrounding Brentford's favourable festive fixtures is likely to focus on Igor Thiago and Dango Ouattara,...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
+          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "The main concern is that Thiago is currently on four yellow cards, leaving him one booking away from a suspension before the threshold increases after Gameweek 19.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "tags": [],
+      "id": 426,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Bruno Fernandes\u2019 Lack of Goal Threat Bruno Fernandes failed to register a single shot from inside the box against Crystal Palace.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Leaning sell / avoid (1 sell/avoid, 1 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [
+        "captain talk",
+        "fade/sell"
+      ],
+      "id": 453,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1,
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Is It Already Time to Sell Harvey Barnes?",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "source": "Fix",
+          "text": "Martin \u00d8degaard (\u00a36.6m) \u2013 20.8% The Arsenal captain is the most popular replacement for Barnes, having registered two goals, one FPL assist and 25 points over the last five Gameweeks.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Gameweek Newcastle fixture GW16 Brentford (A) GW17 Man City (H) GW18 Nottingham Forest (H) GW19 Chelsea (A) While the home fixture against Nottingham Forest offers some encouragement, games against Manchester City and Chelsea could limit Barnes' appeal over th...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Martin \u00d8degaard (\u00a36.6m) \u2013 20.8% The Arsenal captain is the most popular replacement for Barnes, having registered two goals, one FPL assist and 25 points over the last five Gameweeks.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Barry",
+      "club": "EVE",
+      "tags": [],
+      "id": 249,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [],
+      "id": 115,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "There has also been a significant shift towards Brighton assets, with Bart Verbruggen joining Maxim De Cuyper and Pascal Gro\u00df to complete a Seagulls triple-up ahead of their home fixture against Ipswich.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As shown in our Match Stats tool , G\u00f3mez ranks first among Brighton players over their last five matches for: Expected Goals (xG) \u2013 2.2 Attempted assists \u2013 15 FPL assists \u2013 2 Despite failing to find the back of the net during that period, his xG is comfortably...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
+          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Evanilson",
+      "club": "BOU",
+      "tags": [],
+      "id": 79,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Last five Gameweeks Kroupi Jr Evanilson Minutes 196 416 Shots 9 10 Shots on target 3 4 Big chances 4 3 xG 1.95 1.81 xG per 90 0.90 0.39 Kroupi Jr is certainly one to monitor if his minutes increase, but for now, Tavernier and Evan...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Last five Gameweeks Kroupi Jr Evanilson Minutes 196 416 Shots 9 10 Shots on target 3 4 Big chances 4 3 xG 1.95 1.81 xG per 90 0.90 0.39 Kroupi Jr is certainly one to monitor if his minutes increase, but for now, Tavernier and Evanilson remain our preferred rou...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Both Marcus Tavernier (\u00a36.9m) and Evanilson (\u00a36.7m) have endured quieter spells recently, registering just one goal and one assist apiece over the last five Gameweeks.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Evanilson, meanwhile, has attempted 10 shots, all of which have come from inside the box , registering three big chances and 1.81 xG.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
+          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Evanilson (\u00a36.7m) \u2013 18.0% Evanilson looks particularly interesting for managers targeting an immediate return.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "That\u2019s promising for Evanilson (\u00a36.7m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+          "title": "Who has the best fixtures from FPL Gameweek 16?"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [],
+      "id": 480,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "You could perhaps make more of a case for Morgan Gibbs-White (\u00a38.0m), with Everton conceding at an unMoyesian rate of 1.8 goals per game over the last 10 Gameweeks.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Player out GW15 ownership Player in GW16 ownership David Raya 43.5% Bart Verbruggen 45.2% James Hill 46.4% Gabriel 40.1% Morgan Rogers 38.8% Morgan Gibbs-White 56.2% Last week, we highlighted Morgan Gibbs-White as the player most likely to replace Morgan Roger...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Gro\u00df",
+      "club": "BHA",
+      "tags": [],
+      "id": 124,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "There has also been a significant shift towards Brighton assets, with Bart Verbruggen joining Maxim De Cuyper and Pascal Gro\u00df to complete a Seagulls triple-up ahead of their home fixture against Ipswich.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As shown in our Match Stats tool , G\u00f3mez ranks first among Brighton players over their last five matches for: Expected Goals (xG) \u2013 2.2 Attempted assists \u2013 15 FPL assists \u2013 2 Despite failing to find the back of the net during that period, his xG is comfortably...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
+          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Florian Wirtz has also established himself as a key member of the template, with only Pascal Gro\u00df boasting higher ownership among midfielders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "McBurnie (HUL) \u2014 Leaning sell / avoid (1 sell/avoid, 1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "McBurnie",
+      "club": "HUL",
+      "tags": [
+        "fade/sell",
+        "injury/doubt"
+      ],
+      "id": 295,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "risk": 1,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: McBurnie injury latest + why van Hecke missed out  Plus, is it time to sell Spurs players?",
+          "stance": [
+            "risk",
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/fpl-notes-mcburnie-injury-latest-why-van-hecke-missed-out",
+          "title": "FPL notes: McBurnie injury latest + why van Hecke missed out"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: McBurnie injury latest + why van Hecke missed out  Plus, is it time to sell Spurs players?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/fpl-notes-mcburnie-injury-latest-why-van-hecke-missed-out",
+          "title": "FPL notes: McBurnie injury latest + why van Hecke missed out"
+        },
+        {
+          "topic": "fitness",
+          "tone": "good",
+          "text": "Ollie McBurnie is back from a one-match suspension and takes the place of Mohamed-Ali Cho for the Tigers.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/hull-v-spurs-team-news-van-hecke-misses-out",
+          "title": "Hull v Spurs team news: Van Hecke misses out"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Murillo (NFO) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -216,7 +606,68 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Rogers (CHE) \u2014 Mixed: some say buy, some say sell (2 buy, 1 sell/avoid, 2 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "N.Jackson (AVL) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "N.Jackson",
+      "club": "AVL",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 166,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Despite delivering a sensational 20-point haul against Coventry, Nicolas Jackson remains one of the most sold players in Fantasy Premier League.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Player Transfers out Next fixture Nicolas Jackson 133,536 Chelsea (A) Jan Paul van Hecke 107,865 Liverpool (A) Harvey Barnes 89,252 Brentford (A) Transfer figures cover all FPL managers as of 15 December 2026, while the template ownership figures refer specifi...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Has Jackson rediscovered his form, or was his haul largely a product of the opposition?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Nicolas Jackson delivered a massive 20-point haul after four consecutive blanks, yet he remains one of the most-sold players ahead of Gameweek 16.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "However, with both Calvert-Lewin and Jackson already in the template, who could actually replace the Aston Villa forward?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Rogers (CHE) \u2014 Mixed: some say buy, some say sell (2 buy, 1 sell/avoid, 2 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -344,7 +795,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -369,419 +820,11 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Tavernier (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Tavernier",
-      "club": "BOU",
-      "tags": [],
-      "id": 68,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Tavernier leads the Cherries for shots on target (five) over that period, while also registering 11 attempted assists, three big chances created and 1.75 xA.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Last five Gameweeks Kroupi Jr Evanilson Minutes 196 416 Shots 9 10 Shots on target 3 4 Big chances 4 3 xG 1.95 1.81 xG per 90 0.90 0.39 Kroupi Jr is certainly one to monitor if his minutes increase, but for now, Tavernier and Evanilson remain our preferred rou...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "The home advantage is another significant positive and Tavernier's attacking involvement gives him plenty of potential to haul.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-16-article-26-27",
-          "title": "Best FPL players for Gameweek 16"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Tavernier leads the Cherries for shots on target (five) over that period, while also registering 11 attempted assists, three big chances created and 1.75 xA.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Thiago (BRE) \u2014 Leaning buy (1 buy mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Thiago",
-      "club": "BRE",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 106,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "For anyone already owning Calvert-Lewin, Evanilson looks the more appealing immediate replacement, while Thiago could be worth targeting from Gameweek 17.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Igor Thiago (\u00a37.7m) is on penalties and typically guarantees you 90 minutes (unlike the Bees\u2019 wingers) but Newcastle United have made defensive strides in recent weeks, with the return of big Dan Burn (\u00a34.8m) really shoring things up at the back.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Igor Thiago (\u00a37.7m) comes to mind, factoring in last season\u2019s numbers, his penalty-taking and tendency to play 90 minutes.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Kristoffer Ajer \u2013 Get ahead of Brentford's fixture swing \u00a34.7m | Brentford | 6.1% owned | Newcastle (H) | 3.1 predicted points While much of the attention surrounding Brentford's favourable festive fixtures is likely to focus on Igor Thiago and Dango Ouattara,...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
-          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "The main concern is that Thiago is currently on four yellow cards, leaving him one booking away from a suspension before the threshold increases after Gameweek 19.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "B.Fernandes",
-      "club": "MUN",
-      "tags": [],
-      "id": 426,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Bruno Fernandes\u2019 Lack of Goal Threat Bruno Fernandes failed to register a single shot from inside the box against Crystal Palace.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Barnes (NEW) \u2014 Leaning sell / avoid (1 sell/avoid, 1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [
-        "captain talk",
-        "fade/sell"
-      ],
-      "id": 453,
-      "verdict": "Leaning sell / avoid",
-      "stance": {
-        "sell": 1,
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Is It Already Time to Sell Harvey Barnes?",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        },
-        {
-          "source": "Fix",
-          "text": "Martin \u00d8degaard (\u00a36.6m) \u2013 20.8% The Arsenal captain is the most popular replacement for Barnes, having registered two goals, one FPL assist and 25 points over the last five Gameweeks.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Gameweek Newcastle fixture GW16 Brentford (A) GW17 Man City (H) GW18 Nottingham Forest (H) GW19 Chelsea (A) While the home fixture against Nottingham Forest offers some encouragement, games against Manchester City and Chelsea could limit Barnes' appeal over th...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Martin \u00d8degaard (\u00a36.6m) \u2013 20.8% The Arsenal captain is the most popular replacement for Barnes, having registered two goals, one FPL assist and 25 points over the last five Gameweeks.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Barry",
-      "club": "EVE",
-      "tags": [],
-      "id": 249,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Evanilson (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Evanilson",
-      "club": "BOU",
-      "tags": [],
-      "id": 79,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Last five Gameweeks Kroupi Jr Evanilson Minutes 196 416 Shots 9 10 Shots on target 3 4 Big chances 4 3 xG 1.95 1.81 xG per 90 0.90 0.39 Kroupi Jr is certainly one to monitor if his minutes increase, but for now, Tavernier and Evan...",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Last five Gameweeks Kroupi Jr Evanilson Minutes 196 416 Shots 9 10 Shots on target 3 4 Big chances 4 3 xG 1.95 1.81 xG per 90 0.90 0.39 Kroupi Jr is certainly one to monitor if his minutes increase, but for now, Tavernier and Evanilson remain our preferred rou...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Both Marcus Tavernier (\u00a36.9m) and Evanilson (\u00a36.7m) have endured quieter spells recently, registering just one goal and one assist apiece over the last five Gameweeks.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Evanilson, meanwhile, has attempted 10 shots, all of which have come from inside the box , registering three big chances and 1.81 xG.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Evanilson (\u00a36.7m) \u2013 18.0% Evanilson looks particularly interesting for managers targeting an immediate return.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "That\u2019s promising for Evanilson (\u00a36.7m).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-          "title": "Who has the best fixtures from FPL Gameweek 16?"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Gibbs-White",
-      "club": "NFO",
-      "tags": [],
-      "id": 480,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "You could perhaps make more of a case for Morgan Gibbs-White (\u00a38.0m), with Everton conceding at an unMoyesian rate of 1.8 goals per game over the last 10 Gameweeks.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 16 early Scout Picks: Three triple-ups"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Player out GW15 ownership Player in GW16 ownership David Raya 43.5% Bart Verbruggen 45.2% James Hill 46.4% Gabriel 40.1% Morgan Rogers 38.8% Morgan Gibbs-White 56.2% Last week, we highlighted Morgan Gibbs-White as the player most likely to replace Morgan Roger...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Gomez (BHA) \u2014 Leaning buy (2 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Gomez",
-      "club": "BHA",
-      "tags": [
-        "differential"
-      ],
-      "id": 127,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 2
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
-          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
-        },
-        {
-          "source": "Fix",
-          "text": "\u00a35.0m | Brighton | 4.3% owned | Ipswich (H) | 5.2 predicted points If you followed our Gameweek 15 differential recommendations , you could already be reaping the rewards of owning Diego G\u00f3mez.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
-          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "As shown in our Match Stats tool , G\u00f3mez ranks first among Brighton players over their last five matches for: Expected Goals (xG) \u2013 2.2 Attempted assists \u2013 15 FPL assists \u2013 2 Despite failing to find the back of the net during that period, his xG is comfortably...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
-          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Gourna-Douath",
-      "club": "HUL",
-      "tags": [],
-      "id": 589,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
     }
   ],
   "split": [
     {
-      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Hub"
@@ -797,7 +840,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Ajayi (HUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Ajayi (HUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Hub",
         "Scout"
@@ -813,7 +856,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Ajer (BRE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Ajer (BRE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Scout"
@@ -854,7 +897,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Ampadu (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Ampadu (LEE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Hub"
@@ -870,7 +913,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Araujo (LIV) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Araujo (LIV) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Hub"
@@ -886,7 +929,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Hub"
@@ -902,7 +945,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Belloumi (HUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Belloumi (HUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Scout"
@@ -918,7 +961,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Hub",
         "Scout"
@@ -934,7 +977,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
         "Hub"
@@ -950,7 +993,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Charles (FUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Charles (FUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Hub"
@@ -988,14 +1031,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
-  "sites_with_articles": 4
+  "sites_with_articles": 5
 };
