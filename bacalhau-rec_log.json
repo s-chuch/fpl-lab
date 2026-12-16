@@ -1945,13 +1945,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "5ac0a47b5ff7",
+  "code_sha": "731ea498992e",
   "ft": 2,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-16T03:35:00+00:00",
-  "saved_at_et": "2026-12-15 10:35 PM ET",
+  "saved_at": "2026-12-16T08:26:38+00:00",
+  "saved_at_et": "2026-12-16 3:26 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2063,16 +2063,16 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Muharemović",
-    "in_id": 334,
-    "out": "Van Hecke",
-    "out_id": 112
-   },
-   {
     "in": "Calvert-Lewin",
     "in_id": 346,
     "out": "Isak",
     "out_id": 379
+   },
+   {
+    "in": "Muharemović",
+    "in_id": 334,
+    "out": "Van Hecke",
+    "out_id": 112
    }
   ],
   "vice": 572,
