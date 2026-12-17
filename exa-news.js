@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-17T01:22:12Z",
+ "generated_at": "2026-12-17T13:25:00Z",
  "gw": 16,
  "searches_used": 9,
- "last_attempt": "2026-12-17T01:22:12Z",
+ "last_attempt": "2026-12-17T13:25:00Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 396,
-  "cost_usd": 2.772
+  "searches": 405,
+  "cost_usd": 2.835
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Two mystery absences from Tottenham squad explained Football London",
-   "snippet": "Spurs were without Sandro Tonali and Jan Paul van Hecke, £152million worth of summer signings, for their trip to Hull and Roberto De Zerbi's men missed the two key players.",
-   "source_domain": "football.london",
-   "published": "2026-12-16",
-   "url": "https://www.football.london/tottenham-hotspur-fc/fixtures-results/two-mystery-absences-tottenham-squad-35061110",
+   "headline": "Tottenham XI vs Liverpool FC: Confirmed team news, predicted lineup, injury latest for Premier League The Standard",
+   "snippet": "Van Hecke missed out with a virus, while De Zerbi did not want to risk Tonali after he picked up a knock during the north London derby.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-17",
+   "url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-liverpool-fc-confirmed-team-news-predicted-lineup-injury-latest-2026-premier-league-b1309355.html",
    "yours": [
     "1360920",
     "1360999"
@@ -36,7 +36,7 @@ window.EXA_NEWS = {
    "snippet": "13 December Price rises Gabriel Magalhaes (Arsenal) £8.3m Kristoffer Ajer (Brentford) £4.7m Dango Ouattara (Brentford) £6.3m Jean-Philippe Mateta (Crystal Palace) £6.4m Bruno Fernandes (Man Utd) £11.7m Harvey Barnes…",
    "source_domain": "premierleague.com",
    "published": "2026-12-16",
-   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-risers-fallers-and-top-transfers-for-gameweek-14",
+   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-risers-fallers-and-top-transfers",
    "yours": [
     "1360999"
    ]
@@ -47,11 +47,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea's savvy transfer decision gives Xabi Alonso new attacking option for January window Football London",
-   "snippet": "Emegha had looked to solve the problem of Joao Pedro's absence after bagging four goals in six Premier League appearances, but the Dutch sharpshooter is back on the sidelines, having also missed the start of the season…",
-   "source_domain": "football.london",
-   "published": "2026-12-16",
-   "url": "https://www.football.london/chelsea-fc/news/chelsea-transfer-news-xabi-alonso-35066908",
+   "headline": "Nine players could miss Chelsea vs Aston Villa clash as managers to provide updates - Birmingham Live",
+   "snippet": "Elsewhere, Joao Pedro is edging closer to a return and may even be included in the squad to face Villa on Monday evening.",
+   "source_domain": "birminghammail.co.uk",
+   "published": "2026-12-17",
+   "url": "https://www.birminghammail.co.uk/sport/football/football-news/nine-players-could-miss-chelsea-35066954",
    "yours": []
   },
   {
@@ -86,11 +86,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal's staggering injury problems laid bare after Mikel Arteta's intervention - The Mirror",
-   "snippet": "It was reported last month that, after losing Bukayo Saka and William Saliba to injuries this season, Arsenal had turned to NASA to help prevent and rehabilitate ACL damage.",
-   "source_domain": "mirror.co.uk",
-   "published": "2026-12-16",
-   "url": "https://www.mirror.co.uk/sport/football/news/arsenal-injuries-premier-league-trophy-37985449",
+   "headline": "The evolution of Arsenal - what is next step for Mikel Arteta? - BBC Sport",
+   "snippet": "Before talisman Bukayo Saka's injury in October, Arteta spoke about getting the winger ...",
+   "source_domain": "bbc.com",
+   "published": "2026-12-17",
+   "url": "https://www.bbc.com/sport/football/articles/cqvg2jnmw42no",
    "yours": []
   },
   {
@@ -99,11 +99,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "McBurnie to miss Hull’s Christmas fixtures following injury minutes after mask stunt",
-   "snippet": "McBurnie scored his seventh goal in as many Premier League games in the defeat of Spurs, but was replaced shortly after a heavy challenge on his thigh from Marcos Senesi in the second half.",
-   "source_domain": "telegraph.co.uk",
-   "published": "2026-12-15",
-   "url": "https://www.telegraph.co.uk/football/2026/12/15/oli-mcburnie-miss-hull-christmas-games-injured-mask-stunt/?ICID=continue_without_subscribing_reg_first&WT.mc_id=tmgoff_tw_post_christmas-games-injured-mask-stunt%2F",
+   "headline": "Hull City news: McBurnie out with injury for around five weeks - BBC Sport",
+   "snippet": "Hull City news: McBurnie out with injury for around five weeks - BBC Sport McBurnie out for five weeks Published 45 minutes ago Not the news Hull City and their fans were hoping for but Oli McBurnie will be out for…",
+   "source_domain": "bbc.com",
+   "published": "2026-12-17",
+   "url": "https://www.bbc.com/sport/football/articles/c8wy55vkv7geo",
    "yours": []
   },
   {
