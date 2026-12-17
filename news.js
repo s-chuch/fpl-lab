@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-16 23:52 UTC",
+  "generated_at": "2026-12-17 01:21 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -114,33 +114,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Barry",
-      "club": "EVE",
-      "tags": [],
-      "id": 249,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "As Paul said , \u201c it seemed as if setting foot on the pitch was enough to earn Barry Ferguson some FPL Bonus Points, particularly in a Birmingham victory\u201d.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/the-fpl-cult-heroes-advent-calendar-december-15",
-          "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 15"
-        }
-      ],
-      "tone": "neutral"
     },
     {
       "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
@@ -576,6 +549,23 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "Barry",
+      "club": "EVE",
+      "tags": [],
+      "id": 249,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Evanilson (BOU) \u2014 Leaning buy (3 buy mentions) \u00b7 3/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -903,31 +893,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Ahoka (SUN) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Ahoka",
-      "club": "SUN",
-      "tags": [],
-      "id": 613,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Where once before someone like Jules Ahoka (\u00a34.4m) would be a complete Fantasy footnote, now he is a viable fifth midfielder/emergency first sub option, with the strong possibility of delivering four or five points every week.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/the-fpl-cult-heroes-advent-calendar-december-15",
-          "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 15"
-        }
-      ],
-      "tone": "good"
-    },
-    {
       "text": "Ajer (BRE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
       "sources": [
         "Fix",
@@ -1079,6 +1044,22 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
+    },
+    {
+      "text": "Enciso (IPS) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Enciso",
+      "club": "IPS",
+      "tags": [],
+      "id": 591,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
     }
   ],
   "links": [
@@ -1105,14 +1086,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Hub",
-      "title": "Best FPL Wildcard and team of the week for Gameweek 16",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-16-article-26-27"
-    },
-    {
       "source": "Scout",
-      "title": "Brighton + Everton: Latest FPL team news ahead of Thursday\u2019s ties",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/16/brighton-everton-latest-fpl-team-news-ahead-of-thursdays-ties"
+      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 16",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/16/the-fpl-cult-heroes-advent-calendar-december-16"
     }
   ],
   "no_new": false,

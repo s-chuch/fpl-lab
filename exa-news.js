@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-16T18:45:30Z",
+ "generated_at": "2026-12-17T01:22:12Z",
  "gw": 16,
  "searches_used": 9,
- "last_attempt": "2026-12-16T18:45:30Z",
+ "last_attempt": "2026-12-17T01:22:12Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 387,
-  "cost_usd": 2.709
+  "searches": 396,
+  "cost_usd": 2.772
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -32,11 +32,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Analysis: Brentford the Premier League form's side Brentford FC",
-   "snippet": "We weren't as good as we wanted to be, but sometimes we have to do that.” With Kristoffer Ajer ruled out by illness, Andrews deployed Vitaly Janelt in central defence, with Yehor Yarmoliuk and Mamadou Sangaré paired…",
-   "source_domain": "brentfordfc.com",
-   "published": "2026-12-14",
-   "url": "https://www.brentfordfc.com/en/news/analysis-fulham-0-brentford-2-premier-league",
+   "headline": "FPL player price changes - risers, fallers and top transfers for Gameweek 16",
+   "snippet": "13 December Price rises Gabriel Magalhaes (Arsenal) £8.3m Kristoffer Ajer (Brentford) £4.7m Dango Ouattara (Brentford) £6.3m Jean-Philippe Mateta (Crystal Palace) £6.4m Bruno Fernandes (Man Utd) £11.7m Harvey Barnes…",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-16",
+   "url": "https://www.premierleague.com/en/news/2884829/fpl-player-price-changes-risers-fallers-and-top-transfers-for-gameweek-14",
    "yours": [
     "1360999"
    ]
@@ -47,11 +47,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Chelsea aumenta pressão por atacante de 100 milhões de euros após retorno promissor Goal.com Brasil",
-   "snippet": "Com a lesão de Emegha, João Pedro esperando voltar a jogar em breve e Danny Welbeck, de 36 anos, as opções de Alonso estão bastante limitadas no momento.",
-   "source_domain": "goal.com",
-   "published": "2026-12-15",
-   "url": "https://www.goal.com/br/not%C3%ADcias/chelsea-aumenta-pressao-por-atacante-de-100-milhoes-de-euros-apos-retorno-promissor/blt8474a5bd623b9e23",
+   "headline": "Chelsea's savvy transfer decision gives Xabi Alonso new attacking option for January window Football London",
+   "snippet": "Emegha had looked to solve the problem of Joao Pedro's absence after bagging four goals in six Premier League appearances, but the Dutch sharpshooter is back on the sidelines, having also missed the start of the season…",
+   "source_domain": "football.london",
+   "published": "2026-12-16",
+   "url": "https://www.football.london/chelsea-fc/news/chelsea-transfer-news-xabi-alonso-35066908",
    "yours": []
   },
   {
