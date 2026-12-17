@@ -1944,21 +1944,21 @@
   "backfilled": false,
   "bench": [
    1,
+   68,
    154,
-   87,
-   112
+   87
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "12db12198c24",
+  "code_sha": "0ba28ae8050e",
   "ft": 1,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-17T14:58:10+00:00",
-  "saved_at_et": "2026-12-17 9:58 AM ET",
+  "saved_at": "2026-12-17T21:55:28+00:00",
+  "saved_at_et": "2026-12-17 4:55 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -1981,6 +1981,13 @@
     "name": "Silva",
     "pos": "DEF",
     "xp": 4.33
+   },
+   {
+    "club": "BHA",
+    "id": 504,
+    "name": "Vuskovic",
+    "pos": "DEF",
+    "xp": 4.1
    },
    {
     "club": "BHA",
@@ -2011,25 +2018,11 @@
     "xp": 3.69
    },
    {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
-    "xp": 3.65
-   },
-   {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
     "xp": 5.8
-   },
-   {
-    "club": "LEE",
-    "id": 346,
-    "name": "Calvert-Lewin",
-    "pos": "FWD",
-    "xp": 4.9
    },
    {
     "club": "AVL",
@@ -2039,11 +2032,25 @@
     "xp": 4.03
    },
    {
+    "club": "BOU",
+    "id": 79,
+    "name": "Evanilson",
+    "pos": "FWD",
+    "xp": 3.75
+   },
+   {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
     "xp": 3.76
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.65
    },
    {
     "club": "CHE",
@@ -2058,22 +2065,15 @@
     "name": "Ajer",
     "pos": "DEF",
     "xp": 2.5
-   },
-   {
-    "club": "TOT",
-    "id": 112,
-    "name": "Van Hecke",
-    "pos": "DEF",
-    "xp": 2.22
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "Calvert-Lewin",
-    "in_id": 346,
-    "out": "Evanilson",
-    "out_id": 79
+    "in": "Vuskovic",
+    "in_id": 504,
+    "out": "Van Hecke",
+    "out_id": 112
    }
   ],
   "vice": 572,
@@ -2082,16 +2082,16 @@
    572,
    334,
    566,
+   504,
    115,
    124,
    453,
    95,
-   68,
    411,
-   346,
-   166
+   166,
+   79
   ],
-  "xp": 54.2
+  "xp": 53.5
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
