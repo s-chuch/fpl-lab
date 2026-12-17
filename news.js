@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-17 01:21 UTC",
+  "generated_at": "2026-12-17 06:03 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -401,6 +401,69 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
+      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Muharemovi\u0107",
+      "club": "LEE",
+      "tags": [],
+      "id": 334,
+      "verdict": "Leaning keep / hold",
+      "stance": {
+        "hold": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "With 165 defensive contributions (DEFCON) this season, the fourth-highest total among defenders, Muharemovi\u0107 offers an additional route to FPL points even when Leeds fail to keep a clean sheet.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "I did get lucky with the auto-sub of Muharemovic (8) in for Van Hecke, but I also did get some bad luck on Van Dijk getting injured and not playing a part in the game on the weekend, which would have seen him get a clean sheet of his own.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw16-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW16 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "\u00d8degaard is another popular acquisition following his brace against Bournemouth, while defensive duo James Hill and Tarik Muharemovi\u0107 are also attracting interest ahead of their favourable home fixtures in Gameweek 16.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "With 165 defensive contributions (DEFCON) this season, the fourth-highest total among defenders, Muharemovi\u0107 offers an additional route to FPL points even when Leeds fail to keep a clean sheet.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Tarik Muharemovi\u0107 \u2013 31.6% The Leeds defender is the most popular replacement and has already seen his top 1k ownership climb from 54.0% to 70.1%.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "tone": "good"
+    },
+    {
       "text": "N.Jackson (AVL) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
@@ -440,6 +503,14 @@ window.FPL_NEWS = {
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Hattrick hero Nicolas Jackson sees the bench right now for me, but I could easily play him over Rogers near to the deadline.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw16-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW16 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -847,32 +918,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
-    },
-    {
-      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub"
-      ],
-      "player": "Manzambi",
-      "club": "AVL",
-      "tags": [],
-      "id": 53,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "tone": "neutral"
     }
   ],
   "split": [
@@ -1086,9 +1131,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 16",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/16/the-fpl-cult-heroes-advent-calendar-december-16"
+      "source": "AAFPL",
+      "title": "AK\u2019s FPL GW16 Team Reveal & Transfer Plans | 3x Top 5K Finishes",
+      "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw16-team-reveal-transfer-plans-3x-top-5k-finishes/"
     }
   ],
   "no_new": false,
