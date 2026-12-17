@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-17T21:54:49.996209+00:00",
+    "fetched_at": "2026-12-17T23:28:26.423007+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -95,7 +95,7 @@
           "date": "2026-12-17",
           "competition": "EFL Cup",
           "opponent": "Fleetwood Town",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-20",
@@ -108,13 +108,7 @@
           "opponent": "Sunderland",
           "days_after": 6
         },
-        "between": [
-          {
-            "date": "2026-12-17",
-            "competition": "EFL Cup",
-            "opponent": "Fleetwood Town"
-          }
-        ]
+        "between": []
       },
       "CRY": {
         "rest_days": 4,
@@ -282,13 +276,7 @@
           "opponent": "Fulham",
           "days_after": 6
         },
-        "between": [
-          {
-            "date": "2026-12-17",
-            "competition": "Conference League",
-            "opponent": "Panathinaikos"
-          }
-        ]
+        "between": []
       },
       "AVL": {
         "rest_days": 8,
