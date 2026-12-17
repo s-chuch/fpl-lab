@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-17 13:23 UTC",
+  "generated_at": "2026-12-17 14:57 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -254,8 +254,8 @@ window.FPL_NEWS = {
           "stance": [
             "captain"
           ],
-          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-16-wildcard-team-2026-27/",
-          "title": "The Best FPL Gameweek 16 Wildcard Team"
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-gameweek-16-free-hit-team/",
+          "title": "The Best Gameweek 16 Free Hit Team"
         },
         {
           "source": "Ingenuity",
@@ -305,8 +305,8 @@ window.FPL_NEWS = {
           "tone": "neutral",
           "text": "De Cuyper is averaging 0.47 expected goal involvements (xGI) per 90, the highest of any defender in the game.",
           "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-16-wildcard-team-2026-27/",
-          "title": "The Best FPL Gameweek 16 Wildcard Team"
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-gameweek-16-free-hit-team/",
+          "title": "The Best Gameweek 16 Free Hit Team"
         },
         {
           "topic": "price",
@@ -615,6 +615,71 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-16-wildcard-team-2026-27/",
           "title": "The Best FPL Gameweek 16 Wildcard Team"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Manzambi (AVL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Manzambi",
+      "club": "AVL",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 53,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "However if Van Dijk is still ruled out for GW16, I wouldn\u2019t fancy start Jacquet and I will start Manzambi in his place.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "However if Van Dijk is still ruled out for GW16, I wouldn\u2019t fancy start Jacquet and I will start Manzambi in his place.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "The bench order is Doku, Brobbey, then Manzambi.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-gameweek-16-free-hit-team/",
+          "title": "The Best Gameweek 16 Free Hit Team"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "GW16 Watchlist: Wirtz/Szoboszlai/Isak \u2013 Good Entry Point in GW17 in place of Manzambi Palmer/Rogers \u2013 Watchlist for one more week before jumping in for the fixtures from GW17 onwards.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Johan Manzambi, Harvey Barnes, Noah Okafor, Bruno Fernandes and Bryan Mbeumo are among the midfielders being sold, with Chelsea duo Morgan Rogers and Cole Palmer proving popular replacements.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
         }
       ],
       "tone": "mixed"
@@ -1042,7 +1107,9 @@ window.FPL_NEWS = {
       ],
       "player": "Tavernier",
       "club": "BOU",
-      "tags": [],
+      "tags": [
+        "captain talk"
+      ],
       "id": 68,
       "verdict": "Leaning buy",
       "stance": {
@@ -1261,32 +1328,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 3/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity"
-      ],
-      "player": "Barry",
-      "club": "EVE",
-      "tags": [],
-      "id": 249,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Only Thierno Barry has recorded more big chances (27 vs 21) and a higher xG tally (12.48 vs 11.95).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-captaincy-2026/",
-          "title": "Best FPL Captain for Gameweek 16: Top 3 Picks"
-        }
-      ],
-      "tone": "neutral"
     }
   ],
   "split": [
@@ -1529,44 +1570,14 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/"
-    },
-    {
-      "source": "Fix",
-      "title": "Best FPL Captain for Gameweek 16: Top 3 Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-captaincy-2026/"
-    },
-    {
-      "source": "Hub",
-      "title": "FPL GW16 fixtures: Goal, clean-sheet odds and hidden gems",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-fixtures-gameweek-16-article-26-27"
-    },
-    {
       "source": "Scout",
-      "title": "The defences to target in FPL \u2013 just how bad are they?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/17/the-defences-to-target-in-fpl-just-how-bad-are-they"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 16 team news: Thursday\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/17/fpl-gameweek-16-team-news-thursdays-live-injury-updates-2"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 16: Players with the best chance of DefCon points",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/17/fpl-gameweek-16-players-with-the-best-chance-of-defcon-points"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/"
+      "title": "FPL Gameweek 16: Which players are predicted to get goals + assists?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/17/fpl-gameweek-16-which-players-are-predicted-to-get-goals-assists"
     },
     {
       "source": "Ingenuity",
-      "title": "The Best FPL Gameweek 16 Wildcard Team",
-      "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-16-wildcard-team-2026-27/"
+      "title": "The Best Gameweek 16 Free Hit Team",
+      "url": "https://ingenuityfantasy.com/game-week-tips/the-best-gameweek-16-free-hit-team/"
     }
   ],
   "no_new": false,
