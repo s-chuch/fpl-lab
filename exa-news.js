@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-17T21:56:03Z",
+ "generated_at": "2026-12-18T05:35:41Z",
  "gw": 16,
  "searches_used": 10,
- "last_attempt": "2026-12-17T21:56:03Z",
+ "last_attempt": "2026-12-18T05:35:41Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 415,
-  "cost_usd": 2.905
+  "searches": 425,
+  "cost_usd": 2.975
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -32,11 +32,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "FPL player price changes - risers, fallers and top transfers for Gameweek 16",
-   "snippet": "13 December Price rises Gabriel Magalhaes (Arsenal) £8.3m Kristoffer Ajer (Brentford) £4.7m Dango Ouattara (Brentford) £6.3m Jean-Philippe Mateta (Crystal Palace) £6.4m Bruno Fernandes (Man Utd) £11.7m Harvey Barnes…",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Brentford Player Injury Latest --- --- --- Yehor Yarmoliuk Concussion - Kristoffer Ajer Ill Details Jannik Schuster Knock Details Kaye Furo Metatarsal Details Rico Henry Hip and quad Details Callum Wilson Knock Details…",
    "source_domain": "premierleague.com",
    "published": "2026-12-17",
-   "url": "https://www.premierleague.com/en/news/2884829",
+   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": [
     "1360999"
    ]
@@ -48,7 +48,7 @@ window.EXA_NEWS = {
    "fpl_chance": 75,
    "fpl_news": "Knock - 75% chance of playing",
    "headline": "Scout Selection: Best Fantasy team for Gameweek 16",
-   "snippet": "Fantasy Premier League Dominic Calvert-Lewin (Leeds) £6.4m A 13-point haul in his previous home match shows why the Leeds forward will be a huge threat against Fulham.",
+   "snippet": "Dominic Calvert-Lewin (Leeds) £6.4m A 13-point haul in his previous home match shows why the Leeds forward will be a huge threat against Fulham.",
    "source_domain": "premierleague.com",
    "published": "2026-12-17",
    "url": "https://www.premierleague.com/en/news/4797046/scout-selection-best-fantasy-team-for-gameweek-16",
@@ -73,11 +73,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Liverpool v Bournemouth: Carabao Cup team news - Liverpool FC",
-   "snippet": "During his pre-match press conference on Tuesday afternoon, Iraola said Virgil van Dijk and Ryan Gravenberch are again ruled out through injury, while Wataru Endo is also sidelined with a muscle issue.",
-   "source_domain": "liverpoolfc.com",
-   "published": "2026-12-15",
-   "url": "https://www.liverpoolfc.com/news/liverpool-v-bournemouth-carabao-cup-team-news",
+   "headline": "Liverpool FC XI vs Tottenham: Confirmed team news, predicted lineup, injury latest for Premier League The Standard",
+   "snippet": "With Virgil van Dijk potentially still missing, Iraola may have to rejig the backline.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-17",
+   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-tottenham-confirmed-team-news-predicted-lineup-injury-latest-2026-premier-league-b1309394.html",
    "yours": []
   },
   {
@@ -86,11 +86,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Matheus Cunha: Confidence issues behind Man Utd's nightmare season - but we can win at Arsenal Football News Sky Sports",
-   "snippet": "Manchester United forward Matheus Cunha believes self-doubt is behind the club's nightmare season but insists they are \"completely capable\" of upsetting Premier League leaders Arsenal at the Emirates on Sunday.",
-   "source_domain": "skysports.com",
-   "published": "2026-12-16",
-   "url": "https://www.skysports.com/football/news/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal",
+   "headline": "Manchester United's answer to their injury crisis is finally close to joining the club - Manchester Evening News",
+   "snippet": "As of the time of writing, United are missing seven important first-team players: Leny Yoro, Lisandro Martinez, Matthijs de Ligt, Manuel Ugarte, Carlos Baleba, Matheus Cunha and Benjamin Sesko.",
+   "source_domain": "manchestereveningnews.co.uk",
+   "published": "2026-12-17",
+   "url": "https://www.manchestereveningnews.co.uk/sport/football/manchester-uniteds-answer-injury-crisis-35064535",
    "yours": []
   },
   {
@@ -107,19 +107,6 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
-   "player": "McBurnie",
-   "team": "HUL",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Sergej Jakirovic press conference: Man City vs Hull City - BBC Sport",
-   "snippet": "Here are the key lines from his news conference: - Jakirovic said \"five weeks is too long\" for striker Oli McBurnie to be out with injury.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-17",
-   "url": "https://www.bbc.com/sport/football/articles/ck0533e291l3o",
-   "yours": []
-  },
-  {
    "player": "Justin",
    "team": "LEE",
    "fpl_status": "d",
@@ -130,6 +117,19 @@ window.EXA_NEWS = {
    "source_domain": "bbc.com",
    "published": "2026-12-17",
    "url": "https://www.bbc.com/sport/football/articles/c370228jl11vo",
+   "yours": []
+  },
+  {
+   "player": "McBurnie",
+   "team": "HUL",
+   "fpl_status": "i",
+   "fpl_chance": 0,
+   "fpl_news": "Thigh injury - Unknown return date",
+   "headline": "Sergej Jakirovic press conference: Man City vs Hull City - BBC Sport",
+   "snippet": "Here are the key lines from his news conference: - Jakirovic said \"five weeks is too long\" for striker Oli McBurnie to be out with injury.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-17",
+   "url": "https://www.bbc.com/sport/football/articles/ck0533e291l3o",
    "yours": []
   }
  ]
