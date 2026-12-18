@@ -1952,13 +1952,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "a016406a2125",
+  "code_sha": "226b11d0edc2",
   "ft": 1,
   "gw": 16,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-18T14:48:20+00:00",
-  "saved_at_et": "2026-12-18 9:48 AM ET",
+  "saved_at": "2026-12-18T21:44:48+00:00",
+  "saved_at_et": "2026-12-18 4:44 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2064,7 +2064,7 @@
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 2.53
+    "xp": 3.26
    }
   ],
   "status": "pending",

@@ -120,18 +120,7 @@ window.FPL_WILDCARD_WATCH = {
       "Van Hecke"
     ],
     "bench_order_changed": true,
-    "availability_flags": [
-      {
-        "name": "Van Hecke",
-        "label": "DOUBT 75%",
-        "chance": 75
-      },
-      {
-        "name": "Ajer",
-        "label": "DOUBT 75%",
-        "chance": 75
-      }
-    ],
+    "availability_flags": [],
     "xi_ep": [
       {
         "name": "Tzolakis",
@@ -216,14 +205,14 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Van Hecke",
         "pos": "DEF",
-        "ep_next": 2.22,
-        "status": "doubt"
+        "ep_next": 2.86,
+        "status": "ok"
       },
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 2.5,
-        "status": "doubt"
+        "ep_next": 3.23,
+        "status": "ok"
       }
     ]
   },
