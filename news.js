@@ -1,11 +1,11 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-18 12:58 UTC",
+  "generated_at": "2026-12-18 14:47 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (3 buy, 19 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (3 buy, 22 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -22,7 +22,7 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 19,
+        "captain": 22,
         "risk": 2,
         "buy": 3
       },
@@ -58,12 +58,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "Ingenuity",
-          "text": "Haaland is still a good captain, because he is Haaland.",
+          "text": "Haaland Captain/Triple Captain Let\u2019s start with the big one.",
           "stance": [
             "captain"
           ],
-          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-16-captains/",
-          "title": "The Best FPL Gameweek 16 Captains"
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
         }
       ],
       "facts": [
@@ -233,10 +233,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "After four consecutive blanks, Jackson punished more than 231,000 managers who sold him by delivering a spectacular 20-point haul, courtesy of a hat-trick and an assist.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-16-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 16 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "text": "Nicolas Jackson Over 200k managers have brought Jackson in this week, almost all off the back of a hat-trick and an assist in Villa\u2019s 6-0 win at Coventry.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
         },
         {
           "topic": "form",
@@ -793,7 +793,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Havertz (ARS) \u2014 Captain candidate (2 captain, 1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Havertz (ARS) \u2014 Fitness or rotation doubts (2 captain, 2 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -807,10 +807,10 @@ window.FPL_NEWS = {
         "differential"
       ],
       "id": 26,
-      "verdict": "Captain candidate",
+      "verdict": "Fitness or rotation doubts",
       "stance": {
         "captain": 2,
-        "risk": 1
+        "risk": 2
       },
       "quotes": [
         {
@@ -833,6 +833,15 @@ window.FPL_NEWS = {
         },
         {
           "source": "Ingenuity",
+          "text": "Most wildcard teams are loaded with a full 15 of starting calibre players, so why not take the flyer on a Havertz or Calafiori type even if they get benched one game.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
+        },
+        {
+          "source": "Ingenuity",
           "text": "Bukayo Saka is out with a thigh injury and isn\u2019t expected back until 27 December, so Arsenal need Havertz\u2019s goals more than ever.",
           "stance": [
             "risk"
@@ -849,6 +858,22 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-16-differentials/",
           "title": "The Best FPL Gameweek 16 Differentials"
+        },
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Most wildcard teams are loaded with a full 15 of starting calibre players, so why not take the flyer on a Havertz or Calafiori type even if they get benched one game.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Now yes some like Havertz and Calafiori may be minutes risks but so what?",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
         },
         {
           "topic": "fixture",
@@ -1566,20 +1591,31 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
+      "text": "Calafiori (ARS) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Ingenuity"
       ],
       "player": "Calafiori",
       "club": "ARS",
-      "tags": [],
+      "tags": [
+        "rotation risk"
+      ],
       "id": 8,
-      "verdict": "Mentioned, no clear view",
+      "verdict": "Fitness or rotation doubts",
       "stance": {
-        "risk": 1
+        "risk": 2
       },
       "quotes": [
+        {
+          "source": "Ingenuity",
+          "text": "Most wildcard teams are loaded with a full 15 of starting calibre players, so why not take the flyer on a Havertz or Calafiori type even if they get benched one game.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
+        },
         {
           "source": "Ingenuity",
           "text": "With many recently moving off either Konsa or Calafiori ahead of their respective minutes doubts.",
@@ -1598,6 +1634,22 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-16-differentials/",
           "title": "The Best FPL Gameweek 16 Differentials"
+        },
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "Most wildcard teams are loaded with a full 15 of starting calibre players, so why not take the flyer on a Havertz or Calafiori type even if they get benched one game.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Now yes some like Havertz and Calafiori may be minutes risks but so what?",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/",
+          "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16"
         }
       ],
       "tone": "bad"
@@ -1659,44 +1711,14 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?",
-      "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/"
-    },
-    {
       "source": "Hub",
-      "title": "Best FPL captain for GW16: Triple Captain Haaland?",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-16-article-26-27"
+      "title": "When are the FPL blank and double gameweeks in 2026/27",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-blank-double-gameweek-guide"
     },
     {
-      "source": "Hub",
-      "title": "FPL GW16 Q&A: Are Chelsea picks back on the radar?",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-gameweek-16-questions-26-27-article"
-    },
-    {
-      "source": "Scout",
-      "title": "Tom Hadley\u2019s latest DefCon deep dive ahead of FPL Gameweek 16",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/tom-hadleys-latest-defcon-deep-dive-ahead-of-fpl-gameweek-16"
-    },
-    {
-      "source": "Scout",
-      "title": "The Scout Squad: Our top picks for FPL Gameweek 16",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/the-scout-squad-our-top-picks-for-fpl-gameweek-16-3"
-    },
-    {
-      "source": "Scout",
-      "title": "The latest FFS Cup results + fifth-round draws",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/the-latest-ffs-cup-results-fifth-round-draws"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 16 team news: Friday\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/fpl-gameweek-16-team-news-fridays-live-injury-updates-3"
-    },
-    {
-      "source": "AAFPL",
-      "title": "Top FPL Gameweek 16 Captain Picks Based on Analysis & Metrics",
-      "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-16-captain-picks-based-on-analysis-metrics/"
+      "source": "Ingenuity",
+      "title": "The 5 Biggest FPL Traps Ahead of Gameweek 16",
+      "url": "https://ingenuityfantasy.com/game-week-tips/the-5-biggest-fpl-traps-ahead-of-gameweek-16/"
     }
   ],
   "no_new": false,
