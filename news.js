@@ -1,11 +1,11 @@
 window.FPL_NEWS = {
   "gw": 16,
   "cutoff": "2026-12-12 13:30 UTC",
-  "generated_at": "2026-12-18 05:34 UTC",
+  "generated_at": "2026-12-18 12:58 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 buy, 14 captain, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (3 buy, 19 captain, 2 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -22,9 +22,9 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 14,
-        "risk": 1,
-        "buy": 2
+        "captain": 19,
+        "risk": 2,
+        "buy": 3
       },
       "quotes": [
         {
@@ -49,12 +49,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "Hub",
-          "text": "Erling Haaland will be a popular captain and even Triple Captain contender, with City hosting Hull.",
+          "text": "Best FPL captain for GW16: Triple Captain Haaland?",
           "stance": [
             "captain"
           ],
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-16-article-26-27",
-          "title": "Best FPL Wildcard and team of the week for Gameweek 16"
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-16-article-26-27",
+          "title": "Best FPL captain for GW16: Triple Captain Haaland?"
         },
         {
           "source": "Ingenuity",
@@ -70,18 +70,18 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "bad",
-          "text": "Captaincy: I\u2019m mostly going with Haaland Captain; he was fully rested from the midweek Carabao Cup game and is a no-brainer option against Hull at home.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+          "text": "City rested Haaland entirely for Tuesday's Carabao Cup quarter-final against Bradford, giving him additional recovery time before Saturday's fixture.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-16-article-26-27",
+          "title": "Best FPL captain for GW16: Triple Captain Haaland?"
         },
         {
           "topic": "fixture",
           "tone": "good",
-          "text": "Haaland against Hull: The obvious opportunity Haaland faces Hull at the Etihad in what looks like the standout attacking fixture of Gameweek 16.",
+          "text": "Safe pick: Erling Haaland Haaland leads the Hub AI projections, with 7.8 predicted points against Hull, comfortably ahead of every other player.",
           "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-fixtures-gameweek-16-article-26-27",
-          "title": "FPL GW16 fixtures: Goal, clean-sheet odds and hidden gems"
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-16-article-26-27",
+          "title": "Best FPL captain for GW16: Triple Captain Haaland?"
         },
         {
           "topic": "fixture",
@@ -135,82 +135,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 5/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Muharemovi\u0107",
-      "club": "LEE",
-      "tags": [
-        "captain talk",
-        "differential"
-      ],
-      "id": 334,
-      "verdict": "Leaning keep / hold",
-      "stance": {
-        "hold": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "With 165 defensive contributions (DEFCON) this season, the fourth-highest total among defenders, Muharemovi\u0107 offers an additional route to FPL points even when Leeds fail to keep a clean sheet.",
-          "stance": [
-            "hold"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "neutral",
-          "text": "I did get lucky with the auto-sub of Muharemovic (8) in for Van Hecke, but I also did get some bad luck on Van Dijk getting injured and not playing a part in the game on the weekend, which would have seen him get a clean sheet of his own.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw16-team-reveal-transfer-plans-3x-top-5k-finishes/",
-          "title": "AK\u2019s FPL GW16 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
-        },
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "I did bench both of my Bournemouth assets and played both my Leeds assets with Muharemovic returning, but DCL blanked.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Currently leaning towards benching Manzambi as Leeds have a strong clean sheet projection (37%) against Fulham this week and Muharemovic has a good chance of getting DEFCON points.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "With 165 defensive contributions (DEFCON) this season, the fourth-highest total among defenders, Muharemovi\u0107 offers an additional route to FPL points even when Leeds fail to keep a clean sheet.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Tarik Muharemovi\u0107 \u2013 31.6% The Leeds defender is the most popular replacement and has already seen his top 1k ownership climb from 54.0% to 70.1%.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
-      "text": "N.Jackson (AVL) \u2014 Mixed: some say buy, some say sell (1 buy, 1 keep, 2 sell/avoid, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
+      "text": "N.Jackson (AVL) \u2014 Leaning sell / avoid (2 buy, 1 keep, 4 sell/avoid, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -227,22 +152,22 @@ window.FPL_NEWS = {
         "transfer target"
       ],
       "id": 166,
-      "verdict": "Mixed: some say buy, some say sell",
+      "verdict": "Leaning sell / avoid",
       "stance": {
-        "sell": 2,
+        "sell": 4,
         "risk": 1,
         "hold": 1,
-        "buy": 1
+        "buy": 2
       },
       "quotes": [
         {
           "source": "Fix",
-          "text": "2026 Is it time to sell Nicolas Jackson in FPL Gameweek 16?",
+          "text": "Nicolas Jackson to Dominic Calvert-Lewin (7.5%) Should you sell Jackson after his 20-point haul?",
           "stance": [
             "sell"
           ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
         },
         {
           "source": "AAFPL",
@@ -255,18 +180,18 @@ window.FPL_NEWS = {
         },
         {
           "source": "Fix",
-          "text": "With Aston Villa travelling to Chelsea in Gameweek 16 and the threat of festive rotation looming, Nicolas Jackson's place in several elite squads is under serious consideration.",
+          "text": "2026 Is it time to sell Nicolas Jackson in FPL Gameweek 16?",
           "stance": [
-            "risk"
+            "sell"
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
           "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
         },
         {
           "source": "Fix",
-          "text": "Unlike Tarek, however, he's planning to keep Jackson for another Gameweek and save himself a transfer.",
+          "text": "With Aston Villa travelling to Chelsea in Gameweek 16 and the threat of festive rotation looming, Nicolas Jackson's place in several elite squads is under serious consideration.",
           "stance": [
-            "hold"
+            "risk"
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
           "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
@@ -284,10 +209,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "neutral",
-          "text": "\u201cI have 12 viable outfield starters with both Barnes and Jackson looking to be on the bench in some adequate road fixtures.\u201d For managers with a strong bench, saving a transfer could prove particularly valuable ahead of the unpredictable festive schedule.",
+          "text": "Nicolas Jackson to Igor Thiago (2.1%) Brentford's penalty-taking forward has delivered 11 points in his last two appearances and is owned by just 7.4% of FPL managers.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
         },
         {
           "topic": "fixture",
@@ -316,10 +241,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "Erling Haaland (HUL) \u2014 The High-Ownership Alternative Haaland leads the Premier League scoring charts with 13 goals, four ahead of his closest rival, Nicolas Jackson (nine).",
+          "text": "2026 FPL Gameweek 16 Transfers: Top 5 Moves and Best Replacements Should you sell Nicolas Jackson after his 20-point haul?",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-captaincy-2026/",
-          "title": "Best FPL Captain for Gameweek 16: Top 3 Picks"
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
         },
         {
           "topic": "price",
@@ -332,16 +257,16 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "However, with both Calvert-Lewin and Jackson already in the template, who could actually replace the Aston Villa forward?",
+          "text": "Our Gameweek 16 Top 1k Template analysis revealed that Calvert-Lewin accounted for 55.8% of transfer combinations involving Jackson's sale amongst the top 1,000 managers.",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
         }
       ],
       "tone": "mixed"
     },
     {
-      "text": "B.Fernandes (MUN) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "B.Fernandes (MUN) \u2014 Leaning buy (2 buy mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -354,7 +279,7 @@ window.FPL_NEWS = {
       "id": 426,
       "verdict": "Leaning buy",
       "stance": {
-        "buy": 1
+        "buy": 2
       },
       "quotes": [
         {
@@ -365,9 +290,26 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
           "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
+        },
+        {
+          "source": "Hub",
+          "text": "I just don't think it's necessary, because mid-price picks like Florian Wirtz , Morgan Gibbs-White and Morgan Rogers are going to be very useful in this festive fixture crunch - which is why I would recommend going for a more bala...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-gameweek-16-questions-26-27-article",
+          "title": "FPL GW16 Q&A: Are Chelsea picks back on the radar?"
         }
       ],
       "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "I just don't think it's necessary, because mid-price picks like Florian Wirtz , Morgan Gibbs-White and Morgan Rogers are going to be very useful in this festive fixture crunch - which is why I would recommend going for a more balanced team over one that includ...",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-gameweek-16-questions-26-27-article",
+          "title": "FPL GW16 Q&A: Are Chelsea picks back on the radar?"
+        },
         {
           "topic": "fixture",
           "tone": "neutral",
@@ -396,7 +338,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "Calvert-Lewin (LEE) \u2014 Mixed: some say buy, some say sell (1 buy, 2 sell/avoid, 1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -405,12 +347,73 @@ window.FPL_NEWS = {
       ],
       "player": "Calvert-Lewin",
       "club": "LEE",
-      "tags": [],
+      "tags": [
+        "injury/doubt",
+        "rotation risk",
+        "transfer target"
+      ],
       "id": 346,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "verdict": "Mixed: some say buy, some say sell",
+      "stance": {
+        "sell": 2,
+        "risk": 1,
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Nicolas Jackson to Dominic Calvert-Lewin (7.5%) Should you sell Jackson after his 20-point haul?",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        },
+        {
+          "source": "Fix",
+          "text": "Calvert-Lewin is currently flagged with a knock and given a 75% chance of featuring against Fulham.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        },
+        {
+          "source": "Fix",
+          "text": "Alexander Isak to Dominic Calvert-Lewin (4.1%) Is it time to sell Alexander Isak in FPL?",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        },
+        {
+          "source": "Fix",
+          "text": "Statistic per 90 minutes Calvert-Lewin Thiago Goals 0.55 0.25 Shots on target 1.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        }
+      ],
       "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Calvert-Lewin is currently flagged with a knock and given a 75% chance of featuring against Fulham.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        },
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Statistic per 90 minutes Calvert-Lewin Thiago Goals 0.55 0.25 Shots on target 1.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        },
         {
           "topic": "role",
           "tone": "neutral",
@@ -454,18 +457,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "Calvert-Lewin for Havertz or Thiago: DCL has 7 goals and is averaging 0.76 xGI per 90 over his last five.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-16-wildcard-team-2026-27/",
-          "title": "The Best FPL Gameweek 16 Wildcard Team"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "This may require finding additional funding as I'm currently \u00a30.1m short.\u201d Seven-time top 10k finisher Walter Randazzo is weighing up a more immediate move for either Dominic Calvert-Lewin or Igor Thiago.",
+          "text": "Nicolas Jackson to Dominic Calvert-Lewin (7.5%) Should you sell Jackson after his 20-point haul?",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
-          "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
         }
       ],
       "tone": "mixed"
@@ -557,10 +552,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Gross/De Cuyper is also tempting; Brighton are back to winning ways in the Premier League and have Ipswich at home this week.",
+          "text": "De Cuyper is 3rd with 9% of the votes and will be facing Ipswich (H).",
           "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
-          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-16-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 16 Captain Picks Based on Analysis & Metrics"
         },
         {
           "topic": "form",
@@ -573,10 +568,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "De Cuyper is averaging 0.47 expected goal involvements (xGI) per 90, the highest of any defender in the game.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-gameweek-16-free-hit-team/",
-          "title": "The Best Gameweek 16 Free Hit Team"
+          "text": "De Cuyper stands 4th with an xG of 1.39 managing 12 shots inside the box and 4 Big chances in the last six games.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-16-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 16 Captain Picks Based on Analysis & Metrics"
         },
         {
           "topic": "price",
@@ -644,6 +639,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-elite-manager-team-reveals-2026-27/",
           "title": "FPL Gameweek 16 Team Reveals | Jackson Replacements & Transfers"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "I just don't think it's necessary, because mid-price picks like Florian Wirtz , Morgan Gibbs-White and Morgan Rogers are going to be very useful in this festive fixture crunch - which is why I would recommend going for a more balanced team over one that includ...",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-gameweek-16-questions-26-27-article",
+          "title": "FPL GW16 Q&A: Are Chelsea picks back on the radar?"
         },
         {
           "topic": "form",
@@ -726,6 +729,65 @@ window.FPL_NEWS = {
           "source": "Ingenuity",
           "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-16-differentials/",
           "title": "The Best FPL Gameweek 16 Differentials"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Gro\u00df (BHA) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Gro\u00df",
+      "club": "BHA",
+      "tags": [],
+      "id": 124,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Against Everton, his delivery helped create Pascal Gross's opening goal, while another dangerous cross forced Jordan Pickford into an excellent save.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-fixtures-gameweek-16-article-26-27",
+          "title": "FPL GW16 fixtures: Goal, clean-sheet odds and hidden gems"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Pascal Gro\u00df vs IPS (H) Gro\u00df is the other way into Brighton\u2019s best fixture.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/best-fpl-gameweek-16-captains/",
+          "title": "The Best FPL Gameweek 16 Captains"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "As shown in our Match Stats tool , G\u00f3mez ranks first among Brighton players over their last five matches for: Expected Goals (xG) \u2013 2.2 Attempted assists \u2013 15 FPL assists \u2013 2 Despite failing to find the back of the net during that period, his xG is comfortably...",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-differentials/",
+          "title": "Top 5 FPL Gameweek 16 Differentials to Boost Your Rank"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Pascal Gross is 3rd with an xG of 2.35 in the last six games .",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-16-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 16 Captain Picks Based on Analysis & Metrics"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Florian Wirtz has also established himself as a key member of the template, with only Pascal Gro\u00df boasting higher ownership among midfielders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
         }
       ],
       "tone": "good"
@@ -964,6 +1026,89 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw16-transfer-tips-2026-27/",
           "title": "FPL Gameweek 16 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Muharemovi\u0107 (LEE) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 4/5 sites with fresh articles",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Ingenuity"
+      ],
+      "player": "Muharemovi\u0107",
+      "club": "LEE",
+      "tags": [
+        "captain talk",
+        "differential",
+        "transfer target"
+      ],
+      "id": 334,
+      "verdict": "Leaning keep / hold",
+      "stance": {
+        "hold": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "With 165 defensive contributions (DEFCON) this season, the fourth-highest total among defenders, Muharemovi\u0107 offers an additional route to FPL points even when Leeds fail to keep a clean sheet.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "I did get lucky with the auto-sub of Muharemovic (8) in for Van Hecke, but I also did get some bad luck on Van Dijk getting injured and not playing a part in the game on the weekend, which would have seen him get a clean sheet of his own.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw16-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW16 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "I did bench both of my Bournemouth assets and played both my Leeds assets with Muharemovic returning, but DCL blanked.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Currently leaning towards benching Manzambi as Leeds have a strong clean sheet projection (37%) against Fulham this week and Muharemovic has a good chance of getting DEFCON points.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-team-selection-drafts-transfer-plans-and-watchlist/",
+          "title": "FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Our Algorithm projects just 0.2 points for the Arsenal defender against Manchester United, compared to 4.4 for Muharemovi\u0107 at home to Fulham.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/",
+          "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "With 165 defensive contributions (DEFCON) this season, the fourth-highest total among defenders, Muharemovi\u0107 offers an additional route to FPL points even when Leeds fail to keep a clean sheet.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Tarik Muharemovi\u0107 \u2013 31.6% The Leeds defender is the most popular replacement and has already seen his top 1k ownership climb from 54.0% to 70.1%.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-16-top-1k-template-team-2026-27/",
+          "title": "FPL Gameweek 16 Top 1k Template Team & Player Ownership"
         }
       ],
       "tone": "mixed"
@@ -1280,79 +1425,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
-    },
-    {
-      "text": "Tavernier (BOU) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity"
-      ],
-      "player": "Tavernier",
-      "club": "BOU",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 68,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Tavernier leads the Cherries for shots on target (five) over that period, while also registering 11 attempted assists, three big chances created and 1.75 xA.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "bad",
-          "text": "Tavernier played just 45 minutes against Liverpool in midweek , so should be relatively well rested for the weekend.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW16 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Last five Gameweeks Kroupi Jr Evanilson Minutes 196 416 Shots 9 10 Shots on target 3 4 Big chances 4 3 xG 1.95 1.81 xG per 90 0.90 0.39 Kroupi Jr is certainly one to monitor if his minutes increase, but for now, Tavernier and Evanilson remain our preferred rou...",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Marcus Tavernier \u2013 \u00a36.9m Great fixtures, a small rest in midweek and a great price.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/the-best-fpl-gameweek-16-wildcard-team-2026-27/",
-          "title": "The Best FPL Gameweek 16 Wildcard Team"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Further Read: FPL GW16 Team Selection \u2013 Drafts, Transfer Plans and Watchlist FPL GW16 Scout Picks \u2013 Midfielders We\u2019ve selected a midfield four of Tavernier (6.9m), Grob (6.3m), Wirtz (8.1m) and Odegaard (6.7m) for FPL GW16\u2026 Tavernier comes into our side for Bo...",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw16-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW16 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Tavernier leads the Cherries for shots on target (five) over that period, while also registering 11 attempted assists, three big chances created and 1.75 xA.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-festive-fixtures-2026-27-gw16-20/",
-          "title": "Best FPL Festive Fixtures 2026/27 | GW16\u201320 Transfer Tips"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "split": [
@@ -1585,8 +1657,49 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Fix",
+      "title": "FPL Gameweek 16 Transfers: 5 Popular Moves Worth Making?",
+      "url": "https://www.fantasyfootballfix.com/blog-index/gameweek-16-transfer-trends-calvert-lewin-in-isak-out/"
+    },
+    {
+      "source": "Hub",
+      "title": "Best FPL captain for GW16: Triple Captain Haaland?",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-16-article-26-27"
+    },
+    {
+      "source": "Hub",
+      "title": "FPL GW16 Q&A: Are Chelsea picks back on the radar?",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-gameweek-16-questions-26-27-article"
+    },
+    {
+      "source": "Scout",
+      "title": "Tom Hadley\u2019s latest DefCon deep dive ahead of FPL Gameweek 16",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/tom-hadleys-latest-defcon-deep-dive-ahead-of-fpl-gameweek-16"
+    },
+    {
+      "source": "Scout",
+      "title": "The Scout Squad: Our top picks for FPL Gameweek 16",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/the-scout-squad-our-top-picks-for-fpl-gameweek-16-3"
+    },
+    {
+      "source": "Scout",
+      "title": "The latest FFS Cup results + fifth-round draws",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/the-latest-ffs-cup-results-fifth-round-draws"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL Gameweek 16 team news: Friday\u2019s live injury updates",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/18/fpl-gameweek-16-team-news-fridays-live-injury-updates-3"
+    },
+    {
+      "source": "AAFPL",
+      "title": "Top FPL Gameweek 16 Captain Picks Based on Analysis & Metrics",
+      "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-16-captain-picks-based-on-analysis-metrics/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 5
 };

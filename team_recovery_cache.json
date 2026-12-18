@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-18T05:34:27.617428+00:00",
+    "fetched_at": "2026-12-18T12:58:09.496318+00:00",
     "target_gw": 16,
     "anchor": "2026-12-19T11:00:00+00:00",
     "teams": {
@@ -263,7 +263,7 @@
           "date": "2026-12-17",
           "competition": "Conference League",
           "opponent": "Panathinaikos",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-20",

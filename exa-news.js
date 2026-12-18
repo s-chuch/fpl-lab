@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-18T05:35:41Z",
+ "generated_at": "2026-12-18T12:59:23Z",
  "gw": 16,
  "searches_used": 10,
- "last_attempt": "2026-12-18T05:35:41Z",
+ "last_attempt": "2026-12-18T12:59:23Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 425,
-  "cost_usd": 2.975
+  "searches": 435,
+  "cost_usd": 3.045
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "FPL Spurs Gameweek 16 Preview",
-   "snippet": "Spurs’ most popular FPL asset Despite missing Gameweek 15 with a virus, Jan Paul van Hecke (£5.3m) remains our most owned player in FPL as well as the most transferred in Spurs player ahead of Gameweek 16.",
-   "source_domain": "tottenhamhotspur.com",
-   "published": "2026-12-17",
-   "url": "https://www.tottenhamhotspur.com/news/1271641/fpl-spurs-gameweek-16-preview",
+   "headline": "The 11 players set to miss Liverpool vs Tottenham as Roberto De Zerbi faces headache Football London",
+   "snippet": "Sandro Tonali (groin) and Jan Paul van Hecke (illness) are anticipated to rejoin Roberto De Zerbi's squad.",
+   "source_domain": "football.london",
+   "published": "2026-12-18",
+   "url": "https://www.football.london/tottenham-hotspur-fc/news/11-players-set-miss-liverpool-35069502",
    "yours": [
     "1360920",
     "1360999"
@@ -33,10 +33,10 @@ window.EXA_NEWS = {
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
    "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Brentford Player Injury Latest --- --- --- Yehor Yarmoliuk Concussion - Kristoffer Ajer Ill Details Jannik Schuster Knock Details Kaye Furo Metatarsal Details Rico Henry Hip and quad Details Callum Wilson Knock Details…",
+   "snippet": "Yehor Yarmoliuk Concussion - Kristoffer Ajer Ill Details Jannik Schuster Knock Details Kaye Furo Metatarsal Details Rico Henry Hip and quad Details Callum Wilson Knock Details Aaron Hickey Hamstring Details Nathan…",
    "source_domain": "premierleague.com",
    "published": "2026-12-17",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
+   "url": "https://www.premierleague.com/en/news/4450606",
    "yours": [
     "1360999"
    ]
@@ -47,11 +47,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Knock - 75% chance of playing",
-   "headline": "Scout Selection: Best Fantasy team for Gameweek 16",
-   "snippet": "Dominic Calvert-Lewin (Leeds) £6.4m A 13-point haul in his previous home match shows why the Leeds forward will be a huge threat against Fulham.",
+   "headline": "Matchday Preview: Leeds",
+   "snippet": "Gabriel Gudmundsson, James Justin and Dominic Calvert-Lewin picked up minor knocks in the stalemate at Anfield last time out, but nothing serious enough to rule them out of the weekend.",
    "source_domain": "premierleague.com",
-   "published": "2026-12-17",
-   "url": "https://www.premierleague.com/en/news/4797046/scout-selection-best-fantasy-team-for-gameweek-16",
+   "published": "2026-12-18",
+   "url": "https://www.premierleague.com/en/news/4797395/matchday-preview-leeds",
    "yours": []
   },
   {
@@ -60,11 +60,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "João Pedro in line for Chelsea return after 2 months out - ESPN",
-   "snippet": "João Pedro has five goals and three assists in six Premier League appearances this season.",
-   "source_domain": "espn.com",
-   "published": "2026-12-17",
-   "url": "https://www.espn.com/football/story/_/id/50810749/chelsea-joao-pedro-injury-return-aston-villa",
+   "headline": "Nine players could miss Chelsea vs Aston Villa but Xabi Alonso handed crucial injury boost Football London",
+   "snippet": "Speaking about Joao Pedro's fitness during Thursday afternoon's press conference, Alonso said: \"Well, he has trained really well during the week.",
+   "source_domain": "football.london",
+   "published": "2026-12-18",
+   "url": "https://www.football.london/chelsea-fc/news/nine-players-could-miss-chelsea-35073491",
    "yours": []
   },
   {
@@ -73,11 +73,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 50,
    "fpl_news": "Knee injury - 50% chance of playing",
-   "headline": "Liverpool FC XI vs Tottenham: Confirmed team news, predicted lineup, injury latest for Premier League The Standard",
-   "snippet": "With Virgil van Dijk potentially still missing, Iraola may have to rejig the backline.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-17",
-   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-tottenham-confirmed-team-news-predicted-lineup-injury-latest-2026-premier-league-b1309394.html",
+   "headline": "Andoni Iraola has new Liverpool luxury as Virgil van Dijk and Alexander Isak decisions await - Liverpool Echo",
+   "snippet": "Iraola is due to face the media at 1.30pm on Friday, so an update on Virgil van Dijk's condition will be forthcoming.",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-18",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/andoni-iraola-new-liverpool-luxury-35068149",
    "yours": []
   },
   {
@@ -86,11 +86,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Manchester United's answer to their injury crisis is finally close to joining the club - Manchester Evening News",
-   "snippet": "As of the time of writing, United are missing seven important first-team players: Leny Yoro, Lisandro Martinez, Matthijs de Ligt, Manuel Ugarte, Carlos Baleba, Matheus Cunha and Benjamin Sesko.",
-   "source_domain": "manchestereveningnews.co.uk",
-   "published": "2026-12-17",
-   "url": "https://www.manchestereveningnews.co.uk/sport/football/manchester-uniteds-answer-injury-crisis-35064535",
+   "headline": "Mauricio Pochettino press conference: Arsenal vs Man Utd - BBC Sport",
+   "snippet": "Here are the key lines from his news conference: - Ayden Heaven is available and \"training normally\", while Matheus Cunha, Matthijs de Ligt and Lisandro Martinez are at \"different stages\" of their recovery.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-18",
+   "url": "https://www.bbc.com/sport/football/articles/cm9300z4ggwgo",
    "yours": []
   },
   {
@@ -99,24 +99,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal wonderkid Max Dowman ‘too good’ for loan transfer as Bukayo Saka is warned by Gunners great that 16-year-old winger will be eyeing u",
-   "snippet": "And then, if Saka does pick up injuries, or his levels aren't what they were, then Max Dowman plays.",
-   "source_domain": "goal.com",
-   "published": "2026-12-17",
-   "url": "https://www.goal.com/en-gb/news/arsenal-wonderkid-max-dowman-too-good-loan-transfer-bukayo-saka-warned-winger/blt6b1ccb3811876d4f",
-   "yours": []
-  },
-  {
-   "player": "Justin",
-   "team": "LEE",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Knock - 75% chance of playing",
-   "headline": "Daniel Farke press conference: Leeds vs Fulham - BBC Sport",
-   "snippet": "I am carefully optimistic that I have them all available.\" When asked about players who may face these late decisions, he mentioned Dominic Calvert-Lewin, Gabriel Gudmundsson and James Justin.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-17",
-   "url": "https://www.bbc.com/sport/football/articles/c370228jl11vo",
+   "headline": "Five players set to miss Arsenal vs Man United as key man ruled out - Manchester Evening News",
+   "snippet": "Bukayo Saka picked up his injury against Bayern Munich(Image: AP Photo/Martin Meissner) Nevertheless, the Gunners will be missing one crucial player as Bukayo Saka continues his rehabilitation from a thigh injury.",
+   "source_domain": "manchestereveningnews.co.uk",
+   "published": "2026-12-18",
+   "url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/man-united-injury-news-arsenal-35068008",
    "yours": []
   },
   {
@@ -125,11 +112,24 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Sergej Jakirovic press conference: Man City vs Hull City - BBC Sport",
-   "snippet": "Here are the key lines from his news conference: - Jakirovic said \"five weeks is too long\" for striker Oli McBurnie to be out with injury.",
+   "headline": "Hull City news: Oli McBurnie 'huge miss' over festive period - Curtis Davies - BBC Sport",
+   "snippet": "McBurnie 'a huge miss' over festive period - Davies 26 minutes ago Former Hull City defender Curtis Davies says Oli McBurnie will be \"a huge miss\" after picking up a quad injury.",
    "source_domain": "bbc.com",
-   "published": "2026-12-17",
-   "url": "https://www.bbc.com/sport/football/articles/ck0533e291l3o",
+   "published": "2026-12-18",
+   "url": "https://www.bbc.com/sport/football/articles/cmde1115dwg6o",
+   "yours": []
+  },
+  {
+   "player": "Justin",
+   "team": "LEE",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Knock - 75% chance of playing",
+   "headline": "Predicted line-ups for Premier League teams in Matchweek 16",
+   "snippet": "The manager did say “late decisions” will be made on Dominic Calvert-Lewin, Gabriel Gudmundsson and James Justin, all of whom have minor niggles, but that he is “optimistic” they will be available.",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-18",
+   "url": "https://www.premierleague.com/en/news/4797197/predicted-line-ups-for-premier-league-teams-in-matchweek-16",
    "yours": []
   }
  ]
