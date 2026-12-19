@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Groß",
     "captain_ep": 4.16,
     "vice": "Hill",
-    "vice_ep": 4.76,
+    "vice_ep": 4.72,
     "bench_swaps": [
       {
         "bench": "Haaland",
@@ -144,7 +144,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.76,
+        "ep_next": 4.72,
         "status": "ok"
       },
       {
