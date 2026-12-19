@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-18T21:45:21Z",
+ "generated_at": "2026-12-19T05:27:12Z",
  "gw": 16,
- "searches_used": 8,
- "last_attempt": "2026-12-18T21:45:21Z",
+ "searches_used": 7,
+ "last_attempt": "2026-12-19T05:27:12Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 443,
-  "cost_usd": 3.101
+  "searches": 450,
+  "cost_usd": 3.15
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -43,7 +43,7 @@ window.EXA_NEWS = {
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
    "headline": "Liverpool v Tottenham Hotspur: Team news - Liverpool FC",
-   "snippet": "Liverpool v Tottenham Hotspur: Team news 3 hours ago Andoni Iraola revealed it is 'going to be difficult' for Virgil van Dijk to feature against Tottenham Hotspur in the Premier League – but refused to rule out the…",
+   "snippet": "Liverpool v Tottenham Hotspur: Team news 10 hours ago Andoni Iraola revealed it is 'going to be difficult' for Virgil van Dijk to feature against Tottenham Hotspur in the Premier League – but refused to rule out the…",
    "source_domain": "liverpoolfc.com",
    "published": "2026-12-18",
    "url": "https://www.liverpoolfc.com/news/liverpool-v-tottenham-hotspur-team-news-dec-2026",
@@ -55,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Five players to miss Arsenal vs Man Utd as new Bukayo Saka update issued - The Mirror",
-   "snippet": "Matheus Cunha is a doubt for Manchester United Ayden Heaven is fit and available after his clash of heads with Harry Maguire but there are fitness concerns surrounding Matheus Cunha, Matthijs de Ligt and Lisandro…",
-   "source_domain": "mirror.co.uk",
+   "headline": "Manchester United star spotted in training ahead of Arsenal clash after Mauricio Pochettino update The Standard",
+   "snippet": "Cunha, along with Man United defenders Matthijs de Ligt and Lisandro Martinez, has emerged as a doubt for Sunday afternoon’s game at the Emirates Stadium after missing the defeat to Crystal Palace.",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-18",
-   "url": "https://www.mirror.co.uk/sport/football/news/arsenal-man-utd-injuries-saka-37992609",
+   "url": "https://www.standard.co.uk/sport/football/man-utd-injury-latest-cunha-pochettino-arsenal-fc-b1309605.html",
    "yours": []
   },
   {
@@ -86,19 +86,6 @@ window.EXA_NEWS = {
    "source_domain": "premierleague.com",
    "published": "2026-12-18",
    "url": "https://www.premierleague.com/en/news/4797395/matchday-preview-leeds",
-   "yours": []
-  },
-  {
-   "player": "McBurnie",
-   "team": "HUL",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Thigh injury - Unknown return date",
-   "headline": "Man City v Hull City: Key stats and talking points - BBC Sport",
-   "snippet": "The visitors will be without talismanic striker Oli McBurnie, who has been ruled out for the Christmas period with a leg injury.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-18",
-   "url": "https://www.bbc.com/sport/football/articles/cmy499900735o",
    "yours": []
   }
  ]
