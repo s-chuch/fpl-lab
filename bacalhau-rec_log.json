@@ -2104,13 +2104,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "dca0afb9b8ce",
+  "code_sha": "cee49b60e99d",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T15:52:04+00:00",
-  "saved_at_et": "2026-12-19 10:52 AM ET",
+  "saved_at": "2026-12-19T16:31:28+00:00",
+  "saved_at_et": "2026-12-19 11:31 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2125,7 +2125,14 @@
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 4.82
+    "xp": 4.99
+   },
+   {
+    "club": "LEE",
+    "id": 334,
+    "name": "Muharemović",
+    "pos": "DEF",
+    "xp": 4.06
    },
    {
     "club": "BHA",
@@ -2135,25 +2142,18 @@
     "xp": 3.91
    },
    {
+    "club": "LEE",
+    "id": 330,
+    "name": "Bogle",
+    "pos": "DEF",
+    "xp": 3.91
+   },
+   {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
     "xp": 3.91
-   },
-   {
-    "club": "LEE",
-    "id": 334,
-    "name": "Muharemović",
-    "pos": "DEF",
-    "xp": 3.86
-   },
-   {
-    "club": "LEE",
-    "id": 330,
-    "name": "Bogle",
-    "pos": "DEF",
-    "xp": 3.63
    },
    {
     "club": "NEW",
@@ -2174,21 +2174,21 @@
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.94
+    "xp": 4.01
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.43
+    "xp": 5.42
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.73
+    "xp": 3.8
    },
    {
     "club": "ARS",
@@ -2233,17 +2233,17 @@
   "xi": [
    572,
    60,
-   115,
-   504,
    334,
+   115,
    330,
+   504,
    453,
    124,
    68,
    411,
    79
   ],
-  "xp": 51.8
+  "xp": 52.5
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
