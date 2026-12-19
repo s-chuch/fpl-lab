@@ -2097,20 +2097,20 @@
   "bench": [
    1,
    15,
-   236,
-   379
+   379,
+   236
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "14cdf603f303",
+  "code_sha": "bf9236d19b88",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T17:11:06+00:00",
-  "saved_at_et": "2026-12-19 12:11 PM ET",
+  "saved_at": "2026-12-19T17:50:57+00:00",
+  "saved_at_et": "2026-12-19 12:50 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2205,18 +2205,18 @@
     "xp": 3.54
    },
    {
+    "club": "LIV",
+    "id": 379,
+    "name": "Isak",
+    "pos": "FWD",
+    "xp": 3.53
+   },
+   {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
     "xp": 3.49
-   },
-   {
-    "club": "LIV",
-    "id": 379,
-    "name": "Isak",
-    "pos": "FWD",
-    "xp": 3.48
    }
   ],
   "status": "pending",
