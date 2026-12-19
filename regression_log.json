@@ -288,6 +288,12 @@
    "name": "Cherki",
    "side": "over"
   },
+  "4": {
+   "back_gw": null,
+   "flag_gw": 9,
+   "name": "Gabriel",
+   "side": "over"
+  },
   "40": {
    "back_gw": null,
    "flag_gw": 11,

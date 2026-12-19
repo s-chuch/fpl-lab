@@ -2067,7 +2067,7 @@
     "xp": 2.69
    }
   ],
-  "status": "pending",
+  "status": "frozen",
   "transfers": [
    {
     "in": "Vuskovic",
@@ -2092,6 +2092,159 @@
    166
   ],
   "xp": 56.9
+ },
+ "gw17": {
+  "backfilled": false,
+  "bench": [
+   1,
+   95,
+   127,
+   87
+  ],
+  "captain": 411,
+  "captain_name": "Haaland",
+  "chip": null,
+  "chip_note": "The model plans no chips (chips stay your call).",
+  "code_sha": "a86a916d3c28",
+  "ft": 1,
+  "gw": 17,
+  "hit_cost": 0,
+  "hits": 0,
+  "saved_at": "2026-12-19T12:27:54+00:00",
+  "saved_at_et": "2026-12-19 7:27 AM ET",
+  "source": "plan",
+  "squad": [
+   {
+    "club": "HUL",
+    "id": 572,
+    "name": "Tzolakis",
+    "pos": "GKP",
+    "xp": 4.36
+   },
+   {
+    "club": "BOU",
+    "id": 566,
+    "name": "Silva",
+    "pos": "DEF",
+    "xp": 4.23
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 3.83
+   },
+   {
+    "club": "LEE",
+    "id": 334,
+    "name": "Muharemović",
+    "pos": "DEF",
+    "xp": 3.81
+   },
+   {
+    "club": "ARS",
+    "id": 4,
+    "name": "Gabriel",
+    "pos": "DEF",
+    "xp": 3.75
+   },
+   {
+    "club": "BHA",
+    "id": 124,
+    "name": "Groß",
+    "pos": "MID",
+    "xp": 4.16
+   },
+   {
+    "club": "MUN",
+    "id": 426,
+    "name": "B.Fernandes",
+    "pos": "MID",
+    "xp": 4.1
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.55
+   },
+   {
+    "club": "MCI",
+    "id": 411,
+    "name": "Haaland",
+    "pos": "FWD",
+    "xp": 5.05
+   },
+   {
+    "club": "AVL",
+    "id": 166,
+    "name": "N.Jackson",
+    "pos": "FWD",
+    "xp": 3.82
+   },
+   {
+    "club": "BOU",
+    "id": 79,
+    "name": "Evanilson",
+    "pos": "FWD",
+    "xp": 3.68
+   },
+   {
+    "club": "ARS",
+    "id": 1,
+    "name": "Raya",
+    "pos": "GKP",
+    "xp": 3.33
+   },
+   {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.5
+   },
+   {
+    "club": "BHA",
+    "id": 127,
+    "name": "Gomez",
+    "pos": "MID",
+    "xp": 3.41
+   },
+   {
+    "club": "BRE",
+    "id": 87,
+    "name": "Ajer",
+    "pos": "DEF",
+    "xp": 3.09
+   }
+  ],
+  "status": "pending",
+  "transfers": [
+   {
+    "in": "B.Fernandes",
+    "in_id": 426,
+    "out": "Palmer",
+    "out_id": 154
+   }
+  ],
+  "vice": 572,
+  "vice_name": "Tzolakis",
+  "xi": [
+   572,
+   566,
+   115,
+   334,
+   4,
+   124,
+   426,
+   68,
+   411,
+   166,
+   79
+  ],
+  "xp": 49.4
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
