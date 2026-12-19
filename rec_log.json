@@ -2097,7 +2097,7 @@
   "backfilled": false,
   "bench": [
    1,
-   95,
+   68,
    127,
    87
   ],
@@ -2105,13 +2105,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "a86a916d3c28",
+  "code_sha": "a8ec18514815",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T12:27:54+00:00",
-  "saved_at_et": "2026-12-19 7:27 AM ET",
+  "saved_at": "2026-12-19T13:52:00+00:00",
+  "saved_at_et": "2026-12-19 8:52 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2150,6 +2150,13 @@
     "xp": 3.75
    },
    {
+    "club": "NEW",
+    "id": 453,
+    "name": "Barnes",
+    "pos": "MID",
+    "xp": 4.5
+   },
+   {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
@@ -2157,18 +2164,11 @@
     "xp": 4.16
    },
    {
-    "club": "MUN",
-    "id": 426,
-    "name": "B.Fernandes",
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
     "pos": "MID",
-    "xp": 4.1
-   },
-   {
-    "club": "BOU",
-    "id": 68,
-    "name": "Tavernier",
-    "pos": "MID",
-    "xp": 3.55
+    "xp": 3.82
    },
    {
     "club": "MCI",
@@ -2199,11 +2199,11 @@
     "xp": 3.33
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.5
+    "xp": 3.55
    },
    {
     "club": "BHA",
@@ -2217,14 +2217,14 @@
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 3.09
+    "xp": 3.1
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "B.Fernandes",
-    "in_id": 426,
+    "in": "Barnes",
+    "in_id": 453,
     "out": "Palmer",
     "out_id": 154
    }
@@ -2237,14 +2237,14 @@
    115,
    334,
    4,
+   453,
    124,
-   426,
-   68,
+   95,
    411,
    166,
    79
   ],
-  "xp": 49.4
+  "xp": 50.1
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

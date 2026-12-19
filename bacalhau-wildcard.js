@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.5,
+        "ep_next": 3.82,
         "status": "ok"
       },
       {
@@ -443,15 +443,6 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tarkowski",
         "baseline_cost": 6.1,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
-      },
-      {
-        "name": "Van Hecke",
-        "baseline_cost": null,
         "current_cost": null,
         "delta": null,
         "entry_cost": null,

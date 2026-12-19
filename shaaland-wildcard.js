@@ -121,7 +121,7 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "O.Dango",
-        "bench_ep": 3.5,
+        "bench_ep": 3.82,
         "starter": "Palmer",
         "starter_ep": 3.15
       },
@@ -134,11 +134,11 @@ window.FPL_WILDCARD_WATCH = {
     ],
     "bench_order": [
       "Tzolakis",
-      "N.Jackson",
       "O.Dango",
+      "N.Jackson",
       "Ajer"
     ],
-    "bench_order_changed": true,
+    "bench_order_changed": false,
     "availability_flags": [],
     "xi_ep": [
       {
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.5,
+        "ep_next": 3.82,
         "status": "ok"
       },
       {
@@ -230,7 +230,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.09,
+        "ep_next": 3.1,
         "status": "ok"
       }
     ]
@@ -525,15 +525,6 @@ window.FPL_WILDCARD_WATCH = {
         "entry_cost": null,
         "delta_since_added": null,
         "status": "added"
-      },
-      {
-        "name": "Van Hecke",
-        "baseline_cost": null,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
       }
     ],
     "log": [

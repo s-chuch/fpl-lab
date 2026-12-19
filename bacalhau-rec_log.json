@@ -2096,7 +2096,7 @@
   "backfilled": false,
   "bench": [
    1,
-   95,
+   379,
    236,
    330
   ],
@@ -2104,13 +2104,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "a86a916d3c28",
+  "code_sha": "a8ec18514815",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T12:28:26+00:00",
-  "saved_at_et": "2026-12-19 7:28 AM ET",
+  "saved_at": "2026-12-19T13:52:32+00:00",
+  "saved_at_et": "2026-12-19 8:52 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2149,11 +2149,11 @@
     "xp": 3.81
    },
    {
-    "club": "LIV",
-    "id": 366,
-    "name": "Wirtz",
+    "club": "NEW",
+    "id": 453,
+    "name": "Barnes",
     "pos": "MID",
-    "xp": 4.2
+    "xp": 4.5
    },
    {
     "club": "BHA",
@@ -2161,6 +2161,13 @@
     "name": "Groß",
     "pos": "MID",
     "xp": 4.16
+   },
+   {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.82
    },
    {
     "club": "ARS",
@@ -2184,13 +2191,6 @@
     "xp": 3.68
    },
    {
-    "club": "LIV",
-    "id": 379,
-    "name": "Isak",
-    "pos": "FWD",
-    "xp": 3.63
-   },
-   {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
@@ -2198,11 +2198,11 @@
     "xp": 3.33
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
-    "pos": "MID",
-    "xp": 3.5
+    "club": "LIV",
+    "id": 379,
+    "name": "Isak",
+    "pos": "FWD",
+    "xp": 3.63
    },
    {
     "club": "EVE",
@@ -2222,8 +2222,8 @@
   "status": "pending",
   "transfers": [
    {
-    "in": "Wirtz",
-    "in_id": 366,
+    "in": "Barnes",
+    "in_id": 453,
     "out": "Tavernier",
     "out_id": 68
    }
@@ -2236,14 +2236,14 @@
    504,
    115,
    334,
-   366,
+   453,
    124,
+   95,
    15,
    411,
-   79,
-   379
+   79
   ],
-  "xp": 49.9
+  "xp": 50.4
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
