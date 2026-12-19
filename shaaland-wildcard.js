@@ -109,13 +109,13 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW16 squad — the GW16 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.08,
+    "captain_ep": 5.43,
     "vice": "Silva",
-    "vice_ep": 4.23,
+    "vice_ep": 4.69,
     "bench_swaps": [
       {
         "bench": "Tzolakis",
-        "bench_ep": 4.4,
+        "bench_ep": 4.44,
         "starter": "Raya",
         "starter_ep": 3.33
       },
@@ -129,7 +129,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "N.Jackson",
         "bench_ep": 3.84,
         "starter": "Evanilson",
-        "starter_ep": 3.7
+        "starter_ep": 3.73
       }
     ],
     "bench_order": [
@@ -162,13 +162,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.84,
+        "ep_next": 3.86,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.23,
+        "ep_next": 4.69,
         "status": "ok"
       },
       {
@@ -192,19 +192,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.9,
+        "ep_next": 3.94,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.08,
+        "ep_next": 5.43,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.7,
+        "ep_next": 3.73,
         "status": "ok"
       }
     ],
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.4,
+        "ep_next": 4.44,
         "status": "ok"
       },
       {

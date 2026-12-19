@@ -2104,13 +2104,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "804ccdf73ea3",
+  "code_sha": "dca0afb9b8ce",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T15:12:00+00:00",
-  "saved_at_et": "2026-12-19 10:12 AM ET",
+  "saved_at": "2026-12-19T15:52:04+00:00",
+  "saved_at_et": "2026-12-19 10:52 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2118,14 +2118,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.4
+    "xp": 4.44
    },
    {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 4.59
+    "xp": 4.82
    },
    {
     "club": "BHA",
@@ -2146,14 +2146,14 @@
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 3.84
+    "xp": 3.86
    },
    {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
-    "xp": 3.64
+    "xp": 3.63
    },
    {
     "club": "NEW",
@@ -2174,21 +2174,21 @@
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.9
+    "xp": 3.94
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.08
+    "xp": 5.43
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.7
+    "xp": 3.73
    },
    {
     "club": "ARS",
@@ -2243,7 +2243,7 @@
    411,
    79
   ],
-  "xp": 50.7
+  "xp": 51.8
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
