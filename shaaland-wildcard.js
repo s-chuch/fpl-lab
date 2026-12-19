@@ -121,7 +121,7 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "O.Dango",
-        "bench_ep": 3.82,
+        "bench_ep": 3.88,
         "starter": "Palmer",
         "starter_ep": 3.15
       },
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.82,
+        "ep_next": 3.88,
         "status": "ok"
       },
       {
@@ -230,7 +230,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.1,
+        "ep_next": 3.25,
         "status": "ok"
       }
     ]
