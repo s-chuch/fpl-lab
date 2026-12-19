@@ -2104,13 +2104,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "9210e4d1b6fe",
+  "code_sha": "08d2f2917398",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T13:56:52+00:00",
-  "saved_at_et": "2026-12-19 8:56 AM ET",
+  "saved_at": "2026-12-19T14:32:36+00:00",
+  "saved_at_et": "2026-12-19 9:32 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2167,7 +2167,7 @@
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.88
+    "xp": 3.78
    },
    {
     "club": "ARS",
@@ -2243,7 +2243,7 @@
    411,
    79
   ],
-  "xp": 50.4
+  "xp": 50.3
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
