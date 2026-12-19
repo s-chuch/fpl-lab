@@ -2096,7 +2096,7 @@
   "backfilled": false,
   "bench": [
    1,
-   379,
+   95,
    15,
    236
   ],
@@ -2104,13 +2104,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "9ceb51d9fb1f",
+  "code_sha": "35380f2beb4b",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T18:30:45+00:00",
-  "saved_at_et": "2026-12-19 1:30 PM ET",
+  "saved_at": "2026-12-19T19:10:10+00:00",
+  "saved_at_et": "2026-12-19 2:10 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2170,13 +2170,6 @@
     "xp": 4.07
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
-    "pos": "MID",
-    "xp": 3.62
-   },
-   {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
@@ -2191,6 +2184,13 @@
     "xp": 5.0
    },
    {
+    "club": "LIV",
+    "id": 379,
+    "name": "Isak",
+    "pos": "FWD",
+    "xp": 3.65
+   },
+   {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
@@ -2198,11 +2198,11 @@
     "xp": 3.33
    },
    {
-    "club": "LIV",
-    "id": 379,
-    "name": "Isak",
-    "pos": "FWD",
-    "xp": 3.57
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.62
    },
    {
     "club": "ARS",
@@ -2239,9 +2239,9 @@
    504,
    124,
    68,
-   95,
    411,
-   346
+   346,
+   379
   ],
   "xp": 53.3
  },
