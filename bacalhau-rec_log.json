@@ -2096,21 +2096,21 @@
   "backfilled": false,
   "bench": [
    1,
-   379,
-   236,
-   330
+   95,
+   15,
+   379
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "08d2f2917398",
+  "code_sha": "804ccdf73ea3",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T14:32:36+00:00",
-  "saved_at_et": "2026-12-19 9:32 AM ET",
+  "saved_at": "2026-12-19T15:12:00+00:00",
+  "saved_at_et": "2026-12-19 10:12 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2118,14 +2118,21 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.36
+    "xp": 4.4
    },
    {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 4.56
+    "xp": 4.59
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 3.91
    },
    {
     "club": "BHA",
@@ -2135,18 +2142,18 @@
     "xp": 3.91
    },
    {
-    "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 3.83
-   },
-   {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 3.81
+    "xp": 3.84
+   },
+   {
+    "club": "LEE",
+    "id": 330,
+    "name": "Bogle",
+    "pos": "DEF",
+    "xp": 3.64
    },
    {
     "club": "NEW",
@@ -2163,32 +2170,25 @@
     "xp": 4.16
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.78
-   },
-   {
-    "club": "ARS",
-    "id": 15,
-    "name": "Ødegaard",
-    "pos": "MID",
-    "xp": 3.63
+    "xp": 3.9
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.05
+    "xp": 5.08
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.68
+    "xp": 3.7
    },
    {
     "club": "ARS",
@@ -2198,25 +2198,25 @@
     "xp": 3.33
    },
    {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.62
+   },
+   {
+    "club": "ARS",
+    "id": 15,
+    "name": "Ødegaard",
+    "pos": "MID",
+    "xp": 3.54
+   },
+   {
     "club": "LIV",
     "id": 379,
     "name": "Isak",
     "pos": "FWD",
-    "xp": 3.63
-   },
-   {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.49
-   },
-   {
-    "club": "LEE",
-    "id": 330,
-    "name": "Bogle",
-    "pos": "DEF",
-    "xp": 3.01
+    "xp": 3.48
    }
   ],
   "status": "pending",
@@ -2224,8 +2224,8 @@
    {
     "in": "Barnes",
     "in_id": 453,
-    "out": "Tavernier",
-    "out_id": 68
+    "out": "Dewsbury-Hall",
+    "out_id": 236
    }
   ],
   "vice": 60,
@@ -2233,17 +2233,17 @@
   "xi": [
    572,
    60,
-   504,
    115,
+   504,
    334,
+   330,
    453,
    124,
-   95,
-   15,
+   68,
    411,
    79
   ],
-  "xp": 50.3
+  "xp": 50.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

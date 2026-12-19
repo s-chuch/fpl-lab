@@ -111,13 +111,13 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Groß",
     "captain_ep": 4.16,
     "vice": "Hill",
-    "vice_ep": 4.56,
+    "vice_ep": 4.59,
     "bench_swaps": [
       {
         "bench": "Haaland",
-        "bench_ep": 5.05,
+        "bench_ep": 5.08,
         "starter": "Isak",
-        "starter_ep": 3.63
+        "starter_ep": 3.48
       }
     ],
     "bench_order": [
@@ -132,19 +132,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.36,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 3.83,
+        "ep_next": 3.91,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.56,
+        "ep_next": 4.59,
         "status": "ok"
       },
       {
@@ -156,25 +156,25 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.01,
+        "ep_next": 3.64,
         "status": "ok"
       },
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.81,
+        "ep_next": 3.84,
         "status": "ok"
       },
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.63,
+        "ep_next": 3.54,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.55,
+        "ep_next": 3.9,
         "status": "ok"
       },
       {
@@ -186,13 +186,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.78,
+        "ep_next": 3.62,
         "status": "ok"
       },
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.63,
+        "ep_next": 3.48,
         "status": "ok"
       }
     ],
@@ -206,13 +206,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.05,
+        "ep_next": 5.08,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.68,
+        "ep_next": 3.7,
         "status": "ok"
       },
       {
