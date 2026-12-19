@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-19T17:49:47.964517+00:00",
+    "fetched_at": "2026-12-19T18:29:40.131729+00:00",
     "target_gw": 17,
     "anchor": "2026-12-26T11:00:00+00:00",
     "teams": {
@@ -51,13 +51,7 @@
           "opponent": "Brentford",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-19",
-            "competition": "Premier League",
-            "opponent": "Bournemouth"
-          }
-        ]
+        "between": []
       },
       "HUL": {
         "rest_days": 7,
@@ -78,13 +72,7 @@
           "opponent": "Leeds",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-19",
-            "competition": "Premier League",
-            "opponent": "Man City"
-          }
-        ]
+        "between": []
       },
       "MUN": {
         "rest_days": 7,
@@ -267,13 +255,7 @@
           "opponent": "Hull",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-19",
-            "competition": "Premier League",
-            "opponent": "Fulham"
-          }
-        ]
+        "between": []
       },
       "BRE": {
         "rest_days": 7,
@@ -396,13 +378,7 @@
           "opponent": "Everton",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-19",
-            "competition": "Premier League",
-            "opponent": "Hull"
-          }
-        ]
+        "between": []
       },
       "BOU": {
         "rest_days": 7,
@@ -423,13 +399,7 @@
           "opponent": "Crystal Palace",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-12-19",
-            "competition": "Premier League",
-            "opponent": "Coventry"
-          }
-        ]
+        "between": []
       },
       "NEW": {
         "rest_days": 7,
@@ -498,13 +468,7 @@
           "opponent": "Arsenal",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-12-19",
-            "competition": "Premier League",
-            "opponent": "Leeds"
-          }
-        ]
+        "between": []
       },
       "CHE": {
         "rest_days": 6,

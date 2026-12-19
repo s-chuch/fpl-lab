@@ -2096,21 +2096,21 @@
   "backfilled": false,
   "bench": [
    1,
-   15,
    379,
+   15,
    236
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "bf9236d19b88",
+  "code_sha": "9ceb51d9fb1f",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T17:50:57+00:00",
-  "saved_at_et": "2026-12-19 12:50 PM ET",
+  "saved_at": "2026-12-19T18:30:45+00:00",
+  "saved_at_et": "2026-12-19 1:30 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2198,18 +2198,18 @@
     "xp": 3.33
    },
    {
+    "club": "LIV",
+    "id": 379,
+    "name": "Isak",
+    "pos": "FWD",
+    "xp": 3.57
+   },
+   {
     "club": "ARS",
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
     "xp": 3.54
-   },
-   {
-    "club": "LIV",
-    "id": 379,
-    "name": "Isak",
-    "pos": "FWD",
-    "xp": 3.53
    },
    {
     "club": "EVE",
