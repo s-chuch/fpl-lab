@@ -2097,21 +2097,21 @@
   "backfilled": false,
   "bench": [
    1,
-   95,
    127,
-   87
+   87,
+   154
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "cee49b60e99d",
+  "code_sha": "14cdf603f303",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-19T16:30:58+00:00",
-  "saved_at_et": "2026-12-19 11:30 AM ET",
+  "saved_at": "2026-12-19T17:10:35+00:00",
+  "saved_at_et": "2026-12-19 12:10 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2119,14 +2119,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 4.44
+    "xp": 4.4
    },
    {
     "club": "BOU",
     "id": 566,
     "name": "Silva",
     "pos": "DEF",
-    "xp": 4.96
+    "xp": 4.77
    },
    {
     "club": "LEE",
@@ -2150,13 +2150,6 @@
     "xp": 3.75
    },
    {
-    "club": "NEW",
-    "id": 453,
-    "name": "Barnes",
-    "pos": "MID",
-    "xp": 4.5
-   },
-   {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
@@ -2168,14 +2161,28 @@
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 4.01
+    "xp": 4.07
+   },
+   {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.62
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.42
+    "xp": 5.7
+   },
+   {
+    "club": "LEE",
+    "id": 346,
+    "name": "Calvert-Lewin",
+    "pos": "FWD",
+    "xp": 5.0
    },
    {
     "club": "AVL",
@@ -2185,25 +2192,11 @@
     "xp": 3.84
    },
    {
-    "club": "BOU",
-    "id": 79,
-    "name": "Evanilson",
-    "pos": "FWD",
-    "xp": 3.8
-   },
-   {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
     "xp": 3.33
-   },
-   {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
-    "pos": "MID",
-    "xp": 3.62
    },
    {
     "club": "BHA",
@@ -2218,15 +2211,22 @@
     "name": "Ajer",
     "pos": "DEF",
     "xp": 3.22
+   },
+   {
+    "club": "CHE",
+    "id": 154,
+    "name": "Palmer",
+    "pos": "MID",
+    "xp": 3.13
    }
   ],
   "status": "pending",
   "transfers": [
    {
-    "in": "Barnes",
-    "in_id": 453,
-    "out": "Palmer",
-    "out_id": 154
+    "in": "Calvert-Lewin",
+    "in_id": 346,
+    "out": "Evanilson",
+    "out_id": 79
    }
   ],
   "vice": 566,
@@ -2237,14 +2237,14 @@
    334,
    115,
    4,
-   453,
    124,
    68,
+   95,
    411,
-   166,
-   79
+   346,
+   166
   ],
-  "xp": 52.3
+  "xp": 53.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
