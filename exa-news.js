@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-20T14:11:21Z",
+ "generated_at": "2026-12-20T20:49:04Z",
  "gw": 17,
- "searches_used": 9,
- "last_attempt": "2026-12-20T14:11:21Z",
+ "searches_used": 10,
+ "last_attempt": "2026-12-20T20:49:04Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 489,
-  "cost_usd": 3.423
+  "searches": 499,
+  "cost_usd": 3.493
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -17,7 +17,7 @@ window.EXA_NEWS = {
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
    "headline": "Cole Palmer and Morgan Rogers handed crucial Chelsea boost as Xabi Alonso finally granted wish Football London",
-   "snippet": "Since Joao Pedro was last on the pitch, Alonso's side have won just three, drawn one and lost five.",
+   "snippet": "Having Joao Pedro back, with whom Palmer shares a great on-pitch relationship with, will undoubtedly help Chelsea's No.10.",
    "source_domain": "football.london",
    "published": "2026-12-20",
    "url": "https://www.football.london/chelsea-fc/news/cole-palmer-morgan-rogers-handed-35073878",
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
-   "headline": "Virgil van Dijk injury statement made by Andoni Iraola as Liverpool boss explains decision - Liverpool Echo",
-   "snippet": "Virgil van Dijk was again missing from the Liverpool side as Andoni Iraola's men defeated Tottenham Hotspur 2-1 at Anfield on Saturday evening, ...",
-   "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-19",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/virgil-van-dijk-injury-statement-35080220",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Liverpool Player Injury Latest --- --- --- Dominik Szoboszlai Illness Details Virgil van Dijk Knee Details Ryan Gravenberch Heel Details Giovanni Leoni ACL Details Conor Bradley Knee Details Hugo Ekitike Achilles…",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-20",
+   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": []
   },
   {
@@ -63,19 +63,6 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
-   "player": "Cunha",
-   "team": "MUN",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Manchester United star spotted in training ahead of Arsenal clash after Mauricio Pochettino update The Standard",
-   "snippet": "Cunha, along with Man United defenders Matthijs de Ligt and Lisandro Martinez, has emerged as a doubt for Sunday afternoon’s game at the Emirates Stadium after missing the defeat to Crystal Palace.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-18",
-   "url": "https://www.standard.co.uk/sport/football/man-utd-injury-latest-cunha-pochettino-arsenal-fc-b1309605.html",
-   "yours": []
-  },
-  {
    "player": "Araujo",
    "team": "LIV",
    "fpl_status": "s",
@@ -89,16 +76,42 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
+   "player": "Davis",
+   "team": "IPS",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Unspecified injury - 75% chance of playing",
+   "headline": "Brighton & Hove Albion vs Ipswich Town: Premier League preview, team news, stats & head-to-head - BBC Sport",
+   "snippet": "O'Shea (c), Captain - Number 3 3, Davis, Midfielder L.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-20",
+   "url": "https://www.bbc.com/sport/football/live/c6m2ld1481k7t",
+   "yours": []
+  },
+  {
    "player": "Saka",
    "team": "ARS",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal FC XI vs Manchester United: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "Bukayo Saka remains unavailable for Arsenal, but manager Mikel Arteta confirmed at his pre-match press conference on Friday that the England winger should be back in training \"pretty soon\".",
-   "source_domain": "standard.co.uk",
+   "headline": "Arsenal boss Mikel Arteta issues Bukayo Saka training update ahead of Man Utd test Goal.com",
+   "snippet": "Arsenal manager Mikel Arteta offered a timely fitness update on Bukayo Saka ahead of facing Manchester United.",
+   "source_domain": "goal.com",
    "published": "2026-12-20",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-man-utd-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1309564.html",
+   "url": "https://www.goal.com/en/news/mikel-arteta-bukayo-saka-arsenal-training-update-man-utd/blt4d52d0eb376cfbd2",
+   "yours": []
+  },
+  {
+   "player": "Mateta",
+   "team": "CRY",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Thigh injury - 75% chance of playing",
+   "headline": "Crystal Palace: Eagles suffer another late blow and a worrying injury to Jean-Philippe Mateta - BBC Sport",
+   "snippet": "Kevin Danso headed in with 94 minutes and one second on the clock, despite just three minutes being added on initially, after Mateta limped off with an apparent hamstring issue in the final stages.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-20",
+   "url": "https://www.bbc.com/sport/football/articles/c9m22nxnnl0eo",
    "yours": []
   },
   {
@@ -107,11 +120,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Hamstring injury - 75% chance of playing",
-   "headline": "Sunderland vs Crystal Palace: Key stats and talking points - BBC Sport",
-   "snippet": "Brian Brobbey returned as a second-half substitute for last weekend's draw with Nottingham Forest after more than a month out, replacing Wilson Isidor, who went off with an injury.",
-   "source_domain": "bbc.co.uk",
-   "published": "2026-12-19",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cwe85lller53o",
+   "headline": "Sunderland Injury Update after Palace Draw",
+   "snippet": "Le Bris stated that it looks as if Brobbey has suffered a setback in his recovery from injury, while for Rigg it was a case of fatigue as to why he didn't feature against Palace.",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-20",
+   "url": "https://www.premierleague.com/en/news/4801575/sunderland-injury-update-after-palace-draw",
    "yours": []
   }
  ]
