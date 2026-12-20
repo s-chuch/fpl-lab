@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW16 squad — the GW16 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Groß",
-    "captain_ep": 4.26,
+    "captain_ep": 4.47,
     "vice": "Hill",
     "vice_ep": 4.72,
     "bench_swaps": [
@@ -118,6 +118,12 @@ window.FPL_WILDCARD_WATCH = {
         "bench_ep": 5.73,
         "starter": "Isak",
         "starter_ep": 3.69
+      },
+      {
+        "bench": "Dewsbury-Hall",
+        "bench_ep": 3.56,
+        "starter": "Ødegaard",
+        "starter_ep": 3.54
       }
     ],
     "bench_order": [
@@ -138,7 +144,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.01,
+        "ep_next": 4.29,
         "status": "ok"
       },
       {
@@ -150,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.92,
+        "ep_next": 4.11,
         "status": "ok"
       },
       {
@@ -180,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.26,
+        "ep_next": 4.47,
         "status": "ok"
       },
       {
@@ -218,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.52,
+        "ep_next": 3.56,
         "status": "ok"
       }
     ]

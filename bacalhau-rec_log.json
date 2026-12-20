@@ -2097,20 +2097,20 @@
   "bench": [
    1,
    95,
-   15,
-   236
+   236,
+   15
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "8b2867f0dac6",
+  "code_sha": "92227baa8d33",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-20T14:53:16+00:00",
-  "saved_at_et": "2026-12-20 9:53 AM ET",
+  "saved_at": "2026-12-20T15:32:32+00:00",
+  "saved_at_et": "2026-12-20 10:32 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2128,18 +2128,25 @@
     "xp": 4.72
    },
    {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 4.29
+   },
+   {
+    "club": "BHA",
+    "id": 504,
+    "name": "Vuskovic",
+    "pos": "DEF",
+    "xp": 4.11
+   },
+   {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
     "xp": 4.06
-   },
-   {
-    "club": "BHA",
-    "id": 115,
-    "name": "De Cuyper",
-    "pos": "DEF",
-    "xp": 4.01
    },
    {
     "club": "LEE",
@@ -2150,17 +2157,10 @@
    },
    {
     "club": "BHA",
-    "id": 504,
-    "name": "Vuskovic",
-    "pos": "DEF",
-    "xp": 3.92
-   },
-   {
-    "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.26
+    "xp": 4.47
    },
    {
     "club": "BOU",
@@ -2205,18 +2205,18 @@
     "xp": 3.62
    },
    {
+    "club": "EVE",
+    "id": 236,
+    "name": "Dewsbury-Hall",
+    "pos": "MID",
+    "xp": 3.56
+   },
+   {
     "club": "ARS",
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
     "xp": 3.54
-   },
-   {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.52
    }
   ],
   "status": "pending",
@@ -2233,17 +2233,17 @@
   "xi": [
    572,
    60,
-   334,
    115,
-   330,
    504,
+   334,
+   330,
    124,
    68,
    411,
    346,
    379
   ],
-  "xp": 53.7
+  "xp": 54.4
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
