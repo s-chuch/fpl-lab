@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-20T01:05:00Z",
+ "generated_at": "2026-12-20T07:38:57Z",
  "gw": 17,
  "searches_used": 8,
- "last_attempt": "2026-12-20T01:05:00Z",
+ "last_attempt": "2026-12-20T07:38:57Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 472,
-  "cost_usd": 3.304
+  "searches": 480,
+  "cost_usd": 3.36
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Joao Pedro agreement reached and Estevao decision made - Chelsea line-ups for Aston Villa Football London",
-   "snippet": "Joao Pedro could return to Chelsea's squad for the ...",
-   "source_domain": "football.london",
+   "headline": "Chelsea FC XI vs Aston Villa: Predicted lineup, confirmed team news, injury latest for Premier League The Standard",
+   "snippet": "Joao Pedro and Maxence Lacroix are both in contention to return for Chelsea against Aston Villa on Monday, while Moises Caicedo has been passed fit.",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-19",
-   "url": "https://www.football.london/chelsea-fc/news/joao-pedro-agreement-reached-estevao-35075895",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-aston-villa-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1309363.html",
    "yours": []
   },
   {
@@ -55,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
-   "headline": "'Badly backfired' - Brentford fans have the last laugh as Yoane Wissa's wild shirt-off celebration ends in VAR heartbreak and Premier League",
-   "snippet": "As a result of the booking, Wissa will now serve a one-match suspension, ruling him out of Newcastle's highly anticipated Boxing Day clash against",
-   "source_domain": "goal.com",
-   "published": "2026-12-19",
-   "url": "https://www.goal.com/en-gb/news/yoane-wissa-brentford-celebration-premier-league-ban-newcastle/blt5b4802f8f24bed04",
+   "headline": "'It's sad' - Newcastle United truth on Yoane Wissa plight as post-game gesture says it all Chronicle Live",
+   "snippet": "Moments earlier, Wissa had been shown a yellow card that will rule him out of the Boxing Day clash with Manchester City after reaching five cautions when celebrating what he thought was the perfect answer to the…",
+   "source_domain": "chroniclelive.co.uk",
+   "published": "2026-12-20",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/its-sad-newcastle-united-truth-35079672",
    "yours": []
   },
   {
@@ -69,7 +69,7 @@ window.EXA_NEWS = {
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
    "headline": "Ronald Araujo suspended for Hull City v Liverpool - Liverpool FC",
-   "snippet": "Ronald Araujo suspended for Hull City v Liverpool 4 hours ago Ronald Araujo will be suspended for Liverpool's visit to Hull City.",
+   "snippet": "Ronald Araujo suspended for Hull City v Liverpool 11 hours ago Ronald Araujo will be suspended for Liverpool's visit to Hull City.",
    "source_domain": "liverpoolfc.com",
    "published": "2026-12-19",
    "url": "https://www.liverpoolfc.com/news/ronald-araujo-suspended-for-hull-city-v-liverpool",
