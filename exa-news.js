@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-20T07:38:57Z",
+ "generated_at": "2026-12-20T14:11:21Z",
  "gw": 17,
- "searches_used": 8,
- "last_attempt": "2026-12-20T07:38:57Z",
+ "searches_used": 9,
+ "last_attempt": "2026-12-20T14:11:21Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 480,
-  "cost_usd": 3.36
+  "searches": 489,
+  "cost_usd": 3.423
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Chelsea FC XI vs Aston Villa: Predicted lineup, confirmed team news, injury latest for Premier League The Standard",
-   "snippet": "Joao Pedro and Maxence Lacroix are both in contention to return for Chelsea against Aston Villa on Monday, while Moises Caicedo has been passed fit.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-19",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-aston-villa-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1309363.html",
+   "headline": "Cole Palmer and Morgan Rogers handed crucial Chelsea boost as Xabi Alonso finally granted wish Football London",
+   "snippet": "Since Joao Pedro was last on the pitch, Alonso's side have won just three, drawn one and lost five.",
+   "source_domain": "football.london",
+   "published": "2026-12-20",
+   "url": "https://www.football.london/chelsea-fc/news/cole-palmer-morgan-rogers-handed-35073878",
    "yours": []
   },
   {
@@ -30,7 +30,7 @@ window.EXA_NEWS = {
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
    "headline": "Virgil van Dijk injury statement made by Andoni Iraola as Liverpool boss explains decision - Liverpool Echo",
-   "snippet": "Virgil van Dijk was again missing from the Liverpool side as Andoni Iraola's men defeated Tottenham Hotspur 2-1 at Anfield on Saturday evening, thanks to two goals from the Reds skipper's compatriot, Cody Gakpo ...",
+   "snippet": "Virgil van Dijk was again missing from the Liverpool side as Andoni Iraola's men defeated Tottenham Hotspur 2-1 at Anfield on Saturday evening, ...",
    "source_domain": "liverpoolecho.co.uk",
    "published": "2026-12-19",
    "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/virgil-van-dijk-injury-statement-35080220",
@@ -63,19 +63,6 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
-   "player": "Araujo",
-   "team": "LIV",
-   "fpl_status": "s",
-   "fpl_chance": 0,
-   "fpl_news": "Suspended until 30 Dec",
-   "headline": "Ronald Araujo suspended for Hull City v Liverpool - Liverpool FC",
-   "snippet": "Ronald Araujo suspended for Hull City v Liverpool 11 hours ago Ronald Araujo will be suspended for Liverpool's visit to Hull City.",
-   "source_domain": "liverpoolfc.com",
-   "published": "2026-12-19",
-   "url": "https://www.liverpoolfc.com/news/ronald-araujo-suspended-for-hull-city-v-liverpool",
-   "yours": []
-  },
-  {
    "player": "Cunha",
    "team": "MUN",
    "fpl_status": "d",
@@ -89,16 +76,42 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
+   "player": "Araujo",
+   "team": "LIV",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 30 Dec",
+   "headline": "Andoni Iraola reveals double Liverpool FC injury boost as substitution explained The Standard",
+   "snippet": "Araujo - along with midfielder James McConnell - will also sit out the first leg of Liverpool’s Carabao Cup semi-final tie against Crystal Palace next month after being cautioned for the second time in this season’s…",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-20",
+   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-boost-szoboszlai-iraola-b1309689.html",
+   "yours": []
+  },
+  {
    "player": "Saka",
    "team": "ARS",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal guaranteed to be without four players vs Manchester United as squad confirmed Football London",
-   "snippet": "As it stands, the Gunners only have one player ruled out through injury and that is Bukayo Saka.",
-   "source_domain": "football.london",
+   "headline": "Arsenal FC XI vs Manchester United: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "Bukayo Saka remains unavailable for Arsenal, but manager Mikel Arteta confirmed at his pre-match press conference on Friday that the England winger should be back in training \"pretty soon\".",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-20",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-man-utd-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1309564.html",
+   "yours": []
+  },
+  {
+   "player": "Brobbey",
+   "team": "SUN",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Hamstring injury - 75% chance of playing",
+   "headline": "Sunderland vs Crystal Palace: Key stats and talking points - BBC Sport",
+   "snippet": "Brian Brobbey returned as a second-half substitute for last weekend's draw with Nottingham Forest after more than a month out, replacing Wilson Isidor, who went off with an injury.",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-19",
-   "url": "https://www.football.london/arsenal-fc/news/arsenal-guaranteed-without-four-players-35073455",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cwe85lller53o",
    "yours": []
   }
  ]

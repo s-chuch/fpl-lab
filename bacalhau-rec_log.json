@@ -2104,13 +2104,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "dc56c5ae4cac",
+  "code_sha": "e2bd9afa5a39",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-20T13:33:48+00:00",
-  "saved_at_et": "2026-12-20 8:33 AM ET",
+  "saved_at": "2026-12-20T14:11:20+00:00",
+  "saved_at_et": "2026-12-20 9:11 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2146,21 +2146,21 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 3.91
+    "xp": 3.94
    },
    {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 3.91
+    "xp": 3.92
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.16
+    "xp": 4.14
    },
    {
     "club": "BOU",
@@ -2216,7 +2216,7 @@
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.49
+    "xp": 3.5
    }
   ],
   "status": "pending",
