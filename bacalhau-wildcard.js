@@ -247,10 +247,10 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-19",
-      "total_cost": 103.3,
+      "total_cost": 103.4,
       "prices": {
         "Tzolakis": 4.7,
-        "De Cuyper": 5.7,
+        "De Cuyper": 5.8,
         "Hill": 5.9,
         "Vuskovic": 5.6,
         "Bogle": 4.9,
@@ -259,9 +259,9 @@ window.FPL_WILDCARD_WATCH = {
         "Tavernier": 6.9,
         "Groß": 6.4,
         "O.Dango": 6.3,
-        "Isak": 9.3,
+        "Isak": 9.2,
         "Raya": 6.2,
-        "Haaland": 15.8,
+        "Haaland": 15.9,
         "Evanilson": 6.8,
         "Dewsbury-Hall": 6.7
       }
@@ -276,13 +276,13 @@ window.FPL_WILDCARD_WATCH = {
       "Muharemović": 5.4,
       "Ødegaard": 6.7
     },
-    "total_delta": 10.7,
+    "total_delta": 10.8,
     "players": [
       {
         "name": "De Cuyper",
         "baseline_cost": 4.9,
-        "current_cost": 5.7,
-        "delta": 0.8,
+        "current_cost": 5.8,
+        "delta": 0.9,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -317,8 +317,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "baseline_cost": 15.6,
-        "current_cost": 15.8,
-        "delta": 0.2,
+        "current_cost": 15.9,
+        "delta": 0.3,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -398,10 +398,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Isak",
         "baseline_cost": null,
-        "current_cost": 9.3,
+        "current_cost": 9.2,
         "delta": null,
         "entry_cost": 9.5,
-        "delta_since_added": -0.2,
+        "delta_since_added": -0.3,
         "status": "added"
       },
       {
@@ -478,30 +478,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-25",
-        "event": "price_change",
-        "player": "Raya",
-        "from": 6.3,
-        "to": 6.2,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-11-26",
-        "event": "price_change",
-        "player": "De Cuyper",
-        "from": 5.5,
-        "to": 5.6,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-11-26",
-        "event": "price_change",
-        "player": "Haaland",
-        "from": 15.8,
-        "to": 15.7,
-        "delta": -0.1
-      },
       {
         "date": "2026-11-27",
         "event": "price_change",
@@ -777,6 +753,30 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "Ødegaard",
         "price_at_change": 6.7
+      },
+      {
+        "date": "2026-12-19",
+        "event": "price_change",
+        "player": "De Cuyper",
+        "from": 5.7,
+        "to": 5.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-19",
+        "event": "price_change",
+        "player": "Haaland",
+        "from": 15.8,
+        "to": 15.9,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-19",
+        "event": "price_change",
+        "player": "Isak",
+        "from": 9.3,
+        "to": 9.2,
+        "delta": -0.1
       }
     ]
   },
