@@ -2105,13 +2105,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "98e89f02cede",
+  "code_sha": "1dc7e25d91bc",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-20T18:10:48+00:00",
-  "saved_at_et": "2026-12-20 1:10 PM ET",
+  "saved_at": "2026-12-20T18:50:15+00:00",
+  "saved_at_et": "2026-12-20 1:50 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2147,7 +2147,7 @@
     "id": 4,
     "name": "Gabriel",
     "pos": "DEF",
-    "xp": 3.8
+    "xp": 3.84
    },
    {
     "club": "BHA",

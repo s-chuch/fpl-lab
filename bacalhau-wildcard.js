@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.6,
+        "ep_next": 3.64,
         "status": "ok"
       },
       {
