@@ -118,12 +118,6 @@ window.FPL_WILDCARD_WATCH = {
         "bench_ep": 5.73,
         "starter": "Isak",
         "starter_ep": 3.69
-      },
-      {
-        "bench": "Dewsbury-Hall",
-        "bench_ep": 3.59,
-        "starter": "Ødegaard",
-        "starter_ep": 3.58
       }
     ],
     "bench_order": [
@@ -174,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.58,
+        "ep_next": 3.6,
         "status": "ok"
       },
       {
@@ -206,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.39,
+        "ep_next": 3.45,
         "status": "ok"
       },
       {
