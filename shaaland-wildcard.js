@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 3.94,
+        "ep_next": 4.01,
         "status": "ok"
       },
       {
@@ -174,13 +174,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Gomez",
         "pos": "MID",
-        "ep_next": 3.47,
+        "ep_next": 3.77,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.14,
+        "ep_next": 4.26,
         "status": "ok"
       },
       {

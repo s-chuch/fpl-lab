@@ -2097,7 +2097,7 @@
   "backfilled": false,
   "bench": [
    1,
-   127,
+   95,
    87,
    154
   ],
@@ -2105,13 +2105,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "17ab6be48b7c",
+  "code_sha": "8b2867f0dac6",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-20T14:12:35+00:00",
-  "saved_at_et": "2026-12-20 9:12 AM ET",
+  "saved_at": "2026-12-20T14:52:47+00:00",
+  "saved_at_et": "2026-12-20 9:52 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2140,7 +2140,7 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 3.94
+    "xp": 4.01
    },
    {
     "club": "ARS",
@@ -2154,7 +2154,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.14
+    "xp": 4.26
    },
    {
     "club": "BOU",
@@ -2164,11 +2164,11 @@
     "xp": 4.07
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
+    "club": "BHA",
+    "id": 127,
+    "name": "Gomez",
     "pos": "MID",
-    "xp": 3.62
+    "xp": 3.77
    },
    {
     "club": "MCI",
@@ -2199,11 +2199,11 @@
     "xp": 3.33
    },
    {
-    "club": "BHA",
-    "id": 127,
-    "name": "Gomez",
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.47
+    "xp": 3.62
    },
    {
     "club": "BRE",
@@ -2239,12 +2239,12 @@
    4,
    124,
    68,
-   95,
+   127,
    411,
    346,
    166
   ],
-  "xp": 53.2
+  "xp": 53.5
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
