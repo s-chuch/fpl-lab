@@ -200,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.45,
+        "ep_next": 3.44,
         "status": "ok"
       },
       {
