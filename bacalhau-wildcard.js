@@ -247,7 +247,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-20",
-      "total_cost": 103.4,
+      "total_cost": 103.5,
       "prices": {
         "Tzolakis": 4.7,
         "De Cuyper": 5.8,
@@ -255,7 +255,7 @@ window.FPL_WILDCARD_WATCH = {
         "Vuskovic": 5.6,
         "Bogle": 4.9,
         "Muharemović": 5.4,
-        "Ødegaard": 6.7,
+        "Ødegaard": 6.8,
         "Tavernier": 6.9,
         "Groß": 6.4,
         "O.Dango": 6.3,
@@ -276,7 +276,7 @@ window.FPL_WILDCARD_WATCH = {
       "Muharemović": 5.4,
       "Ødegaard": 6.7
     },
-    "total_delta": 10.8,
+    "total_delta": 10.9,
     "players": [
       {
         "name": "De Cuyper",
@@ -470,22 +470,14 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "baseline_cost": null,
-        "current_cost": 6.7,
+        "current_cost": 6.8,
         "delta": null,
         "entry_cost": 6.7,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       }
     ],
     "log": [
-      {
-        "date": "2026-11-27",
-        "event": "price_change",
-        "player": "Groß",
-        "from": 6.3,
-        "to": 6.4,
-        "delta": 0.1
-      },
       {
         "date": "2026-11-27",
         "event": "price_change",
@@ -777,6 +769,14 @@ window.FPL_WILDCARD_WATCH = {
         "from": 9.3,
         "to": 9.2,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-20",
+        "event": "price_change",
+        "player": "Ødegaard",
+        "from": 6.7,
+        "to": 6.8,
+        "delta": 0.1
       }
     ]
   },
