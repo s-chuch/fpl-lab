@@ -1,28 +1,15 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-21T16:32:56Z",
+ "generated_at": "2026-12-21T23:08:00Z",
  "gw": 17,
- "searches_used": 10,
- "last_attempt": "2026-12-21T16:32:56Z",
+ "searches_used": 9,
+ "last_attempt": "2026-12-21T23:08:00Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 529,
-  "cost_usd": 3.703
+  "searches": 538,
+  "cost_usd": 3.766
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
-  {
-   "player": "João Pedro",
-   "team": "CHE",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Huge Chelsea injury boost! Xabi Alonso reveals when Reece James and Jorrel Hato will return to action as Blues skipper steps up recovery at ",
-   "snippet": "Optimism over Joao Pedro return While some are still a few weeks away, there is immediate good news regarding Joao Pedro.",
-   "source_domain": "goal.com",
-   "published": "2026-12-21",
-   "url": "https://www.goal.com/en-gb/news/chelsea-injury-xabi-alonso-reece-james-jorrel-hato-skipper-recovery-cobham/bltb0d35cacea80180d",
-   "yours": []
-  },
   {
    "player": "Virgil",
    "team": "LIV",
@@ -55,11 +42,24 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
-   "headline": "Amar Dedic sweating on Newcastle United role as Matthias Jaissle explains selection policy Chronicle Live",
-   "snippet": "If everyone comes through training this week, Jaissle's only tweak for the Man City game will be to add a player - possibly Dedic if he is fit - to the bench with Yoane Wissa suspended following his yellow card for…",
+   "headline": "Burn, Botman, Dedic - Newcastle United injury latest ahead of Man City Chronicle Live",
+   "snippet": "Yoane Wissa - suspended One definite absentee on Boxing Day will be No 9 Yoane Wissa after he picked up his fifth yellow card of the season for taking his shirt off while celebrating his goal at Brentford .",
    "source_domain": "chroniclelive.co.uk",
    "published": "2026-12-21",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/amar-dedic-sweating-newcastle-united-35083682",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/burn-botman-dedic-newcastle-united-35083450",
+   "yours": []
+  },
+  {
+   "player": "Davis",
+   "team": "IPS",
+   "fpl_status": "d",
+   "fpl_chance": 75,
+   "fpl_news": "Illness - 75% chance of playing",
+   "headline": "Brighton & Hove Albion vs Ipswich Town: Premier League preview, team news, stats & head-to-head - BBC Sport",
+   "snippet": "O'Shea (c), Captain - Number 3 3, Davis, Midfielder L.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-20",
+   "url": "https://www.bbc.com/sport/football/live/c6m2ld1481k7t",
    "yours": []
   },
   {
@@ -69,23 +69,10 @@ window.EXA_NEWS = {
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
    "headline": "Ronald Araujo drops Liverpool transfer hint and explains how mind has been changed - Liverpool Echo",
-   "snippet": "Ronald Araujo believes playing for Liverpool is bringing out the best of him as he dropped a further hint he wants to make his loan move to Anfield permanent.",
+   "snippet": "Araujo has started 21 of his 24 appearances predominantly at right-back before recently switching to his more accustomed centre-back position as cover for the injured Virgil van Dijk.",
    "source_domain": "liverpoolecho.co.uk",
    "published": "2026-12-21",
    "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/ronald-araujo-drops-liverpool-transfer-35083612",
-   "yours": []
-  },
-  {
-   "player": "Davis",
-   "team": "IPS",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Ipswich Town Player Injury Latest --- --- --- Leif Davis - Details Exequiel Palacios Hamstring Details Darnell Furlong Knock Details",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-20",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": []
   },
   {
