@@ -2105,13 +2105,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "78b38a4d2f73",
+  "code_sha": "0834b627e163",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-21T19:49:11+00:00",
-  "saved_at_et": "2026-12-21 2:49 PM ET",
+  "saved_at": "2026-12-21T20:29:04+00:00",
+  "saved_at_et": "2026-12-21 3:29 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2189,7 +2189,7 @@
     "id": 166,
     "name": "N.Jackson",
     "pos": "FWD",
-    "xp": 3.93
+    "xp": 4.0
    },
    {
     "club": "ARS",
@@ -2244,7 +2244,7 @@
    346,
    166
   ],
-  "xp": 54.9
+  "xp": 55.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
