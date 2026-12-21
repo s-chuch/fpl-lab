@@ -120,16 +120,16 @@ window.FPL_WILDCARD_WATCH = {
         "starter_ep": 3.48
       },
       {
-        "bench": "N.Jackson",
-        "bench_ep": 4.08,
-        "starter": "Evanilson",
-        "starter_ep": 3.58
-      },
-      {
         "bench": "O.Dango",
         "bench_ep": 3.62,
         "starter": "Palmer",
-        "starter_ep": 3.22
+        "starter_ep": 2.99
+      },
+      {
+        "bench": "N.Jackson",
+        "bench_ep": 4.18,
+        "starter": "Evanilson",
+        "starter_ep": 3.58
       }
     ],
     "bench_order": [
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 3.22,
+        "ep_next": 2.99,
         "status": "ok"
       },
       {
@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 4.08,
+        "ep_next": 4.18,
         "status": "ok"
       },
       {
