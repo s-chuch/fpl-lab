@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-21 05:51 UTC",
+  "generated_at": "2026-12-21 06:00 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [],
@@ -30,8 +30,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "AAFPL",
-      "title": "How Busy Punters Can Track Their Bet History in the Melbet App",
-      "url": "https://allaboutfpl.com/2026/12/how-busy-punters-can-track-their-bet-history-in-the-melbet-app/"
+      "title": "Melbet no celular: documentos e dados para come\u00e7ar sem erro",
+      "url": "https://allaboutfpl.com/2026/12/melbet-no-celular-documentos-e-dados-para-comecar-sem-erro/"
     }
   ],
   "no_new": false,
