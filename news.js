@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-21 17:41 UTC",
+  "generated_at": "2026-12-21 17:50 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -266,7 +266,7 @@ window.FPL_NEWS = {
       "quotes": [
         {
           "source": "Scout",
-          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 48 comments 21 December 2026 48...",
+          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 50 comments 21 December 2026 50...",
           "stance": [
             "buy"
           ],
@@ -311,7 +311,7 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 48 comments 21 December 2026 48 comments Leeds United continu...",
+          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 50 comments 21 December 2026 50 comments Leeds United continu...",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
           "title": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet"
@@ -478,7 +478,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -489,9 +489,9 @@ window.FPL_NEWS = {
         "captain talk"
       ],
       "id": 411,
-      "verdict": "Captain candidate",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "captain": 2
+        "captain": 1
       },
       "quotes": [
         {
@@ -502,15 +502,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
           "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat",
-          "stance": [
-            "captain"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -578,14 +569,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
