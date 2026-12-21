@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.64,
+        "ep_next": 3.63,
         "status": "ok"
       },
       {
@@ -200,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.44,
+        "ep_next": 3.48,
         "status": "ok"
       },
       {
