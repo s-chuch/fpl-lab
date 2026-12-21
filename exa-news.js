@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-21T09:58:15Z",
+ "generated_at": "2026-12-21T16:32:56Z",
  "gw": 17,
  "searches_used": 10,
- "last_attempt": "2026-12-21T09:58:15Z",
+ "last_attempt": "2026-12-21T16:32:56Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 519,
-  "cost_usd": 3.633
+  "searches": 529,
+  "cost_usd": 3.703
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Chelsea FC XI vs Aston Villa: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "If Joao Pedro is available, Alonso must decide whether to throw him straight into the team.",
-   "source_domain": "standard.co.uk",
+   "headline": "Huge Chelsea injury boost! Xabi Alonso reveals when Reece James and Jorrel Hato will return to action as Blues skipper steps up recovery at ",
+   "snippet": "Optimism over Joao Pedro return While some are still a few weeks away, there is immediate good news regarding Joao Pedro.",
+   "source_domain": "goal.com",
    "published": "2026-12-21",
-   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-aston-villa-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1309363.html",
+   "url": "https://www.goal.com/en-gb/news/chelsea-injury-xabi-alonso-reece-james-jorrel-hato-skipper-recovery-cobham/bltb0d35cacea80180d",
    "yours": []
   },
   {
@@ -44,9 +44,9 @@ window.EXA_NEWS = {
    "fpl_news": "Suspended until 30 Dec",
    "headline": "Brentford news: Andrews backs reserve keeper Valdimarsson - BBC Sport",
    "snippet": "Kelleher will now be suspended for the match at struggling Ipswich Town on 26 December and back-up goalkeeper Hakon Valdimarsson, in his first league action of the season, produced a poor performance against Newcastle.",
-   "source_domain": "bbc.co.uk",
+   "source_domain": "bbc.com",
    "published": "2026-12-21",
-   "url": "https://www.bbc.co.uk/sport/football/articles/c3ewwlzxz9dzo",
+   "url": "https://www.bbc.com/sport/football/articles/c3ewwlzxz9dzo",
    "yours": []
   },
   {
@@ -55,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
-   "headline": "'It's sad' - Newcastle United truth on Yoane Wissa plight as post-game gesture says it all Chronicle Live",
-   "snippet": "Moments earlier, Wissa had been shown a yellow card that will rule him out of the Boxing Day clash with Manchester City after reaching five cautions when celebrating what he thought was the perfect answer to the…",
+   "headline": "Amar Dedic sweating on Newcastle United role as Matthias Jaissle explains selection policy Chronicle Live",
+   "snippet": "If everyone comes through training this week, Jaissle's only tweak for the Man City game will be to add a player - possibly Dedic if he is fit - to the bench with Yoane Wissa suspended following his yellow card for…",
    "source_domain": "chroniclelive.co.uk",
-   "published": "2026-12-20",
-   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/its-sad-newcastle-united-truth-35079672",
+   "published": "2026-12-21",
+   "url": "https://www.chroniclelive.co.uk/sport/football/football-news/amar-dedic-sweating-newcastle-united-35083682",
    "yours": []
   },
   {
@@ -68,11 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
-   "headline": "Andoni Iraola sweating on Virgil van Dijk injury as Liverpool face fresh striker dilemma - Liverpool Echo",
-   "snippet": "The suspension to Ronald Araujo is far from ideal as Andoni Iraola surveys his Liverpool options for the Boxing Day trip to Hull City.",
+   "headline": "Ronald Araujo drops Liverpool transfer hint and explains how mind has been changed - Liverpool Echo",
+   "snippet": "Ronald Araujo believes playing for Liverpool is bringing out the best of him as he dropped a further hint he wants to make his loan move to Anfield permanent.",
    "source_domain": "liverpoolecho.co.uk",
    "published": "2026-12-21",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/andoni-iraola-sweating-virgil-van-35081579",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/ronald-araujo-drops-liverpool-transfer-35083612",
    "yours": []
   },
   {
@@ -94,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal FC team news update: Bukayo Saka, Myles Lewis-Skelly, Cristhian Mosquera latest news and return dates The Standard",
-   "snippet": "Updates on Saka are becoming regular now as a new return timeline has emerged.",
+   "headline": "Why Myles Lewis-Skelly was missing from Arsenal squad against Manchester United The Standard",
+   "snippet": "It could be that someone simply had to miss out due to Arsenal’s improved squad health, as Bukayo Saka is the only senior player sidelined with an injury at present.",
    "source_domain": "standard.co.uk",
    "published": "2026-12-21",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-saka-lewis-skelly-mosquera-latest-news-return-dates-b1309724.html",
+   "url": "https://www.standard.co.uk/sport/football/myles-lewis-skelly-arsenal-fc-squad-man-utd-b1309721.html",
    "yours": []
   },
   {
@@ -107,11 +107,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Crystal Palace: Eagles suffer another late blow and a worrying injury to Jean-Philippe Mateta - BBC Sport",
-   "snippet": "Kevin Danso headed in with 94 minutes and one second on the clock, despite just three minutes being added on initially, after Mateta limped off with an apparent hamstring issue in the final stages.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-20",
-   "url": "https://www.bbc.com/sport/football/articles/c9m22nxnnl0eo",
+   "headline": "Jean-Philippe Mateta's stance on Man Utd transfer as Ollie Watkins issue emerges - The Mirror",
+   "snippet": "Thomas Frank has already ruled out selling Mateta, who's scored five league goals this season in just eight appearances, including against United earlier this month.",
+   "source_domain": "mirror.co.uk",
+   "published": "2026-12-21",
+   "url": "https://www.mirror.co.uk/sport/football/transfer-news/mateta-manchester-united-watkins-january-38000503",
    "yours": []
   },
   {
