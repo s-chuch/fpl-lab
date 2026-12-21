@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-21 04:41 UTC",
+  "generated_at": "2026-12-21 05:20 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [],
@@ -30,23 +30,13 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "AAFPL",
-      "title": "1xbet \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0644\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631: \u0641\u062d\u0635 \u0633\u0631\u064a\u0639 \u0642\u0628\u0644 \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u2014 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0645\u0641\u064a\u062f\u0629 \u0644\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0635\u0631\u064a",
-      "url": "https://allaboutfpl.com/2026/12/1xbet-lttbyq-llkmbywtr-fhs-sryaa-qbl-lmtbaa-maalwmt-mfyd-llmstkhdm-lmsry/"
+      "title": "Choisir MTN MoMo sur 1xbet selon son budget, guide pas \u00e0 pas d\u00e9butant",
+      "url": "https://allaboutfpl.com/2026/12/choisir-mtn-momo-sur-1xbet-selon-son-budget-guide-pas-a-pas-debutant/"
     },
     {
       "source": "AAFPL",
-      "title": "Optimiser ses avantages 1xbet sans passer par le bonus application",
-      "url": "https://allaboutfpl.com/2026/12/optimiser-ses-avantages-1xbet-sans-passer-par-le-bonus-application/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "How to Budget Wisely Around Your 1xbet Sign-Up Reward",
-      "url": "https://allaboutfpl.com/2026/12/how-to-budget-wisely-around-your-1xbet-sign-up-reward/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "Aspectos clave del dep\u00f3sito en 1xbet para apostar en vivo",
-      "url": "https://allaboutfpl.com/2026/12/aspectos-clave-del-deposito-en-1xbet-para-apostar-en-vivo/"
+      "title": "\u041a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0441\u043b\u0443\u0436\u0431\u0430 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0438 1xbet: \u043a\u0430\u043d\u0430\u043b\u044b \u0441\u0432\u044f\u0437\u0438 \u0438 \u043f\u0440\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043f\u0440\u0438\u043c\u0435\u0440\u044b",
+      "url": "https://allaboutfpl.com/2026/12/kak-rabotaet-sluzhba-podderzhki-1xbet-kanaly-svyazi-i-prakticheskie-primery/"
     }
   ],
   "no_new": false,
