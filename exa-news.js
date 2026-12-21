@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-21T03:23:36Z",
+ "generated_at": "2026-12-21T09:58:15Z",
  "gw": 17,
  "searches_used": 10,
- "last_attempt": "2026-12-21T03:23:36Z",
+ "last_attempt": "2026-12-21T09:58:15Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 509,
-  "cost_usd": 3.563
+  "searches": 519,
+  "cost_usd": 3.633
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Key Injury News - Will Joao Pedro be back to face Villa?",
-   "source_domain": "premierleague.com",
-   "published": "2026-12-20",
-   "url": "https://www.premierleague.com/en/news/4450606",
+   "headline": "Chelsea FC XI vs Aston Villa: Predicted lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "If Joao Pedro is available, Alonso must decide whether to throw him straight into the team.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-21",
+   "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-aston-villa-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1309363.html",
    "yours": []
   },
   {
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
-   "headline": "Liverpool's injury list, suspensions and availability - Liverpool FC",
-   "snippet": "Virgil van Dijk Liverpool's captain has missed the past four matches because of an injury.",
-   "source_domain": "liverpoolfc.com",
-   "published": "2026-12-20",
-   "url": "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
+   "headline": "Liverpool FC injury update: Virgil van Dijk, Ryan Gravenberch, Giovanni Leoni latest news and return dates The Standard",
+   "snippet": "Virgil van Dijk Captain Van Dijk has missed the last four matches Liverpool have played.",
+   "source_domain": "standard.co.uk",
+   "published": "2026-12-21",
+   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-update-van-dijk-gravenberch-leoni-latest-news-return-dates-b1309662.html",
    "yours": []
   },
   {
@@ -42,11 +42,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
-   "headline": "How many games will Caoimhin Kelleher miss after Brentford red card vs Newcastle? The Standard",
-   "snippet": "As such, Kelleher’s foul falls under the ‘DOGSO’ remit, and as such, he will miss his side’s Boxing Day trip to Ipswich Town.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-19",
-   "url": "https://www.standard.co.uk/sport/football/how-many-games-will-kelleher-miss-brentford-red-card-newcastle-b1309644.html",
+   "headline": "Brentford news: Andrews backs reserve keeper Valdimarsson - BBC Sport",
+   "snippet": "Kelleher will now be suspended for the match at struggling Ipswich Town on 26 December and back-up goalkeeper Hakon Valdimarsson, in his first league action of the season, produced a poor performance against Newcastle.",
+   "source_domain": "bbc.co.uk",
+   "published": "2026-12-21",
+   "url": "https://www.bbc.co.uk/sport/football/articles/c3ewwlzxz9dzo",
    "yours": []
   },
   {
@@ -68,11 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "s",
    "fpl_chance": 0,
    "fpl_news": "Suspended until 30 Dec",
-   "headline": "Andoni Iraola reveals double Liverpool FC injury boost as substitution explained The Standard",
-   "snippet": "Araujo - along with midfielder James McConnell - will also sit out the first leg of Liverpool’s Carabao Cup semi-final tie against Crystal Palace next month after being cautioned for the second time in this season’s…",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-20",
-   "url": "https://www.standard.co.uk/sport/football/liverpool-fc-injury-boost-szoboszlai-iraola-b1309689.html",
+   "headline": "Andoni Iraola sweating on Virgil van Dijk injury as Liverpool face fresh striker dilemma - Liverpool Echo",
+   "snippet": "The suspension to Ronald Araujo is far from ideal as Andoni Iraola surveys his Liverpool options for the Boxing Day trip to Hull City.",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-21",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/andoni-iraola-sweating-virgil-van-35081579",
    "yours": []
   },
   {
@@ -80,12 +80,12 @@ window.EXA_NEWS = {
    "team": "IPS",
    "fpl_status": "d",
    "fpl_chance": 75,
-   "fpl_news": "Unspecified injury - 75% chance of playing",
-   "headline": "Brighton & Hove Albion vs Ipswich Town: Premier League preview, team news, stats & head-to-head - BBC Sport",
-   "snippet": "O'Shea (c), Captain - Number 3 3, Davis, Midfielder L.",
-   "source_domain": "bbc.com",
+   "fpl_news": "Illness - 75% chance of playing",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Ipswich Town Player Injury Latest --- --- --- Leif Davis - Details Exequiel Palacios Hamstring Details Darnell Furlong Knock Details",
+   "source_domain": "premierleague.com",
    "published": "2026-12-20",
-   "url": "https://www.bbc.com/sport/football/live/c6m2ld1481k7t",
+   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": []
   },
   {
@@ -94,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal FC XI vs Manchester United: Starting lineup, confirmed team news, injury latest for Premier League today The Standard",
-   "snippet": "Bukayo Saka remains unavailable for Arsenal, but manager Mikel Arteta confirmed at his pre-match press conference on Friday that the England winger should be back in training \"pretty soon\".",
+   "headline": "Arsenal FC team news update: Bukayo Saka, Myles Lewis-Skelly, Cristhian Mosquera latest news and return dates The Standard",
+   "snippet": "Updates on Saka are becoming regular now as a new return timeline has emerged.",
    "source_domain": "standard.co.uk",
-   "published": "2026-12-20",
-   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-man-utd-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1309564.html",
+   "published": "2026-12-21",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-injury-update-saka-lewis-skelly-mosquera-latest-news-return-dates-b1309724.html",
    "yours": []
   },
   {
