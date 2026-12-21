@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-21 17:50 UTC",
+  "generated_at": "2026-12-21 18:29 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -266,7 +266,7 @@ window.FPL_NEWS = {
       "quotes": [
         {
           "source": "Scout",
-          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 50 comments 21 December 2026 50...",
+          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 51 comments 21 December 2026 51...",
           "stance": [
             "buy"
           ],
@@ -311,7 +311,7 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "good",
-          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 50 comments 21 December 2026 50 comments Leeds United continu...",
+          "text": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL notes: Calvert-Lewin in form + another Leeds clean sheet FPL FPL notes: Calvert-Lewin in form + another Leeds clean sheet December 21 51 comments 21 December 2026 51 comments Leeds United continu...",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
           "title": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet"
