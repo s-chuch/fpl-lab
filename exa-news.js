@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-20T20:49:04Z",
+ "generated_at": "2026-12-21T03:23:36Z",
  "gw": 17,
  "searches_used": 10,
- "last_attempt": "2026-12-20T20:49:04Z",
+ "last_attempt": "2026-12-21T03:23:36Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 499,
-  "cost_usd": 3.493
+  "searches": 509,
+  "cost_usd": 3.563
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Cole Palmer and Morgan Rogers handed crucial Chelsea boost as Xabi Alonso finally granted wish Football London",
-   "snippet": "Having Joao Pedro back, with whom Palmer shares a great on-pitch relationship with, will undoubtedly help Chelsea's No.10.",
-   "source_domain": "football.london",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Key Injury News - Will Joao Pedro be back to face Villa?",
+   "source_domain": "premierleague.com",
    "published": "2026-12-20",
-   "url": "https://www.football.london/chelsea-fc/news/cole-palmer-morgan-rogers-handed-35073878",
+   "url": "https://www.premierleague.com/en/news/4450606",
    "yours": []
   },
   {
@@ -29,11 +29,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
-   "headline": "Premier League injury news: Latest updates for all clubs",
-   "snippet": "Liverpool Player Injury Latest --- --- --- Dominik Szoboszlai Illness Details Virgil van Dijk Knee Details Ryan Gravenberch Heel Details Giovanni Leoni ACL Details Conor Bradley Knee Details Hugo Ekitike Achilles…",
-   "source_domain": "premierleague.com",
+   "headline": "Liverpool's injury list, suspensions and availability - Liverpool FC",
+   "snippet": "Virgil van Dijk Liverpool's captain has missed the past four matches because of an injury.",
+   "source_domain": "liverpoolfc.com",
    "published": "2026-12-20",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
+   "url": "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
    "yours": []
   },
   {
@@ -94,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Arsenal boss Mikel Arteta issues Bukayo Saka training update ahead of Man Utd test Goal.com",
-   "snippet": "Arsenal manager Mikel Arteta offered a timely fitness update on Bukayo Saka ahead of facing Manchester United.",
-   "source_domain": "goal.com",
+   "headline": "Arsenal FC XI vs Manchester United: Starting lineup, confirmed team news, injury latest for Premier League today The Standard",
+   "snippet": "Bukayo Saka remains unavailable for Arsenal, but manager Mikel Arteta confirmed at his pre-match press conference on Friday that the England winger should be back in training \"pretty soon\".",
+   "source_domain": "standard.co.uk",
    "published": "2026-12-20",
-   "url": "https://www.goal.com/en/news/mikel-arteta-bukayo-saka-arsenal-training-update-man-utd/blt4d52d0eb376cfbd2",
+   "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-man-utd-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1309564.html",
    "yours": []
   },
   {
