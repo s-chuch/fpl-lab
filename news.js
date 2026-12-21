@@ -1,12 +1,12 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-21 12:34 UTC",
+  "generated_at": "2026-12-21 13:14 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
     {
-      "text": "Barnes (NEW) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Barnes (NEW) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -39,7 +39,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Barry (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -72,7 +72,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -107,7 +107,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Dewsbury-Hall (EVE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Dewsbury-Hall (EVE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -142,7 +142,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -169,7 +169,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Thiago (BRE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Thiago (BRE) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -210,5 +210,5 @@ window.FPL_NEWS = {
   "new_articles": [],
   "no_new": true,
   "sites_checked": 5,
-  "sites_with_articles": 3
+  "sites_with_articles": 2
 };
