@@ -110,8 +110,8 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Groß",
     "captain_ep": 4.43,
-    "vice": "Hill",
-    "vice_ep": 4.72,
+    "vice": "De Cuyper",
+    "vice_ep": 4.59,
     "bench_swaps": [
       {
         "bench": "Haaland",
@@ -123,10 +123,10 @@ window.FPL_WILDCARD_WATCH = {
     "bench_order": [
       "Raya",
       "Haaland",
-      "Evanilson",
-      "Dewsbury-Hall"
+      "Dewsbury-Hall",
+      "Evanilson"
     ],
-    "bench_order_changed": false,
+    "bench_order_changed": true,
     "availability_flags": [],
     "xi_ep": [
       {
@@ -144,7 +144,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.72,
+        "ep_next": 4.47,
         "status": "ok"
       },
       {
@@ -162,7 +162,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 4.06,
+        "ep_next": 4.15,
         "status": "ok"
       },
       {
@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 4.07,
+        "ep_next": 3.97,
         "status": "ok"
       },
       {
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.68,
+        "ep_next": 3.58,
         "status": "ok"
       },
       {
