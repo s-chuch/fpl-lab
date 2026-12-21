@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-21 15:12 UTC",
+  "generated_at": "2026-12-21 15:41 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -249,6 +249,102 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (2 buy, 1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Calvert-Lewin",
+      "club": "LEE",
+      "tags": [],
+      "id": 346,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 2,
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds FPL notes: Calvert-Lewin in form + another clean sheet for Leeds FPL FPL notes: Calvert-Lewin in form + another clean sheet for Leeds December 21 0 comments 21 Decem...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds"
+        },
+        {
+          "source": "Scout",
+          "text": "READ MORE: FPL notes: Delap injury latest, Everton concern + Garner ban READ MORE: FPL notes: \u00a34.1m OOP defender, Mateta injury + \u00a34.4m DefCon king CALVERT-LEWIN BRACE Another brace from Calvert-Lewin took his Premier League goal ...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds",
+          "stance": [
+            "buy"
+          ],
+          "url": "",
+          "title": ""
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "READ MORE: FPL notes: Delap injury latest, Everton concern + Garner ban READ MORE: FPL notes: \u00a34.1m OOP defender, Mateta injury + \u00a34.4m DefCon king CALVERT-LEWIN BRACE Another brace from Calvert-Lewin took his Premier League goal tally to 10 for the season.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "With Aston Villa away next, I\u2019d rather wait for Calvert-Lewin to return to Elland Road before considering him.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Dominic Calvert-Lewin (\u00a36.5m) \u2013 FWD, Leeds \u2013 27.9% TSB If you read our earlier BASH articles, you will remember that we dissected Calvert-Lewin\u2019s remarkable home-versus-away scoring record.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds FPL notes: Calvert-Lewin in form + another clean sheet for Leeds FPL FPL notes: Calvert-Lewin in form + another clean sheet for Leeds December 21 0 comments 21 December 2026 0 comments Leeds Unit...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Only Calvert-Lewin registered more xGI than James at Elland Road\u2026 There was less encouragement for owners of Anton Stach (\u00a35.9m), however, who continues to struggle for starts.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Having seen his initial spot-kick tipped onto the post by Bernd Leno (\u00a34.5m), Calvert-Lewin converted the rebound.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds"
+        }
+      ],
+      "tone": "good"
+    },
+    {
       "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -443,8 +539,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Calvert-Lewin in form + another clean sheet for Leeds",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
