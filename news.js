@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-22 14:17 UTC",
+  "generated_at": "2026-12-22 15:39 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -223,6 +223,14 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
           "title": "Best FPL players for Gameweek 17"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Fernandes recorded his second double-digit haul in three gameweeks at the weekend, scoring twice and earning 15 points against Arsenal.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-17-article-26-27",
+          "title": "Best FPL Wildcard and team of the week for Gameweek 17"
         },
         {
           "topic": "form",
@@ -461,10 +469,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Haaland comes into the fixture after scoring twice against Hull - and his consistency in front of goal continues to make him almost impossible to ignore.",
+          "text": "Manchester City and Haaland play Newcastle (A), who have the fourth-worst home xGC per 90 (1.72).",
           "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
-          "title": "Best FPL players for Gameweek 17"
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-17-article-26-27",
+          "title": "Best FPL Wildcard and team of the week for Gameweek 17"
         },
         {
           "topic": "form",
@@ -526,6 +534,14 @@ window.FPL_NEWS = {
         }
       ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "The German\u2019s expected minutes are better than teammate Alexander Isak\u2019s , who just creeps into 10th at the time of writing.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-17-article-26-27",
+          "title": "Best FPL Wildcard and team of the week for Gameweek 17"
+        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -1321,14 +1337,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Scout",
-      "title": "Goals + assists imminent! Who is \u2018due\u2019 in FPL Gameweek 17?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/goals-assists-imminent-who-is-due-in-fpl-gameweek-17-2"
-    },
-    {
-      "source": "Ingenuity",
-      "title": "The Best FPL Gameweek 17 Differentials",
-      "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/"
+      "source": "Hub",
+      "title": "Best FPL Wildcard and team of the week for Gameweek 17",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-17-article-26-27"
     }
   ],
   "no_new": false,
