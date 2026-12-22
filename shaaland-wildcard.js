@@ -259,7 +259,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-21",
-      "total_cost": 104.3,
+      "total_cost": 104.2,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.8,
@@ -269,7 +269,7 @@ window.FPL_WILDCARD_WATCH = {
         "Gomez": 5.0,
         "Groß": 6.4,
         "Palmer": 9.5,
-        "Tavernier": 6.9,
+        "Tavernier": 6.8,
         "Haaland": 15.9,
         "Evanilson": 6.8,
         "Tzolakis": 4.7,
@@ -290,7 +290,7 @@ window.FPL_WILDCARD_WATCH = {
       "Gomez": 5.0,
       "Gabriel": 8.3
     },
-    "total_delta": 5.5,
+    "total_delta": 5.4,
     "players": [
       {
         "name": "De Cuyper",
@@ -511,10 +511,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "baseline_cost": null,
-        "current_cost": 6.9,
+        "current_cost": 6.8,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.4,
+        "delta_since_added": 0.3,
         "status": "added"
       },
       {
@@ -528,14 +528,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-11-30",
-        "event": "price_change",
-        "player": "Kostoulas",
-        "from": 5.7,
-        "to": 5.6,
-        "delta": -0.1
-      },
       {
         "date": "2026-11-30",
         "event": "price_change",
@@ -827,6 +819,14 @@ window.FPL_WILDCARD_WATCH = {
         "from": 5.2,
         "to": 5.3,
         "delta": 0.1
+      },
+      {
+        "date": "2026-12-21",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.9,
+        "to": 6.8,
+        "delta": -0.1
       }
     ]
   },
