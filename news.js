@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-22 10:18 UTC",
+  "generated_at": "2026-12-22 10:57 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -21,6 +21,14 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [
         {
+          "topic": "role",
+          "tone": "good",
+          "text": "Fernandes is absolutely nailed to start, is on penalties and also has set-pieces.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
+          "title": "Best FPL players for Gameweek 17"
+        },
+        {
           "topic": "form",
           "tone": "neutral",
           "text": "Each of Bruno Fernandes \u2018 (\u00a311.7m) seven goals and four assists took place within four double-digit hauls, alongside 11 blanks\u2026 The Portuguese playmaker is an example of feast or famine.",
@@ -29,7 +37,7 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
     },
     {
       "text": "De Cuyper (BHA) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
@@ -100,6 +108,71 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
+      "text": "Haaland (MCI) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 411,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat  Fantasy takeaways from Man City 2-1 Hull",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
+          "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Erling Haaland - Manchester City Fixture: Newcastle (A) Haaland remains the standout forward option, with 15 goals for the season.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
+          "title": "Best FPL players for Gameweek 17"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Haaland comes into the fixture after scoring twice against Hull - and his consistency in front of goal continues to make him almost impossible to ignore.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
+          "title": "Best FPL players for Gameweek 17"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat  Fantasy takeaways from Man City 2-1 Hull",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
+          "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Meanwhile, Erling Haaland (\u00a315.9m) needs little justification these days.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
+        }
+      ],
+      "tone": "good"
+    },
+    {
       "text": "Isak (LIV) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -158,6 +231,49 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Rogers",
+      "club": "CHE",
+      "tags": [],
+      "id": 40,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "bad",
+          "text": "At least one of Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) will surely be in the final XI, despite the Blues\u2019 lacklustre display against Aston Villa on Monday.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "With Chelsea\u2019s fixtures looking favourable over the next few Gameweeks, Rogers could be a very useful addition to midfield.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Rogers has both goals and assists in his locker and is a proven player and FPL option in this league.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
+          "title": "Best FPL players for Gameweek 17"
+        }
+      ],
+      "tone": "mixed"
     },
     {
       "text": "Thiago (BRE) \u2014 Leaning buy (3 buy, 1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
@@ -434,54 +550,6 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Haaland",
-      "club": "MCI",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 411,
-      "verdict": "Mentioned, no clear view",
-      "stance": {
-        "captain": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat  Fantasy takeaways from Man City 2-1 Hull",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
-          "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat  Fantasy takeaways from Man City 2-1 Hull",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
-          "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Meanwhile, Erling Haaland (\u00a315.9m) needs little justification these days.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Jacquet (LIV) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -708,40 +776,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Scout"
-      ],
-      "player": "Rogers",
-      "club": "CHE",
-      "tags": [],
-      "id": 40,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "bad",
-          "text": "At least one of Cole Palmer (\u00a39.5m) and Morgan Rogers (\u00a38.0m) will surely be in the final XI, despite the Blues\u2019 lacklustre display against Aston Villa on Monday.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "With Chelsea\u2019s fixtures looking favourable over the next few Gameweeks, Rogers could be a very useful addition to midfield.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "mixed"
     },
     {
       "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -1154,9 +1188,14 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
+      "source": "Hub",
+      "title": "Best FPL players for Gameweek 17",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27"
+    },
+    {
       "source": "Scout",
-      "title": "The \u2018FPL Cult Heroes\u2019 advent calendar\u2026 December 21",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/the-fpl-cult-heroes-advent-calendar-december-21"
+      "title": "FPL notes: Pedro returns, why Palmer didn\u2019t start + Alysson double",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-notes-pedro-returns-why-palmer-didnt-start-alysson-double"
     }
   ],
   "no_new": false,
