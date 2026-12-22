@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-21T23:08:00Z",
+ "generated_at": "2026-12-22T05:42:59Z",
  "gw": 17,
  "searches_used": 9,
- "last_attempt": "2026-12-21T23:08:00Z",
+ "last_attempt": "2026-12-22T05:42:59Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 538,
-  "cost_usd": 3.766
+  "searches": 547,
+  "cost_usd": 3.829
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -31,9 +31,9 @@ window.EXA_NEWS = {
    "fpl_news": "Suspended until 30 Dec",
    "headline": "Brentford news: Andrews backs reserve keeper Valdimarsson - BBC Sport",
    "snippet": "Kelleher will now be suspended for the match at struggling Ipswich Town on 26 December and back-up goalkeeper Hakon Valdimarsson, in his first league action of the season, produced a poor performance against Newcastle.",
-   "source_domain": "bbc.com",
+   "source_domain": "bbc.co.uk",
    "published": "2026-12-21",
-   "url": "https://www.bbc.com/sport/football/articles/c3ewwlzxz9dzo",
+   "url": "https://www.bbc.co.uk/sport/football/articles/c3ewwlzxz9dzo",
    "yours": []
   },
   {
@@ -55,11 +55,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Illness - 75% chance of playing",
-   "headline": "Brighton & Hove Albion vs Ipswich Town: Premier League preview, team news, stats & head-to-head - BBC Sport",
-   "snippet": "O'Shea (c), Captain - Number 3 3, Davis, Midfielder L.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-20",
-   "url": "https://www.bbc.com/sport/football/live/c6m2ld1481k7t",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Ipswich Town Player Injury Latest --- --- --- Leif Davis - Details Exequiel Palacios Hamstring Details Darnell Furlong Knock Details",
+   "source_domain": "premierleague.com",
+   "published": "2026-12-21",
+   "url": "https://www.premierleague.com/en/news/4450606",
    "yours": []
   },
   {
