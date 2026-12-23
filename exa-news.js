@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-23T06:14:23Z",
+ "generated_at": "2026-12-23T14:00:37Z",
  "gw": 17,
  "searches_used": 9,
- "last_attempt": "2026-12-23T06:14:23Z",
+ "last_attempt": "2026-12-23T14:00:37Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 574,
-  "cost_usd": 4.018
+  "searches": 583,
+  "cost_usd": 4.081
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -16,11 +16,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
-   "headline": "Liverpool news: Van Dijk absent from training on Tuesday - BBC Sport",
-   "snippet": "Virgil is our captain, we miss him,\" said Liverpool boss Andoni Iraola after that game.",
-   "source_domain": "bbc.com",
-   "published": "2026-12-22",
-   "url": "https://www.bbc.com/sport/football/articles/c5rmm2vp7zjno",
+   "headline": "Andoni Iraola press conference LIVE - Virgil van Dijk injury latest, Liverpool team news - Liverpool Echo",
+   "snippet": "We're expecting injury updates on Virgil van Dijk and Ryan Gravenberch for this one but the game is a long time away really when you consider the head coach sometimes previews these games less than 24 hours before it…",
+   "source_domain": "liverpoolecho.co.uk",
+   "published": "2026-12-23",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/andoni-iraola-press-conference-live-35096110",
    "yours": []
   },
   {
@@ -58,8 +58,21 @@ window.EXA_NEWS = {
    "headline": "Premier League injury news: Latest updates for all clubs",
    "snippet": "Ipswich Town Player Injury Latest --- --- --- Leif Davis - Details Exequiel Palacios Hamstring Details Darnell Furlong Knock Details",
    "source_domain": "premierleague.com",
-   "published": "2026-12-21",
-   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
+   "published": "2026-12-23",
+   "url": "https://www.premierleague.com/en/news/4450606",
+   "yours": []
+  },
+  {
+   "player": "Araujo",
+   "team": "LIV",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 30 Dec",
+   "headline": "Liverpool news: Van Dijk absent from training on Tuesday - BBC Sport",
+   "snippet": "Ronald Araujo has filled in during Van Dijk's absence, but the Uruguayan will not travel to Hull as he is suspended after picking up his fifth yellow card of the campaign against Tottenham.",
+   "source_domain": "bbc.com",
+   "published": "2026-12-22",
+   "url": "https://www.bbc.com/sport/football/articles/c5rmm2vp7zjno",
    "yours": []
   },
   {
@@ -68,11 +81,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Nusa deal, Lewis-Skelly exit, Kayode pick and missing Manzambi - 20 Arsenal questions answered Football London",
-   "snippet": "Anyway, once Saka is back, who's going to be the one that leaves the bench, you think?",
+   "headline": "Arsenal press conference LIVE: Mikel Arteta on Crystal Palace, Bukayo Saka, Lewis-Skelly and transfers Football London",
+   "snippet": "Team news with four days still until the game might be loose, but the latest on Bukayo Saka will be of significant interest.",
    "source_domain": "football.london",
    "published": "2026-12-23",
-   "url": "https://www.football.london/arsenal-fc/transfer-news/nusa-deal-lewis-skelly-exit-35092166",
+   "url": "https://www.football.london/arsenal-fc/transfer-news/arsenal-press-conference-live-mikel-35094291",
    "yours": []
   },
   {
