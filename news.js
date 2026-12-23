@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-23 00:15 UTC",
+  "generated_at": "2026-12-23 06:13 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -207,80 +207,6 @@ window.FPL_NEWS = {
           "topic": "price",
           "tone": "neutral",
           "text": "For a while, it looked like Maxim De Cuyper \u2018s (\u00a35.8m) captainers made a poor decision, as an off-target diving header meant it was yet another week of spurning big chances.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Haaland",
-      "club": "MCI",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 411,
-      "verdict": "Captain candidate",
-      "stance": {
-        "captain": 2
-      },
-      "quotes": [
-        {
-          "source": "Hub",
-          "text": "It was helped by the 39-point haul for Erling Haaland with the Triple Captain chip, scoring a brace against Hull.",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballhub.co.uk/team-reveals/hubai/team-reveal",
-          "title": "Fantasy Football Hub AI FPL team reveal 2026/27"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat  Fantasy takeaways from Man City 2-1 Hull",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
-          "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Erling Haaland - Manchester City Fixture: Newcastle (A) Haaland remains the standout forward option, with 15 goals for the season.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-17-article-26-27",
-          "title": "Best FPL players for Gameweek 17"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Manchester City and Haaland play Newcastle (A), who have the fourth-worst home xGC per 90 (1.72).",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-17-article-26-27",
-          "title": "Best FPL Wildcard and team of the week for Gameweek 17"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat  Fantasy takeaways from Man City 2-1 Hull",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-haaland-triple-captain-joy-doku-bonus-gvardiol-threat",
-          "title": "FPL notes: Haaland Triple Captain joy, Doku bonus + Gvardiol threat"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Meanwhile, Erling Haaland (\u00a315.9m) needs little justification these days.",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
           "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
@@ -801,6 +727,42 @@ window.FPL_NEWS = {
           "source": "Hub",
           "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
           "title": "FPL suspensions: Yellow and red cards tracker"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Evanilson",
+      "club": "BOU",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 79,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "Evanilson has had his opportunities, but four consecutive blanks and a relatively modest team goal tally make it difficult to justify holding on.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "Evanilson (\u00a36.8m) \u2013 FWD, Bournemouth \u2013 31.9% TSB Four consecutive blanks make Evanilson an increasingly difficult player to justify keeping in our FPL squads.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
       "tone": "bad"

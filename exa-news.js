@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-22T22:53:03Z",
+ "generated_at": "2026-12-23T06:14:23Z",
  "gw": 17,
  "searches_used": 9,
- "last_attempt": "2026-12-22T22:53:03Z",
+ "last_attempt": "2026-12-23T06:14:23Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 565,
-  "cost_usd": 3.955
+  "searches": 574,
+  "cost_usd": 4.018
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -68,11 +68,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 27 Dec",
-   "headline": "Why Myles Lewis-Skelly was missing from Arsenal squad against Manchester United The Standard",
-   "snippet": "It could be that someone simply had to miss out due to Arsenal’s improved squad health, as Bukayo Saka is the only senior player sidelined with an injury at present.",
-   "source_domain": "standard.co.uk",
-   "published": "2026-12-21",
-   "url": "https://www.standard.co.uk/sport/football/myles-lewis-skelly-arsenal-fc-squad-man-utd-b1309721.html",
+   "headline": "Nusa deal, Lewis-Skelly exit, Kayode pick and missing Manzambi - 20 Arsenal questions answered Football London",
+   "snippet": "Anyway, once Saka is back, who's going to be the one that leaves the bench, you think?",
+   "source_domain": "football.london",
+   "published": "2026-12-23",
+   "url": "https://www.football.london/arsenal-fc/transfer-news/nusa-deal-lewis-skelly-exit-35092166",
    "yours": []
   },
   {
@@ -81,11 +81,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Thigh injury - 75% chance of playing",
-   "headline": "Man Utd January transfer news: Manchester United's striker conundrum - BBC Sport",
-   "snippet": "Crystal Palace forward Jean-Philippe Mateta is of interest and sources close to the 29-year-old France international have previously made it clear the striker would be interested in making the move.",
-   "source_domain": "bbc.co.uk",
-   "published": "2026-12-22",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cm933p2zzgqdo",
+   "headline": "Jean-Philippe Mateta's stance on Man Utd transfer as Ollie Watkins issue emerges - The Mirror",
+   "snippet": "Thomas Frank has already ruled out selling Mateta, who's scored five league goals this season in just eight appearances, including against United earlier this month.",
+   "source_domain": "mirror.co.uk",
+   "published": "2026-12-21",
+   "url": "https://www.mirror.co.uk/sport/football/transfer-news/mateta-manchester-united-watkins-january-38000503",
    "yours": []
   },
   {
@@ -94,11 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "d",
    "fpl_chance": 75,
    "fpl_news": "Hamstring injury - 75% chance of playing",
-   "headline": "Sunderland dealt injury blow ahead of Everton as star man struck down and several players ruled out - Liverpool Echo",
-   "snippet": "However, he was forced to sit out last weekend’s 2-2 draw with Crystal Palace, as head coach Regis Le Bris confirmed Brobbey had suffered a recurrence of the injury in training.",
+   "headline": "Twelve players could miss Everton vs Sunderland as David Moyes dealt blow ahead of new injury update - Liverpool Echo",
+   "snippet": "Brian Brobbey was the latest Black Cats star to be stuck down as he sat out last weekend’s 2-2 draw with Crystal Palace, having suffered a recurrence of the muscle injury that had already sidelined him earlier in the…",
    "source_domain": "liverpoolecho.co.uk",
-   "published": "2026-12-22",
-   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/sunderland-dealt-injury-blow-ahead-35091360",
+   "published": "2026-12-23",
+   "url": "https://www.liverpoolecho.co.uk/sport/football/football-news/twelve-players-could-miss-everton-35092551",
    "yours": []
   }
  ]
