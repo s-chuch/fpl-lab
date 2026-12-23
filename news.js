@@ -1,16 +1,15 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-22 23:15 UTC",
+  "generated_at": "2026-12-23 00:15 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Alysson (AVL) \u2014 Mentioned, no clear view \u00b7 5/5 sites with fresh articles",
+      "text": "Alysson (AVL) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
         "Hub",
-        "Ingenuity",
         "Scout"
       ],
       "player": "Alysson",
@@ -20,210 +19,11 @@ window.FPL_NEWS = {
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Alysson scored twice at Chelsea for 15 points, Harvey Barnes hauled 18 with two goals and an assist at Brentford, Nordi Mukiele scored against Crystal Palace for 7 and Trai Hume set up two for 8.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "De Cuyper (BHA) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "De Cuyper",
-      "club": "BHA",
-      "tags": [
-        "captain talk",
-        "rotation risk"
-      ],
-      "id": 115,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1,
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "For a while, it looked like Maxim De Cuyper \u2018s (\u00a35.8m) captainers made a poor decision, as an off-target diving header meant it was yet another week of spurning big chances.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        },
-        {
-          "source": "Scout",
-          "text": "READ MORE: FPL Gameweek 16: Sunday\u2019s goals, assists, bonus + DefCon points READ MORE: FPL notes: Gomez \u201cgreat\u201d, two De Cuyper assists + why Davis was subbed READ MORE: FPL notes: Arteta on defensive rotation, White\u2019s assists + Ras...",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-delap-injury-latest-everton-concern-garner-ban",
-          "title": "FPL notes: Delap injury latest, Everton concern + Garner ban"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Erling Haaland delivered a 13-pointer, Maxim De Cuyper followed up with an impressive 14 points, while Harvey Barnes went one better with a whopping 18-point haul.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "For a while, it looked like Maxim De Cuyper \u2018s (\u00a35.8m) captainers made a poor decision, as an off-target diving header meant it was yet another week of spurning big chances.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 5/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Silva",
-      "club": "BOU",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 566,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
       "facts": [],
       "tone": "neutral"
     },
     {
-      "text": "Thiago (BRE) \u2014 Leaning buy (3 buy, 1 fitness/rotation mentions) \u00b7 5/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Thiago",
-      "club": "BRE",
-      "tags": [],
-      "id": 106,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 3,
-        "risk": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Igor Thiago and Jo\u00e3o Pedro are also popular transfer targets ahead of their favourable fixture runs, with Nicolas Jackson and Alexander Isak among the forwards making way.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "source": "Scout",
-          "text": "Brentford get to face them next, explaining why Igor Thiago (\u00a37.8m) is a popular transfer target.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        },
-        {
-          "source": "AAFPL",
-          "text": "But you can help here if you want FPL Gameweek 17 Transfer Tips: Players to BUY Igor Thiago (\u00a37.8m) \u2013 FWD, Brentford \u2013 8.4% TSB Brentford\u2019s Brazilian striker is an interesting proposition heading into GW17, particularly with the B...",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "source": "Fix",
-          "text": "Meanwhile, with Callum Wilson sidelined through injury, Thiago has played the full 90 minutes in two of the last three Gameweeks.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "Meanwhile, with Callum Wilson sidelined through injury, Thiago has played the full 90 minutes in two of the last three Gameweeks.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "With greater security of minutes, stronger underlying numbers and penalty-taking duties further adding to his appeal, Thiago is the clear standout option for Brentford\u2019s upcoming fixture run.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Thiago costs \u00a32.5m more and has averaged 65 minutes across his last four.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Best Brentford Attacker for FPL: Igor Thiago vs Dango Ouattara Thiago and O.Dango are both popular picks heading into Gameweek 17, but which Brentford attacker should FPL managers target?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "As the stats above show, despite scoring the same number of goals, Thiago has accumulated more than double O.Dango\u2019s Expected Goals (xG) over the last three Gameweeks (1.74 vs 0.86) .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "But you can help here if you want FPL Gameweek 17 Transfer Tips: Players to BUY Igor Thiago (\u00a37.8m) \u2013 FWD, Brentford \u2013 8.4% TSB Brentford\u2019s Brazilian striker is an interesting proposition heading into GW17, particularly with the Bees having one of the most att...",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
-      "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "B.Fernandes (MUN) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -266,94 +66,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Barnes (NEW) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Hub",
-        "Ingenuity"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [],
-      "id": 453,
-      "verdict": "Leaning sell / avoid",
-      "stance": {
-        "sell": 1
-      },
-      "quotes": [
-        {
-          "source": "AAFPL",
-          "text": "FPL Gameweek 17 Transfer Tips: Players to AVOID Harvey Barnes (\u00a36.5m) \u2013 MID, Newcastle \u2013 24.0% TSB Eighteen points!",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Harvey Barnes\u2019 stock is on the rise again following his haul against Brentford, while Jo\u00e3o Pedro\u2019s appearance off the bench against Aston Villa has put him back on the FPL radar.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "After blanking in consecutive matches, Harvey Barnes went big against Brentford with an 18-point haul.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Buy - Harvey Barnes Barnes is the most-bought player of the week at the time of writing, following his 18-pointer against Brentford.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
-          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 17"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Erling Haaland delivered a 13-pointer, Maxim De Cuyper followed up with an impressive 14 points, while Harvey Barnes went one better with a whopping 18-point haul.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Over the last six gameweeks, his 0.63 xGI per 90 beats Manzambi\u2019s 0.51 and isn\u2019t far off Barnes\u2019 0.68.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
-        },
-        {
-          "topic": "price",
-          "tone": "bad",
-          "text": "FPL Gameweek 17 Transfer Tips: Players to AVOID Harvey Barnes (\u00a36.5m) \u2013 MID, Newcastle \u2013 24.0% TSB Eighteen points!",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "He\u2019s \u00a31.2m cheaper than Manzambi and \u00a31.5m cheaper than Barnes, and both are coming into tricky spells.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
-      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Calvert-Lewin (LEE) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -442,52 +155,67 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Evanilson (BOU) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "De Cuyper (BHA) \u2014 Leaning buy (1 buy, 1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
-        "Ingenuity",
+        "Hub",
         "Scout"
       ],
-      "player": "Evanilson",
-      "club": "BOU",
+      "player": "De Cuyper",
+      "club": "BHA",
       "tags": [
-        "fade/sell"
+        "captain talk",
+        "rotation risk"
       ],
-      "id": 79,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "id": 115,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1,
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "For a while, it looked like Maxim De Cuyper \u2018s (\u00a35.8m) captainers made a poor decision, as an off-target diving header meant it was yet another week of spurning big chances.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
+        },
+        {
+          "source": "Scout",
+          "text": "READ MORE: FPL Gameweek 16: Sunday\u2019s goals, assists, bonus + DefCon points READ MORE: FPL notes: Gomez \u201cgreat\u201d, two De Cuyper assists + why Davis was subbed READ MORE: FPL notes: Arteta on defensive rotation, White\u2019s assists + Ras...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-delap-injury-latest-everton-concern-garner-ban",
+          "title": "FPL notes: Delap injury latest, Everton concern + Garner ban"
+        }
+      ],
       "facts": [
         {
           "topic": "form",
-          "tone": "bad",
-          "text": "Evanilson has had his opportunities, but four consecutive blanks and a relatively modest team goal tally make it difficult to justify holding on.",
+          "tone": "good",
+          "text": "Erling Haaland delivered a 13-pointer, Maxim De Cuyper followed up with an impressive 14 points, while Harvey Barnes went one better with a whopping 18-point haul.",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Evanilson hasn\u2019t had a goal or assist in four games, with just 0.20 xGI per 90 in that time.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
         },
         {
           "topic": "price",
-          "tone": "bad",
-          "text": "Evanilson (\u00a36.8m) \u2013 FWD, Bournemouth \u2013 31.9% TSB Four consecutive blanks make Evanilson an increasingly difficult player to justify keeping in our FPL squads.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "tone": "neutral",
+          "text": "For a while, it looked like Maxim De Cuyper \u2018s (\u00a35.8m) captainers made a poor decision, as an off-target diving header meant it was yet another week of spurning big chances.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
         }
       ],
-      "tone": "mixed"
+      "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Haaland (MCI) \u2014 Captain candidate (2 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -561,7 +289,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Isak (LIV) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "Isak (LIV) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -637,229 +365,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Muharemovi\u0107 (LEE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "Fix",
-        "Hub",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Muharemovi\u0107",
-      "club": "LEE",
-      "tags": [],
-      "id": 334,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "That meant another clean sheet for owners of Tarik Muharemovi\u0107 (\u00a35.4m), who remains Leeds\u2019 highest-scoring FPL asset this season.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
-          "title": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "N.Jackson (AVL) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "N.Jackson",
-      "club": "AVL",
-      "tags": [
-        "rotation risk"
-      ],
-      "id": 166,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Igor Thiago and Jo\u00e3o Pedro are also popular transfer targets ahead of their favourable fixture runs, with Nicolas Jackson and Alexander Isak among the forwards making way.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Igor Thiago and Jo\u00e3o Pedro are also popular transfer targets ahead of their favourable fixture runs, with Nicolas Jackson and Alexander Isak among the forwards making way.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Jackson\u2019s fixtures are turning, with Leeds and Liverpool next.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Over the last three Gameweeks, only DCL, Haaland and Jackson have better xGI and NPxGI numbers.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "O.Dango (BRE) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "O.Dango",
-      "club": "BRE",
-      "tags": [
-        "differential"
-      ],
-      "id": 95,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Igor Thiago and Jo\u00e3o Pedro are popular transfers in ahead of favourable fixture runs, but could Dango Ouattara be the midfield differential to target?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "However, O.Dango\u2019s minutes are a concern.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Best Brentford Attacker for FPL: Igor Thiago vs Dango Ouattara Thiago and O.Dango are both popular picks heading into Gameweek 17, but which Brentford attacker should FPL managers target?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "As the stats above show, despite scoring the same number of goals, Thiago has accumulated more than double O.Dango\u2019s Expected Goals (xG) over the last three Gameweeks (1.74 vs 0.86) .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Especially when Dango Ouattara (\u00a36.3m), for instance, can build upon his three goals and five assists from 10 successive starts when getting a go at Ipswich\u2019s weak left side.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "And yet, at just 3.4% ownership, Dango remains one of the most under-the-radar midfielders in the game.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Ouattara (IPS) \u2014 Leaning buy (1 buy mentions) \u00b7 4/5 sites with fresh articles",
-      "sources": [
-        "AAFPL",
-        "Fix",
-        "Ingenuity",
-        "Scout"
-      ],
-      "player": "Ouattara",
-      "club": "IPS",
-      "tags": [
-        "differential"
-      ],
-      "id": 592,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Igor Thiago and Jo\u00e3o Pedro are popular transfers in ahead of favourable fixture runs, but could Dango Ouattara be the midfield differential to target?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Best Brentford Attacker for FPL: Igor Thiago vs Dango Ouattara Thiago and O.Dango are both popular picks heading into Gameweek 17, but which Brentford attacker should FPL managers target?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Brentford duo Igor Thiago and Dango Ouattara are also popular picks, with the Bees facing Ipswich, Coventry and Crystal Palace in their next three matches.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Especially when Dango Ouattara (\u00a36.3m), for instance, can build upon his three goals and five assists from 10 successive starts when getting a go at Ipswich\u2019s weak left side.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Dango Ouattara \u2013 BRE \u2013 \u00a36.3m Ownership: 3.9% Again, in case you forgot.",
-          "source": "Ingenuity",
-          "url": "https://ingenuityfantasy.com/game-week-tips/gameweek-17-differentials/",
-          "title": "The Best FPL Gameweek 17 Differentials"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/5 sites with fresh articles",
+      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -902,11 +408,407 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
+    },
+    {
+      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Silva",
+      "club": "BOU",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 566,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Thiago (BRE) \u2014 Leaning buy (3 buy, 1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Thiago",
+      "club": "BRE",
+      "tags": [],
+      "id": 106,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 3,
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Igor Thiago and Jo\u00e3o Pedro are also popular transfer targets ahead of their favourable fixture runs, with Nicolas Jackson and Alexander Isak among the forwards making way.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "source": "Scout",
+          "text": "Brentford get to face them next, explaining why Igor Thiago (\u00a37.8m) is a popular transfer target.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
+          "title": "FPL Gameweek 17 early Scout Picks: Three double-ups"
+        },
+        {
+          "source": "AAFPL",
+          "text": "But you can help here if you want FPL Gameweek 17 Transfer Tips: Players to BUY Igor Thiago (\u00a37.8m) \u2013 FWD, Brentford \u2013 8.4% TSB Brentford\u2019s Brazilian striker is an interesting proposition heading into GW17, particularly with the B...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "Fix",
+          "text": "Meanwhile, with Callum Wilson sidelined through injury, Thiago has played the full 90 minutes in two of the last three Gameweeks.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Meanwhile, with Callum Wilson sidelined through injury, Thiago has played the full 90 minutes in two of the last three Gameweeks.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "With greater security of minutes, stronger underlying numbers and penalty-taking duties further adding to his appeal, Thiago is the clear standout option for Brentford\u2019s upcoming fixture run.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Thiago offers a combination of goal threat, minutes and an attractive run of games.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Best Brentford Attacker for FPL: Igor Thiago vs Dango Ouattara Thiago and O.Dango are both popular picks heading into Gameweek 17, but which Brentford attacker should FPL managers target?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "As the stats above show, despite scoring the same number of goals, Thiago has accumulated more than double O.Dango\u2019s Expected Goals (xG) over the last three Gameweeks (1.74 vs 0.86) .",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "But you can help here if you want FPL Gameweek 17 Transfer Tips: Players to BUY Igor Thiago (\u00a37.8m) \u2013 FWD, Brentford \u2013 8.4% TSB Brentford\u2019s Brazilian striker is an interesting proposition heading into GW17, particularly with the Bees having one of the most att...",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Ampadu (LEE) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Ampadu",
+      "club": "LEE",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 338,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "AMPADU BAN, LEEDS FITNESS LATEST However, Leeds will have to navigate their Boxing Day clash without captain Ethan Ampadu (\u00a35.3m).",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-calvert-lewin-in-form-another-clean-sheet-for-leeds",
+          "title": "FPL notes: Calvert-Lewin in form + another Leeds clean sheet"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Several players reached the five-yellow mark in Gameweek 16 and will miss Gameweek 17 - Levi Colwill , James Garner , Shea Charles , Ethan Ampadu , Ronald Araujo and Yoane Wissa .",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
+          "title": "FPL suspensions: Yellow and red cards tracker"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Araujo (LIV) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Araujo",
+      "club": "LIV",
+      "tags": [
+        "injury/doubt"
+      ],
+      "id": 579,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Van Dijk injury update, Gakpo praise + why Szoboszlai came off  Plus, Araujo ban + another Isak blank",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-van-dijk-injury-update-gakpo-praise-why-szoboszlai-came-off",
+          "title": "FPL notes: Van Dijk injury update, Gakpo praise + why Szoboszlai came off"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Several players reached the five-yellow mark in Gameweek 16 and will miss Gameweek 17 - Levi Colwill , James Garner , Shea Charles , Ethan Ampadu , Ronald Araujo and Yoane Wissa .",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
+          "title": "FPL suspensions: Yellow and red cards tracker"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Armstrong (EVE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Armstrong",
+      "club": "EVE",
+      "tags": [],
+      "id": 244,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "The midfielder supplied the assist for Harrison Armstrong \u2018s (\u00a35.0m) goal, secured defensive contribution (DefCon) points and struck the post in the closing stages.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/21/fpl-notes-delap-injury-latest-everton-concern-garner-ban",
+          "title": "FPL notes: Delap injury latest, Everton concern + Garner ban"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Hub"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [],
+      "id": 453,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "FPL Gameweek 17 Transfer Tips: Players to AVOID Harvey Barnes (\u00a36.5m) \u2013 MID, Newcastle \u2013 24.0% TSB Eighteen points!",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Harvey Barnes\u2019 stock is on the rise again following his haul against Brentford, while Jo\u00e3o Pedro\u2019s appearance off the bench against Aston Villa has put him back on the FPL radar.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "After blanking in consecutive matches, Harvey Barnes went big against Brentford with an 18-point haul.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Buy - Harvey Barnes Barnes is the most-bought player of the week at the time of writing, following his 18-pointer against Brentford.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
+          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 17"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Erling Haaland delivered a 13-pointer, Maxim De Cuyper followed up with an impressive 14 points, while Harvey Barnes went one better with a whopping 18-point haul.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "FPL Gameweek 17 Transfer Tips: Players to AVOID Harvey Barnes (\u00a36.5m) \u2013 MID, Newcastle \u2013 24.0% TSB Eighteen points!",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Calafiori (ARS) \u2014 Leaning keep / hold (1 keep, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Calafiori",
+      "club": "ARS",
+      "tags": [
+        "fade/sell",
+        "rotation risk"
+      ],
+      "id": 8,
+      "verdict": "Leaning keep / hold",
+      "stance": {
+        "hold": 1,
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "FPL Gameweek 17 Transfer Tips: Players to HOLD Riccardo Calafiori (\u00a35.6m) \u2013 DEF, Arsenal \u2013 39.6% TSB Interestingly, there seems to be a pattern emerging in Arteta\u2019s left-back selections.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "AAFPL",
+          "text": "If this rotation pattern continues, Calafiori could well be back in the starting XI against Crystal Palace.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Riccardo Calafiori\u2019s minutes look far from secure heading into the busy Christmas period, having missed out for Arsenal despite the Gunners having no midweek fixture.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+          "title": "FPL Gameweek 17 Transfer Tips 2026/27: Who to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Calafiori started against Spurs, Hincapi\u00e9 featured against Real Madrid, Calafiori returned against Bournemouth, before Hincapi\u00e9 got the nod against Manchester United.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "FPL Gameweek 17 Transfer Tips: Players to HOLD Riccardo Calafiori (\u00a35.6m) \u2013 DEF, Arsenal \u2013 39.6% TSB Interestingly, there seems to be a pattern emerging in Arteta\u2019s left-back selections.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 17 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Colwill (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Colwill",
+      "club": "CHE",
+      "tags": [],
+      "id": 149,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Several players reached the five-yellow mark in Gameweek 16 and will miss Gameweek 17 - Levi Colwill , James Garner , Shea Charles , Ethan Ampadu , Ronald Araujo and Yoane Wissa .",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-yellow-cards-and-suspensions",
+          "title": "FPL suspensions: Yellow and red cards tracker"
+        }
+      ],
+      "tone": "bad"
     }
   ],
   "split": [
     {
-      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -922,7 +824,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Ajer (BRE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/5 sites with fresh articles",
+      "text": "Ajer (BRE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -959,7 +861,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Andrey Santos (MUN) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Andrey Santos (MUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -975,7 +877,23 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Barry (EVE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/5 sites with fresh articles",
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Barcola",
+      "club": "LIV",
+      "tags": [],
+      "id": 627,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Barry (EVE) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -1028,7 +946,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -1061,7 +979,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -1104,7 +1022,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Caicedo (CHE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Caicedo (CHE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Hub",
         "Scout"
@@ -1120,7 +1038,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Charles (FUL) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Charles (FUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -1145,7 +1063,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Christie (BOU) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
+      "text": "Christie (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub"
@@ -1158,41 +1076,6 @@ window.FPL_NEWS = {
       "stance": {},
       "quotes": [],
       "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Dewsbury-Hall (EVE) \u2014 Mentioned, no clear view \u00b7 2/5 sites with fresh articles",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Dewsbury-Hall",
-      "club": "EVE",
-      "tags": [
-        "differential"
-      ],
-      "id": 236,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Outside the popular Thierno Barry , Dewsbury-Hall has the best expected goal involvements (xGI) figure in the Everton squad (4.99).",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
-          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 17"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Kiernan Dewsbury-Hall - 6.8% The Everton midfielder is the highest predicted points scorer for Gameweek 17 with under 10% ownership.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
-          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 17"
-        }
-      ],
       "tone": "neutral"
     }
   ],
@@ -1221,5 +1104,5 @@ window.FPL_NEWS = {
   "new_articles": [],
   "no_new": true,
   "sites_checked": 5,
-  "sites_with_articles": 5
+  "sites_with_articles": 4
 };
