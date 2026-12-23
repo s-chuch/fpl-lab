@@ -118,15 +118,21 @@ window.FPL_WILDCARD_WATCH = {
         "bench_ep": 6.04,
         "starter": "Isak",
         "starter_ep": 3.66
+      },
+      {
+        "bench": "Dewsbury-Hall",
+        "bench_ep": 3.71,
+        "starter": "Ødegaard",
+        "starter_ep": 3.69
       }
     ],
     "bench_order": [
       "Raya",
       "Haaland",
-      "Evanilson",
-      "Dewsbury-Hall"
+      "Dewsbury-Hall",
+      "Evanilson"
     ],
-    "bench_order_changed": false,
+    "bench_order_changed": true,
     "availability_flags": [],
     "xi_ep": [
       {
@@ -186,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.69,
+        "ep_next": 3.81,
         "status": "ok"
       },
       {
@@ -218,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.65,
+        "ep_next": 3.71,
         "status": "ok"
       }
     ]

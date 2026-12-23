@@ -2273,13 +2273,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "bd379898c32c",
+  "code_sha": "3658c0bc18a3",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-23T15:38:07+00:00",
-  "saved_at_et": "2026-12-23 10:38 AM ET",
+  "saved_at": "2026-12-23T22:42:58+00:00",
+  "saved_at_et": "2026-12-23 5:42 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2371,14 +2371,14 @@
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.69
+    "xp": 3.81
    },
    {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 3.25
+    "xp": 3.2
    },
    {
     "club": "CHE",

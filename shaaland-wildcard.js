@@ -114,16 +114,16 @@ window.FPL_WILDCARD_WATCH = {
     "vice_ep": 4.77,
     "bench_swaps": [
       {
+        "bench": "O.Dango",
+        "bench_ep": 3.81,
+        "starter": "Palmer",
+        "starter_ep": 2.98
+      },
+      {
         "bench": "Tzolakis",
         "bench_ep": 4.14,
         "starter": "Raya",
         "starter_ep": 3.38
-      },
-      {
-        "bench": "O.Dango",
-        "bench_ep": 3.69,
-        "starter": "Palmer",
-        "starter_ep": 2.98
       },
       {
         "bench": "N.Jackson",
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.69,
+        "ep_next": 3.81,
         "status": "ok"
       },
       {
@@ -230,7 +230,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.25,
+        "ep_next": 3.2,
         "status": "ok"
       }
     ]

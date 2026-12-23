@@ -2271,21 +2271,21 @@
   "backfilled": false,
   "bench": [
    1,
-   95,
-   379,
-   236
+   236,
+   15,
+   379
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "bd379898c32c",
+  "code_sha": "3658c0bc18a3",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-23T15:38:46+00:00",
-  "saved_at_et": "2026-12-23 10:38 AM ET",
+  "saved_at": "2026-12-23T22:43:31+00:00",
+  "saved_at_et": "2026-12-23 5:43 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2345,11 +2345,11 @@
     "xp": 4.04
    },
    {
-    "club": "ARS",
-    "id": 15,
-    "name": "Ødegaard",
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.69
+    "xp": 3.81
    },
    {
     "club": "MCI",
@@ -2373,9 +2373,16 @@
     "xp": 3.38
    },
    {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
+    "club": "EVE",
+    "id": 236,
+    "name": "Dewsbury-Hall",
+    "pos": "MID",
+    "xp": 3.71
+   },
+   {
+    "club": "ARS",
+    "id": 15,
+    "name": "Ødegaard",
     "pos": "MID",
     "xp": 3.69
    },
@@ -2385,13 +2392,6 @@
     "name": "Isak",
     "pos": "FWD",
     "xp": 3.66
-   },
-   {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.65
    }
   ],
   "status": "pending",
@@ -2414,11 +2414,11 @@
    330,
    124,
    68,
-   15,
+   95,
    411,
    346
   ],
-  "xp": 55.5
+  "xp": 55.6
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
