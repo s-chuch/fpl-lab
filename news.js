@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-23 22:42 UTC",
+  "generated_at": "2026-12-23 23:11 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1292,39 +1292,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "FPL Suspension List \u2013 Players on 4 Yellow Cards & Bans",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-yellow-cards-suspensions/"
-    },
-    {
-      "source": "Fix",
-      "title": "Best Evanilson & Jackson Replacements for FPL Gameweek 17",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-best-evanilson-replacements/"
-    },
-    {
-      "source": "Hub",
-      "title": "FPL GW17 Q&A: Buy Pedro? Best time to Free Hit?",
-      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-gameweek-17-questions-26-27-article"
-    },
-    {
-      "source": "Scout",
-      "title": "The latest FFS Cup results + draws",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/the-latest-ffs-cup-results-draws-16"
-    },
-    {
-      "source": "Scout",
-      "title": "Pedro\u2019s minutes, Gameweek 17 Wildcard + best midfielders: FPL Q&A",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/pedros-minutes-gameweek-17-wildcard-mid-price-midfielders-fpl-qa"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 17: Which teams are projected to score the most goals?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-which-teams-are-projected-to-score-the-most-goals"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
