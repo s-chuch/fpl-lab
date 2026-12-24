@@ -259,14 +259,14 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-23",
-      "total_cost": 104.2,
+      "total_cost": 104.3,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.8,
         "Gabriel": 8.3,
         "Muharemović": 5.5,
         "Silva": 5.3,
-        "Gomez": 5.0,
+        "Gomez": 5.1,
         "Groß": 6.4,
         "Palmer": 9.5,
         "Tavernier": 6.8,
@@ -290,7 +290,7 @@ window.FPL_WILDCARD_WATCH = {
       "Gomez": 5.0,
       "Gabriel": 8.3
     },
-    "total_delta": 5.4,
+    "total_delta": 5.5,
     "players": [
       {
         "name": "De Cuyper",
@@ -385,10 +385,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Gomez",
         "baseline_cost": null,
-        "current_cost": 5.0,
+        "current_cost": 5.1,
         "delta": null,
         "entry_cost": 5.0,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -528,14 +528,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-02",
-        "event": "price_change",
-        "player": "Manzambi",
-        "from": 6.2,
-        "to": 6.3,
-        "delta": 0.1
-      },
       {
         "date": "2026-12-02",
         "event": "price_change",
@@ -830,6 +822,14 @@ window.FPL_WILDCARD_WATCH = {
         "player": "O.Dango",
         "from": 6.3,
         "to": 6.4,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-23",
+        "event": "price_change",
+        "player": "Gomez",
+        "from": 5.0,
+        "to": 5.1,
         "delta": 0.1
       }
     ]
