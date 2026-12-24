@@ -1,12 +1,12 @@
 window.EXA_NEWS = {
- "generated_at": "2026-12-23T22:43:33Z",
+ "generated_at": "2026-12-24T06:21:38Z",
  "gw": 17,
- "searches_used": 10,
- "last_attempt": "2026-12-23T22:43:33Z",
+ "searches_used": 7,
+ "last_attempt": "2026-12-24T06:21:38Z",
  "month_usage": {
   "month": "2026-12",
-  "searches": 593,
-  "cost_usd": 4.151
+  "searches": 600,
+  "cost_usd": 4.2
  },
  "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
  "items": [
@@ -17,10 +17,10 @@ window.EXA_NEWS = {
    "fpl_chance": 25,
    "fpl_news": "Knee injury - 25% chance of playing",
    "headline": "Liverpool's injury list, suspensions and availability - Liverpool FC",
-   "snippet": "Virgil van Dijk Liverpool's captain has missed the past four matches because of an injury.",
+   "snippet": "He's already training with the boots, he's in a much better place than he was some days ago.\" Virgil van Dijk Liverpool's captain has missed the past four matches because of an injury.",
    "source_domain": "liverpoolfc.com",
    "published": "2026-12-23",
-   "url": "https://www.liverpoolfc.com/en-us/news/liverpools-injury-list-suspensions-and-availability",
+   "url": "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
    "yours": []
   },
   {
@@ -63,29 +63,29 @@ window.EXA_NEWS = {
    "yours": []
   },
   {
+   "player": "Araujo",
+   "team": "LIV",
+   "fpl_status": "s",
+   "fpl_chance": 0,
+   "fpl_news": "Suspended until 30 Dec",
+   "headline": "Virgil van Dijk doubtful for Liverpool trip to Hull City with Ronald Araujo suspended and Hugo Ekitike recovery slowed Goal.com South Africa",
+   "snippet": "Joe [Gomez] has stepped up, Ronald [Araujo], Jeremy [Jacquet] and hopefully soon we can have Giovanni Leoni with us.\"",
+   "source_domain": "goal.com",
+   "published": "2026-12-24",
+   "url": "https://www.goal.com/en-za/news/virgil-van-dijk-doubtful-liverpool-hull-city-ronald-araujo-hugo-ekitike/bltf2359ac5fc28df40",
+   "yours": []
+  },
+  {
    "player": "Saka",
    "team": "ARS",
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Thigh injury - Expected back 30 Dec",
-   "headline": "The opposite view: Arteta on differences in Palace Crystal Palace F.C.",
-   "snippet": "Arsenal team news Bukayo Saka is closing in on a return to fitness, but Arteta didn't confirm whether he'd definitely be invovled against Palace.",
-   "source_domain": "cpfc.co.uk",
-   "published": "2026-12-23",
-   "url": "https://www.cpfc.co.uk/news/match-previews/the-opposite-view-arteta-on-differences-in-palace/",
-   "yours": []
-  },
-  {
-   "player": "Rudoni",
-   "team": "COV",
-   "fpl_status": "d",
-   "fpl_chance": 75,
-   "fpl_news": "Shoulder injury - 75% chance of playing",
-   "headline": "Rudoni doubt, Wright boost and January business! - Frank Lampard addresses Coventry City's key concerns ahead of Chelsea clash Goal.com",
-   "snippet": "Rudoni injury concern ahead of Chelsea return The Sky Blues are sweating over the availability of Jack Rudoni as they prepare for the visit of Chelsea on Sunday.",
-   "source_domain": "goal.com",
-   "published": "2026-12-23",
-   "url": "https://www.goal.com/en/news/rudoni-doubt-wright-january-business-frank-lampard-coventry-city-chelsea-clash-/blt626fe18b23225474",
+   "headline": "Arsenal guaranteed to be without four players vs Crystal Palace as squad confirmed Football London",
+   "snippet": "At the end of the week, if everything goes to plan, he will play a part there,” Arteta said when asked about Saka returning to full team ...",
+   "source_domain": "football.london",
+   "published": "2026-12-24",
+   "url": "https://www.football.london/arsenal-fc/news/arsenal-guaranteed-without-four-players-35098608",
    "yours": []
   },
   {
@@ -94,24 +94,11 @@ window.EXA_NEWS = {
    "fpl_status": "i",
    "fpl_chance": 0,
    "fpl_news": "Hamstring injury - Unknown return date",
-   "headline": "Thomas Frank press conference: Crystal Palace v Arsenal - BBC Sport",
-   "snippet": "That will not be my priority.\" On Mateta's reported desire to leave the club, he added: \"I see a player that has been training exceptionally well, bringing energy and focus to every training session and match.",
-   "source_domain": "bbc.com",
+   "headline": "Premier League injury news: Latest updates for all clubs",
+   "snippet": "Bournemouth Player Injury Latest --- --- --- Alex Toth Hamstring Details Julian Araujo Thigh Details Veljko Milosavljevic Quad Details Juanlu Sanchez Ankle Details Brentford Player Injury Latest --- --- --- Callum…",
+   "source_domain": "premierleague.com",
    "published": "2026-12-23",
-   "url": "https://www.bbc.com/sport/football/articles/crvggwxz6e9jo",
-   "yours": []
-  },
-  {
-   "player": "Brobbey",
-   "team": "SUN",
-   "fpl_status": "i",
-   "fpl_chance": 0,
-   "fpl_news": "Unspecified injury - Unknown return date",
-   "headline": "Brian Brobbey: Sunderland striker suffers 'significant' injury setback - BBC Sport",
-   "snippet": "Sunderland's Brobbey suffers 'significant' injury ...",
-   "source_domain": "bbc.com",
-   "published": "2026-12-23",
-   "url": "https://www.bbc.com/sport/football/articles/cv5yy3ye4z0wo",
+   "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": []
   }
  ]
