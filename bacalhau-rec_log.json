@@ -2273,19 +2273,19 @@
    1,
    236,
    15,
-   379
+   79
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "58d4d28ca004",
+  "code_sha": "8e8770115779",
   "ft": 1,
   "gw": 17,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-24T06:21:36+00:00",
-  "saved_at_et": "2026-12-24 1:21 AM ET",
+  "saved_at": "2026-12-24T14:06:34+00:00",
+  "saved_at_et": "2026-12-24 9:06 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2387,11 +2387,11 @@
     "xp": 3.69
    },
    {
-    "club": "LIV",
-    "id": 379,
-    "name": "Isak",
+    "club": "BOU",
+    "id": 79,
+    "name": "Evanilson",
     "pos": "FWD",
-    "xp": 3.66
+    "xp": 3.65
    }
   ],
   "status": "pending",
@@ -2399,8 +2399,8 @@
    {
     "in": "Calvert-Lewin",
     "in_id": 346,
-    "out": "Evanilson",
-    "out_id": 79
+    "out": "Isak",
+    "out_id": 379
    }
   ],
   "vice": 115,
