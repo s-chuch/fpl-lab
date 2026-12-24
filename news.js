@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-24 15:31 UTC",
+  "generated_at": "2026-12-24 22:37 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1064,8 +1064,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "The Scout Squad: Our top picks for FPL Gameweek 17",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3"
+      "title": "\u00ad\u00ad\u00adFPL Gameweek 17 differentials: 3 low-owned picks to consider",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-differentials-3-low-owned-picks-to-consider-2"
     }
   ],
   "no_new": false,
