@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-24 14:05 UTC",
+  "generated_at": "2026-12-24 15:31 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1063,44 +1063,9 @@ window.FPL_NEWS = {
   ],
   "new_articles": [
     {
-      "source": "Fix",
-      "title": "FPL Gameweek 17 Tips: Best Free Hit Team & Captain Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-ai-team-reveal-tips-2026-27/"
-    },
-    {
-      "source": "Fix",
-      "title": "Best FPL Players for Gameweek 17: Top Five Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-top-5-players-2026-27/"
-    },
-    {
       "source": "Scout",
-      "title": "FPL Gameweek 17 team news: Xmas Eve\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-team-news-xmas-eves-live-injury-updates"
-    },
-    {
-      "source": "Scout",
-      "title": "What difference do home/away fixtures make in FPL?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/what-difference-do-home-away-fixtures-make-in-fpl"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 17: Players with the best chance of DefCon points",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-players-with-the-best-chance-of-defcon-points"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 17: Which players are predicted to get goals + assists?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-which-players-are-predicted-to-get-goals-assists"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW17 Scout Picks Based on Stats, Analysis and Matchups",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw17-scout-picks-based-on-stats-analysis-and-matchups/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW17: Best Fixtures and Players to Target Ahead of Gameweek 17",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw17-best-fixtures-and-players-to-target-ahead-of-gameweek-17/"
+      "title": "The Scout Squad: Our top picks for FPL Gameweek 17",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3"
     }
   ],
   "no_new": false,
