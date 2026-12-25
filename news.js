@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-25 14:04 UTC",
+  "generated_at": "2026-12-25 15:33 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1074,34 +1074,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "FPL GW17 Captain Picks: Should You Captain De Cuyper?",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-captaincy-2026/"
-    },
-    {
-      "source": "Scout",
-      "title": "Merry Christmas from Fantasy Football Scout",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/25/merry-christmas-from-fantasy-football-scout-16"
-    },
-    {
-      "source": "AAFPL",
-      "title": "AK\u2019s FPL GW17 Team Reveal & Transfer Plans | 3x Top 5K Finishes",
-      "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw17-team-reveal-transfer-plans-3x-top-5k-finishes/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "Top FPL GW17 Differential Picks to Target Before Deadline",
-      "url": "https://allaboutfpl.com/2026/12/top-fpl-gw17-differential-picks-to-target-before-deadline/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "Top FPL Gameweek 17 Captain Picks Based on Analysis & Metrics",
-      "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-17-captain-picks-based-on-analysis-metrics/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
