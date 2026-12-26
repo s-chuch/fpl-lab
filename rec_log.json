@@ -2388,7 +2388,7 @@
     "xp": 3.13
    }
   ],
-  "status": "pending",
+  "status": "frozen",
   "transfers": [
    {
     "in": "Calvert-Lewin",
@@ -2413,6 +2413,159 @@
    166
   ],
   "xp": 56.8
+ },
+ "gw18": {
+  "backfilled": false,
+  "bench": [
+   1,
+   95,
+   154,
+   87
+  ],
+  "captain": 411,
+  "captain_name": "Haaland",
+  "chip": null,
+  "chip_note": "The model plans no chips (chips stay your call).",
+  "code_sha": "39af0525e540",
+  "ft": 1,
+  "gw": 18,
+  "hit_cost": 0,
+  "hits": 0,
+  "saved_at": "2026-12-26T13:23:50+00:00",
+  "saved_at_et": "2026-12-26 8:23 AM ET",
+  "source": "plan",
+  "squad": [
+   {
+    "club": "HUL",
+    "id": 572,
+    "name": "Tzolakis",
+    "pos": "GKP",
+    "xp": 3.96
+   },
+   {
+    "club": "BHA",
+    "id": 115,
+    "name": "De Cuyper",
+    "pos": "DEF",
+    "xp": 4.34
+   },
+   {
+    "club": "BOU",
+    "id": 566,
+    "name": "Silva",
+    "pos": "DEF",
+    "xp": 4.32
+   },
+   {
+    "club": "LEE",
+    "id": 334,
+    "name": "Muharemović",
+    "pos": "DEF",
+    "xp": 3.93
+   },
+   {
+    "club": "ARS",
+    "id": 4,
+    "name": "Gabriel",
+    "pos": "DEF",
+    "xp": 3.75
+   },
+   {
+    "club": "BHA",
+    "id": 124,
+    "name": "Groß",
+    "pos": "MID",
+    "xp": 4.18
+   },
+   {
+    "club": "BHA",
+    "id": 127,
+    "name": "Gomez",
+    "pos": "MID",
+    "xp": 3.81
+   },
+   {
+    "club": "BOU",
+    "id": 68,
+    "name": "Tavernier",
+    "pos": "MID",
+    "xp": 3.7
+   },
+   {
+    "club": "MCI",
+    "id": 411,
+    "name": "Haaland",
+    "pos": "FWD",
+    "xp": 5.6
+   },
+   {
+    "club": "LEE",
+    "id": 346,
+    "name": "Calvert-Lewin",
+    "pos": "FWD",
+    "xp": 4.8
+   },
+   {
+    "club": "AVL",
+    "id": 166,
+    "name": "N.Jackson",
+    "pos": "FWD",
+    "xp": 4.01
+   },
+   {
+    "club": "ARS",
+    "id": 1,
+    "name": "Raya",
+    "pos": "GKP",
+    "xp": 3.2
+   },
+   {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 3.34
+   },
+   {
+    "club": "CHE",
+    "id": 154,
+    "name": "Palmer",
+    "pos": "MID",
+    "xp": 2.82
+   },
+   {
+    "club": "BRE",
+    "id": 87,
+    "name": "Ajer",
+    "pos": "DEF",
+    "xp": 2.81
+   }
+  ],
+  "status": "pending",
+  "transfers": [
+   {
+    "in": "Calvert-Lewin",
+    "in_id": 346,
+    "out": "João Pedro",
+    "out_id": 165
+   }
+  ],
+  "vice": 115,
+  "vice_name": "De Cuyper",
+  "xi": [
+   572,
+   115,
+   566,
+   334,
+   4,
+   124,
+   127,
+   68,
+   411,
+   346,
+   166
+  ],
+  "xp": 52.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
