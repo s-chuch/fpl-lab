@@ -2426,13 +2426,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "850fe7d0ab4a",
+  "code_sha": "2c52a34bfa68",
   "ft": 1,
   "gw": 18,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-26T19:21:03+00:00",
-  "saved_at_et": "2026-12-26 2:21 PM ET",
+  "saved_at": "2026-12-26T20:00:39+00:00",
+  "saved_at_et": "2026-12-26 3:00 PM ET",
   "source": "plan",
   "squad": [
    {
