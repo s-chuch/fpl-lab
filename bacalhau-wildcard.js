@@ -109,9 +109,9 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW16 squad — the GW16 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Groß",
-    "captain_ep": 4.18,
+    "captain_ep": 4.24,
     "vice": "De Cuyper",
-    "vice_ep": 4.5,
+    "vice_ep": 4.58,
     "bench_swaps": [
       {
         "bench": "Haaland",
@@ -121,9 +121,9 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "Dewsbury-Hall",
-        "bench_ep": 3.38,
+        "bench_ep": 3.42,
         "starter": "O.Dango",
-        "starter_ep": 3.18
+        "starter_ep": 3.23
       }
     ],
     "bench_order": [
@@ -144,19 +144,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.5,
+        "ep_next": 4.58,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.1,
+        "ep_next": 4.15,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.97,
+        "ep_next": 4.01,
         "status": "ok"
       },
       {
@@ -180,19 +180,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.7,
+        "ep_next": 3.73,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.18,
+        "ep_next": 4.24,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.18,
+        "ep_next": 3.23,
         "status": "ok"
       },
       {
@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.38,
+        "ep_next": 3.42,
         "status": "ok"
       }
     ]
