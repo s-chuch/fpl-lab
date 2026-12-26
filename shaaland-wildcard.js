@@ -111,25 +111,25 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.6,
     "vice": "De Cuyper",
-    "vice_ep": 4.34,
+    "vice_ep": 4.5,
     "bench_swaps": [
       {
         "bench": "N.Jackson",
-        "bench_ep": 4.06,
+        "bench_ep": 4.19,
         "starter": "João Pedro",
-        "starter_ep": 0.8
+        "starter_ep": 0.88
       },
       {
         "bench": "Silva",
         "bench_ep": 4.32,
         "starter": "Ajer",
-        "starter_ep": 2.81
+        "starter_ep": 2.54
       },
       {
         "bench": "Tavernier",
         "bench_ep": 3.7,
         "starter": "Palmer",
-        "starter_ep": 2.82
+        "starter_ep": 2.71
       },
       {
         "bench": "Tzolakis",
@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.34,
+        "ep_next": 4.5,
         "status": "ok"
       },
       {
@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 2.81,
+        "ep_next": 2.54,
         "status": "ok"
       },
       {
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Gomez",
         "pos": "MID",
-        "ep_next": 3.81,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {
@@ -192,13 +192,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.82,
+        "ep_next": 2.71,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.34,
+        "ep_next": 3.18,
         "status": "ok"
       },
       {
@@ -210,7 +210,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "pos": "FWD",
-        "ep_next": 0.8,
+        "ep_next": 0.88,
         "status": "ok"
       }
     ],
@@ -236,7 +236,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 4.06,
+        "ep_next": 4.19,
         "status": "ok"
       }
     ]

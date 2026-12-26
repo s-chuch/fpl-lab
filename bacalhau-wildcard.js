@@ -111,19 +111,19 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Groß",
     "captain_ep": 4.18,
     "vice": "De Cuyper",
-    "vice_ep": 4.34,
+    "vice_ep": 4.5,
     "bench_swaps": [
       {
         "bench": "Haaland",
         "bench_ep": 5.6,
         "starter": "Isak",
-        "starter_ep": 3.24
+        "starter_ep": 3.35
       },
       {
         "bench": "Dewsbury-Hall",
         "bench_ep": 3.38,
         "starter": "O.Dango",
-        "starter_ep": 3.34
+        "starter_ep": 3.18
       }
     ],
     "bench_order": [
@@ -144,7 +144,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.34,
+        "ep_next": 4.5,
         "status": "ok"
       },
       {
@@ -162,7 +162,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.93,
+        "ep_next": 3.94,
         "status": "ok"
       },
       {
@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.5,
+        "ep_next": 3.65,
         "status": "ok"
       },
       {
@@ -192,13 +192,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.34,
+        "ep_next": 3.18,
         "status": "ok"
       },
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.24,
+        "ep_next": 3.35,
         "status": "ok"
       }
     ],
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.27,
+        "ep_next": 3.11,
         "status": "ok"
       },
       {
