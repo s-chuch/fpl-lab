@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.6,
     "vice": "De Cuyper",
-    "vice_ep": 4.58,
+    "vice_ep": 4.59,
     "bench_swaps": [
       {
         "bench": "N.Jackson",
@@ -123,11 +123,11 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Silva",
         "bench_ep": 4.35,
         "starter": "Ajer",
-        "starter_ep": 2.59
+        "starter_ep": 2.67
       },
       {
         "bench": "Tavernier",
-        "bench_ep": 3.73,
+        "bench_ep": 3.79,
         "starter": "Palmer",
         "starter_ep": 2.71
       },
@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.58,
+        "ep_next": 4.59,
         "status": "ok"
       },
       {
@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 2.59,
+        "ep_next": 2.67,
         "status": "ok"
       },
       {
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.24,
+        "ep_next": 4.23,
         "status": "ok"
       },
       {
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.23,
+        "ep_next": 3.3,
         "status": "ok"
       },
       {
@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.73,
+        "ep_next": 3.79,
         "status": "ok"
       },
       {
