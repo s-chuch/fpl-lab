@@ -115,7 +115,7 @@ window.FPL_WILDCARD_WATCH = {
     "bench_swaps": [
       {
         "bench": "Haaland",
-        "bench_ep": 6.09,
+        "bench_ep": 6.2,
         "starter": "Isak",
         "starter_ep": 3.76
       },
@@ -212,7 +212,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 6.09,
+        "ep_next": 6.2,
         "status": "ok"
       },
       {
