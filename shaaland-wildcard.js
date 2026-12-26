@@ -115,7 +115,7 @@ window.FPL_WILDCARD_WATCH = {
     "bench_swaps": [
       {
         "bench": "N.Jackson",
-        "bench_ep": 4.01,
+        "bench_ep": 4.06,
         "starter": "João Pedro",
         "starter_ep": 0.8
       },
@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.93,
+        "ep_next": 3.99,
         "status": "ok"
       },
       {
@@ -236,7 +236,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 4.01,
+        "ep_next": 4.06,
         "status": "ok"
       }
     ]
