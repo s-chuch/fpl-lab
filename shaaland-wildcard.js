@@ -371,15 +371,6 @@ window.FPL_WILDCARD_WATCH = {
         "status": "removed"
       },
       {
-        "name": "Evanilson",
-        "baseline_cost": null,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
-      },
-      {
         "name": "Gabriel",
         "baseline_cost": null,
         "current_cost": 8.3,
