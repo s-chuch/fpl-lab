@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 17,
   "cutoff": "2026-12-19 11:00 UTC",
-  "generated_at": "2026-12-25 23:49 UTC",
+  "generated_at": "2026-12-26 02:39 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -150,7 +150,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Leaning sell / avoid (1 sell/avoid, 4 captain mentions) \u00b7 4/5 sites with fresh articles",
+      "text": "De Cuyper (BHA) \u2014 Leaning sell / avoid (1 sell/avoid, 3 captain mentions) \u00b7 4/5 sites with fresh articles",
       "sources": [
         "AAFPL",
         "Fix",
@@ -165,18 +165,18 @@ window.FPL_NEWS = {
       "id": 115,
       "verdict": "Leaning sell / avoid",
       "stance": {
-        "captain": 4,
+        "captain": 3,
         "sell": 1
       },
       "quotes": [
         {
           "source": "Fix",
-          "text": "Login here FPL Gameweek 17 Captain Picks: Is It Time to Captain De Cuyper?",
+          "text": "FPL GW17 Captain Picks: Should You Captain De Cuyper?",
           "stance": [
             "captain"
           ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 17 Top 1k Template Team & Ownership Changes"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-captaincy-2026/",
+          "title": "FPL GW17 Captain Picks: Should You Captain De Cuyper?"
         },
         {
           "source": "AAFPL",
@@ -189,21 +189,21 @@ window.FPL_NEWS = {
         },
         {
           "source": "Fix",
-          "text": "FPL GW17 Captain Picks: Should You Captain De Cuyper?",
-          "stance": [
-            "captain"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-captaincy-2026/",
-          "title": "FPL GW17 Captain Picks: Should You Captain De Cuyper?"
-        },
-        {
-          "source": "Fix",
           "text": "It's difficult to imagine selling Maxim De Cuyper (\u00a35.8m) on current form.",
           "stance": [
             "sell"
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-yellow-cards-suspensions/",
           "title": "FPL Suspension List \u2013 Players on 4 Yellow Cards & Bans"
+        },
+        {
+          "source": "Fix",
+          "text": "\ud83d\udc47 Four Key Talking Points From the Gameweek 17 Algorithm Team \ud83e\udde2 Haaland or De Cuyper for the FPL Captaincy?",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-ai-team-reveal-tips-2026-27/",
+          "title": "FPL Gameweek 17 Tips: Best Free Hit Team & Captain Picks"
         }
       ],
       "facts": [
@@ -250,10 +250,10 @@ window.FPL_NEWS = {
         {
           "topic": "captain",
           "tone": "neutral",
-          "text": "Login here FPL Gameweek 17 Captain Picks: Is It Time to Captain De Cuyper?",
+          "text": "FPL GW17 Captain Picks: Should You Captain De Cuyper?",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-top-1k-template-team-2026-27/",
-          "title": "FPL Gameweek 17 Top 1k Template Team & Ownership Changes"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-captaincy-2026/",
+          "title": "FPL GW17 Captain Picks: Should You Captain De Cuyper?"
         }
       ],
       "tone": "mixed"
@@ -621,27 +621,11 @@ window.FPL_NEWS = {
       "facts": [
         {
           "topic": "role",
-          "tone": "good",
-          "text": "Despite playing just 152 minutes across the last three Gameweeks, Delap has recorded: Two goals One assist Eight shots 1.85 xG 20 FPL points Interestingly, he's registered more shots and a higher xG than Thiago, despite playing 109 fewer minutes .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-best-evanilson-replacements/",
-          "title": "Best Evanilson & Jackson Replacements for FPL Gameweek 17"
-        },
-        {
-          "topic": "role",
           "tone": "neutral",
           "text": "Igor Thiago : Thiago has registered 2.41 xGI despite playing only 260 minutes across three appearances in the comparison period.",
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw17-best-fixtures-and-players-to-target-ahead-of-gameweek-17/",
           "title": "FPL GW17: Best Fixtures and Players to Target Ahead of Gameweek 17"
-        },
-        {
-          "topic": "fixture",
-          "tone": "bad",
-          "text": "GW17 \u2013 Coventry (A) GW18 \u2013 Ipswich (A) GW19 \u2013 Newcastle (H) GW20 \u2013 Crystal Palace (A) GW21 \u2013 Sunderland (H) Jo\u00e3o Pedro faces the same three struggling defences as Thiago across the next four Gameweeks.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-best-evanilson-replacements/",
-          "title": "Best Evanilson & Jackson Replacements for FPL Gameweek 17"
         },
         {
           "topic": "fixture",
@@ -654,10 +638,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Calvert-Lewin vs Thiago \u2013 Is it worth spending the extra \u00a31.4m?",
+          "text": "Which fixture could Thiago miss?",
           "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-best-evanilson-replacements/",
-          "title": "Best Evanilson & Jackson Replacements for FPL Gameweek 17"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-yellow-cards-suspensions/",
+          "title": "FPL Suspension List \u2013 Players on 4 Yellow Cards & Bans"
         },
         {
           "topic": "form",
@@ -670,10 +654,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "The Leeds forward has registered a staggering 4.60 xG \u2013 more than Igor Thiago and Thierno Barry combined (3.15) .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-best-evanilson-replacements/",
-          "title": "Best Evanilson & Jackson Replacements for FPL Gameweek 17"
+          "text": "Thiago is 3rd with an xG of 2.35 in the last six games .",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/top-fpl-gameweek-17-captain-picks-based-on-analysis-metrics/",
+          "title": "Top FPL Gameweek 17 Captain Picks Based on Analysis & Metrics"
         },
         {
           "topic": "price",
@@ -682,6 +666,22 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-yellow-cards-suspensions/",
           "title": "FPL Suspension List \u2013 Players on 4 Yellow Cards & Bans"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Price: \u00a37.8m | Ownership: 8.4% | Predicted Points: 4.9 Igor Thiago has been on the radar of plenty of FPL managers in recent weeks, with Gameweek 17 earmarked as the ideal time to invest.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-17-differentials/",
+          "title": "FPL Gameweek 17 Differentials: 5 Picks Under 10% Owned"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "Find out why Igor Thiago is on his radar in his article: Best FPL captain for Gameweek 17 Best FPL Wildcard and team of the week Each week, Hub AI picks its best Free Hit and Wildcard squads.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/fantasy-premier-league-ultimate-guide-fpl-tips",
+          "title": "FPL tips for 2026/27: The Ultimate Guide to Gameweek 17"
         }
       ],
       "tone": "good"
@@ -1074,14 +1074,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "Who is the best captain for FPL Gameweek 17?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/25/who-is-the-best-captain-for-fpl-gameweek-17-5"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 5
 };
