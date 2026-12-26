@@ -109,9 +109,9 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW16 squad — the GW16 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Groß",
-    "captain_ep": 4.23,
+    "captain_ep": 4.39,
     "vice": "De Cuyper",
-    "vice_ep": 4.59,
+    "vice_ep": 4.91,
     "bench_swaps": [
       {
         "bench": "Haaland",
@@ -121,9 +121,9 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "Dewsbury-Hall",
-        "bench_ep": 3.43,
+        "bench_ep": 3.49,
         "starter": "O.Dango",
-        "starter_ep": 3.3
+        "starter_ep": 3.28
       }
     ],
     "bench_order": [
@@ -144,19 +144,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.59,
+        "ep_next": 4.91,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.16,
+        "ep_next": 4.22,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 4.1,
+        "ep_next": 4.28,
         "status": "ok"
       },
       {
@@ -180,19 +180,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.79,
+        "ep_next": 3.8,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.23,
+        "ep_next": 4.39,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.3,
+        "ep_next": 3.28,
         "status": "ok"
       },
       {
@@ -218,13 +218,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 3.11,
+        "ep_next": 3.17,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.43,
+        "ep_next": 3.49,
         "status": "ok"
       }
     ]
