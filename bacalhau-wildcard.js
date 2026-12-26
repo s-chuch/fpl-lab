@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Haaland",
         "bench_ep": 5.6,
         "starter": "Isak",
-        "starter_ep": 3.35
+        "starter_ep": 3.48
       },
       {
         "bench": "Dewsbury-Hall",
@@ -138,7 +138,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.96,
+        "ep_next": 4.2,
         "status": "ok"
       },
       {
@@ -198,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.35,
+        "ep_next": 3.48,
         "status": "ok"
       }
     ],
