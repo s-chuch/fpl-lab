@@ -2426,13 +2426,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "29033748b069",
+  "code_sha": "c0d28326771c",
   "ft": 1,
   "gw": 18,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-26T16:42:53+00:00",
-  "saved_at_et": "2026-12-26 11:42 AM ET",
+  "saved_at": "2026-12-26T17:22:13+00:00",
+  "saved_at_et": "2026-12-26 12:22 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2447,7 +2447,7 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.91
+    "xp": 4.85
    },
    {
     "club": "BOU",
@@ -2475,21 +2475,21 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.39
-   },
-   {
-    "club": "BHA",
-    "id": 127,
-    "name": "Gomez",
-    "pos": "MID",
-    "xp": 3.99
+    "xp": 4.41
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.8
+    "xp": 3.91
+   },
+   {
+    "club": "BHA",
+    "id": 127,
+    "name": "Gomez",
+    "pos": "MID",
+    "xp": 3.91
    },
    {
     "club": "MCI",
@@ -2524,14 +2524,14 @@
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 3.28
+    "xp": 3.26
    },
    {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 2.82
+    "xp": 3.08
    },
    {
     "club": "CHE",
@@ -2559,8 +2559,8 @@
    334,
    4,
    124,
-   127,
    68,
+   127,
    411,
    346,
    166
