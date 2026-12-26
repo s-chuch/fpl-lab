@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Dewsbury-Hall",
         "bench_ep": 3.54,
         "starter": "O.Dango",
-        "starter_ep": 3.26
+        "starter_ep": 3.28
       }
     ],
     "bench_order": [
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.26,
+        "ep_next": 3.28,
         "status": "ok"
       },
       {
