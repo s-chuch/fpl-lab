@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-26T19:59:58.719264+00:00",
+    "fetched_at": "2026-12-26T20:39:39.371440+00:00",
     "target_gw": 18,
     "anchor": "2026-12-29T18:00:00+00:00",
     "teams": {
@@ -78,13 +78,7 @@
           "opponent": "Sunderland",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2026-12-26",
-            "competition": "Premier League",
-            "opponent": "Liverpool"
-          }
-        ]
+        "between": []
       },
       "MUN": {
         "rest_days": 3,
@@ -429,13 +423,7 @@
           "opponent": "Coventry",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2026-12-26",
-            "competition": "Premier League",
-            "opponent": "Hull"
-          }
-        ]
+        "between": []
       },
       "FUL": {
         "rest_days": 4,

@@ -109,7 +109,7 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW17 squad — the GW17 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.6,
+    "captain_ep": 5.99,
     "vice": "De Cuyper",
     "vice_ep": 4.85,
     "bench_swaps": [
@@ -204,7 +204,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.6,
+        "ep_next": 5.99,
         "status": "ok"
       },
       {
