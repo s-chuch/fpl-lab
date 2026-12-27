@@ -83,6 +83,19 @@ def check_ai_squad(name, d):
     return out
 
 
+def warn_rule_tests(name, d):
+    """Decision log > Form / Fixtures: every finished, data-checked gameweek should be in rule_tests or in its `skipped` list with a reason.
+    A warning only (the section is a hindsight extra and never fails a run)."""
+    rt = d.get("rule_tests") or {}
+    fin = [g["gw"] for g in (d.get("gameweeks") or []) if g.get("gw") is not None]
+    fin = [g for g in fin if g < ((d.get("plan") or {}).get("last_finished") or 0)]   # the latest finished week may still be waiting for FPL's data check
+    have = {k: {w["gw"] for w in (rt.get(k) or {}).get("weeks", [])} for k in ("form", "fixtures")}
+    skipped = {s["gw"] for s in rt.get("skipped", [])}
+    missing = [g for g in fin if g not in skipped and not (g in have["form"] and g in have["fixtures"])]
+    if missing:
+        print(f"::warning::{name}: rule_tests (Decision log Form / Fixtures) is missing finished gameweek(s) {missing} and does not list them as skipped")
+
+
 def check(name, d):
     problems = check_watch(name, d)
     for k in REQUIRED:
@@ -143,6 +156,7 @@ def check(name, d):
             problems.append(f"{name}: chip '{chip}' was played in GW{gw} but has no result line")
         elif have.get("net") is None:
             problems.append(f"{name}: chip '{chip}' (GW{gw}) has no points result")
+    warn_rule_tests(name, d)
     ai, nxt = d.get("ai_team") or {}, (d.get("deadline") or {}).get("next_gw")
     plan = ai.get("plan") or {}
     if nxt and plan.get("gw") != nxt:

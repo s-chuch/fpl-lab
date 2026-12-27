@@ -18,6 +18,7 @@ from signals import (backfill_volume_log_espn, _imminent_returns, _imminent_unde
                      _rotation_flagged_players, _comp_abbrev)
 from ai_run import *
 from ai_run import _clone_user_team
+from rule_tests import build as build_rule_tests
 
 
 
@@ -1398,6 +1399,7 @@ def main(team_id=TEAM_ID, out_path=None):
     # "skip if already present" cache would silently freeze once a new GW finishes.
     data["transfers"] = section("transfers", lambda: add_roll_rows(build_transfers(boot, team_id), hist, chips_used, squad_changes_for_chips(team_id, hist)), fallback=[])
     data["bench_audit"] = section("bench_audit", build_bench_audit, boot, team_id, fallback={})
+    data["rule_tests"] = section("rule_tests", build_rule_tests, boot, team_id, existing.get("rule_tests"), fallback={})
     data["captain_board"] = section("captain_board", build_captain_board, boot, team_id, fallback={})
     ft_rows, ft_next = free_transfer_ledger(hist or {})
     data["ft_ledger"] = {"rows": ft_rows, "next": ft_next, "next_gw": next((e["id"] for e in boot["events"] if not e.get("finished") and e["id"] > (ft_rows[-1]["gw"] if ft_rows else 0)), None)}
