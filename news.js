@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-27 09:48 UTC",
+  "generated_at": "2026-12-27 10:28 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
@@ -186,19 +186,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Fix",
-      "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_with_articles": 2
 };
