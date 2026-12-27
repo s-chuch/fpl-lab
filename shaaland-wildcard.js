@@ -129,7 +129,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tavernier",
         "bench_ep": 3.92,
         "starter": "Palmer",
-        "starter_ep": 2.75
+        "starter_ep": 2.76
       },
       {
         "bench": "Tzolakis",
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.75,
+        "ep_next": 2.76,
         "status": "ok"
       },
       {
