@@ -93,5 +93,88 @@ class Safety(unittest.TestCase):
         self.assertLessEqual(exa_news.MAX_SEARCHES, 10)
 
 
+def _ago(h):
+    return (NOW - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class Pacing(unittest.TestCase):
+    def prev(self, hours, searches=10, **kw):
+        return {"generated_at": _ago(hours), "last_attempt": _ago(hours), "items": [{"player": "X"}],
+                "month_usage": {"month": "2026-10", "searches": searches, "cost_usd": 0.0}, **kw}
+
+    def test_fresh_file_is_cached_stale_file_searches(self):
+        self.assertEqual(exa_news.plan_run(self.prev(3), NOW)["action"], "cached")
+        self.assertEqual(exa_news.plan_run(self.prev(exa_news.CACHE_HOURS - 0.1), NOW)["action"], "cached")
+        p = exa_news.plan_run(self.prev(exa_news.CACHE_HOURS + 0.1), NOW)
+        self.assertEqual((p["action"], p["budget"]), ("search", exa_news.MAX_SEARCHES))
+        self.assertEqual(exa_news.plan_run(self.prev(1), NOW, force=True)["action"], "search")
+        self.assertEqual(exa_news.plan_run({}, NOW)["action"], "search")
+
+    def test_twelve_hour_crons_both_search(self):
+        self.assertLess(exa_news.CACHE_HOURS, 12)
+
+    def test_per_run_cap_and_month_budget_arithmetic(self):
+        self.assertEqual(exa_news.MAX_SEARCHES, 6)
+        self.assertLess(exa_news.MAX_SEARCHES * 3 * 31, exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN)   # even 3 runs a day
+
+    def test_budget_shrinks_near_the_cap(self):
+        left = exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN
+        p = exa_news.plan_run(self.prev(20, searches=left - 2), NOW)
+        self.assertEqual((p["action"], p["budget"]), ("search", 2))
+
+    def test_monthly_cap_refuses_and_stamps(self):
+        left = exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN
+        p = exa_news.plan_run(self.prev(20, searches=left), NOW)
+        self.assertEqual((p["action"], p["budget"]), ("capped", 0))
+        self.assertIn("limit", p["reason"])
+        self.assertEqual(exa_news.plan_run(self.prev(20, searches=600), NOW, force=True)["action"], "capped")
+
+    def test_new_month_clears_cap_and_block(self):
+        prev = self.prev(20, searches=600)
+        prev["month_usage"]["blocked"] = True
+        later = datetime(2026, 11, 1, 0, 1, tzinfo=timezone.utc)
+        self.assertEqual(exa_news.plan_run(prev, later)["action"], "search")
+        prev["month_usage"]["month"] = "2026-10"
+        self.assertEqual(exa_news.plan_run(prev, NOW)["action"], "paused")
+
+    def test_reset_is_next_utc_month_start(self):
+        self.assertEqual(exa_news.next_reset(NOW), "2026-11-01T00:00:00Z")
+        self.assertEqual(exa_news.next_reset(datetime(2026, 12, 27, tzinfo=timezone.utc)), "2027-01-01T00:00:00Z")
+        s = exa_news.stamp({"items": [1]}, "capped", "why", datetime(2026, 12, 27, tzinfo=timezone.utc))
+        self.assertEqual((s["status"], s["status_reason"], s["reset_at"], s["items"]), ("capped", "why", "2027-01-01T00:00:00Z", [1]))
+
+    def test_limit_errors(self):
+        self.assertTrue(exa_news.ExaError("x", 429).limit)
+        self.assertTrue(exa_news.ExaError("x", 402).limit)
+        self.assertFalse(exa_news.ExaError("x", 500).limit)
+        self.assertFalse(exa_news.ExaError("x").limit)
+
+    def test_main_capped_keeps_items_and_stamps_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "exa-news.js"
+            prev = {"generated_at": "2026-12-24T06:21:38Z", "items": [{"player": "Keep"}],
+                    "month_usage": {"month": "2026-12", "searches": 600, "cost_usd": 4.2}}
+            p.write_text("window.EXA_NEWS = " + json.dumps(prev) + ";\n")
+            old = (exa_news.OUT, exa_news.utcnow, os.environ.get("EXA_API_KEY"))
+            exa_news.OUT = p
+            exa_news.utcnow = lambda: datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
+            os.environ["EXA_API_KEY"] = "k"
+            try:
+                self.assertEqual(exa_news.main(), 0)
+                out = exa_news.read_previous(p)
+                self.assertEqual((out["status"], out["reset_at"]), ("capped", "2027-01-01T00:00:00Z"))
+                self.assertEqual(out["items"], [{"player": "Keep"}])
+                self.assertEqual(out["generated_at"], "2026-12-24T06:21:38Z")
+                mtime = p.stat().st_mtime_ns
+                self.assertEqual(exa_news.main(), 0)
+                self.assertEqual(p.stat().st_mtime_ns, mtime)      # unchanged status: no rewrite
+            finally:
+                exa_news.OUT, exa_news.utcnow = old[0], old[1]
+                if old[2] is None:
+                    os.environ.pop("EXA_API_KEY", None)
+                else:
+                    os.environ["EXA_API_KEY"] = old[2]
+
+
 if __name__ == "__main__":
     unittest.main()

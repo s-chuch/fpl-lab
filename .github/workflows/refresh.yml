@@ -178,8 +178,8 @@ jobs:
           python wildcard_recommend.py shaaland-wildcard.js || failed="$failed wildcard(shaaland)"
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
 
-      # Team news from Exa web search (display only, never fed into the model). Hard-capped at 10 searches per run, cached
-      # for 6h (push-triggered runs spend nothing), skipped without the EXA_API_KEY secret, and non-fatal: on any error the
+      # Team news from Exa web search (display only, never fed into the model). Hard-capped at 6 searches per run, cached
+      # for 11h (push-triggered runs spend nothing), refuses to start near the 600/month cap, skipped without the EXA_API_KEY secret, and non-fatal: on any error the
       # previous exa-news.js stays. The key is only passed to this step.
       - name: Exa team news (display only)
         if: steps.gate.outputs.run != 'false'

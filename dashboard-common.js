@@ -855,24 +855,40 @@ function newsThemeRow(x,NP){
   return `<li><span class="who">${esc(x.player||"")} <span class="note">${esc(x.club||"")}</span> · ${T.i} <b class="${T.c}">${T.l}</b></span><div class="detail note">${sites} site${sites===1?"":"s"} · ${good.length} good · ${bad.length} bad · ${neu.length} neutral</div>${pills?`<div class="detail">${pills}</div>`:""}${nums}${llmBlock}${sayBlock}</li>`;
 }
 // Latest team news from Exa (exa_news.py -> exa-news.js): display only, never used by the model. Names first, one line each,
-// tap a row to open the source; FPL's own flag sits beside it so a conflict is visible. Hidden when missing, empty or >24h old.
+// tap a row to open the source; FPL's own flag sits beside it so a conflict is visible. Data older than 24h is no longer
+// hidden silently: a note says why (monthly search limit / Exa paused / just stale) and, when the limit is the reason,
+// the cached items stay visible with their age.
+function exaEt(s){   // "Dec 31, 7:00 PM ET" from a UTC ISO string, DST handled by Intl (never a fixed offset)
+  const d=new Date(s); if(isNaN(+d)) return "";
+  return new Intl.DateTimeFormat("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true,timeZoneName:"short"}).format(d).replace(/\b(EST|EDT)\b/,"ET");
+}
+function exaAge(ms){const h=ms/3600000; return h<48?Math.round(h)+"h":Math.round(h/24)+" days";}
 function exaNewsHtml(D,opts){
   opts=opts||{};
   try{
-    const X=window.EXA_NEWS; if(!X||!Array.isArray(X.items)||!X.items.length) return "";
-    const t=Date.parse(X.generated_at||""); if(isNaN(t)||Date.now()-t>24*3600*1000) return "";
+    const X=window.EXA_NEWS; if(!X||typeof X!=="object") return "";
+    const t=Date.parse(X.generated_at||""), age=isNaN(t)?null:Date.now()-t, old=age==null||age>24*3600*1000;
+    const st=X.status==="capped"||X.status==="paused"?X.status:"";
     const me=String((D&&D.team&&D.team.id)||"");
     const flag=it=>{const c=it.fpl_chance,st=it.fpl_status;
       if(st==="a"&&(c==null||c>=100)) return ["FPL fit","free"];
       if(c!=null) return ["FPL "+c+"%",c<=25?"used":"mid"];
       return [st==="s"?"FPL suspended":"FPL out","used"];};
-    const rows=X.items.filter(it=>it&&it.player&&it.snippet&&it.url).slice().sort((a,b)=>(((b.yours||[]).includes(me))?1:0)-(((a.yours||[]).includes(me))?1:0));
-    if(!rows.length) return "";
+    const rows=(Array.isArray(X.items)?X.items:[]).filter(it=>it&&it.player&&it.snippet&&it.url).slice().sort((a,b)=>(((b.yours||[]).includes(me))?1:0)-(((a.yours||[]).includes(me))?1:0));
+    const reset=X.reset_at?exaEt(X.reset_at):"";
+    let note="";
+    if(st==="capped") note=`Exa team news is paused: monthly search limit reached${reset?", resumes "+esc(reset):""}`;
+    else if(st==="paused") note=`Exa team news is paused: Exa is not accepting searches${reset?", resumes "+esc(reset):""}`;
+    else if(old) note=`Exa team news is out of date${age==null?"":" (updated "+esc(exaAge(age))+" ago)"}; the next refresh updates it`;
+    if(!old&&!st&&!rows.length) return "";
+    if(!rows.length) return note?`<div class="card exa-card" data-keep><h2>Latest team news (Exa)</h2><p class="note" data-keep>${note}</p></div>`:"";
+    if(old&&!st) return `<div class="card exa-card" data-keep><h2>Latest team news (Exa)</h2><p class="note" data-keep>${note}</p></div>`;
     const row=it=>{const f=flag(it),mine=(it.yours||[]).includes(me);
       return `<a class="exa-row" href="${safeHref(it.url)}" target="_blank" rel="noopener"><span class="exa-top"><b>${mine?"★ ":""}${esc(it.player)}</b> <span class="note">${esc(it.team||"")}</span> <span class="pill ${f[1]}">${esc(f[0])}</span></span><span class="exa-snip">${esc(it.snippet)}</span><span class="exa-src">${esc(it.source_domain||"")} · ${esc(it.published||"")}</span></a>`;};
     const head=rows.slice(0,6).map(row).join(""), rest=rows.slice(6);
     const more=rest.length?`<details class="fold"><summary>${rest.length} more</summary>${rest.map(row).join("")}</details>`:"";
-    return `<div class="card exa-card"><h2>Latest team news (Exa)</h2><p class="note">Updated ${esc(toToronto(X.generated_at))} · last 3 days · FPL flag beside each name · tap to open the source</p><div class="exa-list">${head}${more}</div></div>`;
+    const meta=old?`${note} · showing the last saved items (${esc(exaAge(age))} old)`:`Updated ${esc(toToronto(X.generated_at))} · last 3 days · FPL flag beside each name · tap to open the source`;
+    return `<div class="card exa-card" data-keep><h2>Latest team news (Exa)</h2><p class="note" data-keep>${meta}</p><div class="exa-list">${head}${more}</div></div>`;
   }catch(e){return "";}
 }
 function renderNews(){
