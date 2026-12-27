@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-27 23:06 UTC",
+  "generated_at": "2026-12-27 23:08 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -59,6 +59,14 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "And, in the post-match interviews, there was a big boost to Evanilson\u2019s expected minutes for Gameweek 18.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
+        },
+        {
           "topic": "fixture",
           "tone": "neutral",
           "text": "Bournemouth travel to face Crystal Palace, who are battling at the wrong end of the table, and this is a fixture that offers Evanilson a decent opportunity to get back among the points.",
@@ -101,6 +109,73 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
           "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "I honestly don\u2019t know yet.\u201d \u2013 Hull assistant boss Dean Holden, in for the ill Sergej Jakirovic, on Nobel Mendy Ryan Giles (\u00a34.0m) seems to be the best bet for a return, but even that sounds far from likely.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Make that five possible full-backs potentially out: Nobel Mendy (\u00a34.1m), starting at left-back, had to come off before the hour mark.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Rogers",
+      "club": "CHE",
+      "tags": [],
+      "id": 40,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Tavernier",
+      "club": "BOU",
+      "tags": [],
+      "id": 68,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "The Cherries look defanged at present, with Tavernier epitomising that (no big chances in five).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Antonio Silva (\u00a35.3m), Tavernier and three other Cherries all escaped their fifth cautions of 2026/27, however.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
         }
       ],
       "tone": "neutral"
@@ -178,7 +253,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Barcola (LIV) \u2014 Leaning buy (1 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -187,11 +262,137 @@ window.FPL_NEWS = {
       "club": "LIV",
       "tags": [],
       "id": 627,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "READ MORE: FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 READ MORE: FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe EVERTON A TEAM TO TARGET?",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe Scout Notes FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe December 27 7 comments 27 December 2026 7 comments Two teams stretched by ill...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Calvert-Lewin",
+      "club": "LEE",
+      "tags": [
+        "captain talk",
+        "transfer target"
+      ],
+      "id": 346,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "At least 2,267 of the 7,398 top 10k managers who owned Dominic Calvert-Lewin benched him for the trip to Aston Villa, as we revealed in yesterday\u2019s Gameweek 17 ownership analysis .",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Should you start Calvert-Lewin against Hull in Gameweek 18?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Hull host Crystal Palace while Thomas faces the prospect of keeping Calvert-Lewin quiet when Leeds visit Coventry.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "Cause for optimism for poor traveller Dominic Calvert-Lewin (\u00a36.5m) ahead of Tuesday\u2019s meeting?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [],
+      "id": 115,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "good",
+          "text": "\u201cNow we have to be patient and see when he\u2019ll be ready to return.\u201d \u2013 Fabian Hurzeler Mitoma\u2019s eventual return will put pressure on De Cuyper, but that may be some distance off yet \u2013 and we\u2019ve seen with Yankuba Minteh (\u00a35.8m) that a return to fitness doesn\u2019t al...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
+          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Like Gro\u00df, De Cuyper avoided a fifth yellow card of the campaign but remains one booking away from a suspension.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
+          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "De Cuyper created a match-high five chances at Craven Cottage, including one big chance.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
+          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "DE CUYPER DELIVERS AGAIN The attacking returns continue to flow for Maxim De Cuyper (\u00a35.8m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
+          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Diomande (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
@@ -210,201 +411,150 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "McAtee (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
       ],
-      "player": "McAtee",
-      "club": "NFO",
+      "player": "Gourna-Douath",
+      "club": "HUL",
       "tags": [],
-      "id": 486,
+      "id": 589,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Bar a second Egan chance minutes later, and a first-half Lucas Gourna-Douath (\u00a34.9m) effort from outside the box that hit the post, the Tigers didn\u2019t really threaten.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        }
+      ],
       "tone": "neutral"
     },
     {
-      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Fix"
+        "Scout"
       ],
-      "player": "Rogers",
-      "club": "CHE",
+      "player": "Haaland",
+      "club": "MCI",
       "tags": [],
-      "id": 40,
+      "id": 411,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Above: Alexander Isak has very similar underlying numbers to Erling Haaland in the last seven Gameweeks (24 shots apiece, 22 v 23 shots in the box, 8 v 10 big chances) but has failed to find the net once, while the Norwegian embarked on a seven-goal run .",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        }
+      ],
       "tone": "neutral"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "J.Angulo (SUN) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Fix"
+        "Scout"
       ],
-      "player": "Tavernier",
-      "club": "BOU",
+      "player": "J.Angulo",
+      "club": "SUN",
       "tags": [],
-      "id": 68,
+      "id": 651,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "The other was Sunderland\u2019s Nilson Angulo (\u00a34.9m), who registered a match-high 13 defensive contributions alongside his goal.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
+        }
+      ],
       "tone": "neutral"
     },
     {
-      "text": "Thiago (BRE) \u2014 Leaning buy (2 buy, 1 keep, 1 captain mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Jacquet (LIV) \u2014 Leaning buy (3 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
-        "AAFPL",
-        "Fix"
+        "Fix",
+        "Scout"
       ],
-      "player": "Thiago",
-      "club": "BRE",
-      "tags": [
-        "captain talk",
-        "transfer target"
-      ],
-      "id": 106,
+      "player": "Jacquet",
+      "club": "LIV",
+      "tags": [],
+      "id": 362,
       "verdict": "Leaning buy",
       "stance": {
-        "hold": 1,
-        "captain": 1,
-        "buy": 2
+        "buy": 3
       },
       "quotes": [
         {
           "source": "Fix",
-          "text": "Should you keep Igor Thiago after Brentford\u2019s blank at Ipswich?",
-          "stance": [
-            "hold"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        },
-        {
-          "source": "AAFPL",
-          "text": "With quick turnaround between the games due to festive period, A Strong minutes man on penalties up against the 2 Worst defensive teams in the league makes Igor Thiago a buy ahead of GW18.",
+          "text": "Is J\u00e9r\u00e9my Jacquet worth buying before Virgil van Dijk returns?",
           "stance": [
             "buy"
           ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         },
         {
           "source": "Fix",
-          "text": "\ud83d\ude2c \u2014 Fantasy Football Fix (@FantasyFootyFix) December 26, 2026 That was a particularly frustrating watch for the 6.42% of the top 10k who captained Igor Thiago.",
+          "text": "With Villa away up next, we\u2019d wait for another update before targeting Jacquet for Coventry at home in Gameweek 19 .",
           "stance": [
-            "captain"
+            "buy"
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
           "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         },
         {
-          "source": "AAFPL",
-          "text": "BASH verdict: BUY \u2013 Coventry\u2019s defence is an invitation Thiago should be looking to accept.",
+          "source": "Fix",
+          "text": "Our priority would be Wirtz, with Jacquet the defensive option if we get encouraging news on Van Dijk.",
           "stance": [
             "buy"
           ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         }
       ],
       "facts": [
         {
-          "topic": "role",
+          "topic": "fitness",
           "tone": "good",
-          "text": "With quick turnaround between the games due to festive period, A Strong minutes man on penalties up against the 2 Worst defensive teams in the league makes Igor Thiago a buy ahead of GW18.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "text": "Jeremy Jacquet \u2018s (\u00a35.3m) owners will no doubt find the clean sheet loss galling, then, even if it was the Frenchman who lost Egan for the equaliser.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
+          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
         },
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "But you can help here if you want FPL Gameweek 18 Transfer Tips: Players to BUY Igor Thiago (\u00a37.9m) \u2013 FWD, Brentford \u2013 10.0% TSB Coventry City\u2019s defensive record makes this a fixture Igor Thiago owners should be looking forward to.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "text": "With Villa away up next, we\u2019d wait for another update before targeting Jacquet for Coventry at home in Gameweek 19 .",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         },
         {
-          "topic": "captain",
+          "topic": "price",
           "tone": "neutral",
-          "text": "\ud83d\ude2c \u2014 Fantasy Football Fix (@FantasyFootyFix) December 26, 2026 That was a particularly frustrating watch for the 6.42% of the top 10k who captained Igor Thiago.",
+          "text": "J\u00e9r\u00e9my Jacquet (\u00a35.3m) remains our pick of the Liverpool defenders.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
           "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         }
       ],
       "tone": "good"
-    },
-    {
-      "text": "Trafford (LEE) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "Trafford",
-      "club": "LEE",
-      "tags": [],
-      "id": 385,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "United now welcome Sunderland to Old Trafford, and the visitors have been among the bottom five teams for expected goals conceded away from home.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Van Hecke (TOT) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "Van Hecke",
-      "club": "TOT",
-      "tags": [
-        "fade/sell"
-      ],
-      "id": 112,
-      "verdict": "Leaning sell / avoid",
-      "stance": {
-        "sell": 1
-      },
-      "quotes": [
-        {
-          "source": "AAFPL",
-          "text": "FPL Gameweek 18 Transfer Tips: Players to SELL Jan Paul van Hecke (\u00a35.2m) \u2013 DEF, Spurs \u2013 19.9% TSB Once an FPL darling, Jan Paul van Hecke has seen his returns dry up rather dramatically, managing just five points across his last ...",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "FPL Gameweek 18 Transfer Tips: Players to SELL Jan Paul van Hecke (\u00a35.2m) \u2013 DEF, Spurs \u2013 19.9% TSB Once an FPL darling, Jan Paul van Hecke has seen his returns dry up rather dramatically, managing just five points across his last four games.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "neutral"
     }
   ],
   "links": [
