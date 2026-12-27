@@ -8,12 +8,18 @@ visible. refresh.yml runs it after news_scrape.py as `python exa_news.py || true
 Safety rules (a failure here must never break or blank anything):
   * no EXA_API_KEY            -> print a note, exit 0, leave the previous exa-news.js alone
   * any error / no results    -> keep the previous exa-news.js, exit 0
-  * HARD CAP: at most MAX_SEARCHES (10) searches per run, and MONTH_CAP per calendar month
-  * cache: a run within CACHE_HOURS of the last generated file for the same gameweek reuses it with no
-    spend (push-triggered runs, retries). EXA_FORCE=1 bypasses the cache (local testing only).
+  * HARD CAP: at most MAX_SEARCHES (6) searches per run, and MONTH_CAP (600) per month with a SAFETY_MARGIN
+    (a run refuses to start, or stops, once the month's count would pass MONTH_CAP - SAFETY_MARGIN)
+  * cache: a run within CACHE_HOURS (11) of the last search reuses the file with no spend (push-triggered
+    runs, extra dispatches, retries). EXA_FORCE=1 bypasses the cache (local testing only).
+  * budget: 6 searches x 2 runs a day x 31 days = 372 (worst case 3 runs a day = 558) < 595.
+  * the month is the UTC calendar month (Exa's cycle rolls over at 00:00 UTC on the 1st = 7:00 PM ET on the 31st
+    in winter); storage is UTC, the pages show ET (America/Toronto).
+  * when searching is skipped for the cap (our counter) or paused (Exa answered 429/402) the previous items stay
+    and the file is stamped `status` ("ok" | "cached" | "capped" | "paused"), `status_reason`, `reset_at`.
   * the key is read from the environment only and is never printed or written.
 
-Queries: 1 general ("Premier League injury news gameweek N FPL") + up to 9 players that are flagged by
+Queries: 1 general ("Premier League injury news gameweek N FPL") + up to 5 players that are flagged by
 FPL (status != 'a' or chance_of_playing < 100): players in either manager's squad first, then the most
 owned. Snippets are trimmed sentences copied from the source highlight - nothing is generated."""
 from __future__ import annotations
@@ -32,9 +38,10 @@ SQUAD_FILES = {"1360999": "data.js", "1360920": "bacalhau-data.js"}      # team 
 BOOTSTRAP = "https://fantasy.premierleague.com/api/bootstrap-static/"
 API = "https://api.exa.ai/search"
 
-MAX_SEARCHES = 10          # hard cap per run: 1 general + up to 9 players
-MONTH_CAP = 600            # hard cap per calendar month (free credit is ~$10, a search costs about a cent)
-CACHE_HOURS = 6
+MAX_SEARCHES = 6           # hard cap per run: 1 general + up to 5 players
+MONTH_CAP = 600            # hard cap per month (free credit is ~$10, a search costs about a cent)
+SAFETY_MARGIN = 5          # never plan to use the last few searches of the month
+CACHE_HOURS = 11           # twice-daily crons (12h apart) both search; push / dispatched runs inside the window do not
 RECENT_DAYS = 3
 MAX_SNIPPET = 220
 MIN_OWNED_TOP = 3.0        # "top owned" candidates need at least this ownership %
@@ -65,7 +72,8 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def read_previous(path: Path = OUT) -> dict:
+def read_previous(path: Path | None = None) -> dict:
+    path = path or OUT
     try:
         d = fpl_common.load_js_object(path)
         return d if isinstance(d, dict) else {}
@@ -74,7 +82,8 @@ def read_previous(path: Path = OUT) -> dict:
         return {}
 
 
-def write_output(obj: dict, path: Path = OUT) -> None:
+def write_output(obj: dict, path: Path | None = None) -> None:
+    path = path or OUT
     body = "window.EXA_NEWS = " + json.dumps(obj, ensure_ascii=False, indent=1) + ";\n"
     if len(body.encode("utf-8")) > 60_000:       # keep it small: drop the lowest-ranked items until it fits
         items = list(obj.get("items") or [])
@@ -91,11 +100,41 @@ def month_key(now: datetime) -> str:
     return now.strftime("%Y-%m")
 
 
+def next_reset(now: datetime) -> str:
+    """When the monthly count starts again: 00:00 UTC on the 1st (7:00 PM ET the evening before in winter). UTC ISO."""
+    y, m = (now.year + 1, 1) if now.month == 12 else (now.year, now.month + 1)
+    return datetime(y, m, 1, tzinfo=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def plan_run(prev: dict, now: datetime, force: bool = False) -> dict:
+    """Decide before any network call. {action: search|cached|capped|paused, reason, usage, budget}."""
+    usage = carry_counter(prev, now)
+    left = MONTH_CAP - SAFETY_MARGIN - usage["searches"]
+    if usage.get("blocked"):
+        return {"action": "paused", "usage": usage, "budget": 0,
+                "reason": "Exa refused searches (limit or credit reached) earlier this month"}
+    if left <= 0:
+        return {"action": "capped", "usage": usage, "budget": 0,
+                "reason": f"monthly search limit reached ({usage['searches']} of {MONTH_CAP})"}
+    gen = max([d for d in (parse_date(prev.get("generated_at")), parse_date(prev.get("last_attempt"))) if d] or [None],
+              key=lambda d: d or datetime.min.replace(tzinfo=timezone.utc))
+    if not force and gen and now - gen < timedelta(hours=CACHE_HOURS):
+        return {"action": "cached", "usage": usage, "budget": 0, "reason": f"searched less than {CACHE_HOURS}h ago"}
+    return {"action": "search", "usage": usage, "budget": min(MAX_SEARCHES, left), "reason": ""}
+
+
+def stamp(obj: dict, status: str, reason: str, now: datetime) -> dict:
+    return {**obj, "status": status, "status_reason": reason, "reset_at": next_reset(now)}
+
+
 def carry_counter(prev: dict, now: datetime) -> dict:
     """Monthly spend counter stored in the output so the spend is visible: {month, searches, cost_usd}."""
     c = prev.get("month_usage") or {}
     if c.get("month") == month_key(now):
-        return {"month": c["month"], "searches": int(c.get("searches") or 0), "cost_usd": float(c.get("cost_usd") or 0)}
+        out = {"month": c["month"], "searches": int(c.get("searches") or 0), "cost_usd": float(c.get("cost_usd") or 0)}
+        if c.get("blocked"):
+            out["blocked"] = True       # Exa itself said no (429 / 402) this month
+        return out
     return {"month": month_key(now), "searches": 0, "cost_usd": 0.0}
 
 
@@ -156,7 +195,13 @@ def current_gw(boot: dict) -> int:
 
 # ---------------------------------------------------------------- Exa
 class ExaError(Exception):
-    pass
+    def __init__(self, msg: str, code: int | None = None):
+        super().__init__(msg)
+        self.code = code
+
+    @property
+    def limit(self) -> bool:
+        return self.code in (402, 429)
 
 
 def exa_search(key: str, query: str, start: datetime, domains: list[str] | None = None, num: int = 8) -> dict:
@@ -171,7 +216,7 @@ def exa_search(key: str, query: str, start: datetime, domains: list[str] | None 
         with urllib.request.urlopen(req, timeout=40) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        raise ExaError(f"HTTP {e.code} {e.reason}") from None      # never include headers/body: nothing secret can leak
+        raise ExaError(f"HTTP {e.code} {e.reason}", e.code) from None      # never include headers/body: nothing secret can leak
     except Exception as e:
         raise ExaError(type(e).__name__) from None
 
@@ -325,18 +370,20 @@ def main() -> int:
         return 0
     now = utcnow()
     prev = read_previous()
-    force = os.environ.get("EXA_FORCE") == "1"
+    plan = plan_run(prev, now, os.environ.get("EXA_FORCE") == "1")
+    usage, budget = plan["usage"], plan["budget"]
+    if plan["action"] == "cached":
+        print(f"exa_news.py: cache hit ({plan['reason']}) - no searches")
+        return 0
+    if plan["action"] in ("capped", "paused"):
+        print(f"exa_news.py: {plan['action']} - {plan['reason']}; resumes {next_reset(now)}; keeping previous items")
+        keep = {**prev, "month_usage": usage}
+        want = stamp(keep, plan["action"], plan["reason"], now)
+        if any(prev.get(k) != want[k] for k in ("status", "status_reason", "reset_at")):
+            write_output(want)          # only when something changed: no commit churn
+        return 0
     boot = fpl_common.get(BOOTSTRAP)
     gw = current_gw(boot)
-    gen = max([d for d in (parse_date(prev.get("generated_at")), parse_date(prev.get("last_attempt"))) if d] or [None], key=lambda d: d or datetime.min.replace(tzinfo=timezone.utc))
-    if not force and gen and prev.get("gw") == gw and now - gen < timedelta(hours=CACHE_HOURS):
-        print(f"exa_news.py: cache hit (generated {gen.isoformat()}, < {CACHE_HOURS}h, GW{gw}) - no searches")
-        return 0
-    usage = carry_counter(prev, now)
-    budget = min(MAX_SEARCHES, MONTH_CAP - usage["searches"])
-    if budget <= 0:
-        print(f"exa_news.py: monthly cap of {MONTH_CAP} searches reached - skipping")
-        return 0
     cands = build_candidates(boot, load_squads())
     try:
         played = last_played(fpl_common.get("https://fantasy.premierleague.com/api/fixtures/"))
@@ -346,6 +393,7 @@ def main() -> int:
     start = now - timedelta(days=RECENT_DAYS)
     found: dict[int, dict] = {}
     used, cost, failed_ids = 0, 0.0, set()
+    limit_hit = None
     # 1 general search
     queries = [(f"Premier League injury news gameweek {gw} FPL", None)]
     queries += [(f"{c['full']} {c['club']} injury fitness news", c) for c in cands[:MAX_SEARCHES - 1]]
@@ -356,6 +404,10 @@ def main() -> int:
             cost += float((resp.get("costDollars") or {}).get("total") or 0)
         except ExaError as e:
             log.warning(f"search failed ({e}): {'general' if c is None else c['name']}")
+            if e.limit:                          # Exa says the plan limit is reached: stop spending, keep what we have
+                limit_hit = str(e)
+                usage["blocked"] = True
+                break
             if c is not None:
                 failed_ids.add(c["id"])
             continue
@@ -365,6 +417,11 @@ def main() -> int:
                 found[cid] = it
     usage["searches"] += used
     usage["cost_usd"] = round(usage["cost_usd"] + cost, 4)
+    if limit_hit and not found:
+        reason = f"Exa refused the search ({limit_hit}); the plan limit is probably reached"
+        write_output(stamp({**prev, "month_usage": usage}, "paused", reason, now))
+        print(f"exa_news.py: paused - {reason}; previous items kept")
+        return 0
     if used and len(failed_ids) >= used:
         print("exa_news.py: every search failed - previous exa-news.js kept")
         return 0
@@ -382,9 +439,10 @@ def main() -> int:
     out = {"generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "gw": gw, "searches_used": used, "last_attempt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "month_usage": usage, "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
            "items": items}
+    out = stamp(out, "paused" if limit_hit else "ok", f"Exa refused a search ({limit_hit}) part-way through this run" if limit_hit else "", now)
     if not items and (prev.get("items")):
         # keep the old items and their generated_at (so the page can age them out), but record the spend and the attempt
-        write_output({**prev, "month_usage": usage, "last_attempt": out["generated_at"]})
+        write_output({**stamp(prev, "ok", "", now), "month_usage": usage, "last_attempt": out["generated_at"]})
         print("exa_news.py: no usable results - previous items kept")
         return 0
     write_output(out)

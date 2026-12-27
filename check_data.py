@@ -187,7 +187,11 @@ def check_exa_news():
         d = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
         n = len(d.get("items") or [])
         age = _age_hours(d.get("generated_at"))
-        print(f"exa-news.js: {n} items, {'?' if age is None else round(age, 1)}h old, {(d.get('month_usage') or {}).get('searches', '?')} searches this month")
+        print(f"exa-news.js: {n} items, {'?' if age is None else round(age, 1)}h old, {(d.get('month_usage') or {}).get('searches', '?')} searches this month, status {d.get('status') or 'unset'}")
+        if d.get("status") in ("capped", "paused"):
+            print(f"::warning::exa-news.js is {d['status']}: {d.get('status_reason')} (resumes {d.get('reset_at')}) - the page shows the cached items with a note")
+        elif age is not None and age > 30:
+            print(f"::warning::exa-news.js is {round(age)}h old - the page says the Exa news is out of date")
     except Exception as e:
         print(f"::warning::exa-news.js unreadable ({e}) - the page hides the block until the next refresh")
 
