@@ -93,15 +93,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if python3 - <<'PY'
-          import json, re, sys, urllib.request
-          from datetime import datetime, timezone
+          import json, sys, urllib.request
           fx = json.load(urllib.request.urlopen(urllib.request.Request("https://fantasy.premierleague.com/api/fixtures/", headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
           on = any(f.get("started") and not (f.get("finished") or f.get("finished_provisional")) for f in fx)
+          import data_age
           try:
-              m = re.search(r'"generated_at":"(\d{4}-\d\d-\d\d \d\d:\d\d)', open("live-data.js").read(2000))
-              age = (datetime.now(timezone.utc) - datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)).total_seconds() / 60
-          except Exception:
-              age = 9999
+              age = data_age.age_minutes(open("live-data.js").read())
+          except OSError:
+              age = data_age.UNREADABLE_MINUTES
           print(f"match in play: {on}; live-data.js is {age:.0f} min old", file=sys.stderr)
           sys.exit(0 if on and age > 25 else 1)
           PY
