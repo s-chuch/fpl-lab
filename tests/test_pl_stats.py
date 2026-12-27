@@ -54,3 +54,12 @@ class PlStats(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlStatus(unittest.TestCase):
+    def test_failure_is_recorded_not_raised(self):
+        with mock.patch.object(signals, "_imminent_espn", return_value=None), mock.patch.object(signals, "_imminent_pl", side_effect=OSError("blocked")), \
+             mock.patch.object(signals, "_imminent_fpl", return_value={"source": "fpl"}), mock.patch.object(signals, "_imminent_understat", side_effect=RuntimeError("down")):
+            r = signals._imminent_returns({}, [], [], [], 10)
+        self.assertEqual(r["source"], "fpl")
+        self.assertFalse(signals.PL_STATUS["ok"]); self.assertIn("blocked", signals.PL_STATUS["note"])

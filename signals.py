@@ -145,10 +145,13 @@ def _imminent_returns(boot, all_rows, squad_rows, pool, top_n, next_fixture_map=
         espn = _imminent_espn(boot, squad_rows, top_n, next_fixture_map)
     except Exception as e:
         _warn(f"imminent: ESPN match stats unavailable: {e}")
+    PL_STATUS.clear()
     try:
         pl = _imminent_pl(boot, squad_rows, top_n, next_fixture_map)
+        PL_STATUS.update({"ok": pl is not None, "note": "" if pl is not None else "no usable history yet (needs two gameweek snapshots at least two gameweeks apart) or too few players matched"})
     except Exception as e:
         _warn(f"imminent: Premier League stats unavailable: {e}")
+        PL_STATUS.update({"ok": False, "note": f"{type(e).__name__}: {str(e)[:120]}"})
     if espn:                                   # goals from per-appearance shots (can be backfilled); assists need the PL feed's chances created
         if pl and pl.get("assist"):
             espn["assist"], espn["assist_rule"], espn["assist_source"] = pl["assist"], pl["assist_rule"], "pl"
@@ -228,6 +231,7 @@ def backfill_volume_log_espn(log, boot, team_id, first_gw=11, top_n=10):
         log[f"gw{g}"] = {"gw": g, "flags": flags, "graded": False, "backfilled": True, "rule": ESPN_RULE}
     return log
 
+PL_STATUS = {}              # last outcome of the Premier League feed attempt (read by refresh.py for _health)
 MIN_PL_MATCHED = 250        # players matched to FPL before the Premier League feed is trusted (about 400 are in its tables)
 PL_RULE = 3                 # volume_log flags from the Premier League stats feed (shots / chances over the last gameweeks, no xG): its own track record
 

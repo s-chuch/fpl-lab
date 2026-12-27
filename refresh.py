@@ -1412,6 +1412,9 @@ def main(team_id=TEAM_ID, out_path=None):
         return regression.build_regression(boot, data.get("xg_signal") or {}, get, last)
     data["regression"] = section("regression", _regression, fallback={})
     data["volume_log"] = section("volume_log", lambda: update_volume_log(backfill_volume_log_espn(backfill_volume_log(data.get("volume_log"), boot, team_id), boot, team_id), (data.get("xg_signal") or {}).get("imminent"), ds, boot), fallback={})
+    import signals as _sg
+    if _sg.PL_STATUS and not _sg.PL_STATUS.get("ok"):          # optional source: say why the assist list is empty, never fail the run
+        health["pl_stats"] = {"ok": True, "empty": True, "note": _sg.PL_STATUS.get("note") or "no data"}
     if ((data.get("xg_signal") or {}).get("imminent") or {}).get("source") != "understat":
         # optional source: the XGA lists fall back without it; the model may still use the last good cache (understat.model_windows). Say so, never fail the run
         _u = __import__("understat")
