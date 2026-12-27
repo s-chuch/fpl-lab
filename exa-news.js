@@ -101,5 +101,8 @@ window.EXA_NEWS = {
    "url": "https://www.premierleague.com/en/news/4450606/latest-premier-league-player-injuries-club-by-club-news",
    "yours": []
   }
- ]
+ ],
+ "status": "capped",
+ "status_reason": "monthly search limit reached (600 of 600)",
+ "reset_at": "2027-01-01T00:00:00Z"
 };
