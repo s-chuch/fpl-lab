@@ -33,6 +33,9 @@ QUERY_LISTING_KEYS = ("category", "tag", "page", "author", "s", "search")
 MAX_BODY_FETCHES = 30     # full-article fetches per run
 FETCH_BUDGET_S = 8 * 60  # stop fetching further pages after this, so 20s-per-request can't run forever
 _t0 = time.monotonic()
+EXCERPT_CHARS = 1000      # a feed body whose readable text is shorter than this is an excerpt, not the article
+POLITE_DELAY_S = 0.4      # pause between full-article fetches (plain GETs, at most MAX_BODY_FETCHES per run)
+SITEMAP_MAX = 12          # newest sitemap articles taken per site
 
 
 def fetch_html(url):
@@ -53,6 +56,110 @@ def fetch_html(url):
     except Exception as e:
         print(f"news_scrape.py: fetch FAILED for {url}: {type(e).__name__}: {e}")
         return ""
+
+
+def is_excerpt(body_html):
+    """True when a feed entry's body is only a teaser. Scout's RSS carries ~400 characters of markup (200 of text),
+    which the old `< 400` test caught only when it happened to fall just under the line."""
+    return len(article_text(body_html or "", lower=False)) < EXCERPT_CHARS
+
+
+def full_body(art, fetch=fetch_html):
+    """Return (html, got_full): the page fetched from the entry's link when the feed only gave an excerpt, else the feed
+    body. A failed or shorter fetch falls back to the excerpt. The page text is untrusted data."""
+    excerpt = art.get("body_html") or ""
+    page = fetch(art["url"])
+    if page and len(article_text(page, lower=False)) > len(article_text(excerpt, lower=False)):
+        return page, True
+    return excerpt, False
+
+
+FIX_BASE = "https://www.fantasyfootballfix.com"
+
+
+def fix_guess_urls(gw):
+    """Fix names its tips posts by gameweek, but with no stable slug (the old guessed GW18 one is a 404; real posts are
+    `fpl-gameweek-17-captaincy-2026`, `fpl-gw17-top-5-players-2026-27`, ...). Candidates for this gameweek and its neighbours."""
+    out = []
+    for n in (gw, gw + 1, gw - 1):
+        if n < 1:
+            continue
+        out += [f"{FIX_BASE}/blog-index/fpl-gw{n}-transfer-tips-2026-27/",
+                f"{FIX_BASE}/blog-index/fpl-gameweek-{n}-captaincy-2026/",
+                f"{FIX_BASE}/blog-index/fpl-gw{n}-top-5-players-2026-27/"]
+    return out
+
+
+HUB_BASE = "https://www.fantasyfootballhub.co.uk"
+
+
+def hub_guess_urls(gw):
+    """Hub's gameweek posts have a steady slug (`articles/fpl-captain-gameweek-17-article-26-27`) but appear only a few days
+    before the deadline, and its listing page keeps linking the previous gameweek's until then."""
+    return [f"{HUB_BASE}/articles/{k}-gameweek-{gw}-article-26-27" for k in
+            ("fpl-captain", "fpl-best-players", "fpl-ai-teams", "fpl-fixtures")] + \
+           [f"{HUB_BASE}/articles/fpl-gameweek-{gw}-questions-26-27-article"]
+
+
+def existing_pages(source, urls, fetch=fetch_html):
+    """Candidate articles for every guessed URL that really exists (404s are skipped and not remembered). Never raises."""
+    out = []
+    for u in urls:
+        try:
+            if fetch(u):
+                out.append({"source": source, "url": u, "title": slug_title(u), "current": True})
+        except Exception as e:
+            print(f"news_scrape.py: {source} guessed URL {u} failed: {type(e).__name__}: {e}")
+    return out
+
+
+def parse_sitemap(xml_text):
+    """[(url, lastmod datetime or None)] from a sitemap.xml."""
+    out = []
+    for m in re.finditer(r"<(?:url|sitemap)>(.*?)</(?:url|sitemap)>", xml_text or "", re.S):
+        loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", m.group(1))
+        if not loc:
+            continue
+        lm = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", m.group(1))
+        out.append((unescape(loc.group(1)), parse_iso(lm.group(1)) if lm else None))
+    return out
+
+
+def slug_title(url):
+    slug = urlparse(url).path.rstrip("/").rsplit("/", 1)[-1]
+    return re.sub(r"\s+", " ", slug.replace("-", " ")).strip().capitalize()[:160]
+
+
+def sitemap_articles(source, sitemap_xml, path_part, cutoff, limit=SITEMAP_MAX):
+    """Articles from a sitemap whose lastmod is on or after the cutoff's day, newest first. The date is only a fallback: the
+    page's own published time is read when the body is fetched, since lastmod also moves when an old post is edited."""
+    floor = cutoff.replace(hour=0, minute=0, second=0, microsecond=0) if cutoff else None
+    rows = [(u, d) for u, d in parse_sitemap(sitemap_xml) if path_part in u and d and (not floor or d >= floor)]
+    rows.sort(key=lambda r: r[1], reverse=True)
+    return [{"source": source, "url": u, "title": slug_title(u), "current": False, "fallback_date": d} for u, d in rows[:limit]]
+
+
+def discover_fix(gw, cutoff, sitemap_url=FIX_BASE + "/sitemap.xml", fetch=fetch_html):
+    """Find Fix's current posts without trusting one guessed URL. Never raises. Order: guessed slugs for this and
+    neighbouring gameweeks (a 404 is skipped and never remembered), then the sitemap's newest blog-index posts. The
+    homepage / blog-index link scan in main() is a third route."""
+    found, seen = [], set()
+    try:
+        for u in fix_guess_urls(int(gw or 1)):
+            if fetch(u):
+                found.append({"source": "Fix", "url": u, "title": slug_title(u), "current": True})
+                seen.add(u)
+                break
+    except Exception as e:
+        print(f"news_scrape.py: Fix guessed-URL lookup failed: {type(e).__name__}: {e}")
+    try:
+        for art in sitemap_articles("Fix", fetch(sitemap_url), "/blog-index/", cutoff):
+            if art["url"] not in seen:
+                found.append(art)
+    except Exception as e:
+        print(f"news_scrape.py: Fix sitemap lookup failed: {type(e).__name__}: {e}")
+    print(f"news_scrape.py: Fix discovery (guess + sitemap) found {len(found)} URL(s)")
+    return found
 
 
 def parse_pub_date(html, url):
@@ -349,7 +456,7 @@ def site_listings(gw):
         ]
     # Generic GW-pattern extras (no hardcoded Scout GW5-only URL)
     listings.extend([
-        ("Fix", f"https://www.fantasyfootballfix.com/blog-index/fpl-gw{gw}-transfer-tips-2026-27/"),
+        ("Fix", "https://www.fantasyfootballfix.com/blog-index/"),
         ("Scout", f"https://www.fantasyfootballscout.co.uk/the-complete-guide-to-gameweek-{gw}/"),
         ("Scout", f"https://www.fantasyfootballscout.co.uk/fpl-gameweek-{gw}-tips-best-players-predicted-line-ups-team-news-more/"),
         ("Scout", f"https://www.fantasyfootballscout.co.uk/goals-assists-imminent-who-is-due-in-fpl-gameweek-{gw}/"),
@@ -442,6 +549,10 @@ def main():
                 site_discovered += len(links_found)
                 discovered.extend(links_found)
             print(f"news_scrape.py: {source} HTML scrape found {site_discovered} candidate link(s)")
+    if "Fix" in by_source:
+        discovered.extend(discover_fix(gw, cutoff))
+    if "Hub" in by_source:
+        discovered.extend(existing_pages("Hub", hub_guess_urls(int(gw or 1))))
     # Dedupe discovered by URL
     uniq, seen_u = [], set()
     for art in discovered:
@@ -453,8 +564,11 @@ def main():
     print(f"news_scrape.py: {len(discovered)} unique candidate link(s) across all sources before filtering")
     first_seed = len(seen_set) < 8
     fetched_bodies = 0
+    full_texts, excerpt_only, per_source = {}, {}, {}   # per-site accounting for the run log
     new_articles = []
     drop_seen_stale, drop_junk, drop_cutoff = 0, 0, 0
+    # Feed entries (dated, and the ones whose excerpt we want to upgrade) get the body-fetch budget before undated listing pages.
+    discovered = sorted(discovered, key=lambda a: (not a.get("pub_date"), not a.get("current")))
     for art in discovered:
         if not keep_seen(art["url"], gw, cutoff):
             drop_seen_stale += 1
@@ -466,19 +580,27 @@ def main():
         # just a short <description> summary too thin for good mention detection).
         # Articles inside the window get their full text every run (not only the first time they are seen): the
         # verdict on each player lives in the body, and the feed alone usually carries just the headline.
-        if len(body_html) < 400 and fetched_bodies < MAX_BODY_FETCHES:
+        if is_excerpt(body_html) and fetched_bodies < MAX_BODY_FETCHES:
             fetched_bodies += 1
-            fetched = fetch_html(art["url"])
-            if fetched:
-                body_html = fetched
+            if fetched_bodies > 1:
+                time.sleep(POLITE_DELAY_S)
+            from_feed = bool(body_html)
+            body_html, got_full = full_body(dict(art, body_html=body_html))
+            if got_full and not from_feed:
                 art["title"] = page_title(body_html, art["url"]) or art["title"]
+            if got_full:
+                full_texts[art["source"]] = full_texts.get(art["source"], 0) + 1
+            elif from_feed:
+                excerpt_only[art["source"]] = excerpt_only.get(art["source"], 0) + 1
         if is_junk(art["title"], art["url"]):
             drop_junk += 1
             continue
-        pub = art.get("pub_date") or parse_pub_date(body_html, art["url"]) or url_dt
+        pub = art.get("pub_date") or parse_pub_date(body_html, art["url"]) or url_dt or art.get("fallback_date")
+        per_source.setdefault(art["source"], [0, 0])[0] += 1
         if not after_cutoff(pub, cutoff):
             drop_cutoff += 1
             continue
+        per_source[art["source"]][1] += 1
         title = art.get("title") or ""
         text_blob = article_text(body_html, lower=False) if body_html else ""
         match_blob = (title + " " + text_blob).strip()
@@ -497,6 +619,8 @@ def main():
           f"{drop_seen_stale} dropped (already seen / before cutoff by URL date), "
           f"{drop_junk} dropped (junk title/url), {drop_cutoff} dropped (pub date not after cutoff), "
           f"{len(new_articles)} new")
+    print(f"news_scrape.py: per site [read, inside the window]: {per_source}; "
+          f"full text fetched {full_texts}; excerpt kept {excerpt_only}")
     seen_set = {u: None for u in seen_set if keep_seen(u, gw, cutoff)}
     # Weight new-article titles heavily by repeating them into the blob
     for src, tb in title_blobs.items():
