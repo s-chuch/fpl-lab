@@ -127,7 +127,7 @@ window.FPL_WILDCARD_WATCH = {
       },
       {
         "bench": "Tavernier",
-        "bench_ep": 3.91,
+        "bench_ep": 3.92,
         "starter": "Palmer",
         "starter_ep": 2.71
       },
@@ -224,7 +224,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.91,
+        "ep_next": 3.92,
         "status": "ok"
       },
       {
@@ -265,11 +265,11 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-26",
-      "total_cost": 105.1,
+      "total_cost": 105.2,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.8,
-        "Gabriel": 8.3,
+        "Gabriel": 8.4,
         "Ajer": 4.7,
         "Muharemović": 5.5,
         "Gomez": 5.1,
@@ -277,9 +277,9 @@ window.FPL_WILDCARD_WATCH = {
         "Palmer": 9.5,
         "O.Dango": 6.4,
         "Haaland": 15.9,
-        "João Pedro": 7.5,
+        "João Pedro": 7.6,
         "Tzolakis": 4.7,
-        "Tavernier": 6.8,
+        "Tavernier": 6.7,
         "Silva": 5.3,
         "N.Jackson": 7.0
       }
@@ -296,7 +296,7 @@ window.FPL_WILDCARD_WATCH = {
       "Gabriel": 8.3,
       "João Pedro": 7.5
     },
-    "total_delta": 6.3,
+    "total_delta": 6.4,
     "players": [
       {
         "name": "De Cuyper",
@@ -373,10 +373,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Gabriel",
         "baseline_cost": null,
-        "current_cost": 8.3,
+        "current_cost": 8.4,
         "delta": null,
         "entry_cost": 8.3,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -409,10 +409,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "baseline_cost": null,
-        "current_cost": 7.5,
+        "current_cost": 7.6,
         "delta": null,
         "entry_cost": 7.5,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -517,10 +517,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "baseline_cost": null,
-        "current_cost": 6.8,
+        "current_cost": 6.7,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.3,
+        "delta_since_added": 0.2,
         "status": "added"
       },
       {
@@ -534,30 +534,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-03",
-        "event": "price_change",
-        "player": "Calafiori",
-        "from": 5.8,
-        "to": 5.7,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-12-03",
-        "event": "price_change",
-        "player": "Muharemović",
-        "from": 5.2,
-        "to": 5.3,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-12-03",
-        "event": "price_change",
-        "player": "Silva",
-        "from": 5.1,
-        "to": 5.2,
-        "delta": 0.1
-      },
       {
         "date": "2026-12-04",
         "event": "price_change",
@@ -833,6 +809,30 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "João Pedro",
         "price_at_change": 7.5
+      },
+      {
+        "date": "2026-12-26",
+        "event": "price_change",
+        "player": "Gabriel",
+        "from": 8.3,
+        "to": 8.4,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-26",
+        "event": "price_change",
+        "player": "João Pedro",
+        "from": 7.5,
+        "to": 7.6,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-26",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.8,
+        "to": 6.7,
+        "delta": -0.1
       }
     ]
   },
