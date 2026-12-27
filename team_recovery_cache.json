@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-27T05:52:07.223985+00:00",
+    "fetched_at": "2026-12-27T06:31:37.910056+00:00",
     "target_gw": 18,
     "anchor": "2026-12-29T18:00:00+00:00",
     "teams": {
@@ -65,7 +65,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Liverpool",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-29",
@@ -113,7 +113,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Sunderland",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-29",
@@ -161,7 +161,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Brentford",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -182,7 +182,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Everton",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -230,7 +230,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Aston Villa",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-29",
@@ -251,7 +251,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Ipswich",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -272,7 +272,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Bournemouth",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-29",
@@ -293,7 +293,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Fulham",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-29",
@@ -314,7 +314,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Leeds",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -335,7 +335,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Newcastle",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-29",
@@ -356,7 +356,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Spurs",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -377,7 +377,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Man City",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -398,7 +398,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Hull",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -419,7 +419,7 @@
           "date": "2026-12-26",
           "competition": "Premier League",
           "opponent": "Brighton",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
