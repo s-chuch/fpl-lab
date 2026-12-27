@@ -129,7 +129,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tzolakis",
         "bench_ep": 4.13,
         "starter": "Raya",
-        "starter_ep": 3.2
+        "starter_ep": 3.26
       },
       {
         "bench": "Tavernier",
@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.2,
+        "ep_next": 3.26,
         "status": "ok"
       },
       {
@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Gabriel",
         "pos": "DEF",
-        "ep_next": 3.75,
+        "ep_next": 3.83,
         "status": "ok"
       },
       {
