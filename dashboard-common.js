@@ -1537,6 +1537,65 @@ function labDecLog(D,they){
   const top=top0+fair+`<p class="note" data-keep><b>${esc(verdictNoise)}</b></p>`+dis;
   return `${top}<p class="note">Each gameweek the lab saves its final pre-deadline recommendation (the Plan tab's transfers, XI, bench, captain), freezes it at the deadline and scores it once FPL finishes the gameweek: the recommended 15 with FPL autosub and captain rules, minus its hits, against ${they?"their":"your"} real points net of hits.</p>${rows.map(r=>labDecRow(r,they)).join("")}`;
 }
+// ---- Decision log page: three pill tabs (Weeks = the existing view, Form, Fixtures = hindsight rule tests from D.rule_tests)
+const LAB_RULES={
+  form:{label:"Form",val:"form",unit:"form",rule:"Rule: start the best-form players of the squad and captain the best-form one (FPL form = points per game over the previous 30 days, as it stood at each deadline)."},
+  fixtures:{label:"Fixtures",val:"fixtures",unit:"ease",rule:"Rule: start the players with the easiest fixtures and captain the one with the easiest run (ease = 6 minus difficulty per fixture, a double counts twice, a blank gameweek is 0)."}};
+function labRn(x,d){ if(x==null||isNaN(x)) return "–"; const s=Number(x).toFixed(d==null?1:d); return s.replace(/\.0+$/,"").replace(/(\.\d)0$/,"$1"); }
+function labRs(x){ if(x==null||isNaN(x)) return "–"; const v=Math.round(Number(x)*10)/10; return labSigned(v); }
+function labRCls(x){ return x>0?"pos":x<0?"neg":""; }
+function labRulePane(D,they,key){
+  const R=LAB_RULES[key], Y=they?"They":"You", yl=Y.toLowerCase(), rt=D.rule_tests, sec=rt&&rt[key];
+  if(!sec||!Array.isArray(sec.weeks)||!sec.weeks.length||!sec.totals) return `<p class="note" data-keep>Not available yet. This test appears after the next refresh that has settled gameweeks to score.</p>`;
+  const t=sec.totals, b=t.both||{}, wk=t.weeks!=null?t.weeks:sec.weeks.length, minw=t.min_weeks||8;
+  const parts=[];
+  try{
+    parts.push(`<p class="note" data-keep>${esc(R.rule)} Scored with ${they?"their":"your"} real squad each week.</p>`);
+    parts.push(`<div class="lab-rtot" data-keep><div><span class="note">${Y}</span><b>${labRn(b.you,0)}</b></div><div><span class="note">Rule</span><b>${labRn(b.rule,0)}</b></div><div><span class="note">Difference</span><b class="${labRCls(b.diff)}">${labRs(b.diff)}</b></div></div>`);
+    parts.push(`<p class="note" data-keep>Over ${wk} gameweek${wk===1?"":"s"}: the rule did better in ${b.better||0}, ${yl} in ${b.worse||0}${b.same?`, level in ${b.same}`:""}. Rule = rule XI and rule captain.</p>`);
+    const small=(lab,x)=>x&&x.n?`<li><span>${lab}</span><b>${Y} ${labRn(x.you,0)} · rule ${labRn(x.rule,0)} · <i class="${labRCls(x.diff)}">${labRs(x.diff)}</i> · ${x.better||0} better / ${x.worse||0} worse (${x.n} wk)</b></li>`:"";
+    const sm=small("Bench only",t.bench)+small("Captain only",t.captain);
+    if(sm) parts.push(`<ul class="lab-dl lab-rsm" data-keep>${sm}</ul>`);
+    const noise=wk<minw?`Only ${wk} of ${minw} weeks so far: too few to say whether the rule beats ${they?"their":"your"} own picks, because a single week's gap is mostly luck.`
+      :(b.avg==null||b.se==null?`Not enough spread to measure the noise yet.`
+        :(Math.abs(b.avg)<2*b.se?`Average difference ${labRs(b.avg)} a week (± ${labRn(b.se,2)}): within noise, no clear difference.`
+          :`Average difference ${labRs(b.avg)} a week (± ${labRn(b.se,2)}): ${b.avg>0?"the rule is ahead":yl+" ahead"}, beyond normal noise.`));
+    parts.push(`<p class="note" data-keep><b>${esc(noise)}</b></p>`);
+  }catch(e){ parts.push(`<p class="note" data-keep>Could not render the summary.</p>`); }
+  try{
+    const ws=sec.weeks.slice().sort((p,q)=>(q.gw||0)-(p.gw||0));
+    const rows=ws.map(w=>{
+      try{
+        const diff=w.both==null?null:w.both-w.you, capSame=w.cap_you&&w.cap_rule&&w.cap_you===w.cap_rule;
+        const cap=!w.cap_rule&&!w.cap_you?"–":capSame?esc(w.cap_rule):`${esc(w.cap_you||"–")} → ${esc(w.cap_rule||"–")}`;
+        const mv=(w.moves||[]).map(m=>`Out: ${esc(m.out)} (${R.unit} ${labRn(m.out_v)}) → In: ${esc(m.in)} (${R.unit} ${labRn(m.in_v)})`).join("<br>")||"No XI swaps";
+        const bb=w.chip==="bboost";
+        const alt=(lab,v,na)=>`${lab} ${v==null?"–":`${labRn(v,0)} (${labRs(v-w.you)})`}${na?" (not applicable)":""}`;
+        const det=`${mv}<br>${w.chip?`Chip: ${esc(LAB_CHIPN[w.chip]||w.chip)}`:"No chip"} · Hits: ${w.hits?"−"+w.hits:"none"}<br>${alt("Bench only:",bb?null:w.bench,bb)} · ${alt("Captain only:",w.captain)}`;
+        return `<tr><td class="nm"><b>GW${w.gw}</b> <button type="button" class="lab-inf" data-inf="1" aria-label="Show details" aria-expanded="false">i</button></td><td>${labRn(w.you,0)}</td><td>${labRn(w.both,0)}</td><td><b class="${labRCls(diff)}">${diff==null?"–":labRs(diff)}</b></td><td class="cp">${cap}</td></tr><tr class="lab-det" hidden><td colspan="5">${det}</td></tr>`;
+      }catch(_){ return ""; }
+    }).join("");
+    parts.push(`<table class="lab-lt lab-rtt" data-keep><thead><tr><th>GW</th><th>${Y}</th><th>Rule</th><th>Diff</th><th class="cp">Captain</th></tr></thead><tbody>${rows}</tbody></table>`);
+  }catch(e){ parts.push(`<p class="note" data-keep>Could not render the week table.</p>`); }
+  const sk=(rt.skipped||[]);
+  const skip=sk.length?`<div class="lab-pr" data-keep><span class="n">${sk.length} week${sk.length===1?"":"s"} skipped <button type="button" class="lab-inf" data-inf="1" aria-label="Show details" aria-expanded="false">i</button></span><span class="s" hidden>${sk.map(s=>`GW${s.gw}: ${esc(s.why||"no reason given")}`).join("<br>")}</span></div>`:"";
+  const how=key==="form"?`Form is FPL's own form recalculated for each deadline (average points over the previous 30 days).`:`Fixtures use today's difficulty ratings, which can differ slightly from the ratings at the time.`;
+  parts.push(`<p class="note" data-keep>A hindsight test on ${they?"their":"your"} own squads, not advice. ${how} Each week is scored with FPL's auto-sub and captain rules; Free Hit and Wildcard weeks use that week's squad. Bench Boost weeks have no bench-only figure.</p>${skip}`);
+  return `<div class="lab-rt">${parts.join("")}</div>`;
+}
+function labDecPage(D,they,sel){
+  const tabs=[["weeks","Weeks"],["form","Form"],["fixtures","Fixtures"]];
+  if(!tabs.some(t=>t[0]===sel)) sel="weeks";
+  const guard=fn=>{ try{ return fn(); }catch(e){ return `<p class="note" data-keep>Could not render this tab.</p>`; } };
+  const panes={weeks:guard(()=>labDecLog(D,they)),form:guard(()=>labRulePane(D,they,"form")),fixtures:guard(()=>labRulePane(D,they,"fixtures"))};
+  return `<div class="lab-stabs" data-keep>${tabs.map(([k,l])=>`<button type="button" data-dltab="${k}" class="${k===sel?"on":""}">${l}</button>`).join("")}</div>`+tabs.map(([k])=>`<div class="lab-spane" data-dlpane="${k}"${k===sel?"":" hidden"}>${panes[k]}</div>`).join("");
+}
+function labDecWire(body){
+  body.addEventListener("click",e=>{ const b=e.target.closest("button[data-dltab]"); if(!b) return; e.stopPropagation();
+    const k=b.dataset.dltab; try{sessionStorage.setItem("lab:declog",k);}catch(_){}
+    body.querySelectorAll("button[data-dltab]").forEach(x=>x.classList.toggle("on",x===b));
+    body.querySelectorAll("[data-dlpane]").forEach(p=>{p.hidden=p.dataset.dlpane!==k;}); });
+}
 // ---- Log my transfers (Plan tab): FPL hides next gameweek's squad until the deadline, so you tell the program what you did.
 // Pick who you sold and who replaced them; "Save" opens a pre-filled GitHub issue that log-transfers.yml validates and stores.
 const LAB_REPO="s-chuch/fpl-lab";
@@ -1648,7 +1707,7 @@ ${labTemplateAcc(D,they)}
   };
   addPage("more-pred","Predictions",`Goals, assists, clean sheets &amp; rotation for GW${esc(String((D.predictions||{}).gw||""))}`,body=>{ body.innerHTML=labPred(D); });
   addPage("more-score","Scorecard","Model vs Target: who finds scorers better",body=>{ body.innerHTML=labScorecard(D); });
-  if(D.decision_log) addPage("more-declog","Decision log",`${they?"Their":"Your"} moves vs the model's, scored each GW`,body=>{ body.innerHTML=labDecLog(D,they); });
+  if(D.decision_log||D.rule_tests) addPage("more-declog","Decision log",`${they?"Their":"Your"} moves vs the model's, scored each GW · Form · Fixtures`,body=>{ let sel="weeks"; try{sel=sessionStorage.getItem("lab:declog")||"weeks";}catch(_){} body.innerHTML=labDecPage(D,they,sel); labDecWire(body); });
   { const pg=groups.find(x=>x.id==="plan");      // a Log tab on the Plan page: recommended transfers against what was done
     if(pg&&D.decision_log&&!pg.tabs.some(t=>t[0]==="planLog")){ const s=document.createElement("section"); s.id="planLog"; s.innerHTML=labTransferLog(D,they); document.body.appendChild(s); pg.tabs=[...pg.tabs,["planLog","Log"]]; } }
   groups.forEach(g=>{
@@ -1678,7 +1737,7 @@ ${labTemplateAcc(D,they)}
     else if(b.dataset.back){ closePage(); }
     else if(b.dataset.v){ if(b.dataset.v==="more"&&more.classList.contains("on")) closePage(); show(b.dataset.v); window.scrollTo(0,0); }
     else if(b.dataset.p){ const p=root.querySelector("#"+b.dataset.p); const open=p.hidden; root.querySelectorAll(".lab-panel").forEach(x=>x.hidden=true); root.querySelectorAll(".lab-tile").forEach(x=>x.setAttribute("aria-expanded","false")); p.hidden=!open; b.setAttribute("aria-expanded",String(open)); }
-    else if(b.dataset.declog){ show("more"); openPage("more-declog"); const r=document.getElementById("declog-"+b.dataset.declog); if(r){ r.open=true; setTimeout(()=>r.scrollIntoView({block:"start"}),30);} }
+    else if(b.dataset.declog){ show("more"); openPage("more-declog"); const wb=document.querySelector('#more-declog button[data-dltab="weeks"]'); if(wb&&!wb.classList.contains("on")) wb.click(); const r=document.getElementById("declog-"+b.dataset.declog); if(r){ r.open=true; setTimeout(()=>r.scrollIntoView({block:"start"}),30);} }
     else if(b.classList.contains("lab-ibtn")){ info.hidden=!info.hidden; b.setAttribute("aria-expanded",String(!info.hidden)); }
   });
   let v="plan"; try{v=localStorage.getItem(KEY)||"plan";}catch(e){}

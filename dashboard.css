@@ -581,3 +581,18 @@ table.lab-lt tr.me td{background:rgba(59,130,246,.12);font-weight:700}table.lab-
 /* You vs AI accordion (labVsAi) */
 .lab-vh{font-size:13px;font-weight:700;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 #labVsAi .lab-tbl .note{font-size:12px}
+/* Decision log page: Form / Fixtures rule tests */
+.lab-spane[hidden]{display:none!important}
+.lab-rtot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}
+.lab-rtot>div{background:#0d1628;border:1px solid #22314d;border-radius:12px;padding:8px 10px;min-width:0}
+.lab-rtot .note{display:block;margin:0}.lab-rtot b{font-size:1.1rem}
+.lab-rt .lab-rsm b{font-weight:600;text-align:right}.lab-rt .lab-rsm i{font-style:normal}
+.lab-rt .lab-rsm i.pos,.lab-rt .lab-rsm i.neg{font-weight:700}
+.lab-rt table.lab-rtt{margin:6px 0}
+.lab-rt table.lab-rtt td.cp,.lab-rt table.lab-rtt th.cp{text-align:left;white-space:normal;line-height:1.2;font-size:12px;padding-left:8px}
+.lab-rt table.lab-rtt .lab-det td{text-align:left;white-space:normal;font-size:11.5px;color:var(--muted);padding:2px 3px 8px}
+.lab-rt table.lab-rtt .lab-det[hidden]{display:none!important}
+.lab-rt .lab-rtt .lab-inf{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:4px;padding:0;border:1px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;vertical-align:middle}
+.lab-rt .lab-rtt .lab-inf[aria-expanded="true"]{background:var(--muted);color:var(--bg,#fff)}
+.lab-rt .lab-pr .s{white-space:normal;overflow:visible}
+.lab-rt table.lab-rtt th:first-child{text-align:left}.lab-rt table.lab-rtt th.cp{text-align:left}
