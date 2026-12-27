@@ -77,7 +77,7 @@ jobs:
       # Always the tip of main: a queued run (or a push-triggered one) must not start from the commit that
       # triggered it - that would be older than data.js already on main and could undo carried state
       # (AI team lock, track record, price trend).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           persist-credentials: true
@@ -150,7 +150,7 @@ jobs:
           print(f"run={'true' if run else 'false'}")
           PY
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.gate.outputs.run != 'false'
         with:
           python-version: "3.12"

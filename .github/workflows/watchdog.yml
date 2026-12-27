@@ -16,10 +16,10 @@ jobs:
     timeout-minutes: 5
     steps:
       # A separate schedule on purpose: if refresh.yml stops (disabled, skipped, failing before its checks), this still turns red and emails.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Restart the refresh if it has stopped
