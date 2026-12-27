@@ -109,10 +109,25 @@ def map_ratings(boot, rows):
     return ratings, unmatched
 
 
+TIMEOUT = 6            # seconds per attempt; with one retry a dead api.clubelo.com costs at most ~13 s of a refresh
+MAX_STALE_DAYS = 30    # cached ratings older than this are not used (Elo moves slowly, but not for a month)
+
+
 def _http_get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read().decode("utf-8", "replace")
+    """GET with a short timeout and ONE retry on a timeout, connection error or 5xx (a 4xx is final)."""
+    import time, urllib.error
+    for attempt in (1, 2):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 2:
+                raise
+        except OSError:                          # URLError, socket.timeout, connection reset
+            if attempt == 2:
+                raise
+        time.sleep(1)
 
 
 def _now():
@@ -136,6 +151,7 @@ def fetch_ratings(boot, date=None, getter=None, cache_path=None):
     injectable for tests; `cache_path` is an optional JSON cache (12h)."""
     try:
         day = str(date or _date.today().isoformat())
+        cache_path = str(cache_path) if cache_path else None      # callers pass a Path (Path + ".tmp" below raised TypeError)
         if cache_path and os.path.exists(cache_path):
             try:
                 with open(cache_path, encoding="utf-8") as f:
@@ -165,7 +181,25 @@ def fetch_ratings(boot, date=None, getter=None, cache_path=None):
         return out
     except Exception as e:  # noqa: BLE001 - optional enrichment must not raise
         _log(f"unavailable: {e}")
-        return {"ratings": {}, "error": f"{type(e).__name__}: {e}"}
+        err = f"{type(e).__name__}: {e}"
+        old = _stale_cache(cache_path)
+        if old:
+            age = (_now() - datetime.fromisoformat(old["fetched_at"])).days
+            _log(f"using cached ratings from {old['fetched_at']} ({age} days old)")
+            return dict(old, stale=True, error=err, note=f"Club Elo unavailable ({err[:100]}); using cached ratings from {old['fetched_at'][:10]} ({age} days old)")
+        return {"ratings": {}, "error": err}
+
+
+def _stale_cache(cache_path):
+    """The cache file's content when it holds ratings fetched within MAX_STALE_DAYS (whatever date they were for), else None."""
+    try:
+        with open(cache_path, encoding="utf-8") as f:
+            c = json.load(f)
+        if c.get("ratings") and _now() - datetime.fromisoformat(c["fetched_at"]) < timedelta(days=MAX_STALE_DAYS):
+            return c
+    except (TypeError, OSError, ValueError, KeyError, AttributeError):
+        pass
+    return None
 
 
 def match_probs(elo_home, elo_away, hfa=HFA):

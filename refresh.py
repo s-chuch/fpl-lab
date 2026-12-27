@@ -1413,11 +1413,17 @@ def main(team_id=TEAM_ID, out_path=None):
     data["regression"] = section("regression", _regression, fallback={})
     data["volume_log"] = section("volume_log", lambda: update_volume_log(backfill_volume_log_espn(backfill_volume_log(data.get("volume_log"), boot, team_id), boot, team_id), (data.get("xg_signal") or {}).get("imminent"), ds, boot), fallback={})
     if ((data.get("xg_signal") or {}).get("imminent") or {}).get("source") != "understat":
-        # optional source: the XGA lists, the model's last-4 blend and the penalty-taker boost fall back without it; say so, never fail the run
-        _ok, _note = __import__("understat").available()
+        # optional source: the XGA lists fall back without it; the model may still use the last good cache (understat.model_windows). Say so, never fail the run
+        _u = __import__("understat")
+        _ok, _note = _u.available()
         if not _ok:
             _prev = (existing.get("_health") or {}).get("understat") or {}
-            health["understat"] = {"ok": True, "empty": True, "note": _note or "no data", "since": _prev.get("since") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
+            _since = _prev.get("since") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            _st = _u.STATUS or {}
+            if _st.get("stale") and not _st.get("empty"):
+                health["understat"] = {"ok": True, "stale": True, "note": _st["note"], "newest": _st.get("newest"), "age_days": _st.get("age_days"), "since": _since}
+            else:
+                health["understat"] = {"ok": True, "empty": True, "note": _st.get("note") or _note or "no data", "since": _since}
     data["defcon"] = section("defcon", build_defcon, boot, team_id, plan.get("squad_from_gw"), exclude=owned, fallback={})
     data["rotation_risk"] = section("rotation_risk", build_rotation_risk, boot, team_id, plan.get("squad_from_gw"), team_recovery=team_recovery.get("teams"), target_gw=team_recovery.get("target_gw"), fallback={})
     data["team_recovery"] = team_recovery
@@ -1514,9 +1520,16 @@ def main(team_id=TEAM_ID, out_path=None):
     _lc = counts_by_league.get(125784) or {}
     signals = section("transfer_signals", build_transfer_signals, boot, load_fresh_themes(ROOT), data.get("elite"),
                       {"counts": _lc.get("counts") or {}, "n": _lc.get("n"), "mode": _mode}, data.get("set_pieces"), fallback={}) or {}
-    data["elo_ratings"] = section("elo", lambda: __import__("elo").fetch_ratings(boot, cache_path=ROOT / "elo_cache.json").get("ratings") or {}, fallback={})
-    if not data["elo_ratings"] and health.get("elo", {}).get("ok"):
-        health["elo"] = {"ok": True, "empty": True, "note": "source returned no ratings"}      # optional source: honest, but not a failed run
+    _elo = {}
+    def _elo_ratings():
+        _elo.update(__import__("elo").fetch_ratings(boot, cache_path=str(ROOT / "elo_cache.json")))
+        return _elo.get("ratings") or {}
+    data["elo_ratings"] = section("elo", _elo_ratings, fallback={})
+    if health.get("elo", {}).get("ok"):          # optional source: never a failed run, but say when it is stale or empty (elo.fetch_ratings never raises)
+        if not data["elo_ratings"]:
+            health["elo"] = {"ok": True, "empty": True, "note": _elo.get("error") or "source returned no ratings"}
+        elif _elo.get("stale"):
+            health["elo"] = {"ok": True, "stale": True, "note": _elo.get("note") or "using cached ratings"}
     data["swing"] = section("swing", build_swing_data, boot, ds, teams_by_id, plan, data.get("elo_ratings"), fallback={})
     data["transfer_signals"] = {"mode": _mode, "players": len(signals)}
     try:
