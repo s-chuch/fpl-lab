@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-27 23:08 UTC",
+  "generated_at": "2026-12-27 23:23 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -143,8 +143,25 @@ window.FPL_NEWS = {
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Then, after half-time, Rogers almost turned a superb Gustavo Hamer (\u00a35.2m) free-kick into his own net, before Emiliano Martinez (\u00a34.9m) clawed it off the line.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18",
+          "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Morgan Rogers (\u00a38.1m) split the Coventry defence open with an inch-perfect through ball, which Pedro subsequently ran onto and fired into the bottom corner.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18",
+          "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
@@ -579,8 +596,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
