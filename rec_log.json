@@ -2419,20 +2419,20 @@
   "bench": [
    1,
    95,
-   87,
-   154
+   154,
+   87
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "8195d8d30f6b",
+  "code_sha": "2289cc22459c",
   "ft": 1,
   "gw": 18,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-27T19:43:17+00:00",
-  "saved_at_et": "2026-12-27 2:43 PM ET",
+  "saved_at": "2026-12-27T20:22:58+00:00",
+  "saved_at_et": "2026-12-27 3:22 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2468,7 +2468,7 @@
     "id": 4,
     "name": "Gabriel",
     "pos": "DEF",
-    "xp": 3.83
+    "xp": 3.78
    },
    {
     "club": "BHA",
@@ -2517,7 +2517,7 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.26
+    "xp": 3.28
    },
    {
     "club": "BRE",
@@ -2527,18 +2527,18 @@
     "xp": 3.28
    },
    {
+    "club": "CHE",
+    "id": 154,
+    "name": "Palmer",
+    "pos": "MID",
+    "xp": 3.16
+   },
+   {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
     "xp": 3.12
-   },
-   {
-    "club": "CHE",
-    "id": 154,
-    "name": "Palmer",
-    "pos": "MID",
-    "xp": 3.1
    }
   ],
   "status": "pending",
