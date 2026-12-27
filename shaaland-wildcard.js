@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "N.Jackson",
         "bench_ep": 4.19,
         "starter": "João Pedro",
-        "starter_ep": 1.22
+        "starter_ep": 1.24
       },
       {
         "bench": "Silva",
@@ -129,7 +129,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tavernier",
         "bench_ep": 3.92,
         "starter": "Palmer",
-        "starter_ep": 2.76
+        "starter_ep": 2.9
       },
       {
         "bench": "Tzolakis",
@@ -145,7 +145,13 @@ window.FPL_WILDCARD_WATCH = {
       "Tavernier"
     ],
     "bench_order_changed": true,
-    "availability_flags": [],
+    "availability_flags": [
+      {
+        "name": "João Pedro",
+        "label": "DOUBT 75%",
+        "chance": 75
+      }
+    ],
     "xi_ep": [
       {
         "name": "Raya",
@@ -192,7 +198,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.76,
+        "ep_next": 2.9,
         "status": "ok"
       },
       {
@@ -210,8 +216,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "pos": "FWD",
-        "ep_next": 1.22,
-        "status": "ok"
+        "ep_next": 1.24,
+        "status": "doubt"
       }
     ],
     "bench_ep": [
