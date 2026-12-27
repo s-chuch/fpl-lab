@@ -58,11 +58,29 @@ def _clone_user_team(boot, team_id, ds, hist, chips_used, team):
     if not gw:
         return None
     els = {e["id"]: e for e in boot["elements"]}
-    pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{gw}/picks/")
-    ids = [p["element"] for p in pk.get("picks", [])]
+    fh = {c["event"] for c in (hist or {}).get("chips", []) if c.get("name") == "freehit"}
+    # A Free Hit squad reverts after its week, so the squad you carry on with is the last non-Free-Hit one
+    # (same walk-back as refresh.build_plan). `gw` becomes that week, the clone's source gameweek.
+    ids = []
+    for g in range(gw, max(gw - 6, 0), -1):     # a few weeks is plenty (Free Hit weeks are never consecutive)
+        if g in fh:
+            continue
+        try:
+            pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{g}/picks/")
+        except FETCH_ERRORS as e:
+            if g == gw:
+                raise
+            _warn(f"ai_team clone: could not load GW{g} picks: {e}")
+            continue
+        if pk.get("active_chip") == "freehit":
+            continue
+        ids = [p["element"] for p in pk.get("picks", [])]
+        if len(ids) == 15:
+            gw = g
+            break
+        ids = []
     if len(ids) != 15:
         return None
-    fh = {c["event"] for c in (hist or {}).get("chips", []) if c.get("name") == "freehit"}
     paid = {}
     for t in sorted(get(f"https://fantasy.premierleague.com/api/entry/{team_id}/transfers/"), key=lambda t: (t.get("event") or 0, t.get("time") or "")):
         if t.get("event") not in fh:
