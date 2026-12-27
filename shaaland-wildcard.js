@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "N.Jackson",
         "bench_ep": 4.19,
         "starter": "João Pedro",
-        "starter_ep": 1.21
+        "starter_ep": 1.22
       },
       {
         "bench": "Silva",
@@ -210,7 +210,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "pos": "FWD",
-        "ep_next": 1.21,
+        "ep_next": 1.22,
         "status": "ok"
       }
     ],
