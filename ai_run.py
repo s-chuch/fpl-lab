@@ -82,7 +82,10 @@ def model_inputs(boot, team_recovery=None):
     uwins = {}
     try:
         import understat
-        matched, _ = understat.match_to_fpl(understat.player_windows(2026), boot)
+        wins, _status = understat.model_windows(2026)        # live, else the last good cache with stale windows faded out (understat.py)
+        matched, _ = understat.match_to_fpl(wins, boot)
+        if _status.get("stale"):
+            _warn(f"model_inputs: {_status['note']}")
         uwins = matched
     except Exception as e:
         _warn(f"model_inputs: Understat unavailable, continuing without it: {e}")

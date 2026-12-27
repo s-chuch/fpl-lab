@@ -192,7 +192,7 @@ def blend_recent(xg90, xa90, uwin):
     The single place both model_xp and model_outlook take this from."""
     if not (uwin and uwin.get("apps")):
         return xg90, xa90
-    w = recent_weight(uwin)
+    w = recent_weight(uwin) * uwin.get("fresh", 1.0)      # a window from cached (stale) Understat data counts less the older it is (understat.freshness)
     return (1 - w) * xg90 + w * (uwin["xg"] / uwin["apps"]), (1 - w) * xa90 + w * (uwin["xa"] / uwin["apps"])
 
 
@@ -206,7 +206,7 @@ def set_piece_boosts(el, pos, uwin):
     if pos == "GKP":
         return 0.0, 0.0
     pk = corner = 0.0
-    if el.get("penalties_order") == 1 and uwin and uwin.get("apps"):
+    if el.get("penalties_order") == 1 and uwin and uwin.get("apps") and uwin.get("fresh", 1.0) >= 1.0:   # stale window: not his recent form, so no "already counted" arithmetic
         pens_xg = uwin.get("pen_xg")
         if pens_xg is None:
             return 0.0, 0.0        # window without penalty info (older cache shape): do not guess, never stack blindly

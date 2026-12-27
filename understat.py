@@ -8,6 +8,7 @@ Everything here fails soft: on any error the caller falls back to FPL's xG/xA.""
 from __future__ import annotations
 import fpl_common
 import difflib, gzip, json, re, unicodedata, urllib.request
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -104,6 +105,10 @@ def fetch_matches(season):
             if rec:
                 cache["matches"][mid] = rec
     cache["matches"] = {i: v for i, v in cache["matches"].items() if i in wanted}
+    # what model_windows needs to rebuild windows from this cache when Understat later goes down: each wanted match's kick-off and clubs
+    cache["played"] = [{"id": m["id"], "datetime": m["datetime"], "h": {"title": m["h"]["title"]}, "a": {"title": m["a"]["title"]}}
+                       for m in played if m["id"] in cache["matches"]]
+    cache["fetched_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
         CACHE.write_text(json.dumps(cache, separators=(",", ":")))
     except Exception as e:
@@ -128,7 +133,7 @@ def player_windows(season=2026, before=None, fetched=None):
     out = {}
     for name, lst in apps.items():
         last = lst[-WINDOW:]
-        agg = {"apps": len(last), "shots": 0, "sot": 0, "big": 0, "goals": 0, "xg": 0.0,
+        agg = {"last": next(m["datetime"] for m in played if m["id"] == last[-1][0]), "apps": len(last), "shots": 0, "sot": 0, "big": 0, "goals": 0, "xg": 0.0,
                "cc": 0, "big_cc": 0, "assists": 0, "xa": 0.0, "pens": 0, "pen_xg": 0.0, "box": 0, "npxg": 0.0, "npg": 0, "big_missed": 0,
                "corner_cc": 0, "cross_cc": 0, "mins": 0, "team": last[-1][1]}
         for mid, _club in last:
@@ -225,3 +230,71 @@ def match_to_fpl(windows, boot):
         else:
             unmatched.append(uname)
     return out, unmatched
+
+
+# --- Understat down: the model (not the XGA lists) may reuse the last good cache -------------------------------------------------
+# Rule. The XGA "high chance volume" lists present shots as current, so they never read the cache (fetch_matches raises and the lists
+# fall to ESPN / Premier League / FPL). The expected-points model only blends a player's last-4-appearance xG/xA into his season
+# rate (ai_team.blend_recent), so an old window degrades it gently instead of misleading: model_windows(...) gives every window a
+# `fresh` factor from the age of its NEWEST match: 1.0 up to FRESH_DAYS, falling in a straight line to 0 at MAX_STALE_DAYS (the window
+# is then dropped). blend_recent multiplies the recent weight by `fresh`. The penalty-taker boost is a subtraction of the penalty xG
+# "already in his window", which only holds for a window that is really his recent form, so any window with fresh < 1 gets no
+# penalty boost (same as having no window). A cache written before `played` / `fetched_at` existed has no kick-off dates and cannot be
+# aged, so it is not used (fail closed). Live data (Understat reachable) is never aged: fresh is absent (= 1.0).
+FRESH_DAYS = 7
+MAX_STALE_DAYS = 21
+STATUS = {}      # last model_windows outcome, read by refresh.py for _health["understat"]
+
+
+def freshness(age_days):
+    """1.0 up to FRESH_DAYS old, then a straight line down to 0.0 at MAX_STALE_DAYS."""
+    if age_days is None:
+        return 0.0
+    if age_days <= FRESH_DAYS:
+        return 1.0
+    return max(0.0, 1.0 - (age_days - FRESH_DAYS) / float(MAX_STALE_DAYS - FRESH_DAYS))
+
+
+def _parse_kickoff(s):
+    return datetime.strptime(s[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+
+
+def load_cached_fetch():
+    """(played, matches) rebuilt from understat_cache.json, or None when the cache is empty or has no kick-off dates."""
+    c = _load_cache()
+    played = [m for m in c.get("played") or [] if m["id"] in c["matches"]]
+    if not played or not c["matches"]:
+        return None
+    return sorted(played, key=lambda m: m["datetime"]), c["matches"]
+
+
+def model_windows(season=2026, now=None, fetch=None):
+    """(windows, status): player windows for the expected-points model. Live when Understat answers (status["stale"] False); otherwise
+    the last good cache with each window's `fresh` factor set (see the rule above). Never raises. status: stale, newest (date of the
+    newest cached match), age_days, used (windows with fresh > 0), error, note (health text), empty (nothing usable at all)."""
+    global STATUS
+    now = now or datetime.now(timezone.utc)
+    try:
+        wins = player_windows(season, fetched=(fetch or fetch_matches)(season))
+        STATUS = {"stale": False}
+        return wins, STATUS
+    except Exception as e:
+        err = str(e)[:160]
+    cached = load_cached_fetch()
+    if not cached:
+        STATUS = {"stale": False, "empty": True, "error": err, "note": f"{err}; no usable cached matches (cache empty or written before match dates were stored)"}
+        return {}, STATUS
+    wins = player_windows(season, fetched=cached)
+    newest = max(m["datetime"] for m in cached[0])
+    age = (now - _parse_kickoff(newest)).total_seconds() / 86400.0
+    out = {}
+    for name, w in wins.items():
+        f = freshness((now - _parse_kickoff(w["last"])).total_seconds() / 86400.0)
+        if f > 0:
+            out[name] = dict(w, fresh=round(f, 3))
+    STATUS = {"stale": True, "newest": newest[:10], "age_days": round(age, 1), "used": len(out), "error": err,
+              "note": f"using cached matches from {newest[:10]} ({age:.0f} days old); Understat is not serving data ({err}); "
+                      f"{len(out)} of {len(wins)} windows are recent enough (full weight to {FRESH_DAYS} days, none after {MAX_STALE_DAYS}), no penalty boost from them"}
+    if not out:
+        STATUS["empty"] = True
+    return out, STATUS
