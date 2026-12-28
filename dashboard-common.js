@@ -1262,6 +1262,24 @@ function labPickWhat(r){   // what a graded pick did, from the saved reason ("1 
   return /did not play|^only |did not start/.test(w)?"did not play":"no goal or assist";
 }
 // Probability scores (model_scoring.py -> data.model_scoring): Brier / log loss, skill vs the base rate, calibration buckets, paired SEs by gameweek.
+function labChangelog(){
+  const C=window.FPL_CHANGELOG; if(!C||!C.releases||!C.releases.length) return '<p class="note" data-keep>No change log loaded.</p>';
+  let ticks={}; try{ ticks=JSON.parse(localStorage.getItem("lab:cl")||"{}")||{}; }catch(_){ ticks={}; }
+  const total=C.releases.reduce((n,r)=>n+r.changes.length,0);
+  const rel=C.releases.map((r,ri)=>{
+    const done=r.changes.filter((c,ci)=>ticks[r.version+"/"+ci]).length;
+    const rows=r.changes.map((c,ci)=>{ const k=r.version+"/"+ci; return `<li class="lab-cl"><label><input type="checkbox" data-cl="${esc(k)}"${ticks[k]?" checked":""}><span><b>${esc(c.area)}</b> ${esc(c.text)}<br><em>Test: ${esc(c.test)}</em></span></label></li>`; }).join("");
+    return `<details class="card fold"${ri===0?" open":""}><summary><h2>v${esc(r.version)}</h2><span class="foldsum">${esc(r.date)} · ${esc(r.title)} · <span data-clc="${esc(r.version)}">${done}/${r.changes.length}</span> checked</span></summary><ul class="lab-cls">${rows}</ul></details>`; }).join("");
+  return `<div class="card"><h2>Version <span class="lab-ver">v${esc(C.version)}</span></h2><p class="note" data-keep>Newest first. Each line says where the change is and how to check it. Ticks are kept in this browser only. ${total} changes across ${C.releases.length} releases.</p></div>${rel}`;
+}
+function labChangelogWire(body){
+  body.addEventListener("change",e=>{ const cb=e.target.closest("input[data-cl]"); if(!cb) return;
+    let t={}; try{ t=JSON.parse(localStorage.getItem("lab:cl")||"{}")||{}; }catch(_){ t={}; }
+    if(cb.checked) t[cb.dataset.cl]=1; else delete t[cb.dataset.cl];
+    try{ localStorage.setItem("lab:cl",JSON.stringify(t)); }catch(_){}
+    const v=cb.dataset.cl.split("/")[0], det=cb.closest("details"), n=det.querySelectorAll("input[data-cl]").length, d=det.querySelectorAll("input[data-cl]:checked").length;
+    const el=det.querySelector('[data-clc="'+v+'"]'); if(el) el.textContent=d+"/"+n; });
+}
 function labScoring(D){
   const S=D.model_scoring; if(!S) return "";
   const head=`<summary><h3 class="lab-ph3">Probability scores</h3><span class="foldsum">${S.empty?"not enough graded gameweeks yet":`GW${S.gws[0]}-${S.gws[1]} · ${S.rows.toLocaleString()} player-gameweeks`}</span></summary>`;
@@ -1886,6 +1904,7 @@ ${labTemplateAcc(D,they)}
     try{ build(pg.querySelector(".lab-mbody")); }catch(e){ pg.querySelector(".lab-mbody").innerHTML='<p class="note" data-keep>Could not render this page.</p>'; } pages.appendChild(pg);
   };
   addPage("more-pred","Predictions",`Goals, assists, clean sheets &amp; rotation for GW${esc(String((D.predictions||{}).gw||""))}`,body=>{ body.innerHTML=labPred(D); });
+  if(window.FPL_CHANGELOG) addPage("more-changes","Change log",`v${esc(window.FPL_CHANGELOG.version)} · what changed and how to test it`,body=>{ body.innerHTML=labChangelog(); labChangelogWire(body); });
   addPage("more-score","Scorecard","Model vs Target: who finds scorers better",body=>{ body.innerHTML=labScorecard(D); });
   if(D.decision_log||D.rule_tests) addPage("more-declog","Decision log",`${they?"Their":"Your"} moves vs the model's, scored each GW · Form · Fixtures`,body=>{ let sel="weeks"; try{sel=sessionStorage.getItem("lab:declog")||"weeks";}catch(_){} body.innerHTML=labDecPage(D,they,sel); labDecWire(body); });
   { const pg=groups.find(x=>x.id==="plan");      // a Log tab on the Plan page: recommended transfers against what was done

@@ -27,6 +27,7 @@ on:
       - "freehit_planner.py"
       - "freehit-view.js"
       - "swing.js"
+      - "changelog.js"
       - "elo.py"
       - "odds.py"
       - "calibration.json"
