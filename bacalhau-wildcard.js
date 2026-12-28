@@ -253,7 +253,7 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-27",
-      "total_cost": 103.3,
+      "total_cost": 103.2,
       "prices": {
         "Tzolakis": 4.7,
         "De Cuyper": 5.8,
@@ -269,7 +269,7 @@ window.FPL_WILDCARD_WATCH = {
         "Raya": 6.2,
         "Haaland": 15.9,
         "Evanilson": 6.6,
-        "Dewsbury-Hall": 6.7
+        "Dewsbury-Hall": 6.6
       }
     },
     "entry_prices": {
@@ -282,7 +282,7 @@ window.FPL_WILDCARD_WATCH = {
       "Muharemović": 5.4,
       "Ødegaard": 6.7
     },
-    "total_delta": 10.7,
+    "total_delta": 10.6,
     "players": [
       {
         "name": "De Cuyper",
@@ -330,15 +330,6 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
-        "name": "Dewsbury-Hall",
-        "baseline_cost": 6.6,
-        "current_cost": 6.7,
-        "delta": 0.1,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "held"
-      },
-      {
         "name": "Raya",
         "baseline_cost": 6.1,
         "current_cost": 6.2,
@@ -352,6 +343,15 @@ window.FPL_WILDCARD_WATCH = {
         "baseline_cost": 4.6,
         "current_cost": 4.7,
         "delta": 0.1,
+        "entry_cost": null,
+        "delta_since_added": null,
+        "status": "held"
+      },
+      {
+        "name": "Dewsbury-Hall",
+        "baseline_cost": 6.6,
+        "current_cost": 6.6,
+        "delta": 0.0,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -484,12 +484,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-01",
-        "event": "removed",
-        "player": "Tarkowski",
-        "price_at_change": 6.1
-      },
       {
         "date": "2026-12-01",
         "event": "added",
@@ -784,6 +778,14 @@ window.FPL_WILDCARD_WATCH = {
         "player": "Tavernier",
         "from": 6.8,
         "to": 6.7,
+        "delta": -0.1
+      },
+      {
+        "date": "2026-12-27",
+        "event": "price_change",
+        "player": "Dewsbury-Hall",
+        "from": 6.7,
+        "to": 6.6,
         "delta": -0.1
       }
     ]

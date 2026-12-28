@@ -271,19 +271,19 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-27",
-      "total_cost": 105.2,
+      "total_cost": 105.4,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.8,
         "Gabriel": 8.4,
-        "Ajer": 4.7,
+        "Ajer": 4.8,
         "Muharemović": 5.5,
         "Gomez": 5.1,
         "Groß": 6.4,
         "Palmer": 9.5,
         "O.Dango": 6.4,
         "Haaland": 15.9,
-        "João Pedro": 7.6,
+        "João Pedro": 7.7,
         "Tzolakis": 4.7,
         "Tavernier": 6.7,
         "Silva": 5.3,
@@ -302,7 +302,7 @@ window.FPL_WILDCARD_WATCH = {
       "Gabriel": 8.3,
       "João Pedro": 7.5
     },
-    "total_delta": 6.4,
+    "total_delta": 6.6,
     "players": [
       {
         "name": "De Cuyper",
@@ -343,10 +343,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "baseline_cost": null,
-        "current_cost": 4.7,
+        "current_cost": 4.8,
         "delta": null,
         "entry_cost": 4.6,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.2,
         "status": "added"
       },
       {
@@ -415,10 +415,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "baseline_cost": null,
-        "current_cost": 7.6,
+        "current_cost": 7.7,
         "delta": null,
         "entry_cost": 7.5,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.2,
         "status": "added"
       },
       {
@@ -540,22 +540,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-04",
-        "event": "price_change",
-        "player": "Barnes",
-        "from": 6.2,
-        "to": 6.3,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-12-04",
-        "event": "price_change",
-        "player": "Evanilson",
-        "from": 6.7,
-        "to": 6.8,
-        "delta": 0.1
-      },
       {
         "date": "2026-12-04",
         "event": "price_change",
@@ -839,6 +823,22 @@ window.FPL_WILDCARD_WATCH = {
         "from": 6.8,
         "to": 6.7,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-27",
+        "event": "price_change",
+        "player": "Ajer",
+        "from": 4.7,
+        "to": 4.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-27",
+        "event": "price_change",
+        "player": "João Pedro",
+        "from": 7.6,
+        "to": 7.7,
+        "delta": 0.1
       }
     ]
   },
