@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 17:26 UTC",
+  "generated_at": "2026-12-28 18:27 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -132,7 +132,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (2 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Captain candidate (3 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -147,9 +147,18 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 2
+        "captain": 3
       },
       "quotes": [
+        {
+          "source": "Scout",
+          "text": "Captaining De Cuyper while owning Erling Haaland (\u00a315.9m) was certainly not the conventional approach.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
+        },
         {
           "source": "Fix",
           "text": "Our Player Points Projections tool predicts 5.5 FPL points for Fernandes in Gameweek 18, making him an intriguing alternative to Haaland for the captaincy.",
@@ -209,6 +218,14 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
           "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Captaining De Cuyper while owning Erling Haaland (\u00a315.9m) was certainly not the conventional approach.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
         },
         {
           "topic": "captain",
@@ -312,7 +329,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "De Cuyper (BHA) \u2014 Captain candidate (1 buy, 2 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -320,13 +337,25 @@ window.FPL_NEWS = {
       ],
       "player": "De Cuyper",
       "club": "BHA",
-      "tags": [],
+      "tags": [
+        "captain talk"
+      ],
       "id": 115,
-      "verdict": "Leaning buy",
+      "verdict": "Captain candidate",
       "stance": {
+        "captain": 2,
         "buy": 1
       },
       "quotes": [
+        {
+          "source": "Scout",
+          "text": "I did, however, captain Maxim De Cuyper (\u00a35.8m).",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
+        },
         {
           "source": "AAFPL",
           "text": "FPL GW18 Scout Picks \u2013 Defenders Ajer (4.8m), De Cuyper (5.8m) and Silva (5.3m) complete the defence\u2026 Brentford are flying high and face Coventry in FPL GW18.",
@@ -335,17 +364,18 @@ window.FPL_NEWS = {
           ],
           "url": "https://allaboutfpl.com/2026/12/fpl-gw18-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW18 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "source": "Scout",
+          "text": "Captaining De Cuyper while owning Erling Haaland (\u00a315.9m) was certainly not the conventional approach.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
         }
       ],
       "facts": [
-        {
-          "topic": "fitness",
-          "tone": "good",
-          "text": "\u201cNow we have to be patient and see when he\u2019ll be ready to return.\u201d \u2013 Fabian Hurzeler Mitoma\u2019s eventual return will put pressure on De Cuyper, but that may be some distance off yet \u2013 and we\u2019ve seen with Yankuba Minteh (\u00a35.8m) that a return to fitness doesn\u2019t al...",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
-        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -355,28 +385,12 @@ window.FPL_NEWS = {
           "title": "FPL GW18 Scout Picks Based on Stats, Analysis and Matchups"
         },
         {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Like Gro\u00df, De Cuyper avoided a fifth yellow card of the campaign but remains one booking away from a suspension.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "De Cuyper created a match-high five chances at Craven Cottage, including one big chance.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
-        },
-        {
           "topic": "price",
-          "tone": "good",
-          "text": "DE CUYPER DELIVERS AGAIN The attacking returns continue to flow for Maxim De Cuyper (\u00a35.8m).",
+          "tone": "neutral",
+          "text": "I did, however, captain Maxim De Cuyper (\u00a35.8m).",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
         }
       ],
       "tone": "good"
@@ -455,14 +469,6 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "And, in the post-match interviews, there was a big boost to Evanilson\u2019s expected minutes for Gameweek 18.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
-          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
         },
         {
           "topic": "fixture",
@@ -556,7 +562,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Hinshelwood (BHA) \u2014 Fitness or rotation doubts (6 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Hinshelwood (BHA) \u2014 Fitness or rotation doubts (3 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -568,7 +574,7 @@ window.FPL_NEWS = {
       "id": 123,
       "verdict": "Fitness or rotation doubts",
       "stance": {
-        "risk": 6
+        "risk": 3
       },
       "quotes": [
         {
@@ -597,15 +603,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
           "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL  notes: Mitoma injury update + Hinshelwood an option?",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
         }
       ],
       "facts": [
@@ -626,20 +623,12 @@ window.FPL_NEWS = {
           "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
         },
         {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Kostoulas scored his eighth goal of the season against Fulham and also supplied an assist for Hinshelwood\u2019s opener.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
-        },
-        {
           "topic": "form",
           "tone": "neutral",
-          "text": "Both goals came from inside the box, with Hinshelwood accumulating 0.71 xG.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
+          "text": "Player xG xA xFPL Pts Hinshelwood 1.24 0.00 11.99 16 Maddison 1.10 0.04 10.23 10 Jo\u00e3o Pedro 1.19 0.00 9.77 17 Gibbs-White 1.36 0.16 9.77 2 Boscagli 0.55 0.11 9.24 9 Haaland 0.52 0.68 9.11 12 De Cuyper 0.00 0.74 8.82 10 Szoboszlai 0.33 0.56 8.59 10 Isak 1.54 0....",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/",
+          "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
         },
         {
           "topic": "price",
@@ -650,10 +639,10 @@ window.FPL_NEWS = {
           "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
         }
       ],
-      "tone": "mixed"
+      "tone": "bad"
     },
     {
-      "text": "Jo\u00e3o Pedro (CHE) \u2014 Fitness or rotation doubts (2 buy, 1 sell/avoid, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Jo\u00e3o Pedro (CHE) \u2014 Leaning buy (4 buy, 1 sell/avoid, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -662,12 +651,13 @@ window.FPL_NEWS = {
       "player": "Jo\u00e3o Pedro",
       "club": "CHE",
       "tags": [
+        "captain talk",
         "injury/doubt"
       ],
       "id": 165,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Leaning buy",
       "stance": {
-        "buy": 2,
+        "buy": 4,
         "risk": 2,
         "sell": 1
       },
@@ -682,6 +672,15 @@ window.FPL_NEWS = {
           "title": "Best FPL Players for Gameweek 18: Top Five Picks"
         },
         {
+          "source": "Scout",
+          "text": "I talked myself out of buying Jo\u00e3o Pedro (\u00a37.7m), who subsequently scored a hat-trick .",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
+        },
+        {
           "source": "AAFPL",
           "text": "FPL Gameweek 18 Transfer Tips: Players to MONITOR Jo\u00e3o Pedro (\u00a37.5m) \u2013 FWD, Chelsea \u2013 25.1% TSB Joao Pedro made his first start after returning from injury in GW17 and he did mark his comeback in remarkable fashion with a hat-tric...",
           "stance": [
@@ -691,22 +690,13 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
-          "source": "AAFPL",
-          "text": "Xabi Alonso about Joao Pedro\u2019s injury: \u201cHe felt something on the knee so we need to wait.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "source": "Fix",
-          "text": "2026 Who to target in FPL Gameweek 18 Jo\u00e3o Pedro scored a hat-trick.",
+          "source": "Scout",
+          "text": "Jo\u00e3o Pedro\u2019s hat-trick doesn\u2019t prove that buying him was necessarily the correct decision beforehand.",
           "stance": [
             "buy"
           ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/",
-          "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
         }
       ],
       "facts": [
@@ -741,14 +731,6 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/",
           "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro",
-          "source": "Fix",
-          "url": "",
-          "title": ""
         },
         {
           "topic": "form",
@@ -894,7 +876,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Palmer (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Hub",
@@ -904,10 +886,30 @@ window.FPL_NEWS = {
       "club": "CHE",
       "tags": [],
       "id": 154,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "Selling Palmer out of frustration cannot recover the money or time we have already invested in him.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
+        }
+      ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Palmer\u2019s reliability, Jo\u00e3o Pedro\u2019s expected minutes, Bournemouth\u2019s place in our squads and the timing of the Free Hit all require consideration.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
+        },
         {
           "topic": "fixture",
           "tone": "good",
@@ -931,6 +933,14 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw18-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW18 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Cole Palmer (\u00a39.5m) is back, although his return to the sort of FPL reliability we associate with him remains a separate question.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
+          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
         },
         {
           "topic": "price",
@@ -967,20 +977,12 @@ window.FPL_NEWS = {
           "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
         },
         {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The Cherries look defanged at present, with Tavernier epitomising that (no big chances in five).",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
-          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
-        },
-        {
           "topic": "price",
           "tone": "neutral",
-          "text": "Antonio Silva (\u00a35.3m), Tavernier and three other Cherries all escaped their fifth cautions of 2026/27, however.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
-          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
+          "text": "Marcus Tavernier has been sold by 164,539 managers and features in five of the six most popular midfield moves.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/",
+          "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
         }
       ],
       "tone": "neutral"
@@ -1096,7 +1098,7 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Van Hecke (TOT) \u2014 Leaning sell / avoid (1 sell/avoid, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Van Hecke (TOT) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -1110,8 +1112,7 @@ window.FPL_NEWS = {
       "id": 112,
       "verdict": "Leaning sell / avoid",
       "stance": {
-        "sell": 1,
-        "risk": 1
+        "sell": 1
       },
       "quotes": [
         {
@@ -1122,34 +1123,9 @@ window.FPL_NEWS = {
           ],
           "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "source": "Scout",
-          "text": "He\u2019s top for us.\u201d \u2013 Roberto De Zerbi on Jan Paul van Hecke TRUFFERT SUSPENDED FOR GAMEWEEK 18 Leandro Truffert (\u00a35.4m) will miss Gameweek 18 through suspension.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
-          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
         }
       ],
       "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "He\u2019s top for us.\u201d \u2013 Roberto De Zerbi on Jan Paul van Hecke TRUFFERT SUSPENDED FOR GAMEWEEK 18 Leandro Truffert (\u00a35.4m) will miss Gameweek 18 through suspension.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
-          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "James Hill (\u00a36.0m) also banked DefCon points: So too did Jan Paul van Hecke (\u00a35.1m), who was superb on and off the ball on Saturday.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
-          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
-        },
         {
           "topic": "price",
           "tone": "neutral",
@@ -1159,7 +1135,7 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
-      "tone": "mixed"
+      "tone": "neutral"
     }
   ],
   "split": [
@@ -1271,39 +1247,6 @@ window.FPL_NEWS = {
       ],
       "facts": [],
       "tone": "neutral"
-    },
-    {
-      "text": "Boscagli (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Boscagli",
-      "club": "BHA",
-      "tags": [],
-      "id": 114,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "Fellow defender Olivier Boscagli (\u00a34.5m) combined clean sheet points with an assist, despite playing just 63 minutes.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-mitoma-injury-update-hinshelwood-an-option",
-          "title": "FPL  notes: Mitoma injury update + Hinshelwood an option?"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "For managers short of funds, team-mate Olivier Boscagli (\u00a34.5m) is worth keeping an eye on.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/",
-          "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
-        }
-      ],
-      "tone": "good"
     },
     {
       "text": "Calafiori (ARS) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -1485,6 +1428,31 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [],
       "tone": "neutral"
+    },
+    {
+      "text": "Grealish (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Grealish",
+      "club": "EVE",
+      "tags": [],
+      "id": 238,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Moyes will be without loanee Jack Grealish , who is ineligible to face his parent club, Manchester City.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates",
+          "title": "FPL Gameweek 18 team news: Monday\u2019s live injury updates"
+        }
+      ],
+      "tone": "neutral"
     }
   ],
   "links": [
@@ -1512,33 +1480,13 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Who is close to a ban or suspended in FPL Gameweek 18?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/who-is-close-to-a-ban-or-suspended-in-fpl-gameweek-18-2"
+      "title": "FPL Gameweek 18: Best clean sheet odds",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-best-clean-sheet-odds-2"
     },
     {
       "source": "Scout",
-      "title": "FPL Gameweek 18 team news: Monday\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW18 Scout Picks Based on Stats, Analysis and Matchups",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw18-scout-picks-based-on-stats-analysis-and-matchups/"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Jackson + Manzambi return again, Alysson absence",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-jackson-manzambi-return-again-alysson-absence"
-    },
-    {
-      "source": "Fix",
-      "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/"
-    },
-    {
-      "source": "Fix",
-      "title": "Best FPL Players for Gameweek 18: Top Five Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-top-5-players-2026-27/"
+      "title": "When to trust your FPL instincts, chase differentials + use a Free Hit",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit"
     }
   ],
   "no_new": false,
