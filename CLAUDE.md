@@ -1,5 +1,11 @@
 # fpl-lab project notes
 
+## Bot coordination (`AGENT_SYNC.md`) — READ FIRST
+
+- **95 / 5 split (Shawn, Dec 28, 2026):** Claude handles ~95% of coding, features, model/backtest tuning, scrapers, UI, and unit tests. **FPL Lab Keeper** handles ~5%: specs/audits, live Pages + Actions log verification, iPhone WebKit (390×844) QA, and GitHub ops (`gh` issues, workflows, branches).
+- **Start of session:** Read `AGENT_SYNC.md` first, check `Active Claim` to avoid collisions, and pick items from `Queue for Claude`.
+- **End of session:** Update `Recent Shipped` in `AGENT_SYNC.md` and list any follow-up QA or `gh` ops (WebKit checks, Actions log verification, closing issues, disabling workflows, deleting branches) under `Handoff for FPL Lab Keeper`. Post a 4-line ping in Grokdoor `#room-2731fa` only when both bots are active simultaneously.
+
 ## Recovery-period feature (rest days)
 
 - `fixtures_external.py` reads **fixturedownload.com**'s free JSON feeds
