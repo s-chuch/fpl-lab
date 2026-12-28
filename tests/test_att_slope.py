@@ -23,7 +23,6 @@ class AttSlope(unittest.TestCase):
         self.assertAlmostEqual(ai_team.FDR_ATT_SLOPE, 0.20)
         self.assertAlmostEqual(mult(3), 0.94)            # neutral level unchanged, so haul / learned calibrations keep their level
         self.assertGreater(mult(5), 0.5)                 # never near zero or negative at the hardest rating
-        self.assertTrue(ai_team.MODEL_TAG_ATT.endswith("0.20"))
 
     def test_goal_ratios_follow_team_goals_by_fdr(self):
         # team goals by FDR 1..5 relative to the mean (3 seasons, calibrate_att_slope.py): 1.46 / 1.23 / 0.97 / 0.79 / 0.60

@@ -162,16 +162,14 @@ class ModelTag(unittest.TestCase):
         self.assertEqual(pl["gws"]["19"]["model"], "m2")
         self.assertNotIn("model", pred_track.player_record({}, 5, [], now)["gws"]["5"])
 
-    def test_old_learned_file_is_not_applied_by_a_new_model(self):
+    def test_old_learned_file_keeps_the_bridge_but_not_the_captain_pool_shift(self):
         doc = {"model": "m1", "per_position": {"DEF": {"a": 0.4, "b": 0.8, "applied": True}}, "factors": {"rest": {"applied": True, "factor": 0.9}},
                "top": {"applied": True, "shift": -1}, "elite": {"own_applied": True}, "transfers": {"applied": True, "mult": 1.2}, "start": {"50": {"mult": 1.1}}}
         out = ai_team._for_this_model(doc)
-        for k in ("per_position", "factors", "top", "elite"):
-            self.assertNotIn(k, out)
-        self.assertEqual(out["transfers"]["mult"], 1.2)          # does not depend on the xp level
-        self.assertIn("start", out)
-        self.assertIs(ai_team._for_this_model({**doc, "model": ai_team.MODEL_TAG})["per_position"], doc["per_position"])
-        self.assertNotIn("per_position", ai_team._for_this_model({k: v for k, v in doc.items() if k != "model"}))
+        self.assertNotIn("top", out)                              # a level shift for xp >= 5
+        for k in ("per_position", "factors", "elite", "transfers", "start"):
+            self.assertIn(k, out)                                 # bridge until current-tag rows exist; ratios do not depend on the level
+        self.assertIs(ai_team._for_this_model({**doc, "model": ai_team.MODEL_TAG})["top"], doc["top"])
         self.assertEqual(ai_team._for_this_model({}), {})
 
 

@@ -304,9 +304,9 @@ def fit(plog, now=None, reviews=None, model=None):
         old = [g for g in (plog.get("gws") or {}).values() if g.get("graded") and g.get("model") != model]
         doc["skipped"] = {"gws": sorted(g["gw"] for g in old), "rows": sum(len(g.get("rows") or []) for g in old), "model": model}
     doc["by_gw"], doc["misses"] = gw_summary(plog)
-    doc["factors"] = fit_factors(plog, model=model)
-    doc["top"] = fit_top(plog, per, model)
-    doc["elite"] = fit_elite(plog, per, model)
+    doc["factors"] = fit_factors(plog)                  # ratios (rest / minutes / rotation) and the elite weight do not depend on the xp level: all graded rows
+    doc["top"] = fit_top(plog, per, model)              # the captain-pool shift is a level shift: current-tag rows only
+    doc["elite"] = fit_elite(plog, per)
     doc["transfers"] = fit_transfers(reviews)
     doc["start"], doc["start_cal"] = fit_start(plog)
     return doc

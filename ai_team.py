@@ -16,6 +16,8 @@ import copy
 import math
 from datetime import datetime, timedelta
 
+import minutes_model
+
 POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
 SQUAD_SIZE = {"GKP": 2, "DEF": 5, "MID": 5, "FWD": 3}
 XI_MIN = {"GKP": 1, "DEF": 3, "MID": 2, "FWD": 1}
@@ -42,7 +44,8 @@ MAX_HITS = 2
 LEAGUE_AVG_TEAM_XG = 1.4   # goals per team per match, for scaling bookmaker goal expectations
 HALF_SPLIT = 20            # chips reset at GW20
 MODEL_TAG = "m2"           # which expected-points level the logs and learned.json belong to; bump whenever a change moves xp for many players (learn.py fits only
-                           # rows saved under the current tag). m1 = everything before the clean-sheet level fix (v1.5.0: FDR_CS_BASE 0.40 -> 0.23), untagged rows count as m1
+                           # rows saved under the current tag). m1 = everything before v1.5.0; untagged rows count as m1. m2 = v1.5.0: clean-sheet level
+                           # (FDR_CS_BASE 0.40 -> 0.23), attack slope (0.06 -> 0.20) and the P(any) + P(60+) minutes model, all in one step.
 RESULT_VERSION = 2         # shape of a stored gameweek result; a settled result with an older one is rescored once (v2: subbed-off player kept on the bench)
 
 # Expected-points model knobs (values unchanged; each is a judgement call, backtested by calibrate.py)
@@ -94,12 +97,14 @@ def _load_doc():
 
 
 def _for_this_model(doc):
-    """learned.json as the current expected-points model may use it. A file fitted on another level (no `model` tag, or a different one) would shift
-    every xp by the old level's bias, so its xp-dependent parts (per-position line, factors, captain-pool shift, top-50 weights) are dropped until
-    learn.py has refitted on rows saved under MODEL_TAG; what does not depend on the xp level (transfer hurdle, start bands) stays."""
+    """learned.json as the current expected-points model may use it. A file fitted under another MODEL_TAG (no tag = m1) keeps what does not depend
+    on the xp level: the transfer hurdle, the start bands, the rest / minutes / rotation / elite ratios, and also the per-position line as a bridge
+    (the level moved by only about 0.2-0.3 xP for defenders and keepers, and switching the line off changed near-tie Plan picks more than the model
+    change did). Dropped: the captain-pool shift `top` (a level shift for xp >= 5). learn.py refits the line from rows saved under MODEL_TAG only,
+    so the bridge ends once each position has 150 current-tag rows and the new `learned.json` carries the tag."""
     if not doc or doc.get("model") == MODEL_TAG:
         return doc
-    return {k: v for k, v in doc.items() if k not in ("per_position", "factors", "top", "elite")}
+    return {k: v for k, v in doc.items() if k != "top"}
 
 
 LEARNED_DOC = _for_this_model(_load_doc())
@@ -176,7 +181,7 @@ def adjust_xp(pos, xp):
     c = LEARNED.get(pos)
     if c:
         xp = max(0.0, c["a"] + c["b"] * xp)
-    top = LEARNED_DOC.get("top") or {}
+    top = LEARNED_DOC.get("top") or {}        # _for_this_model already dropped it when learned.json belongs to another MODEL_TAG
     if top.get("applied") and xp >= top.get("min_xp", 5.0):
         xp = max(0.0, xp + top.get("shift", 0.0))
     return xp
@@ -258,10 +263,15 @@ def set_piece_boosts(el, pos, uwin):
     return pk, corner
 
 
-def model_xp(el, fixtures, gws_played, uwin=None, recent=None):
+def model_xp(el, fixtures, gws_played, uwin=None, recent=None, minutes=None):
     """Expected points for one gameweek from the player's own numbers and the fixtures:
     minutes security x (appearance + attacking returns + clean sheet + saves - goals conceded + bonus).
-    Everything per fixture, summed (double gameweek = two, blank = zero)."""
+    Everything per fixture, summed (double gameweek = two, blank = zero).
+
+    `minutes` = {"any": P(plays at all), "p60": P(plays 60+)} for a fully fit player (minutes_model.minute_probs; fitness and reported
+    rotation are applied by the caller, as always). With it the appearance points are P(any) + P(60+) (what FPL pays: 1 for playing, 2 for
+    60+) and the clean-sheet points are scaled by P(60+) (FPL only pays a clean sheet for 60+), instead of mp + mp^2 and mp. The attacking,
+    saves, conceded, bonus and DEFCON terms keep the minutes share `mp`. Without `minutes` the old formula runs unchanged."""
     if not fixtures:
         return 0.0
     pos = POS[el["element_type"]]
@@ -292,6 +302,10 @@ def model_xp(el, fixtures, gws_played, uwin=None, recent=None):
         mu = w * _f(el.get("defensive_contribution_per_90")) + (1 - w) * pr["dc"]
         defcon = 2.0 / (1.0 + math.exp(-(mu - thr) / (0.18 * thr)))
     total = 0.0
+    p_any = p60 = None
+    if minutes:
+        p_any = max(0.0, min(1.0, float(minutes["any"])))
+        p60 = max(0.0, min(p_any, float(minutes["p60"])))
     for fx in fixtures:
         fdr = fx.get("fdr") or 3
         fdr_cs = max(FDR_CS_RANGE[0], min(FDR_CS_RANGE[1], FDR_CS_BASE - FDR_CS_SLOPE * (fdr - 3)))
@@ -307,13 +321,18 @@ def model_xp(el, fixtures, gws_played, uwin=None, recent=None):
         if fx.get("xg_against") is not None and pos in ("GKP", "DEF"):
             concede = 0.5 * concede + 0.5 * fx["xg_against"] / 2
         att = attack * fdr_att
-        total += 1 + mp + att + cs * CS_PTS[pos] + saves - concede + bonus + defcon
-    return total * mp
+        if minutes:
+            total += p_any + p60 + mp * (att + saves - concede + bonus + defcon) + p60 * cs * CS_PTS[pos]
+        else:
+            total += 1 + mp + att + cs * CS_PTS[pos] + saves - concede + bonus + defcon
+    return total if minutes else total * mp
 
 
-def model_outlook(el, fixtures, gws_played, uwin=None, recent=None):
+def model_outlook(el, fixtures, gws_played, uwin=None, recent=None, minutes=None):
     """The same ingredients as model_xp, kept apart: {mp, goals, assists, cs} for the fixtures given (expected goals and assists
-    this gameweek, chance of a clean sheet, share of the game he is expected to play). Used for the Predictions card."""
+    this gameweek, chance of a clean sheet, share of the game he is expected to play). Used for the Predictions card.
+    `minutes` (as in model_xp) is carried through as `p_any` / `p60` for callers that want the probabilities; goals, assists, cs and defcon keep
+    the minutes share `mp`, exactly as model_xp's attacking terms do, so the Predictions chances (calibrated on them) do not move."""
     if not fixtures:
         return None
     pos = POS[el["element_type"]]
@@ -350,7 +369,10 @@ def model_outlook(el, fixtures, gws_played, uwin=None, recent=None):
         assists += xa90 * fdr_att * mp
         p_cs_none *= 1 - (0.5 * cs90 + 0.5 * fdr_cs)
         p_dc_none *= 1 - p_dc * mp
-    return {"mp": mp, "goals": goals, "assists": assists, "cs": 1 - p_cs_none, "defcon": 1 - p_dc_none}
+    out = {"mp": mp, "goals": goals, "assists": assists, "cs": 1 - p_cs_none, "defcon": 1 - p_dc_none}
+    if minutes:
+        out["p_any"], out["p60"] = minutes["any"], minutes["p60"]
+    return out
 
 
 HAUL_POINTS = 10     # a "haul": 10+ points in the gameweek (doubled as captain: 20+)
@@ -415,6 +437,7 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, 
     rec = risk.get("recent_minutes") or {}
     club_rest = risk.get("club_rest") or {}
     rot_names = risk.get("rot_names") or {}
+    rstats, tmatches = risk.get("recent_stats") or {}, risk.get("team_matches") or {}
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
     for el in boot["elements"]:
         av = availability(el)
@@ -444,19 +467,20 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, 
             factor = COMBINED_FACTOR_FLOOR
         f1, f2 = fix_next.get(el["team"], []), fix_after.get(el["team"], [])
         uw = (uwins or {}).get(el["id"])
-        m1 = model_xp(el, f1, gws_played, uw, recent) * av * factor
+        mins = minutes_model.minute_probs(el, rstats.get(el["id"]), tmatches.get(el["team"]))       # None without history: the old mp formula runs
+        m1 = model_xp(el, f1, gws_played, uw, recent, mins) * av * factor
         ep = _f(el.get("ep_next"), None) if el.get("ep_next") not in (None, "") else None
         # ep_next mirrors recent form this season (a light recency nudge) and is per fixture, so it is scaled
         # by fitness and by the number of fixtures like the model's own figure
         xp1 = ((1 - EP_NEXT_WEIGHT) * m1 + EP_NEXT_WEIGHT * ep * factor * len(f1)) if ep is not None and f1 else m1      # FPL's ep_next already includes its own chance-of-playing
         if av == 0:
             xp1 = 0.0
-        xp2 = model_xp(el, f2, gws_played, uw, recent) * (1.0 if av > 0.5 else av) * factor
+        xp2 = model_xp(el, f2, gws_played, uw, recent, mins) * (1.0 if av > 0.5 else av) * factor
         raw1 = xp1
         f3 = (fix_third or {}).get(el["team"], []) if fix_third is not None else None
-        xp3 = (model_xp(el, f3, gws_played, uw, recent) * (0.0 if av <= 0 else 1 - (1 - av) * 0.5) * factor) if f3 is not None else None
+        xp3 = (model_xp(el, f3, gws_played, uw, recent, mins) * (0.0 if av <= 0 else 1 - (1 - av) * 0.5) * factor) if f3 is not None else None
         pos_ = POS[el["element_type"]]
-        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent), pos_) * factor, pos_) * av if (f1 and av > 0) else 0.0
+        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent, mins), pos_) * factor, pos_) * av if (f1 and av > 0) else 0.0
         xp1, xp2 = adjust_xp(POS[el["element_type"]], xp1), adjust_xp(POS[el["element_type"]], xp2)
         xp3 = xp2 if xp3 is None else adjust_xp(POS[el["element_type"]], xp3)
         label = " + ".join(f"{fx['opp']} ({fx['side']})" for fx in f1) or "Blank"
