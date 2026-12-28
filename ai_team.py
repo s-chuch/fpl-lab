@@ -58,7 +58,10 @@ COMBINED_FACTOR_FLOOR = 0.85    # rest x minutes x rotation together never cut a
                                 # at home to Leeds, below Barry; the start-model backtest found rest days add nothing to whether a player starts)
 EP_NEXT_WEIGHT = 0.2            # FPL's ep_next mostly repeats form, so it only gets a light weight
 FDR_CS_BASE, FDR_CS_SLOPE, FDR_CS_RANGE = 0.40, 0.07, (0.08, 0.6)   # clean-sheet chance by difficulty rating
-FDR_ATT_BASE, FDR_ATT_SLOPE = 1.12, 0.06                            # attacking returns by difficulty rating
+FDR_ATT_BASE, FDR_ATT_SLOPE = 1.54, 0.20                            # attacking returns by difficulty rating: 0.94 at FDR 3 (as before), 0.20 a step
+                                                                    # (was 1.12 / 0.06: team goals by FDR 1-5 run 1.47 / 1.24 / 0.98 / 0.80 / 0.61 x the mean, calibrate_att_slope.py)
+MODEL_TAG_ATT = "att0.20"                                           # names the attacking slope the logged `xp` rows were made with (player_log.json before 28 Dec used 0.06;
+                                                                    # a refit of learn.py's per-position line on both slopes differs by <0.02 in a and <0.01 in b, so old rows are kept)
 
 # Recent volume boost (Scout-style underperformance signal): a player with lots of recent chances but few goals/assists has his
 # recent Understat rates (xG/xA per appearance over his last understat.WINDOW appearances) trusted more. It raises the weight on the
