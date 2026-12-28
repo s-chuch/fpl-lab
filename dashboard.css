@@ -610,3 +610,7 @@ table.lab-cpt .lab-det[hidden]{display:none!important}
 table.lab-cpt .lab-inf{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:2px;padding:0;border:1px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;vertical-align:middle}
 table.lab-cpt .lab-inf[aria-expanded="true"]{background:var(--muted);color:var(--bg,#fff)}
 table.lab-cpt .pos,.lab-cp .pos{color:#3fb950}table.lab-cpt .neg,.lab-cp .neg{color:#f85149}
+
+.track i.ai{background:var(--blue,#4C8DFF)}
+.cpv{margin:10px 0 6px}.cpv.ok b{color:var(--green)}.cpv.process b{color:var(--red)}.cpv.variance b{color:var(--yellow)}
+details.fold .xi .chip b{font-weight:700}details.fold .xi .chip{min-width:0;overflow-wrap:anywhere}
