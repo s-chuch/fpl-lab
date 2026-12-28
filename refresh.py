@@ -1718,6 +1718,10 @@ def main(team_id=TEAM_ID, out_path=None):
         preds["record"]["legacy"] = pred_track.legacy_view(leg, data.get("volume_log"))
         return preds
     data["predictions"] = section("predictions", _predictions, fallback={})
+    def _model_scoring():
+        import model_scoring, pred_track           # Brier / log loss / calibration on the saved logs (pure; never raises)
+        return model_scoring.build(pred_track.load(pred_track.PLAYER_FILE), pred_track.load(pred_track.log_path(data_file)))
+    data["model_scoring"] = section("model_scoring", _model_scoring, fallback={})
     data["ai_team"] = run_ai_team(data, boot, team_id, ds, chips_used, gws, teams_by_id, team_recovery.get("teams"), hist, inputs, signals)
     data["pred_log"] = section("pred_log", update_pred_log, data.get("pred_log"), ds, boot, plan, data.get("ai_team"), fallback={})
     data["planner"] = section("planner", run_planner, boot, team_id, ds, hist, chips_used, data.get("team") or {}, teams_by_id, inputs, signals, fallback={})

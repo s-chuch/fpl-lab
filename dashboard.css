@@ -643,3 +643,5 @@ details.fold .xi .chip b{font-weight:700}details.fold .xi .chip{min-width:0;over
 .lab-cwl li.lab-cwh{display:block;border-bottom:0;padding:10px 0 2px;font-size:14px}
 .lab-cwl li.lab-cw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:5px 0 5px 10px;font-size:13px;min-width:0}
 .lab-cwl li.lab-cw .note{width:auto;margin:0;flex:1 1 150px;text-align:right;overflow-wrap:anywhere}
+
+.lab-sco[hidden],.lab-sco [hidden]{display:none!important}.lab-sco .lab-rtab{margin:4px 0}.lab-sco .lab-ph3{margin:0}.lab-sco .lab-sc-h{text-align:left;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:8px}.lab-sco .lab-sc-s{color:var(--muted)}.lab-sco .lab-rtab th,.lab-sco .lab-rtab td{padding:3px 3px}.lab-sco .lab-rtab td:last-child{text-align:right}
