@@ -109,21 +109,21 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW16 squad — the GW16 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Groß",
-    "captain_ep": 4.41,
+    "captain_ep": 4.37,
     "vice": "De Cuyper",
-    "vice_ep": 4.85,
+    "vice_ep": 4.83,
     "bench_swaps": [
       {
         "bench": "Haaland",
-        "bench_ep": 6.2,
+        "bench_ep": 6.24,
         "starter": "Isak",
-        "starter_ep": 3.79
+        "starter_ep": 3.81
       },
       {
         "bench": "Dewsbury-Hall",
-        "bench_ep": 3.54,
+        "bench_ep": 3.52,
         "starter": "O.Dango",
-        "starter_ep": 3.28
+        "starter_ep": 3.06
       }
     ],
     "bench_order": [
@@ -138,67 +138,67 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 4.13,
+        "ep_next": 4.08,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.85,
+        "ep_next": 4.83,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 4.28,
+        "ep_next": 4.26,
         "status": "ok"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 4.37,
+        "ep_next": 4.36,
         "status": "ok"
       },
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.94,
+        "ep_next": 3.9,
         "status": "ok"
       },
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.99,
+        "ep_next": 3.87,
         "status": "ok"
       },
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.88,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.92,
+        "ep_next": 3.89,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.41,
+        "ep_next": 4.37,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 3.28,
+        "ep_next": 3.06,
         "status": "ok"
       },
       {
         "name": "Isak",
         "pos": "FWD",
-        "ep_next": 3.79,
+        "ep_next": 3.81,
         "status": "ok"
       }
     ],
@@ -206,25 +206,25 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.33,
+        "ep_next": 3.29,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 6.2,
+        "ep_next": 6.24,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 2.88,
+        "ep_next": 2.9,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.54,
+        "ep_next": 3.52,
         "status": "ok"
       }
     ]
