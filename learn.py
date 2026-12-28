@@ -264,8 +264,17 @@ def fit_transfers(reviews):
     return row
 
 
+def since_model(plog):
+    """player_log restricted to the gameweeks the current expected-points model produced (ai_team.MODEL_TAG_MIN): the per-position line and the
+    captain-pool shift are absolute levels of xp, so rows logged by an earlier model must not feed them."""
+    import ai_team
+    return {**plog, "gws": {k: g for k, g in (plog.get("gws") or {}).items() if int(k) >= ai_team.MODEL_TAG_MIN}}
+
+
 def fit(plog, now=None, reviews=None):
-    data = collect(plog)
+    import ai_team
+    plog_m = since_model(plog)
+    data = collect(plog_m)
     per, before, after = {}, [], []
     for pos in POSITIONS:
         pts = data[pos]
@@ -288,13 +297,14 @@ def fit(plog, now=None, reviews=None):
         per[pos] = row
     doc = {"version": 1, "updated": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
             "gws": sorted(g["gw"] for g in (plog.get("gws") or {}).values() if g.get("graded")),
+            "model_tag_min": ai_team.MODEL_TAG_MIN,
             "per_position": per,
             "mae_before": round(sum(before) / len(before), 3) if before else None,
             "mae_after": round(sum(after) / len(after), 3) if after else None,
             "applied": any(r["applied"] for r in per.values())}
     doc["by_gw"], doc["misses"] = gw_summary(plog)
     doc["factors"] = fit_factors(plog)
-    doc["top"] = fit_top(plog, per)
+    doc["top"] = fit_top(plog_m, per)
     doc["elite"] = fit_elite(plog, per)
     doc["transfers"] = fit_transfers(reviews)
     doc["start"], doc["start_cal"] = fit_start(plog)

@@ -3,7 +3,7 @@ import unittest
 import learn
 
 
-def _log(n_per_pos, slope, shift, gws=(8, 9)):
+def _log(n_per_pos, slope, shift, gws=(19, 20)):
     random.seed(1)
     cols = ["id", "pos", "xp", "o_min", "o_pts"]
     out = {"gws": {}}
@@ -37,6 +37,13 @@ class Learn(unittest.TestCase):
         for r in d["per_position"].values():
             self.assertAlmostEqual(r["b"], 1.0, delta=0.1)
             self.assertLess(abs(r["a"]), 0.35)
+
+    def test_rows_from_an_earlier_model_do_not_feed_the_line(self):
+        d = learn.fit(_log(300, 0.6, 0.0, gws=(8, 9)))      # logged before ai_team.MODEL_TAG_MIN: xp came from the old minutes formula
+        self.assertFalse(d["applied"])
+        self.assertEqual(d["model_tag_min"], __import__("ai_team").MODEL_TAG_MIN)
+        for r in d["per_position"].values():
+            self.assertEqual((r["a"], r["b"], r["n"]), (0.0, 1.0, 0))
 
     def test_ungraded_rows_are_ignored(self):
         log = _log(300, 0.6, 0.0)
