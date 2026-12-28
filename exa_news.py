@@ -13,6 +13,11 @@ Safety rules (a failure here must never break or blank anything):
   * cache: a run within CACHE_HOURS (11) of the last search reuses the file with no spend (push-triggered
     runs, extra dispatches, retries). EXA_FORCE=1 bypasses the cache (local testing only).
   * budget: 6 searches x 2 runs a day x 31 days = 372 (worst case 3 runs a day = 558) < 595.
+  * deadline day (next FPL deadline within DEADLINE_HOURS = 24h): up to DEADLINE_MAX_SEARCHES (8) per run instead of 6;
+    the cache window and the monthly guard are unchanged (budget is always min(cap, left), left = 595 - used).
+    Arithmetic: about 5 deadline days a month x 2 runs x 8 + 26 other days x 2 runs x 6 = 392 (3 runs a day on every
+    day, deadline or not, would be 8 x 3 x 31 = 744 only if every day were a deadline day, which it cannot be;
+    realistic worst case 5 x 3 x 8 + 26 x 3 x 6 = 588 < 595, and the guard stops any overrun regardless).
   * the month is the UTC calendar month (Exa's cycle rolls over at 00:00 UTC on the 1st = 7:00 PM ET on the 31st
     in winter); storage is UTC, the pages show ET (America/Toronto).
   * when searching is skipped for the cap (our counter) or paused (Exa answered 429/402) the previous items stay
@@ -41,6 +46,8 @@ API = "https://api.exa.ai/search"
 MAX_SEARCHES = 6           # hard cap per run: 1 general + up to 5 players
 MONTH_CAP = 600            # hard cap per month (free credit is ~$10, a search costs about a cent)
 SAFETY_MARGIN = 5          # never plan to use the last few searches of the month
+DEADLINE_MAX_SEARCHES = 8  # per run when the next gameweek deadline is within DEADLINE_HOURS (still bounded by the month guard)
+DEADLINE_HOURS = 24
 CACHE_HOURS = 11           # twice-daily crons (12h apart) both search; push / dispatched runs inside the window do not
 RECENT_DAYS = 3
 MAX_SNIPPET = 220
@@ -106,8 +113,27 @@ def next_reset(now: datetime) -> str:
     return datetime(y, m, 1, tzinfo=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def plan_run(prev: dict, now: datetime, force: bool = False) -> dict:
-    """Decide before any network call. {action: search|cached|capped|paused, reason, usage, budget}."""
+def next_deadline(boot: dict | None, now: datetime) -> datetime | None:
+    """First gameweek deadline after `now` from bootstrap events, or None when unknown."""
+    best = None
+    for e in (boot or {}).get("events") or []:
+        d = parse_date(e.get("deadline_time"))
+        if d and d > now and (best is None or d < best):
+            best = d
+    return best
+
+
+def is_deadline_day(deadline: datetime | None, now: datetime) -> bool:
+    return bool(deadline) and timedelta(0) <= deadline - now <= timedelta(hours=DEADLINE_HOURS)
+
+
+def run_cap(deadline: datetime | None, now: datetime) -> int:
+    return DEADLINE_MAX_SEARCHES if is_deadline_day(deadline, now) else MAX_SEARCHES
+
+
+def plan_run(prev: dict, now: datetime, force: bool = False, deadline: datetime | None = None) -> dict:
+    """Decide before any network call. {action: search|cached|capped|paused, reason, usage, budget}.
+    `deadline` = next gameweek deadline (UTC) if known; within 24h the per-run cap is DEADLINE_MAX_SEARCHES."""
     usage = carry_counter(prev, now)
     left = MONTH_CAP - SAFETY_MARGIN - usage["searches"]
     if usage.get("blocked"):
@@ -120,7 +146,7 @@ def plan_run(prev: dict, now: datetime, force: bool = False) -> dict:
               key=lambda d: d or datetime.min.replace(tzinfo=timezone.utc))
     if not force and gen and now - gen < timedelta(hours=CACHE_HOURS):
         return {"action": "cached", "usage": usage, "budget": 0, "reason": f"searched less than {CACHE_HOURS}h ago"}
-    return {"action": "search", "usage": usage, "budget": min(MAX_SEARCHES, left), "reason": ""}
+    return {"action": "search", "usage": usage, "budget": min(run_cap(deadline, now), left), "reason": ""}
 
 
 def stamp(obj: dict, status: str, reason: str, now: datetime) -> dict:
@@ -370,7 +396,12 @@ def main() -> int:
         return 0
     now = utcnow()
     prev = read_previous()
-    plan = plan_run(prev, now, os.environ.get("EXA_FORCE") == "1")
+    boot = None
+    try:
+        boot = fpl_common.get(BOOTSTRAP)
+    except Exception as e:                       # deadline-day bonus is optional: fall back to the normal cap
+        log.warning(f"bootstrap unavailable ({e}): normal search cap")
+    plan = plan_run(prev, now, os.environ.get("EXA_FORCE") == "1", next_deadline(boot, now))
     usage, budget = plan["usage"], plan["budget"]
     if plan["action"] == "cached":
         print(f"exa_news.py: cache hit ({plan['reason']}) - no searches")
@@ -382,7 +413,8 @@ def main() -> int:
         if any(prev.get(k) != want[k] for k in ("status", "status_reason", "reset_at")):
             write_output(want)          # only when something changed: no commit churn
         return 0
-    boot = fpl_common.get(BOOTSTRAP)
+    if boot is None:
+        boot = fpl_common.get(BOOTSTRAP)
     gw = current_gw(boot)
     cands = build_candidates(boot, load_squads())
     try:
@@ -396,7 +428,7 @@ def main() -> int:
     limit_hit = None
     # 1 general search
     queries = [(f"Premier League injury news gameweek {gw} FPL", None)]
-    queries += [(f"{c['full']} {c['club']} injury fitness news", c) for c in cands[:MAX_SEARCHES - 1]]
+    queries += [(f"{c['full']} {c['club']} injury fitness news", c) for c in cands[:max(budget - 1, 0)]]
     for q, c in queries[:budget]:
         used += 1
         try:
