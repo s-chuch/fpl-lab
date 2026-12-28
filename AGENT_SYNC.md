@@ -9,7 +9,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 - **Standing rules (both):** Every UI/data change goes to **both** dashboards (`index.html`/`data.js` for Shaaland `1360999` and `bacalhau.html`/`bacalhau-data.js` for Bacalhau `1360920`). All times in ET (`America/Toronto`). Never touch `x-posts.js`. Issue assignee is `s-chuch` (never `vickichowder`). Never commit secrets.
 
 ## Active Claim (Lock)
-- Claude | Model backtests: team-rating vs FDR, P(60+ min), probability scoring (read-only on live model; scripts + docs only) | main | Dec 28, 2026 ~2:15 PM ET
+- **None (idle)** — claim before editing: `Owner | Scope | Branch/HEAD | Started ET`
 
 ## Queue for Claude (95% Build Backlog — Approved Dec 28, 2026)
 All ten items are shipped (Dec 28, 2026):
@@ -31,9 +31,11 @@ All ten items are shipped (Dec 28, 2026):
 - WebKit 390×844: Plan > Chips and Strategy > Chips & Hits "Blank / double windows" card (empty until a blank/double GW enters the 8-GW swing); after the next refresh check `_health.chip_windows` is ok.
 - WebKit 390×844: More → Plan → Free Hit Lock/Exclude (both pages; reload keeps choices; 3 locked GKP shows a message); Plan pitch `≤3d` badge; Target > Differential chip; News card "N muted".
 - Actions: run `python -m unittest tests.test_freehit_planner` where scipy is installed; confirm next refresh `_health` ok for `chip_windows`, and that `news_site_health.json` is committed.
+- WebKit 390×844: More > Scorecard > folded "Probability scores" card (both pages). After next refresh confirm `_health.model_scoring` ok.
 - *(Claude: add any WebKit 390×844 QA, Actions log check, issue close, workflow disable, or branch cleanup items here after pushing.)*
 
 ## Recent Shipped (Last 5)
+- Dec 28, 2026 · Claude · Model backtests (no live model change): team rating vs FDR (`docs/team_rating_backtest.md`), P(60+ min) (`docs/minutes60_backtest.md`), plus `model_scoring.py` Probability scores card on Scorecard.
 - Dec 28, 2026 · Claude · Queue items 3-10: xA/bonus backtest (no change), news-site muting + Exa deadline-day 8/run, Differential chip, hit threshold +4.0 net, chip windows card, Free Hit Lock/Exclude, `≤3d` badge.
 - Dec 28, 2026 · Claude · scipy tests skip when missing, scipy/numpy pinned, ledger refreshed.
 - `21990f3` · Dec 28, 2026 · Claude · Review > Captain overhaul.
