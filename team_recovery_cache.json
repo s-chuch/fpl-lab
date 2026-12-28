@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-28T00:08:32.521718+00:00",
+    "fetched_at": "2026-12-28T01:47:04.813348+00:00",
     "target_gw": 18,
     "anchor": "2026-12-29T18:00:00+00:00",
     "teams": {
@@ -11,7 +11,7 @@
           "date": "2026-12-27",
           "competition": "Premier League",
           "opponent": "Crystal Palace",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -32,7 +32,7 @@
           "date": "2026-12-27",
           "competition": "Premier League",
           "opponent": "Chelsea",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -74,7 +74,7 @@
           "date": "2026-12-27",
           "competition": "Premier League",
           "opponent": "Nott'm Forest",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -116,7 +116,7 @@
           "date": "2026-12-27",
           "competition": "Premier League",
           "opponent": "Arsenal",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -179,7 +179,7 @@
           "date": "2026-12-27",
           "competition": "Premier League",
           "opponent": "Man Utd",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",
@@ -410,7 +410,7 @@
           "date": "2026-12-27",
           "competition": "Premier League",
           "opponent": "Coventry",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2026-12-30",

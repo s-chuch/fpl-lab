@@ -1,11 +1,51 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 00:34 UTC",
+  "generated_at": "2026-12-28 01:47 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Evanilson (BOU) \u2014 Leaning keep / hold (2 keep, 1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Barnes (NEW) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [],
+      "id": 453,
+      "verdict": "Mixed: some say buy, some say sell",
+      "stance": {
+        "buy": 1,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "But Barnes is a classic case of DON\u2019T BUY, DON\u2019T SELL .",
+          "stance": [
+            "buy",
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "There probably won\u2019t be many takers in the upcoming weeks, either, with Brighton, Arsenal and Leeds to come soon: BARNES + FERNANDEZ-PARDO GO CLOSE Above: Players sorted by expected goal involvement (xGI) in Newcastle v Man City No return for Harvey Barnes (\u00a36...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        }
+      ],
+      "tone": "bad"
+    },
+    {
+      "text": "Evanilson (BOU) \u2014 Fitness or rotation doubts (2 keep, 2 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -15,10 +55,10 @@ window.FPL_NEWS = {
       "club": "BOU",
       "tags": [],
       "id": 79,
-      "verdict": "Leaning keep / hold",
+      "verdict": "Fitness or rotation doubts",
       "stance": {
         "hold": 2,
-        "risk": 1
+        "risk": 2
       },
       "quotes": [
         {
@@ -29,6 +69,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "Scout",
+          "text": "READ MORE : Hull 1-1 Liverpool: Wirtz, Gakpo + Barcola updates, more Isak woe READ MORE : Spurs 1-0 Bournemouth: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 READ MORE : Fulham 0-4 Brighton: Mitoma injury update + Hi...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
         },
         {
           "source": "AAFPL",
@@ -50,6 +99,14 @@ window.FPL_NEWS = {
         }
       ],
       "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "READ MORE : Hull 1-1 Liverpool: Wirtz, Gakpo + Barcola updates, more Isak woe READ MORE : Spurs 1-0 Bournemouth: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 READ MORE : Fulham 0-4 Brighton: Mitoma injury update + Hinshelwood an option?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        },
         {
           "topic": "role",
           "tone": "bad",
@@ -158,7 +215,7 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "good",
-          "text": "December 27 16 comments 27 December 2026 16 comments A Joao Pedro (\u00a37.6m) hat-trick \u2013 and early exit \u2013 stole the Fantasy headlines on Sunday, as Chelsea claimed a 3-1 win over Coventry City.",
+          "text": "December 27 25 comments 27 December 2026 25 comments A Joao Pedro (\u00a37.6m) hat-trick \u2013 and early exit \u2013 stole the Fantasy headlines on Sunday, as Chelsea claimed a 3-1 win over Coventry City.",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18",
           "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?"
@@ -388,36 +445,6 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Barnes (NEW) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [],
-      "id": 453,
-      "verdict": "Mixed: some say buy, some say sell",
-      "stance": {
-        "buy": 1,
-        "sell": 1
-      },
-      "quotes": [
-        {
-          "source": "AAFPL",
-          "text": "But Barnes is a classic case of DON\u2019T BUY, DON\u2019T SELL .",
-          "stance": [
-            "buy",
-            "sell"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -551,8 +578,17 @@ window.FPL_NEWS = {
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [],
-      "tone": "neutral"
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Hopefully, it\u2019s not that bad and he\u2019ll be ready for Nottingham.\u201d \u2013 Matthias Jaissle on Malick Thiaw As a glimmer of hope for Morgan Gibbs-White (\u00a38.0m) et al, Newcastle still haven\u2019t kept a home clean sheet in 2026/27.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
@@ -595,11 +631,52 @@ window.FPL_NEWS = {
       "facts": [
         {
           "topic": "form",
+          "tone": "good",
+          "text": "Erling Haaland (\u00a315.9m) ended his Magpies drought, delivering a 12-point haul.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        },
+        {
+          "topic": "form",
           "tone": "neutral",
           "text": "Above: Alexander Isak has very similar underlying numbers to Erling Haaland in the last seven Gameweeks (24 shots apiece, 22 v 23 shots in the box, 8 v 10 big chances) but has failed to find the net once, while the Norwegian embarked on a seven-goal run .",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
           "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Haaland had earlier strolled through to open the scoring, bagging his 16th of the campaign, while Jeremy Doku (\u00a37.4m) curled in an excellent winner shortly after Jacob Murphy \u2018s (\u00a35.9m) leveller.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "J.Angulo (SUN) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "J.Angulo",
+      "club": "SUN",
+      "tags": [],
+      "id": 651,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "The other was Sunderland\u2019s Nilson Angulo (\u00a34.9m), who registered a match-high 13 defensive contributions alongside his goal.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
         }
       ],
       "tone": "neutral"
@@ -627,8 +704,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_with_articles": 3
 };
