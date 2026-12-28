@@ -1261,10 +1261,41 @@ function labPickWhat(r){   // what a graded pick did, from the saved reason ("1 
   if(g||a) return [g?(g>1?g+" goals":"goal"):"",a?(a>1?a+" assists":"assist"):""].filter(Boolean).join(" + ");
   return /did not play|^only |did not start/.test(w)?"did not play":"no goal or assist";
 }
+// Probability scores (model_scoring.py -> data.model_scoring): Brier / log loss, skill vs the base rate, calibration buckets, paired SEs by gameweek.
+function labScoring(D){
+  const S=D.model_scoring; if(!S) return "";
+  const head=`<summary><h3 class="lab-ph3">Probability scores</h3><span class="foldsum">${S.empty?"not enough graded gameweeks yet":`GW${S.gws[0]}-${S.gws[1]} · ${S.rows.toLocaleString()} player-gameweeks`}</span></summary>`;
+  if(S.empty) return `<details class="card fold lab-sco">${head}<p class="note" data-keep>${esc(S.reason||"Not enough graded gameweeks yet")}. Once two gameweeks have settled this scores every chance the model logged (goal, assist, DEFCON, start, haul) against what happened.</p></details>`;
+  const pct=(x,d=1)=>x==null?"–":(100*x).toFixed(d)+"%", sk=x=>x==null?"–":(x>0?"+":"")+(100*x).toFixed(1)+"%";
+  const LB={goal:"Goal",assist:"Assist",gi:"Goal or assist",dc:"DEFCON",start:"Starts",haul:"Haul (10+ pts)",p_goals:"Top 10 goals",p_assists:"Top 10 assists",p_gi:"Top 10 goal/assist",p_defcon:"Top 10 DEFCON",p_clean_sheets:"Top 10 clean sheets"};
+  // reading: the paired difference in Brier (model minus base rate; negative = better) against its gameweek-clustered standard error
+  const read=m=>{ if(m.small) return `<span class="lab-sc-s">n too small</span>`; if(m.diff==null||m.se==null||m.skill==null) return `<span class="lab-sc-s">no base rate</span>`;
+    const t=m.diff/m.se, tip=`Brier ${m.diff>0?"+":""}${m.diff} ±${m.se} against the base rate (clustered by gameweek)`;
+    if(t<-2) return `<b class="pos" title="${tip}">better</b>`; if(t>2) return `<b class="neg" title="${tip}">worse</b>`; return `<span title="${tip}">same (noise)</span>`; };
+  const row=k=>{ const m=(S.players||{})[k]||(S.picks||{})[k]; if(!m) return ""; return `<tr><td>${LB[k]}${m.thin&&!m.small?` <small title="${m.events} events">(few)</small>`:""}</td><td>${m.n.toLocaleString()}</td><td>${m.brier!=null?labNum(m.brier,3):"–"}</td><td class="${m.skill>0.005?"lab-win":m.skill<-0.005?"neg":""}">${m.small?"–":sk(m.skill)}</td><td>${read(m)}</td></tr>`; };
+  const pk=["p_goals","p_assists","p_gi","p_defcon","p_clean_sheets"].filter(k=>(S.picks||{})[k]);
+  const main=`<table class="lab-rtab"><thead><tr><th>Forecast</th><th>n</th><th>Brier</th><th>Skill</th><th>Reading</th></tr></thead><tbody>${["goal","assist","gi","dc","start","haul"].map(row).join("")}${pk.length?`<tr><td colspan="5" class="lab-sc-h">Top-10 lists (vs everyone logged)</td></tr>${pk.map(row).join("")}`:""}</tbody></table>`;
+  const cal=["goal","assist","gi","dc","start","haul"].filter(k=>(S.players||{})[k]&&S.players[k].bins).map(k=>{const m=S.players[k];
+    return m.bins.map((b,i)=>`<tr><td>${i===0?LB[k]:""}</td><td>${pct(b[0],0)}-${pct(b[1],0)}</td><td>${pct(b[3])}</td><td class="${m.small||b[2]<30?"":Math.abs(b[4]-b[3])>0.05?"neg":""}">${pct(b[4])}</td><td>${b[2]}${b[2]<30?" ·":""}</td></tr>`).join("");}).join("");
+  const calT=cal?`<h4 class="lab-ph4">Calibration: said vs actual</h4><table class="lab-rtab"><thead><tr><th>Forecast</th><th>Bucket</th><th>Said</th><th>Actual</th><th>n</th></tr></thead><tbody>${cal}</tbody></table><p class="note" data-keep>Rows with a dot have fewer than 30 players: do not read them. Red actual = more than 5 points away from what was said.</p>`:"";
+  const X=S.xp||{}; let xpT="";
+  if(X.bands&&X.bands.length){
+    const vf=X.vs_form, vpm=X.vs_pos_mean;
+    const cmp=(l,v)=>v&&v.se!=null?`${l}: ${v.diff<0?"closer by":"further by"} ${labNum(Math.abs(v.diff),2)} pts ±${labNum(v.se,2)}`:"";
+    xpT=`<h4 class="lab-ph4">Expected points: average miss</h4><p class="note" data-keep>${X.small?"n too small. ":""}Average miss ${labNum(X.mae,2)} pts per player (model ${X.bias>0?"too high":"too low"} by ${labNum(Math.abs(X.bias),2)} on average). ${[cmp("vs FPL form",vf),cmp("vs position average",vpm)].filter(Boolean).join(" · ")}.</p>
+      <table class="lab-rtab"><thead><tr><th>Expected pts</th><th>n</th><th>Said</th><th>Actual</th><th>Miss</th></tr></thead><tbody>${X.bands.map(b=>`<tr><td>${b[0]}-${b[1]>=99?"+":b[1]}</td><td>${b[2]}</td><td>${labNum(b[3],2)}</td><td>${labNum(b[4],2)}</td><td>${labNum(b[5],2)}</td></tr>`).join("")}${(X.pos||[]).map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${labNum(b[2],2)}</td><td>${labNum(b[3],2)}</td><td>${labNum(b[4],2)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  const V=S.vs_target||{}; let vt="";
+  if(V.gi){ const f=(m,ptsMode)=>m.small?"n too small":(m.se==null?"":Math.abs(m.diff)>2*m.se?(m.diff>0?"model ahead":"Target ahead"):"within noise");
+    vt=`<p class="note" data-keep>Model top 10 vs Target top 10, same gameweeks: goal or assist ${pct(V.gi.model,0)} vs ${pct(V.gi.target,0)} (${V.gi.diff>0?"+":""}${(100*V.gi.diff).toFixed(0)} pts ±${(100*V.gi.se).toFixed(0)}, ${f(V.gi)})${V.pts?` · attacking points per pick ${labNum(V.pts.model,2)} vs ${labNum(V.pts.target,2)} (${f(V.pts)})`:""}.</p>`; }
+  return `<details class="card fold lab-sco">${head}
+    <p class="note" data-keep>Brier score = average squared miss of a chance (lower is better). Skill = how much lower it is than always saying the base rate for that position: 0% is no better, minus is worse. "Reading" compares the two with a standard error that treats each gameweek as one block, because players in one gameweek share results. This covers every player the model rated, not only ${W.Your.toLowerCase()} squad.</p>
+    ${main}${calT}${xpT}${vt}</details>`;
+}
 function labScorecard(D){
   const P=D.predictions||{}, R=P.record||{}, T=R.target||{}, M=R.model_same_weeks||{};
   const snap=P.snapshot?`<p class="note">Player snapshots: ${P.snapshot.players} players saved for GW${P.snapshot.gw} (${P.snapshot.saved_gws} gameweek${P.snapshot.saved_gws===1?"":"s"} so far). Each holds the inputs, the model's chances and Target's rank at the deadline, and what the player then did, so the model can be tuned on this season's own data.</p>`:"";
-  if(!T.n) return `<p class="note" data-keep>Starts once GW${esc(String((R.pending||[P.gw])[0]||P.gw||""))} is settled. At every deadline the model's top 10 (goals, assists, goal or assist) and the Target tab's top 10 are saved, then both are marked against what players actually did: scored, assisted, or either. After a few gameweeks this shows which one finds scorers better, and whether the two should be blended.</p>${snap}${labLearning(D)}`;
+  if(!T.n) return `<p class="note" data-keep>Starts once GW${esc(String((R.pending||[P.gw])[0]||P.gw||""))} is settled. At every deadline the model's top 10 (goals, assists, goal or assist) and the Target tab's top 10 are saved, then both are marked against what players actually did: scored, assisted, or either. After a few gameweeks this shows which one finds scorers better, and whether the two should be blended.</p>${snap}${labScoring(D)}${labLearning(D)}`;
   const pc=(h,n)=>n?Math.round(100*h/n):null, fmt=(h,n)=>n?`${h}/${n} · ${pc(h,n)}%`:"–";
   const rows=[["Goal or assist",M.gi,[T.gi,T.n]],["Scores a goal",M.goals,[T.goal,T.n]],["Makes an assist",M.assists,[T.assist,T.n]]];
   const PT=R.points||{}, ptsRow=(PT.target&&PT.target[1])?`<tr><td>Attacking pts per pick</td><td class="${((PT.ap||[])[0]??0)>(PT.target[0]??0)?"lab-win":""}">${(PT.ap||[])[0]!=null?labNum((PT.ap||[])[0],2):"–"}${PT.ap[1]?" (points list)":""}</td><td class="${(PT.target[0]??0)>((PT.ap||[])[0]??0)?"lab-win":""}">${labNum(PT.target[0],2)}</td></tr>`:"";
@@ -1279,7 +1310,7 @@ function labScorecard(D){
   return `<p class="note" data-keep>Same gameweeks, same marking, top 10 each. ${verdict}</p>
     <table class="lab-rtab"><thead><tr><th>Top 10 that…</th><th>Model</th><th>Target</th></tr></thead><tbody>${body}${ptsRow}${T.started!=null?`<tr><td>Target picks who started</td><td>–</td><td>${fmt(T.started,T.n)}</td></tr>`:""}</tbody></table>
     <h4 class="lab-ph4">By gameweek (goal / assist / either)</h4>
-    <table class="lab-rtab"><thead><tr><th>GW</th><th>Model</th><th>Target</th></tr></thead><tbody>${gws}</tbody></table>${byGw}${snap}${labLearning(D)}`;
+    <table class="lab-rtab"><thead><tr><th>GW</th><th>Model</th><th>Target</th></tr></thead><tbody>${gws}</tbody></table>${byGw}${snap}${labScoring(D)}${labLearning(D)}`;
 }
 // ---------------------------------------------------------------- PREDICTIONS: the live gameweek (live-data.js .pred, live_update.pred_live)
 function labPredLiveHtml(){
