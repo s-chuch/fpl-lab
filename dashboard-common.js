@@ -475,15 +475,16 @@ function shortReason(r){
 // Why a move was picked beyond expected points: one short line (top reasons for the player coming in), the rest folded.
 function transferReasons(t){
   const inn=(t.reasons_in||[]), out=(t.reasons_out||[]);
-  if(!inn.length&&!out.length) return "";
+  const hit=t.hit_why?`<div class="detail note" data-keep><b class="neg">${esc(t.hit_why)}</b></div>`:"";
+  if(!inn.length&&!out.length) return hit;
   const top=inn.slice(0,3).map(shortReason).join(" · ");
   const all=(inn.length>3||out.length)?`<details class="fold"><summary>All signals${t.adj?` (${t.adj>0?"+":""}${t.adj} pts)`:""}</summary><div class="note">In: ${esc(inn.map(shortReason).join(" · ")||"–")}<br>Out: ${esc(out.map(shortReason).join(" · ")||"–")}</div></details>`:"";
-  return `${top?`<div class="detail note">Why: ${esc(top)}</div>`:""}${all}`;
+  return `${hit}${top?`<div class="detail note">Why: ${esc(top)}</div>`:""}${all}`;
 }
 function plannerCard(D){
   const P=D.planner||{}; if(!(P.steps||[]).length) return "";
   const rows=P.steps.map(s=>{
-    const mv=(s.moves||[]).map(m=>`${esc(m.out)} → <b>${esc(m.in)}</b> <span class="note">${esc(m.pos)} · £${m.sell.toFixed(1)}→£${m.cost.toFixed(1)} · xP ${(m.xp_out||[])[0]??"–"}→${(m.xp_in||[])[0]??"–"}</span>${transferReasons({reasons_in:m.reasons_in,reasons_out:m.reasons_out,adj:m.adj})}`).join("<br>")||`<span class="note">Roll${s.ft_after!=null?" · "+s.ft_after+" FT banked":""}</span>`;
+    const mv=(s.moves||[]).map(m=>`${esc(m.out)} → <b>${esc(m.in)}</b> <span class="note">${esc(m.pos)} · £${m.sell.toFixed(1)}→£${m.cost.toFixed(1)} · xP ${(m.xp_out||[])[0]??"–"}→${(m.xp_in||[])[0]??"–"}</span>${transferReasons({reasons_in:m.reasons_in,reasons_out:m.reasons_out,adj:m.adj,hit_why:m.hit_why})}`).join("<br>")||`<span class="note">Roll${s.ft_after!=null?" · "+s.ft_after+" FT banked":""}</span>`;
     return `<tr><td>GW${s.gw}</td><td style="white-space:normal">${mv}${s.hits?` <b class="neg">-${s.hits*4}</b>`:""}</td><td>${s.xp}</td><td>${esc(s.captain)}</td></tr>`;
   }).join("");
   const head=P.recommend==="follow"
@@ -499,7 +500,7 @@ function plannerCardCompact(D){
     const mv=(s.moves||[]);
     const line=mv.length?mv.map(m=>`${esc(m.out)} → <b>${esc(m.in)}</b>`).join(", "):`<span class="note">Roll${s.ft_after!=null?" · "+s.ft_after+" FT banked":""}</span>`;
     const hit=s.hits?` <b class="neg">−${s.hits*4}</b>`:"";
-    const det=mv.map(m=>`<div class="plmove"><b>${esc(m.out)} → ${esc(m.in)}</b> <span class="note">${esc(m.pos)} · £${Number(m.sell).toFixed(1)}→£${Number(m.cost).toFixed(1)} · xP ${(m.xp_out||[])[0]??"–"}→${(m.xp_in||[])[0]??"–"}</span>${transferReasons({reasons_in:m.reasons_in,reasons_out:m.reasons_out,adj:m.adj})}</div>`).join("");
+    const det=mv.map(m=>`<div class="plmove"><b>${esc(m.out)} → ${esc(m.in)}</b> <span class="note">${esc(m.pos)} · £${Number(m.sell).toFixed(1)}→£${Number(m.cost).toFixed(1)} · xP ${(m.xp_out||[])[0]??"–"}→${(m.xp_in||[])[0]??"–"}</span>${transferReasons({reasons_in:m.reasons_in,reasons_out:m.reasons_out,adj:m.adj,hit_why:m.hit_why})}</div>`).join("");
     return `<details class="plrow"><summary><span class="plgw">GW${s.gw}</span><span class="plline">${line}${hit} <span class="plcap">· C ${esc(s.captain)}</span></span></summary><div class="plbody">${det}<div class="note">Team xP ${s.xp}${s.ft_after!=null?" · "+s.ft_after+" FT after":""}${s.bank!=null?" · bank £"+Number(s.bank).toFixed(1):""}</div></div></details>`;
   }).join("");
   const head=P.recommend==="follow"
@@ -617,7 +618,7 @@ function aiPlanCard(D,who){
     :(P.transfers.length?P.transfers.map(t=>{
         const why=(t.reasons_in||[]).slice(0,4).map(r=>`<span class="pill free">${esc(shortReason(r))}</span>`).join(" ");
         const outWhy=(t.reasons_out||[]).length?`<div class="note">Selling: ${esc((t.reasons_out).map(shortReason).join(" · "))}</div>`:"";
-        return `<div class="tmove"><div class="tm-top"><b>${esc(t.out)} → ${esc(t.in)}</b><span class="pos">+${t.gain} pts${t.hit?` <span class="neg">· −4 hit</span>`:""}</span></div><div class="note">£${(t.sell??0).toFixed(1)}m → £${(t.cost_in??0).toFixed(1)}m</div>${why?`<div class="tm-why">${why}</div>`:""}${outWhy}</div>`;}).join(""):`<div class="note">No transfers: rolls ${P.ft_before??0} free transfer${P.ft_before===1?"":"s"}</div>`);
+        return `<div class="tmove"><div class="tm-top"><b>${esc(t.out)} → ${esc(t.in)}</b><span class="pos">+${t.gain} pts${t.hit?` <span class="neg">· −4 hit</span>`:""}</span></div><div class="note">£${(t.sell??0).toFixed(1)}m → £${(t.cost_in??0).toFixed(1)}m</div>${t.hit_why?`<div class="note" data-keep><b class="neg">${esc(t.hit_why)}</b></div>`:""}${why?`<div class="tm-why">${why}</div>`:""}${outWhy}</div>`;}).join(""):`<div class="note">No transfers: rolls ${P.ft_before??0} free transfer${P.ft_before===1?"":"s"}</div>`);
   const CN={wildcard:"Wildcard",freehit:"Free Hit",bboost:"Bench Boost","3xc":"Triple Captain"};
   const CW=(P.chip_watch||{}), wl=Object.keys(CW).map(c=>`${CN[c]||c}: +${CW[c].now} this GW (needs ${CW[c].min}+${CW[c].best_later!=null?`; best ahead GW${CW[c].best_gw} +${CW[c].best_later}`:""})`);
   const chips=P.chip&&P.chip_info?`Playing ${P.chip_info.name} · ${P.chip_info.reason}`:(A.chips_available||[]).length?`${(A.chips_available).map(c=>CN[c]||c).join(", ")} available (same as ${who||"you"}) — held${wl.length?": "+wl.map(esc).join(" · "):""}`:`No chips left (same as ${who||"you"}); they reset at GW20`;

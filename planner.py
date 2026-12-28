@@ -60,6 +60,20 @@ def _swaps(state, V, k, cands, adj):
     return res[:SWAPS_PER_STATE]
 
 
+def _hit_gate(mv, idx, before, after, V, k):
+    """The same -4 hit test the AI team uses (ai_team.hit_check): move number `idx` of a gameweek is a hit when the state's free transfers
+    are used up; it must add HIT_NET_MIN expected points over HIT_HORIZON gameweeks after the 4 (HIT_NET_MIN_FLAGGED when it sells a flagged
+    starter). Returns the move (with the reason on a hit) or None when it is not worth the hit."""
+    if idx < before["ft"]:
+        return mv
+    g3 = sum(squad_gw_score(after["squad"], V[j]) - squad_gw_score(before["squad"], V[j])
+             for j in range(k, min(len(V), k + ai_team.HIT_HORIZON))) + mv["adj"]
+    ok, net, need, why = ai_team.hit_check(g3, ai_team.hit_flagged(V[k][mv["out"]]))
+    if not ok:
+        return None
+    return {**mv, "hit": True, "gain3": round(g3, 2), "hit_net": net, "hit_need": need, "hit_why": why}
+
+
 def _apply(state, out, inn, sell, cost, V, k):
     squad = [inn if i == out else i for i in state["squad"]]
     buys = dict(state["buys"])
@@ -90,12 +104,15 @@ def plan_path(squad, buys, bank, ft, V, beam=BEAM, adj=None):
             swaps = _swaps(st, V, k, cands_for[k], adj)
             for gain, out, inn, sell, cost, ex1 in swaps:
                 s1 = _apply(st, out, inn, sell, cost, V, k)
-                mv1 = {"out": out, "in": inn, "sell": sell / 10, "cost": cost / 10, "adj": round(ex1, 2)}
-                options.append((s1, [mv1], 1))
-                # a second move on top of the first
-                for g2, o2, i2, sl2, c2, ex2 in _swaps(s1, V, k, cands_for[k], adj)[:1]:
-                    s2 = _apply(s1, o2, i2, sl2, c2, V, k)
-                    options.append((s2, [mv1, {"out": o2, "in": i2, "sell": sl2 / 10, "cost": c2 / 10, "adj": round(ex2, 2)}], 2))
+                mv1 = _hit_gate({"out": out, "in": inn, "sell": sell / 10, "cost": cost / 10, "adj": round(ex1, 2)}, 0, st, s1, V, k)
+                if mv1:
+                    options.append((s1, [mv1], 1))
+                    # a second move on top of the first
+                    for g2, o2, i2, sl2, c2, ex2 in _swaps(s1, V, k, cands_for[k], adj)[:1]:
+                        s2 = _apply(s1, o2, i2, sl2, c2, V, k)
+                        mv2 = _hit_gate({"out": o2, "in": i2, "sell": sl2 / 10, "cost": c2 / 10, "adj": round(ex2, 2)}, 1, s1, s2, V, k)
+                        if mv2:
+                            options.append((s2, [mv1, mv2], 2))
             for s, moves, n in options:
                 hits = max(0, n - st["ft"])
                 score_now = squad_gw_score(s["squad"], V[k]) - HIT_COST * hits + sum(m["adj"] for m in moves)
@@ -170,7 +187,8 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
                                  "adj": m.get("adj", 0), "xp_in": [round(V[j][m["in"]]["xp"], 1) for j in range(st["k"], H)],
                                  "xp_out": [round(V[j][m["out"]]["xp"], 1) for j in range(st["k"], H)],
                                  "fix_in": V[st["k"]][m["in"]]["fixture"], "fix_out": V[st["k"]][m["out"]]["fixture"],
-                                 "reasons_in": (signals.get(m["in"]) or {}).get("reasons", []), "reasons_out": (signals.get(m["out"]) or {}).get("reasons", [])} for m in st["moves"]]})
+                                 "reasons_in": (signals.get(m["in"]) or {}).get("reasons", []), "reasons_out": (signals.get(m["out"]) or {}).get("reasons", []),
+                                 **{kk: m[kk] for kk in ("hit", "gain3", "hit_net", "hit_need", "hit_why") if kk in m}} for m in st["moves"]]})
     follow = gain >= MIN_PLAN_GAIN
     if not follow:
         # not worth chasing noise: present rolling every week as the plan

@@ -47,8 +47,9 @@ def build(plan, vals, state, signals=None):
         alts = _best_swaps(squad_ids, buys, state.get("bank", 0.0), vals, signals) if squad_ids else []
         chosen = {(m["out_id"], m["in_id"]) for m in tr}
         for m in tr:
-            why = [f"Expected gain {m['gain']:+.1f} points over this and next gameweek; a free move needs {T.free_need(state.get('ft') or 1, 0):.1f} (a banked free transfer is worth about 2.5 points next week)"
-                   + (f", this one is a -4 hit that needs {T.MIN_HIT_GAIN * T.hurdle_mult():.1f}" if m.get("hit") else "") + "."]
+            why = [f"Expected gain {m['gain']:+.1f} points over this and next gameweek; a free move needs {T.free_need(state.get('ft') or 1, 0):.1f} (a banked free transfer is worth about 2.5 points next week)."]
+            if m.get("hit"):
+                why.append(m.get("hit_why") or f"This one is a -4 hit: it needs {T.HIT_NET_MIN:.1f} over {T.HIT_HORIZON} gameweeks after the 4 ({T.HIT_NET_MIN_FLAGGED:.1f} for a flagged starter).")
             if m.get("xp_in") is not None:
                 why.append(f"This gameweek: {m['in']} {_fmt(m['xp_in'])} xP against {m['out']} {_fmt(m['xp_out'])} xP.")
             why += [f"{m['in']}: {r}" for r in m.get("reasons_in") or []] + [f"{m['out']}: {r}" for r in m.get("reasons_out") or []]

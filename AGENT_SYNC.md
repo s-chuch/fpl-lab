@@ -18,7 +18,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 4. ~~Flaky news scraper~~ — partly done (Scout full text, Fix/Hub URL discovery); muting not built.
 5. ~~Exa pacing~~ — done (6/run, 11h cache, cap guard 595); deadline-day bump to 8 not built.
 6. **Target differential filter:** Keep the same core model on both dashboards and add an optional "Differential / Chase" filter chip on `Target`.
-7. **Hit (`-4`) threshold calibration:** Trigger recommended `-4` hits at +4.0 net xP over 3 GWs, or +2.5 to replace a flagged/blanking starter.
+7. ~~Hit (`-4`) threshold~~ — done (`HIT_NET_MIN` 4.0 / `HIT_NET_MIN_FLAGGED` 2.5 over 3 GWs, AI team + planner; backtest in `docs/decision_backtest.md`).
 8. **Second-half chips (GW20+):** Passively highlight top candidate BGW/DGW windows under `Chips` without overriding weekly transfer plans.
 9. **Free Hit planner Lock / Exclude:** Add a lightweight Lock / Exclude toggle per player on `More → Plan → Free Hit` (both dashboards).
 10. **Plan pitch short-rest badge:** Add a subtle `≤3d` short-rest badge on `Plan` pitch cards (full tables remain under `More → Strategy → Fixtures`).
@@ -30,6 +30,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 - *(Claude: add any WebKit 390×844 QA, Actions log check, issue close, workflow disable, or branch cleanup items here after pushing.)*
 
 ## Recent Shipped (Last 5)
+- Dec 28, 2026 · Claude · Hit (-4) threshold: net +4.0 xP over 3 GWs (+2.5 for a flagged / blank starter) for the AI team and Plan planner, reason shown on each hit; `calibrate_hits.py`.
 - Dec 28, 2026 · Claude · scipy tests skip when missing, scipy/numpy pinned, this ledger refreshed.
 - `21990f3` · Dec 28, 2026 · Claude · Review > Captain overhaul (Bench-style fold cards, AI captain, process/variance tags).
 - `3c35fa3` · Dec 28, 2026 12:27 PM ET · Actions refresh · verified live (HTTP 200, full `data.js` 803 KB & `bacalhau-data.js` 810 KB).
