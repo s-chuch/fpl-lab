@@ -68,3 +68,42 @@ class View(unittest.TestCase):
         self.assertIn("D.freehit_planner", js)
         self.assertIn("No Free Hit projections saved yet", js)
         self.assertIn("window.renderFreeHitPlanner", js)
+        self.assertIn("data-fh-lock", js)
+        self.assertIn("sessionStorage", js)
+
+
+class LockExclude(unittest.TestCase):
+    def test_check_constraints_messages(self):
+        players = pool()
+        self.assertEqual(fp.check_constraints(players, 100.0), "")
+        self.assertIn("both locked and excluded", fp.check_constraints(players, 100.0, {1}, {1}))
+        gk = [p["id"] for p in players if p["pos"] == "GKP"][:3]
+        self.assertIn("locked GKP", fp.check_constraints(players, 100.0, gk))
+        dear = max(players, key=lambda p: p["cost"])["id"]
+        self.assertIn("budget", fp.check_constraints(players, 55.0, {dear}))
+        allgk = {p["id"] for p in players if p["pos"] == "GKP"}
+        self.assertIn("Not enough GKP", fp.check_constraints(players, 100.0, (), allgk))
+
+    def test_infeasible_returns_none_not_crash(self):
+        players = pool()
+        self.assertIsNone(fp.optimal_squad(players, 0, 100.0, locked={1}, excluded={1}))
+
+    @unittest.skipUnless(HAVE_SCIPY, 'scipy not installed')
+    def test_locked_in_excluded_out(self):
+        players = pool()
+        base = fp.optimal_squad(players, 0, 100.0)
+        worst = min((p for p in players if p["id"] not in base and p["pos"] == "MID"), key=lambda p: p["xp"][0])
+        ids = fp.optimal_squad(players, 0, 100.0, locked={worst["id"]}, excluded={base[0]})
+        self.assertIsNotNone(ids)
+        self.assertIn(worst["id"], ids)
+        self.assertNotIn(base[0], ids)
+        self.assertEqual(len(ids), 15)
+
+    @unittest.skipUnless(HAVE_SCIPY, 'scipy not installed')
+    def test_constraints_never_beat_unconstrained(self):
+        players = pool()
+        by = {p["id"]: p for p in players}
+        base = fp.optimal_squad(players, 0, 100.0)
+        ids = fp.optimal_squad(players, 0, 100.0, excluded={base[0], base[5]})
+        score = lambda s: fp._xi_score([by[i] for i in s], 0)[0]
+        self.assertLessEqual(score(ids), score(base) + 1e-9)

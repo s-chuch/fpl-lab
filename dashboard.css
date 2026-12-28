@@ -625,6 +625,11 @@ details.fold .xi .chip b{font-weight:700}details.fold .xi .chip{min-width:0;over
 .fh-squad tr.fh-sel td{background:#12241f;box-shadow:inset 3px 0 0 var(--teal)}
 .fh-squad tr.fh-bench td{opacity:.8}
 .fh-club{color:var(--muted);font-size:10px}
+.fh-lx{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.fh-lk{border:1px solid var(--line);background:#0C141C;color:var(--ink);border-radius:999px;padding:2px 8px;font-size:11px;min-height:32px;min-width:44px;cursor:pointer}
+.fh-lk.on{background:var(--teal);border-color:var(--teal);font-weight:700}
+.fh-lk.fh-exc.on{background:#5a2330;border-color:#a8445a;color:#fff}
+.fh-lxbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .fh-planner td .pill,.fh-pool td .pill{margin-top:2px}
 
 /* Review > Season: keep the Gameweek log's right-hand OR column inside the card on a 390px phone. */

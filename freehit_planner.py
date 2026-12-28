@@ -35,16 +35,61 @@ def _xi_score(squad, gi):
     return sum(xp(p) for p in xi) + max(xp(p) for p in xi), sum(xp(p) for p in bench)
 
 
-def optimal_squad(players, gi, budget):
+def check_constraints(players, budget, locked=(), excluded=()):
+    """Plain-Python feasibility check for Lock / Exclude. Returns "" when a legal squad can exist, else a
+    short message (a player both locked and excluded, too many locked in a position or club, no
+    position left to fill, or the locked players plus the cheapest legal fill cost more than the budget)."""
+    locked, excluded = set(locked), set(excluded)
+    by = {p["id"]: p for p in players}
+    both = locked & excluded
+    if both:
+        pid = min(both)
+        return "%s is both locked and excluded." % (by[pid]["name"] if pid in by else "A player")
+    L = [by[i] for i in locked if i in by]
+    for pos, k in NEED.items():
+        if sum(1 for p in L if p["pos"] == pos) > k:
+            return "More than %d locked %s players." % (k, pos)
+    clubs = {}
+    for p in L:
+        clubs[p["club"]] = clubs.get(p["club"], 0) + 1
+        if clubs[p["club"]] > 3:
+            return "More than 3 locked players from %s." % p["club"]
+    cost = sum(round(p["cost"] * 10) for p in L)
+    have = {p["id"] for p in L}
+    for pos, k in NEED.items():
+        need = k - sum(1 for p in L if p["pos"] == pos)
+        cheap = sorted((p for p in players if p["pos"] == pos and p["cost"] > 0 and p["id"] not in excluded
+                        and p["id"] not in have), key=lambda p: p["cost"])
+        pick = []
+        for p in cheap:
+            if len(pick) >= need:
+                break
+            if clubs.get(p["club"], 0) < 3:
+                pick.append(p)
+                clubs[p["club"]] = clubs.get(p["club"], 0) + 1
+        if len(pick) < need:
+            return "Not enough %s players left after the exclusions." % pos
+        cost += sum(round(p["cost"] * 10) for p in pick)
+    if cost > round(budget * 10):
+        return "Locked players leave too little budget for a legal squad."
+    return ""
+
+
+def optimal_squad(players, gi, budget, locked=(), excluded=()):
     """Exact best Free Hit 15 for one gameweek: maximise XI + captain projected points (bench breaks ties),
-    within budget, 2/5/5/3 by position, max 3 per club. Mixed-integer program (scipy); None if scipy is missing."""
+    within budget, 2/5/5/3 by position, max 3 per club. Mixed-integer program (scipy); None if scipy is missing
+    or the squad is infeasible. `locked` ids must be in the squad, `excluded` ids never are
+    (check_constraints says why when it is infeasible)."""
     try:
         import numpy as np
         from scipy.optimize import milp, LinearConstraint, Bounds
         from scipy.sparse import lil_matrix
     except ImportError:
         return None
-    P = [p for p in players if p["cost"] > 0]
+    locked, excluded = set(locked), set(excluded)
+    if check_constraints(players, budget, locked, excluded):
+        return None
+    P = [p for p in players if p["cost"] > 0 and p["id"] not in excluded]
     n = len(P)
     xp = np.array([p["xp"][gi] for p in P])
     N = 3 * n                                   # squad pick, starts, captain
@@ -74,15 +119,19 @@ def optimal_squad(players, gi, budget):
     for r, coefs in enumerate(rows):
         for j, v in coefs:
             A[r, j] = v
-    res = milp(obj, constraints=LinearConstraint(A.tocsr(), lo, hi), integrality=np.ones(N), bounds=Bounds(0, 1))
+    lb = np.zeros(N)
+    for i in range(n):
+        if P[i]["id"] in locked:
+            lb[i] = 1
+    res = milp(obj, constraints=LinearConstraint(A.tocsr(), lo, hi), integrality=np.ones(N), bounds=Bounds(lb, 1))
     if res.x is None:
         return None
     x = np.round(res.x).astype(int)
     squad = [P[i] for i in range(n) if x[i]]
-    return [p["id"] for p in _polish_bench(squad, P, gi, budget)]
+    return [p["id"] for p in _polish_bench(squad, P, gi, budget, locked)]
 
 
-def _polish_bench(squad, pool, gi, budget):
+def _polish_bench(squad, pool, gi, budget, locked=()):
     """Keep the optimal XI + captain score, but spend spare budget on the best bench (autosub cover).
     The solver's tiny bench tie-break is below its tolerance, so this pass does it explicitly."""
     xp = lambda p: p["xp"][gi]
@@ -102,6 +151,8 @@ def _polish_bench(squad, pool, gi, budget):
         bench_now = _xi_score(squad, gi)[1]
         pick = None
         for out in squad:
+            if out["id"] in locked:
+                continue
             for inn in pool:
                 if inn["pos"] != out["pos"] or any(inn["id"] == p["id"] for p in squad):
                     continue
