@@ -1651,9 +1651,10 @@ def main(team_id=TEAM_ID, out_path=None):
         health["enrich_model"] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:160]}", "since": ((existing.get("_health") or {}).get("enrich_model") or {}).get("since") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     def _predictions():
         import pred_track
+        import ai_team as _ai_model
         path = pred_track.log_path(data_file)
         plog = pred_track.grade(pred_track.load(path), boot, get, process=lambda a, b: __import__('understat').gw_process(boot, a, b))          # settle any finished gameweek first
-        preds = build_predictions(boot, ds, teams_by_id, inputs, scale=pred_track.scales(plog))
+        preds = build_predictions(boot, ds, teams_by_id, inputs, scale=pred_track.scales(plog, _ai_model.MODEL_TAG))
         rows = preds.pop("_rows", [])
         if preds.get("gw"):
             picks = {c: [{k: p[k] for k in ("id", "team", "name", "club", "pos", "p", "raw", "fixture", "vol") if k in p} for p in preds.get(c, [])] for c in pred_track.CATS}
@@ -1665,7 +1666,7 @@ def main(team_id=TEAM_ID, out_path=None):
             picks["ap"] = [{k: x[k] for k in ("id", "name", "club", "pos", "ap", "fixture") if k in x} for x in preds.get("ap", [])]
             picks["rotation"] = [{k: x[k] for k in ("id", "team", "name", "club", "pos", "rotate", "fixture", "kind") if k in x} for x in preds.get("rotation", [])]
             picks[pred_track.TARGET] = [{"id": ids.get((t["name"], t["club"])), "name": t["name"], "club": t["club"], "pos": t.get("pos"), "score": t.get("score"), "xp": t.get("xp")} for t in tgt]
-            pred_track.record(plog, preds["gw"], picks, datetime.now(timezone.utc))
+            pred_track.record(plog, preds["gw"], picks, datetime.now(timezone.utc), model=_ai_model.MODEL_TAG)
             # per-player snapshot (inputs + chances + Target rank), the training data for tuning later
             trank = {(t["name"], t["club"]): (i + 1, t.get("score")) for i, t in enumerate(tgt)}
             pcols = []
@@ -1696,7 +1697,7 @@ def main(team_id=TEAM_ID, out_path=None):
                               r["vol"]["shots"], r["vol"]["sot"], r["vol"]["big"], r["vol"]["cc"], r["vol"]["big_cc"], round(r.get("start_raw", r.get("start", 0)), 3)]
                              + _ingredients(r, _el_log) + _crowd_haul(r))
             pl = pred_track.load(pred_track.PLAYER_FILE)
-            pred_track.player_record(pl, preds["gw"], pcols, datetime.now(timezone.utc))
+            pred_track.player_record(pl, preds["gw"], pcols, datetime.now(timezone.utc), model=_ai_model.MODEL_TAG)
             pred_track.player_grade(pl, boot, get)
             try:
                 import learn
@@ -1712,7 +1713,7 @@ def main(team_id=TEAM_ID, out_path=None):
             pred_track.save(pred_track.PLAYER_FILE, pl)
             preds["snapshot"] = {"gw": preds["gw"], "players": len(pcols), "saved_gws": len(pl.get("gws") or {})}
         pred_track.save(path, plog)
-        preds["record"] = pred_track.view(plog)
+        preds["record"] = pred_track.view(plog, model=_ai_model.MODEL_TAG)
         leg = pred_track.grade_legacy(pred_track.load(pred_track.LEGACY_FILE), boot, get)     # earlier-method lists, graded once settled
         pred_track.save(pred_track.LEGACY_FILE, leg)
         preds["record"]["legacy"] = pred_track.legacy_view(leg, data.get("volume_log"))
