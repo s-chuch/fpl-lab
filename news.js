@@ -1,11 +1,126 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 01:47 UTC",
+  "generated_at": "2026-12-28 10:51 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "Barnes (NEW) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "B.Fernandes (MUN) \u2014 Leaning sell / avoid (1 keep, 2 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 426,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 2,
+        "hold": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "From a potential suspension for Bruno Fernandes (\u00a311.7m) to whether it\u2019s time to sell Morgan Gibbs-White (\u00a37.9m), we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout Notes.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Bruno Fernandes (\u00a311.7m) \u2013 MID, Man Utd \u2013 20.5% TSB If you still have Bruno Fernandes in your team, hold on to him.",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "Scout",
+          "text": "That means Fernandes must avoid a booking in each of United\u2019s next two league matches to escape a one-match ban for accumulating five cautions.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "He scored his first goal for Manchester United since December 2024, firing in from distance following a short corner from Fernandes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Fernandes is averaging around 0.70 xGI per 90 minutes this season, more than most other significant FPL midfielder options.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "The two good home games are more than enough to make Fernandes one of the best options for this period.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27",
+          "title": "Best FPL players for Gameweek 18-20"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Fernandes picked up his fourth yellow card of the Premier League campaign, leaving him one booking away from a one-match suspension.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Bruno Fernandes is slowly getting back to form with 3 Goals, 3 Assists and 40 FPL Points from the last 4 games.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Fernandes also registered three attempts on goal, taking his expected goal involvements (xGI) tally to 0.44.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "From a potential suspension for Bruno Fernandes (\u00a311.7m) to whether it\u2019s time to sell Morgan Gibbs-White (\u00a37.9m), we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout Notes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Bruno Fernandes (\u00a311.7m) \u2013 MID, Man Utd \u2013 20.5% TSB If you still have Bruno Fernandes in your team, hold on to him.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -45,7 +160,33 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Evanilson (BOU) \u2014 Fitness or rotation doubts (2 keep, 2 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Diomande (NFO) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Diomande",
+      "club": "NFO",
+      "tags": [],
+      "id": 581,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Since establishing himself in the starting XI five Gameweeks ago, Diomande has collected DefCon points in four of his five appearances.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Evanilson (BOU) \u2014 Fitness or rotation doubts (1 buy, 2 keep, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -58,6 +199,7 @@ window.FPL_NEWS = {
       "verdict": "Fitness or rotation doubts",
       "stance": {
         "hold": 2,
+        "buy": 1,
         "risk": 2
       },
       "quotes": [
@@ -72,12 +214,12 @@ window.FPL_NEWS = {
         },
         {
           "source": "Scout",
-          "text": "READ MORE : Hull 1-1 Liverpool: Wirtz, Gakpo + Barcola updates, more Isak woe READ MORE : Spurs 1-0 Bournemouth: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 READ MORE : Fulham 0-4 Brighton: Mitoma injury update + Hi...",
+          "text": "READ MORE: FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 IPSWICH IMPROVE \u2013 BUT STILL A TEAM TO TARGET?",
           "stance": [
-            "risk"
+            "buy"
           ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
-          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
         },
         {
           "source": "AAFPL",
@@ -89,13 +231,13 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         },
         {
-          "source": "AAFPL",
-          "text": "Evanilson was benched in the GW17 fixture but it looks it was just a plan to switch things up as mentioned by Marco Rose.",
+          "source": "Scout",
+          "text": "READ MORE : Hull 1-1 Liverpool: Wirtz, Gakpo + Barcola updates, more Isak woe READ MORE : Spurs 1-0 Bournemouth: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 READ MORE : Fulham 0-4 Brighton: Mitoma injury update + Hi...",
           "stance": [
             "risk"
           ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
         }
       ],
       "facts": [
@@ -143,7 +285,145 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Jo\u00e3o Pedro (CHE) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Gibbs-White (NFO) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [
+        "fade/sell"
+      ],
+      "id": 480,
+      "verdict": "Leaning sell / avoid",
+      "stance": {
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "From a potential suspension for Bruno Fernandes (\u00a311.7m) to whether it\u2019s time to sell Morgan Gibbs-White (\u00a37.9m), we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout Notes.",
+          "stance": [
+            "sell"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Hopefully, it\u2019s not that bad and he\u2019ll be ready for Nottingham.\u201d \u2013 Matthias Jaissle on Malick Thiaw As a glimmer of hope for Morgan Gibbs-White (\u00a38.0m) et al, Newcastle still haven\u2019t kept a home clean sheet in 2026/27.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "From a potential suspension for Bruno Fernandes (\u00a311.7m) to whether it\u2019s time to sell Morgan Gibbs-White (\u00a37.9m), we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout Notes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Haaland (MCI) \u2014 Mentioned, no clear view (1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 411,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "captain": 1
+      },
+      "quotes": [
+        {
+          "source": "Hub",
+          "text": "Erling Haaland - Manchester City Fixtures: Everton (A), Spurs (H), Leeds (A) Haaland remains one of the safest captaincy options in FPL - and he proved that again with a goal and assist against Newcastle in Gameweek 17.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27",
+          "title": "Best FPL players for Gameweek 18-20"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "City should create plenty of chances and Haaland is very likely to start all three games too, so it is hard to back against him.",
+          "source": "Hub",
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27",
+          "title": "Best FPL players for Gameweek 18-20"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Erling Haaland (\u00a315.9m) ended his Magpies drought, delivering a 12-point haul.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "No player has had more big chances than Barry this season, whilst only Erling Haaland has accumulated more xG.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "Haaland had earlier strolled through to open the scoring, bagging his 16th of the campaign, while Jeremy Doku (\u00a37.4m) curled in an excellent winner shortly after Jacob Murphy \u2018s (\u00a35.9m) leveller.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
+          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "J.Angulo (SUN) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "J.Angulo",
+      "club": "SUN",
+      "tags": [],
+      "id": 651,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "The other was Sunderland\u2019s Nilson Angulo (\u00a34.9m), who registered a match-high 13 defensive contributions alongside his goal.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Jo\u00e3o Pedro (CHE) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -215,7 +495,7 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "good",
-          "text": "December 27 25 comments 27 December 2026 25 comments A Joao Pedro (\u00a37.6m) hat-trick \u2013 and early exit \u2013 stole the Fantasy headlines on Sunday, as Chelsea claimed a 3-1 win over Coventry City.",
+          "text": "December 27 38 comments 27 December 2026 38 comments A Joao Pedro (\u00a37.6m) hat-trick \u2013 and early exit \u2013 stole the Fantasy headlines on Sunday, as Chelsea claimed a 3-1 win over Coventry City.",
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18",
           "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?"
@@ -224,11 +504,37 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Mendy (HUL) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Khalaili (CRY) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Khalaili",
+      "club": "CRY",
+      "tags": [],
+      "id": 588,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Chris Richards (\u00a34.8m), Anan Khalaili (\u00a34.9m) and Saliba also secured extra points.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-no-clean-sheet-in-seven-for-arsenal-palace-improving",
+          "title": "FPL notes: No clean sheet in seven for Arsenal + Palace \u201cimproving\u201d"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Mendy (HUL) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
-        "Scout"
+        "Hub"
       ],
       "player": "Mendy",
       "club": "HUL",
@@ -247,28 +553,80 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
           "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "N.Angulo (SUN) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "N.Angulo",
+      "club": "SUN",
+      "tags": [],
+      "id": 551,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "The other was Sunderland\u2019s Nilson Angulo (\u00a34.9m), who registered a match-high 13 defensive contributions alongside his goal.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Ouattara (IPS) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Ouattara",
+      "club": "IPS",
+      "tags": [],
+      "id": 592,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "However, Ouattara made way after just 59 minutes, having played around an hour in each of his previous two starts.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
         },
         {
-          "topic": "price",
+          "topic": "form",
           "tone": "good",
-          "text": "I honestly don\u2019t know yet.\u201d \u2013 Hull assistant boss Dean Holden, in for the ill Sergej Jakirovic, on Nobel Mendy Ryan Giles (\u00a34.0m) seems to be the best bet for a return, but even that sounds far from likely.",
+          "text": "Meanwhile, both Issa Diop (\u00a33.8m) and Abdoul Ouattara (\u00a34.0m) supplemented their clean sheet points with defensive contribution (DefCon) returns, registering 14 apiece.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
         },
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "Make that five possible full-backs potentially out: Nobel Mendy (\u00a34.1m), starting at left-back, had to come off before the hour mark.",
+          "text": "The opposite could be said of Dango Ouattara (\u00a36.4m).",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
         }
       ],
       "tone": "good"
     },
     {
-      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Rogers (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -302,7 +660,33 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Silva (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub",
+        "Scout"
+      ],
+      "player": "Silva",
+      "club": "BOU",
+      "tags": [],
+      "id": 566,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Antonio Silva (\u00a35.3m), Tavernier and three other Cherries all escaped their fifth cautions of 2026/27, however.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+          "title": "FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Tavernier (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -338,7 +722,50 @@ window.FPL_NEWS = {
   ],
   "split": [
     {
-      "text": "Andrey Santos (MUN) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Hub"
+      ],
+      "player": "Adams",
+      "club": "BOU",
+      "tags": [],
+      "id": 73,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
+      "text": "Ajayi (HUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Hub"
+      ],
+      "player": "Ajayi",
+      "club": "HUL",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 279,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "His 1.23 combined xG and xA compares favourably with Ajayi\u2019s 0.70 and Mendy\u2019s 0.10.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Andrey Santos (MUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -363,52 +790,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "B.Fernandes (MUN) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "B.Fernandes",
-      "club": "MUN",
-      "tags": [],
-      "id": 426,
-      "verdict": "Leaning keep / hold",
-      "stance": {
-        "hold": 1
-      },
-      "quotes": [
-        {
-          "source": "AAFPL",
-          "text": "Bruno Fernandes (\u00a311.7m) \u2013 MID, Man Utd \u2013 20.5% TSB If you still have Bruno Fernandes in your team, hold on to him.",
-          "stance": [
-            "hold"
-          ],
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Bruno Fernandes is slowly getting back to form with 3 Goals, 3 Assists and 40 FPL Points from the last 4 games.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Bruno Fernandes (\u00a311.7m) \u2013 MID, Man Utd \u2013 20.5% TSB If you still have Bruno Fernandes in your team, hold on to him.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Barcola (LIV) \u2014 Leaning buy (1 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Barcola (LIV) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -432,76 +814,83 @@ window.FPL_NEWS = {
           "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
         }
       ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "bad",
-          "text": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe Scout Notes FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe December 27 7 comments 27 December 2026 7 comments Two teams stretched by ill...",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
-        }
-      ],
-      "tone": "bad"
+      "facts": [],
+      "tone": "neutral"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
-        "Fix",
+        "Hub",
         "Scout"
       ],
-      "player": "Calvert-Lewin",
-      "club": "LEE",
+      "player": "Branthwaite",
+      "club": "EVE",
       "tags": [
-        "captain talk",
-        "transfer target"
+        "captain talk"
       ],
-      "id": 346,
+      "id": 230,
       "verdict": "Mentioned, no clear view",
       "stance": {
         "risk": 1
       },
       "quotes": [
         {
-          "source": "Fix",
-          "text": "At least 2,267 of the 7,398 top 10k managers who owned Dominic Calvert-Lewin benched him for the trip to Aston Villa, as we revealed in yesterday\u2019s Gameweek 17 ownership analysis .",
+          "source": "Scout",
+          "text": "From the remarkable defensive contribution (DefCon) consistency of Jarrad Branthwaite (\u00a35.5m) to some significant injury returns for Sunderland, we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout No...",
           "stance": [
             "risk"
           ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
         }
       ],
       "facts": [
         {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Should you start Calvert-Lewin against Hull in Gameweek 18?",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        },
-        {
-          "topic": "fixture",
+          "topic": "fitness",
           "tone": "neutral",
-          "text": "Hull host Crystal Palace while Thomas faces the prospect of keeping Calvert-Lewin quiet when Leeds visit Coventry.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+          "text": "From the remarkable defensive contribution (DefCon) consistency of Jarrad Branthwaite (\u00a35.5m) to some significant injury returns for Sunderland, we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout Notes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
         },
         {
-          "topic": "price",
-          "tone": "bad",
-          "text": "Cause for optimism for poor traveller Dominic Calvert-Lewin (\u00a36.5m) ahead of Tuesday\u2019s meeting?",
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Branthwaite is averaging more than 11 defensive contributions per 90 minutes this season.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
+          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
         }
       ],
-      "tone": "mixed"
+      "tone": "neutral"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Damsgaard (BRE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Hub",
+        "Scout"
+      ],
+      "player": "Damsgaard",
+      "club": "BRE",
+      "tags": [],
+      "id": 96,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Mikkel Damsgaard (\u00a35.2m) also reached the threshold, registering 12 in just 72 minutes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -550,56 +939,17 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Diomande (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Dorgu (MUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
-        "AAFPL",
+        "Hub",
         "Scout"
       ],
-      "player": "Diomande",
-      "club": "NFO",
-      "tags": [],
-      "id": 581,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
+      "player": "Dorgu",
+      "club": "MUN",
+      "tags": [
+        "injury/doubt"
       ],
-      "player": "Gibbs-White",
-      "club": "NFO",
-      "tags": [],
-      "id": 480,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Hopefully, it\u2019s not that bad and he\u2019ll be ready for Nottingham.\u201d \u2013 Matthias Jaissle on Malick Thiaw As a glimmer of hope for Morgan Gibbs-White (\u00a38.0m) et al, Newcastle still haven\u2019t kept a home clean sheet in 2026/27.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
-          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "Gourna-Douath",
-      "club": "HUL",
-      "tags": [],
-      "id": 589,
+      "id": 415,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
@@ -607,78 +957,69 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "neutral",
-          "text": "Bar a second Egan chance minutes later, and a first-half Lucas Gourna-Douath (\u00a34.9m) effort from outside the box that hit the post, the Tigers didn\u2019t really threaten.",
+          "text": "Dorgu, meanwhile, returned to the starting XI at left-back, despite his classification as a midfielder in FPL.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Instead, it was midfielders Patrick Dorgu (\u00a35.7m) and Kobbie Mainoo (\u00a35.5m) who reached the threshold, registering 14 and 13 respectively.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury",
+          "title": "FPL notes: Bruno on cusp of ban + Cunha injury"
         }
       ],
       "tone": "neutral"
     },
     {
-      "text": "Haaland (MCI) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Enciso (IPS) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
       ],
-      "player": "Haaland",
-      "club": "MCI",
+      "player": "Enciso",
+      "club": "IPS",
       "tags": [],
-      "id": 411,
+      "id": 591,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
       "facts": [
         {
-          "topic": "form",
-          "tone": "good",
-          "text": "Erling Haaland (\u00a315.9m) ended his Magpies drought, delivering a 12-point haul.",
+          "topic": "role",
+          "tone": "bad",
+          "text": "Both Daizen Maeda (\u00a35.1m) and erstwhile star man Julio Enciso (\u00a35.5m) had to settle for places on the bench.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
-          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
         },
         {
-          "topic": "form",
+          "topic": "fixture",
           "tone": "neutral",
-          "text": "Above: Alexander Isak has very similar underlying numbers to Erling Haaland in the last seven Gameweeks (24 shots apiece, 22 v 23 shots in the box, 8 v 10 big chances) but has failed to find the net once, while the Norwegian embarked on a seven-goal run .",
+          "text": "Neither made a significant impact following their introductions, although Enciso\u2019s late delivery contributed to Diop\u2019s header against the crossbar.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Haaland had earlier strolled through to open the scoring, bagging his 16th of the campaign, while Jeremy Doku (\u00a37.4m) curled in an excellent winner shortly after Jacob Murphy \u2018s (\u00a35.9m) leveller.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol",
-          "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
         }
       ],
-      "tone": "good"
+      "tone": "bad"
     },
     {
-      "text": "J.Angulo (SUN) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "text": "Gomez (BHA) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
-        "AAFPL",
+        "Hub",
         "Scout"
       ],
-      "player": "J.Angulo",
-      "club": "SUN",
+      "player": "Gomez",
+      "club": "BHA",
       "tags": [],
-      "id": 651,
+      "id": 127,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The other was Sunderland\u2019s Nilson Angulo (\u00a34.9m), who registered a match-high 13 defensive contributions alongside his goal.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
-          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
-        }
-      ],
+      "facts": [],
       "tone": "neutral"
     }
   ],
@@ -707,11 +1048,26 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL notes: Maresca hints at \u2018keeper change + eighth assist for Gvardiol",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-maresca-hints-at-keeper-change-eighth-assist-for-gvardiol"
+      "title": "FPL notes: Bruno on cusp of ban + Cunha injury",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-bruno-on-cusp-of-ban-cunha-injury"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL notes: No clean sheet in seven for Arsenal + Palace \u201cimproving\u201d",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-no-clean-sheet-in-seven-for-arsenal-palace-improving"
+    },
+    {
+      "source": "Scout",
+      "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks"
+    },
+    {
+      "source": "Hub",
+      "title": "Best FPL players for Gameweek 18-20",
+      "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27"
     }
   ],
   "no_new": false,
   "sites_checked": 5,
-  "sites_with_articles": 3
+  "sites_with_articles": 4
 };
