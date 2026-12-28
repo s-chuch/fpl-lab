@@ -1718,6 +1718,11 @@ def main(team_id=TEAM_ID, out_path=None):
         before = _gw_xp(gw - 2)
         return movers.build(boot, vals, ids, [p["id"] for p in ai_plan.get("squad") or []], gw, before or None, gw - 2)
     data["movers"] = section("movers", _movers, fallback=None)
+    def _review_overview():
+        """Review tab overview: one row per gameweek over the audits built above (review_overview.py, no network)."""
+        import review_overview
+        return review_overview.build(data)
+    data["review_overview"] = section("review_overview", _review_overview, fallback=None)
     data["_health"] = health
     tmp = data_file.with_name(data_file.name + ".tmp")
     tmp.write_text("window.FPL_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
