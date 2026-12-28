@@ -3,6 +3,12 @@ import unittest
 
 import freehit_planner as fp
 
+try:
+    import scipy  # noqa: F401
+    HAVE_SCIPY = True
+except ImportError:
+    HAVE_SCIPY = False
+
 
 def player(i, pos, club, cost, xp):
     return {"id": i, "name": f"P{i}", "pos": pos, "club": club, "cost": cost, "xp": xp, "status": "a"}
@@ -24,6 +30,7 @@ def pool():
 
 
 class Squad(unittest.TestCase):
+    @unittest.skipUnless(HAVE_SCIPY, 'scipy not installed')
     def test_optimal_squad_is_legal(self):
         players = pool()
         ids = fp.optimal_squad(players, 0, 100.0)
@@ -42,6 +49,7 @@ class Squad(unittest.TestCase):
         self.assertLessEqual(max(clubs.values()), 3)
         self.assertLessEqual(cost, 100.0 + 1e-6)
 
+    @unittest.skipUnless(HAVE_SCIPY, 'scipy not installed')
     def test_budget_is_respected(self):
         players = pool()
         ids = fp.optimal_squad(players, 0, 70.0)

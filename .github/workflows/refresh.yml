@@ -162,7 +162,7 @@ jobs:
 
       - name: Install Python dependencies
         if: steps.gate.outputs.run != 'false'
-        run: python -m pip install scipy numpy
+        run: python -m pip install 'scipy>=1.11,<2' 'numpy>=1.26,<3'
 
       - name: Syntax check
         if: steps.gate.outputs.run != 'false'

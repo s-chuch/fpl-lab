@@ -12,11 +12,11 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 - **None (idle)** — claim before editing: `Owner | Scope | Branch/HEAD | Started ET`
 
 ## Queue for Claude (95% Build Backlog — Approved Dec 28, 2026)
-1. **Understat outage fallback:** Add FPL rolling last-4 xG/xGC fallback when Understat serves a maintenance page so the recent-4 blend stays active.
-2. **ClubElo timeout fallback:** Keep ClubElo optional with fallback to FPL team-strength ratings when Elo times out.
+1. ~~Understat outage fallback~~ — done (cached windows faded by age; ESPN/PL volume fallbacks).
+2. ~~ClubElo timeout fallback~~ — done (6s timeout, retry, stale cache).
 3. **xA / bonus backtest (read-only first):** Backtest GW8–16 xA and bonus weights and report findings before changing the live `3d9becb` model.
-4. **Flaky news scraper muting:** Rely on FPL API + Scout full articles + Exa; mute scrapers that 404 for 2+ weeks.
-5. **Exa deadline-day pacing:** Keep 13h cache + max 6 searches/run normally, bumping to max 8 on deadline days (monthly limit resets Dec 31, 7:00 PM ET).
+4. ~~Flaky news scraper~~ — partly done (Scout full text, Fix/Hub URL discovery); muting not built.
+5. ~~Exa pacing~~ — done (6/run, 11h cache, cap guard 595); deadline-day bump to 8 not built.
 6. **Target differential filter:** Keep the same core model on both dashboards and add an optional "Differential / Chase" filter chip on `Target`.
 7. **Hit (`-4`) threshold calibration:** Trigger recommended `-4` hits at +4.0 net xP over 3 GWs, or +2.5 to replace a flagged/blanking starter.
 8. **Second-half chips (GW20+):** Passively highlight top candidate BGW/DGW windows under `Chips` without overriding weekly transfer plans.
@@ -26,9 +26,12 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for FPL Lab Keeper (5% QA & GitHub Ops)
-- *(Empty — Claude: add any WebKit 390×844 QA, Actions log check, issue close, workflow disable, or branch cleanup items here after pushing.)*
+- Check the next watchdog log prints a real data age (not 99h); WebKit 390×844 look at Decision log Form/Fixtures, Review > Captain.
+- *(Claude: add any WebKit 390×844 QA, Actions log check, issue close, workflow disable, or branch cleanup items here after pushing.)*
 
 ## Recent Shipped (Last 5)
+- Dec 28, 2026 · Claude · scipy tests skip when missing, scipy/numpy pinned, this ledger refreshed.
+- `21990f3` · Dec 28, 2026 · Claude · Review > Captain overhaul (Bench-style fold cards, AI captain, process/variance tags).
 - `3c35fa3` · Dec 28, 2026 12:27 PM ET · Actions refresh · verified live (HTTP 200, full `data.js` 803 KB & `bacalhau-data.js` 810 KB).
 - `672f2f6e` · Dec 28, 2026 12:24 PM ET · FPL Lab Keeper · Buy/Sell + rest-days (`More → Strategy → Fixtures`), Free Hit planner (`More → Plan → Free Hit`, `scipy`/`numpy`), `Review → Season` mobile clip fix · verified live + WebKit 390×844.
 - `44df65e` · Dec 27, 2026 7:35 PM ET · Claude · Bacalhau GW18 FH fix, `data_age.py`, Node 24 (`checkout@v6`/`setup-python@v6`), Exa paused note, Captain fold cards, Decision log Form/Fixtures · verified live + WebKit 390×844.
