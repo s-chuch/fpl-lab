@@ -14,6 +14,9 @@ from fpl_common import parse_iso, event_window, load_js_object, load_player_inde
 ROOT = Path(__file__).resolve().parent
 NEWS_PATH = ROOT / "news.js"
 SEEN_PATH = ROOT / "news_seen.json"     # processed-article URLs: scraper state, not shipped to the page
+HEALTH_PATH = ROOT / "news_site_health.json"   # per-site failure record (committed by refresh.yml), not shipped to the page
+MUTE_AFTER_DAYS = 14      # a site whose feed / index page failed on this many distinct days (and for 14+ days) is muted
+PROBE_EVERY_DAYS = 3      # a muted site is tried once every 3 days so a recovery is noticed
 JUNK_TITLE = ("log in", "login", "lost password", "sign in", "privacy", "cookie", "wp-login")
 JUNK_PATH_PARTS = (
     "/tag/", "/category/", "/categories/", "/wp-json", "/wp-login",
@@ -36,6 +39,61 @@ _t0 = time.monotonic()
 EXCERPT_CHARS = 1000      # a feed body whose readable text is shorter than this is an excerpt, not the article
 POLITE_DELAY_S = 0.4      # pause between full-article fetches (plain GETs, at most MAX_BODY_FETCHES per run)
 SITEMAP_MAX = 12          # newest sitemap articles taken per site
+
+
+def load_health(path=None):
+    try:
+        d = json.loads(Path(path or HEALTH_PATH).read_text())
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_health(health, path=None):
+    path = Path(path or HEALTH_PATH)
+    tmp = path.with_name(path.name + ".tmp")        # atomic, like the other state files
+    tmp.write_text(json.dumps(health, indent=1, sort_keys=True))
+    os.replace(tmp, path)
+
+
+def _day(s):
+    try:
+        return datetime.strptime(s, "%Y-%m-%d").date()
+    except Exception:
+        return None
+
+
+def site_state(health, site, today):
+    """'ok' (fetch normally), 'muted' (skip) or 'probe' (muted, but due its every-3-days retry). `today` is a date."""
+    rec = health.get(site) or {}
+    since, last = _day(rec.get("since")), _day(rec.get("last_fail"))
+    if not since or (rec.get("days") or 0) < MUTE_AFTER_DAYS or (today - since).days < MUTE_AFTER_DAYS:
+        return "ok"
+    probed = _day(rec.get("last_probe")) or last or since
+    return "probe" if (today - probed).days >= PROBE_EVERY_DAYS else "muted"
+
+
+def record_site(health, site, failed, today, probed=False):
+    """failed = HTTP error / 404 / empty answer from the site's feed AND index page. 'No article inside the window' is
+    never a failure (Hub / Ingenuity publish late in the week). One count per distinct day, however many runs there are."""
+    rec = health.get(site) or {}
+    if not failed:
+        health.pop(site, None)
+        return health
+    iso = today.isoformat()
+    if not rec.get("since"):
+        rec = {"since": iso, "days": 0}
+    if rec.get("last_fail") != iso:
+        rec["days"] = int(rec.get("days") or 0) + 1
+    rec["last_fail"] = iso
+    if probed:
+        rec["last_probe"] = iso
+    health[site] = rec
+    return health
+
+
+def muted_since(health, site):
+    return (health.get(site) or {}).get("since")
 
 
 def fetch_html(url):
@@ -508,6 +566,18 @@ def main():
         if source not in used:
             links.append({"name": source, "url": url})
             used.add(source)
+    health, today = load_health(), datetime.now(timezone.utc).date()
+    muted, probing = [], set()
+    for source in list(by_source):
+        st = site_state(health, source, today)
+        if st == "muted":
+            muted.append(source)
+            print(f"news_scrape.py: {source} muted since {muted_since(health, source)} (failing {health[source].get('days')} days; next probe in "
+                  f"{PROBE_EVERY_DAYS} days) - skipped")
+            del by_source[source]
+        elif st == "probe":
+            probing.add(source)
+            print(f"news_scrape.py: {source} muted since {muted_since(health, source)} - probing once to see if it is back")
     for source, urls in by_source.items():
         base = urls[0]
         override = feed_overrides.get(source)
@@ -521,6 +591,10 @@ def main():
             feed_url, feed_items = discover_feed_url(base, home_html)
         if feed_items or home_html:
             ok_sources += 1
+        if time.monotonic() - _t0 <= FETCH_BUDGET_S:      # a skipped fetch (time budget) says nothing about the site
+            record_site(health, source, not (feed_items or home_html), today, probed=source in probing)
+            if source in probing and (feed_items or home_html):
+                print(f"news_scrape.py: {source} is back - unmuted")
         if feed_items:
             print(f"news_scrape.py: {source} feed OK ({feed_url}) — {len(feed_items)} items")
             # Feed found: it covers this source's whole output, so use it once
@@ -630,7 +704,7 @@ def main():
     except Exception as e:
         print(f"news_scrape.py: could not load player index for theme discovery: {e}")
         player_index = []
-    agreed, split = build_themes(blobs, gw, player_index, checked=len(by_source)) if player_index else ([], [])
+    agreed, split = build_themes(blobs, gw, player_index, checked=len(by_source))   # muted sites are not counted as checked if player_index else ([], [])
     def filter_themes_for_gw(items, gw_id, min_sources=1):
         """Drop carried themes that name a different GW (e.g. GW5 text after roll to 6),
         or that fall below the current source-count floor — e.g. stale 1-source items
@@ -685,8 +759,15 @@ def main():
         "new_articles": new_articles[:12],
         "no_new": not new_articles,
         "sites_checked": len(by_source),
+        "sites_muted": len(muted),
+        "muted": [{"name": m, "since": muted_since(health, m)} for m in muted],
         "sites_with_articles": len(blobs),
     }
+    print(f"news_scrape.py: {len(by_source)} site(s) checked, {len(muted)} muted" + (f" ({', '.join(muted)})" if muted else ""))
+    try:
+        save_health(health)
+    except Exception as e:
+        print(f"news_scrape.py: could not save {HEALTH_PATH.name}: {e}")
     for path, text in ((SEEN_PATH, json.dumps(list(seen_set)[-200:])), (NEWS_PATH, "window.FPL_NEWS = " + json.dumps(news, indent=2) + ";\n")):
         tmp = path.with_name(path.name + ".tmp")      # atomic: a killed run must not leave a truncated file to be committed
         tmp.write_text(text)

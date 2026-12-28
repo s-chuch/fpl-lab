@@ -117,6 +117,32 @@ class Pacing(unittest.TestCase):
         self.assertEqual(exa_news.MAX_SEARCHES, 6)
         self.assertLess(exa_news.MAX_SEARCHES * 3 * 31, exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN)   # even 3 runs a day
 
+    def test_deadline_day_allows_eight(self):
+        soon = NOW + timedelta(hours=23)
+        p = exa_news.plan_run(self.prev(20), NOW, deadline=soon)
+        self.assertEqual((p["action"], p["budget"]), ("search", exa_news.DEADLINE_MAX_SEARCHES))
+        self.assertEqual(exa_news.DEADLINE_MAX_SEARCHES, 8)
+        for far in (NOW + timedelta(hours=25), None, NOW - timedelta(hours=1)):
+            self.assertEqual(exa_news.plan_run(self.prev(20), NOW, deadline=far)["budget"], exa_news.MAX_SEARCHES)
+
+    def test_deadline_day_never_breaches_month_guard(self):
+        left = exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN
+        soon = NOW + timedelta(hours=2)
+        self.assertEqual(exa_news.plan_run(self.prev(20, searches=left - 3), NOW, deadline=soon)["budget"], 3)
+        self.assertEqual(exa_news.plan_run(self.prev(20, searches=left), NOW, deadline=soon)["action"], "capped")
+        self.assertEqual(exa_news.plan_run(self.prev(3), NOW, deadline=soon)["action"], "cached")
+
+    def test_next_deadline_from_bootstrap(self):
+        boot = {"events": [{"deadline_time": "2026-10-01T10:00:00Z"}, {"deadline_time": "2026-10-20T10:00:00Z"},
+                           {"deadline_time": "2026-11-01T10:00:00Z"}, {"deadline_time": None}]}
+        self.assertEqual(exa_news.next_deadline(boot, NOW), datetime(2026, 11, 1, 10, 0, tzinfo=timezone.utc))
+        self.assertIsNone(exa_news.next_deadline({}, NOW))
+        self.assertIsNone(exa_news.next_deadline(None, NOW))
+
+    def test_deadline_arithmetic(self):
+        worst = 5 * 3 * exa_news.DEADLINE_MAX_SEARCHES + 26 * 3 * exa_news.MAX_SEARCHES
+        self.assertLess(worst, exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN)
+
     def test_budget_shrinks_near_the_cap(self):
         left = exa_news.MONTH_CAP - exa_news.SAFETY_MARGIN
         p = exa_news.plan_run(self.prev(20, searches=left - 2), NOW)
