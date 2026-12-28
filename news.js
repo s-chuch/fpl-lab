@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 18:27 UTC",
+  "generated_at": "2026-12-28 18:30 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1221,7 +1221,7 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Barcola (LIV) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Barcola (LIV) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Scout"
@@ -1230,21 +1230,9 @@ window.FPL_NEWS = {
       "club": "LIV",
       "tags": [],
       "id": 627,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "READ MORE: FPL notes: Rose on benching Evanilson + if he\u2019ll start in Gameweek 18 READ MORE: FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe EVERTON A TEAM TO TARGET?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
-          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
-        }
-      ],
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
       "facts": [],
       "tone": "neutral"
     },
@@ -1480,13 +1468,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL Gameweek 18: Best clean sheet odds",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-best-clean-sheet-odds-2"
-    },
-    {
-      "source": "Scout",
-      "title": "When to trust your FPL instincts, chase differentials + use a Free Hit",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit"
+      "title": "FPL Gameweek 18: Which teams are projected to score the most goals?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-teams-are-projected-to-score-the-most-goals"
     }
   ],
   "no_new": false,
