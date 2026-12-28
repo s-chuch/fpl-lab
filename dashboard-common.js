@@ -306,6 +306,8 @@ function capRows(D){
       r.you={name:took?b.effective:b.captain[0],raw,mult,pts:b.you,took,named:b.captain[0]};
       r.best={name:b.best&&b.best[0],pts:b.hindsight}; r.process={name:b.process_pick&&b.process_pick[0],pts:b.process,form:b.process_pick&&b.process_pick[2]};
       r.options=b.options||[]; r.vice=b.vice&&b.vice[0]; r.chip=b.chip||(mult===3?"3xc":null);
+      r.basis=b.basis||"form"; r.tag=b.tag||null; r.why=b.why||null; r.capXp=b.cap_xp!=null?b.cap_xp:null; r.processXp=b.process_xp!=null?b.process_xp:null; r.xp=b.xp||null; r.optionTags=b.option_tags||null;
+      if(b.ai&&b.ai.name){ const q=b.ai; r.ai={name:q.name,raw:q.raw,mult:q.mult||1,pts:q.pts!=null?q.pts:q.raw*(q.mult||1),final:q.final!==false,took:false,tag:q.tag||null}; r.aiAgrees=q.process_agrees!=null?q.process_agrees:null; }
     }catch(e){}
   });
   Object.keys(HI).forEach(k=>{
@@ -313,7 +315,7 @@ function capRows(D){
       const h=HI[k], res=h&&h.result; if(!res||!Array.isArray(res.lines)) return;
       const n=num(k), lines=res.lines, holder=lines.find(l=>l.mult>1); if(!holder) return;
       const rv=((RV[String(n)]||{}).captain)||{}, r=get(n);
-      r.ai={name:holder.name,raw:holder.pts,mult:holder.mult,pts:holder.pts*holder.mult,final:!!res.final,took:h.captain!=null&&holder.id!==h.captain};
+      r.ai={name:holder.name,raw:holder.pts,mult:holder.mult,pts:holder.pts*holder.mult,final:!!res.final,took:h.captain!=null&&holder.id!==h.captain,tag:r.ai&&r.ai.tag||null};
       r.aiInfo={regret:rv.regret,best:rv.best,best_pts:rv.best_pts,rank:rv.best_xp_rank};
     }catch(e){}
   });
@@ -332,7 +334,7 @@ function capRows(D){
       }
       if(a&&a.name){
         const prev=r.aiInfo||{};
-        r.ai={name:a.name,raw:a.raw,mult:a.mult||1,pts:tot(a),final:a.final!==false,took:r.ai?r.ai.took:false};
+        r.ai={name:a.name,raw:a.raw,mult:a.mult||1,pts:tot(a),final:a.final!==false,took:r.ai?r.ai.took:false,tag:r.ai&&r.ai.tag||null};
         r.aiInfo={regret:a.regret!=null?a.regret:prev.regret,best:(a.best&&a.best.name)||(typeof a.best==="string"?a.best:prev.best),best_pts:(a.best&&a.best.pts)!=null?a.best.pts:prev.best_pts,rank:prev.rank};
       }
     }catch(e){}
@@ -360,39 +362,54 @@ function capSummaryCard(rows){
     const yt=sum(all,r=>r.you.pts), pt=sum(all,r=>r.process&&r.process.pts), ht=sum(all,r=>r.best&&r.best.pts);
     body+=`<p class="note" data-keep>Whole season, ${W.you}: ${n(yt)} captain points over ${all.length} weeks (${rng(all)}) · Process ${n(pt)} · Hindsight ${n(ht)} · ${n(ht-yt)} left on the table. The AI team only exists from GW7.</p>`;
   }
+  const tg=all.filter(r=>r.tag), cnt=t=>tg.filter(r=>r.tag===t).length;
+  if(tg.length) body+=`<p class="note" data-keep>${tg.length} week${tg.length===1?"":"s"} judged on the model's pick before the deadline: <b class="pos">${cnt("ok")} good call${cnt("ok")===1?"":"s"}</b> · <b class="neg">${cnt("process")} process miss${cnt("process")===1?"":"es"}</b> · <b>${cnt("variance")} unlucky</b>.</p>`;
   return `<div class="card lab-cp"><h2>Captain · season</h2>${body}</div>`;
 }
-function capWeekTable(rows,D){
-  const you=W.You;
-  const nm=(o,extra)=>o?`${esc(o.name)}<br><b>${Math.round(o.pts)}</b>${extra||""}`:"–";
-  const trs=rows.map(r=>{
-    try{
-      const y=r.you, a=r.ai, same=y&&a&&y.name===a.name, open=a&&!a.final;
-      const d=y&&a?y.pts-a.pts:null;
-      const yc=y?`${nm(y,y.took?' <span class="pill mid">vice</span>':(r.chip==="3xc"?' <span class="pill free">3xC</span>':""))}`:"–";
-      const ac=a?`${nm(a,(open?' <span class="pill mid">live</span>':"")+(same?' <span class="pill free">same</span>':"")+(a.mult===3?' <span class="pill free">3xC</span>':""))}`:"–";
-      const bc=r.best&&r.best.name?`${esc(r.best.name)}<br><b>${Math.round(r.best.pts)}</b>`:"–";
-      const m=(y&&y.mult)||2;
-      const opts=(r.options||[]).map(([n,p])=>`${esc(n)} <b>${Math.round(p*m)}</b>${n===(y&&y.named)?" (C)":""}${n===r.vice?" (VC)":""}`).join(" · ");
-      const vp=(r.options||[]).find(o=>o[0]===r.vice);
-      const det=[];
-      if(y){
-        det.push(`${you}: <b>${esc(y.name)}</b> ${y.raw!=null?y.raw+" × "+y.mult+" = ":""}${Math.round(y.pts)}${r.chip==="3xc"?" · Triple Captain":""}`);
-        if(y.took) det.push(`${esc(y.named||"The captain")} did not play, so the vice took the armband`);
-        else if(r.vice) det.push(`Vice: ${esc(r.vice)}${vp?` (would have made ${Math.round(vp[1]*m)})`:""}`);
-        if(r.process&&r.process.name) det.push(`Process pick: <b>${esc(r.process.name)}</b>${r.process.form!=null&&r.process.form>=0?` (form ${r.process.form})`:""} → ${Math.round(r.process.pts)}`);
-        if(opts) det.push(`If captained (top 5 in ${W.Your.toLowerCase()} XI, points with the multiple): ${opts}`);
-      }
-      if(a){
-        const i=r.aiInfo||{};
-        det.push(`AI team: <b>${esc(a.name)}</b> ${a.raw} × ${a.mult} = ${Math.round(a.pts)}${a.mult===3?" · Triple Captain":""}${open?" · provisional, the gameweek is not settled":""}${a.took?" · the vice took the armband":""}`);
-        if(i.best) det.push(`AI regret: ${i.regret!=null?i.regret:"–"} points · best in its XI: ${esc(i.best)} ${i.best_pts!=null?i.best_pts:""}${i.rank!=null?`, ranked ${i.rank} by the model`:""}`);
-      } else det.push(`No AI team captain this week (it starts at GW7)`);
-      const el=r.elite; if(el) det.push(`Top 50 captained <b>${esc(el.captain)}</b> (${Math.round(100*(el.captain_share||0))}%)${el.captain_pts!=null?" · "+el.captain_pts+" pts":""}${el.agrees===true?" · same as the AI":el.agrees===false?" · not the AI's pick":""}`);
-      return `<tr><td class="nm"><b>GW${r.gw}</b> <button type="button" class="lab-inf" data-inf="1" aria-label="Show details" aria-expanded="false">i</button></td><td class="cpn">${yc}</td><td class="cpn">${ac}</td><td class="cpn">${bc}</td><td><b class="${labRCls(d)}">${d==null?"–":labRs(d)}</b></td></tr><tr class="lab-det" hidden><td colspan="5">${det.join("<br>")}</td></tr>`;
-    }catch(e){ return ""; }
-  }).join("");
-  return `<div class="card lab-cp"><h2>Week by week</h2><p class="note" data-keep>Captain points after the armband multiple, newest first. Difference = ${W.You} minus the AI team; "–" = no figure that week.</p><table class="lab-lt lab-cpt" data-keep><thead><tr><th>GW</th><th>${you}</th><th>AI team</th><th>Best in XI</th><th>Diff</th></tr></thead><tbody>${trs}</tbody></table></div>`;
+// One fold card per gameweek, same shape as the Bench tab (benchBlock): summary "You N · AI team N · Process N · Hindsight N",
+// bars, a verdict line from the backend tag (ok / process / variance), chips for the captain, vice, AI team's captain,
+// the model's pick and the top options (colour = tag, hover = the model's expected points before the deadline).
+function capWeekCard(r,open){
+  const y=r.you, a=r.ai, aFin=a&&a.final, aLive=a&&!a.final, pr=r.process, bs=r.best;
+  const R=x=>Math.round(x), yp=y?R(y.pts):null;
+  const pPts=pr&&pr.pts!=null?R(pr.pts):null, hPts=bs&&bs.pts!=null?R(bs.pts):null, aPts=a?R(a.pts):null;
+  const vals=[yp,aFin?aPts:null,pPts,hPts].filter(v=>v!=null&&!isNaN(v)), max=Math.max(1,...vals);
+  const good=y&&pPts!=null?yp>=pPts:null, youCls=good==null?"":(good?"pos":"neg");
+  const m=(y&&y.mult)||2, xpOf=n=>(r.xp&&r.xp[n]!=null)?` title="${esc(n)}: ${Number(r.xp[n]).toFixed(1)} expected points before the deadline"`:"";
+  // chips: one per distinct name, labelled C / VC / AI / P, then the top options
+  const chips={}, order=[], add=(n,lab,pts,tag)=>{ if(!n) return; const c=chips[n]||(chips[n]={labels:[],pts:null,tag:null}); if(!chips[n].labels.length&&!order.includes(n)) order.push(n); if(lab&&!c.labels.includes(lab)) c.labels.push(lab); if(pts!=null&&c.pts==null) c.pts=pts; if(tag&&!c.tag) c.tag=tag; };
+  const opt=n=>{ const o=(r.options||[]).find(x=>x[0]===n); return o?R(o[1]*m):null; };
+  const ot=n=>(r.optionTags&&r.optionTags[n])||null;
+  if(y){ const cn=y.named||y.name; add(cn,"C",y.took?0:yp,ot(cn)||r.tag); if(y.took) add(y.name,"VC",yp,ot(y.name)); else if(r.vice) add(r.vice,"VC",opt(r.vice),ot(r.vice)); }
+  if(a) add(a.name,"AI",aPts,a.tag||ot(a.name));
+  if(pr&&pr.name) add(pr.name,"P",pPts,ot(pr.name));
+  (r.options||[]).forEach(o=>add(o[0],null,R(o[1]*m),ot(o[0])));
+  const chipHtml=order.slice(0,8).map(n=>{ const c=chips[n]; const cls=c.tag?"chip "+c.tag:(c.labels.length?"chip":"chip sit"); return `<div class="${cls}"${xpOf(n)}>${c.labels.length?`<b>${c.labels.join("/")}</b> `:""}${esc(n)}${c.pts!=null?" · "+c.pts:""}</div>`; }).join("");
+  // verdict
+  const pn=pr&&pr.name, cn=y&&(y.named||y.name), xpt=v=>v!=null?Number(v).toFixed(1):"?";
+  let verdict="";
+  if(y&&r.tag==="ok") verdict=(pn&&pn===cn)?`Good call: matched the model's pick before the deadline`:`Good call: ${esc(cn)} scored at least as much as the model's pick${pn?" ("+esc(pn)+")":""}`;
+  else if(y&&r.tag==="process") verdict=`Process miss: the model preferred ${esc(pn||"another player")}${r.processXp!=null||r.capXp!=null?` (${xpt(r.processXp)} xP vs ${xpt(r.capXp)} xP)`:""} and he scored more`;
+  else if(y&&r.tag==="variance") verdict=`Unlucky: ${esc(cn)} was the model's pick, ${esc((bs&&bs.name)||"another player")} simply scored more`;
+  const vCls="cpv "+(r.tag==="ok"?"ok":r.tag==="process"?"process":r.tag==="variance"?"variance":"");
+  const notes=[];
+  if(y) notes.push(r.basis==="xp"?`Judged on the model's expected points before the deadline (minutes, fitness, fixtures, odds), not on points scored`:`Judged on points per appearance over the previous 3 gameweeks; no saved expected points for this gameweek`);
+  if(y&&y.took) notes.push(`${esc(y.named||"The captain")} did not play, so the vice (${esc(y.name)}) took the armband`);
+  if(y&&r.chip==="3xc") notes.push(`Triple Captain: ${y.raw!=null?y.raw+" × 3 = ":""}${yp}`);
+  if(a){
+    const i=r.aiInfo||{}, ai=[`AI team: ${esc(a.name)} ${a.raw} × ${a.mult} = ${aPts}`];
+    if(a.mult===3) ai.push("Triple Captain"); if(a.took) ai.push("the vice took the armband"); if(r.aiAgrees===true) ai.push("the model's pick agrees"); else if(r.aiAgrees===false) ai.push("not the model's pick");
+    if(aLive) ai.push("live, not settled, left out of the season totals");
+    if(i.best) ai.push(`regret ${i.regret!=null?i.regret:"–"} points, best in its XI ${esc(i.best)}${i.best_pts!=null?" "+i.best_pts:""}${i.rank!=null?`, ranked ${i.rank} by the model`:""}`);
+    notes.push(ai.join(" · "));
+  }
+  const el=r.elite; if(el&&el.captain) notes.push(`Top 50 captained ${esc(el.captain)} (${Math.round(100*(el.captain_share||0))}%)${el.captain_pts!=null?" · "+el.captain_pts+" pts":""}${el.agrees===true?" · same as the AI":el.agrees===false?" · not the AI's pick":""}`);
+  const sum=`<b class="${youCls}">${W.You} ${yp==null?"–":yp}</b>${a?` · AI team ${aPts}${aLive?" <span class=\"pill mid\">live</span>":""}`:""} · Process ${pPts==null?"–":pPts} · Hindsight ${hPts==null?"–":hPts}`;
+  return `<details class="card fold"${open?" open":""}><summary><h2>GW${r.gw}</h2><span class="foldsum">${sum}</span></summary>${y?bar(W.You,yp,max,"you"):""}${aFin?bar("AI team",aPts,max,"ai"):""}${pPts!=null?bar("Process",pPts,max,"proc"):""}${hPts!=null?bar("Hindsight",hPts,max,"hind"):""}${verdict?`<p class="note ${vCls}" data-keep><b>${verdict}</b></p>`:""}<div class="xi">${chipHtml}</div>${notes.map(t=>`<p class="note">${t}</p>`).join("")}</details>`;
+}
+function capWeekCards(rows){
+  const first=rows.findIndex(r=>r.you);   // newest week with an armband result stays open; a live-only AI week folds
+  return rows.map((r,i)=>{ try{ return capWeekCard(r,i===first); }catch(e){ return `<div class="card"><h2>GW${r.gw}</h2><p class="note" data-keep>Could not render this week.</p></div>`; } }).join("");
 }
 // Prediction scorecard (refresh.py update_pred_log): what the program said its captain would be each gameweek,
 // and what that player actually scored once FPL had checked the data.
@@ -570,8 +587,8 @@ function modelAccuracyCard(D){
 function renderCaptain(D){
   const g=fn=>{ try{ return fn(); }catch(e){ return `<div class="card"><p class="note" data-keep>Could not render this card.</p></div>`; } };
   let rows=[]; try{ rows=capRows(D); }catch(e){}
-  const legend=`<ul class="note-list" data-keep><li>${W.You} = the armband's actual return (captain points × multiplier; the vice if the captain didn't play). AI team = the same for the AI team's own captain</li><li>Process = the starter with the best points per appearance over the previous 3 GWs — knowable at the deadline</li><li>Hindsight / Best in XI = the top scorer in ${W.Your.toLowerCase()} XI, which nobody can know in advance</li><li>Green difference = ${W.you} ahead of the AI team that week; red = behind</li></ul>`;
-  const body=rows.length?g(()=>capSummaryCard(rows))+g(()=>capWeekTable(rows,D)):`<div class="card"><h2>Captain audit</h2><p class="note" data-keep>No finished GW captain audit yet.</p></div>`;
+  const legend=`<ul class="note-list" data-keep><li>Green ${W.You} = matched or beat the process benchmark; red ${W.You} = fell short of it. ${W.You} is the armband's actual return (captain points × multiplier; the vice if the captain didn't play); AI team is the same for the AI team's own captain</li><li>Process = the starter the model rated highest before the deadline (its saved expected points; points per appearance over the previous 3 GWs when none were saved). Hindsight = the top scorer in ${W.Your.toLowerCase()} XI, which nobody can know in advance. Both are reference lines, not verdicts</li><li>Chips: C captain, VC vice, AI the AI team's captain, P the process pick. Green = good call, red = process miss (knowable before the deadline), yellow = variance (luck), dim = just an option. Hover a name for the model's expected points</li></ul>`;
+  const body=rows.length?g(()=>capSummaryCard(rows))+g(()=>capWeekCards(rows)):`<div class="card"><h2>Captain audit</h2><p class="note" data-keep>No finished GW captain audit yet.</p></div>`;
   document.getElementById("captain").innerHTML=body+g(()=>eliteCard(D))+g(()=>predLogCard(D))+g(()=>modelAccuracyCard(D))+legend;
 }
 // AI team (ai_team.py): a squad the program picks and plays itself, from GW7, with your money and
