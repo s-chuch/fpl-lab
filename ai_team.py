@@ -63,7 +63,8 @@ EP_NEXT_WEIGHT = 0.2            # FPL's ep_next mostly repeats form, so it only 
 # it cuts team-level Brier 0.2004 -> 0.1720 and log loss 0.5906 -> 0.5243 and is calibrated in every bucket (the old 0.40 base was against
 # a league rate of 0.23: the chance said 0.40 at a neutral fixture, the real rate there is 0.24; the slope was already right).
 FDR_CS_BASE, FDR_CS_SLOPE, FDR_CS_RANGE = 0.23, 0.077, (0.05, 0.5)
-FDR_ATT_BASE, FDR_ATT_SLOPE = 1.12, 0.06                            # attacking returns by difficulty rating
+FDR_ATT_BASE, FDR_ATT_SLOPE = 1.54, 0.20                            # attacking returns by difficulty rating: 0.94 at FDR 3 (as before), 0.20 a step
+                                                                    # (was 1.12 / 0.06: team goals by FDR 1-5 run 1.47 / 1.24 / 0.98 / 0.80 / 0.61 x the mean, calibrate_att_slope.py)
 
 # Recent volume boost (Scout-style underperformance signal): a player with lots of recent chances but few goals/assists has his
 # recent Understat rates (xG/xA per appearance over his last understat.WINDOW appearances) trusted more. It raises the weight on the
