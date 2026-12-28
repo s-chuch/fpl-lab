@@ -9,7 +9,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 - **Standing rules (both):** Every UI/data change goes to **both** dashboards (`index.html`/`data.js` for Shaaland `1360999` and `bacalhau.html`/`bacalhau-data.js` for Bacalhau `1360920`). All times in ET (`America/Toronto`). Never touch `x-posts.js`. Issue assignee is `s-chuch` (never `vickichowder`). Never commit secrets.
 
 ## Active Claim (Lock)
-- **None (idle)** — claim before editing: `Owner | Scope | Branch/HEAD | Started ET`
+- Claude | Model backtests: team-rating vs FDR, P(60+ min), probability scoring (read-only on live model; scripts + docs only) | main | Dec 28, 2026 ~2:15 PM ET
 
 ## Queue for Claude (95% Build Backlog — Approved Dec 28, 2026)
 All ten items are shipped (Dec 28, 2026):
