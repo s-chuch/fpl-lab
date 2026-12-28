@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 19:39 UTC",
+  "generated_at": "2026-12-28 21:32 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -132,7 +132,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Haaland (MCI) \u2014 Captain candidate (3 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Haaland (MCI) \u2014 Captain candidate (5 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -147,7 +147,7 @@ window.FPL_NEWS = {
       "id": 411,
       "verdict": "Captain candidate",
       "stance": {
-        "captain": 3
+        "captain": 5
       },
       "quotes": [
         {
@@ -158,6 +158,15 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
           "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Haaland captain again did not disappoint, and Cheslea duo of Rogers and Palmer came back home with an assist each.",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw18-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW18 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
         },
         {
           "source": "Fix",
@@ -239,7 +248,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Wirtz (LIV) \u2014 Fitness or rotation doubts (3 buy, 3 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Wirtz (LIV) \u2014 Fitness or rotation doubts (3 buy, 4 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
@@ -255,10 +264,19 @@ window.FPL_NEWS = {
       "id": 366,
       "verdict": "Fitness or rotation doubts",
       "stance": {
-        "buy": 3,
-        "risk": 3
+        "risk": 4,
+        "buy": 3
       },
       "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "The night became even better when Wirtz was benched, who was a big threat to my rank, and Szoboszlai got a 10 pointer himself.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw18-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW18 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
+        },
         {
           "source": "Fix",
           "text": "Wirtz or Szoboszlai \u2013 who is the best Liverpool midfielder to buy?",
@@ -285,15 +303,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
           "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        },
-        {
-          "source": "Fix",
-          "text": "Best budget defenders for an FPL Wildcard \u2013 how to rotate Hull and Coventry for \u00a38.0m If finding the extra \u00a31.2m for Wirtz is proving tricky, take a look at your fourth and fifth defenders.",
-          "stance": [
-            "risk"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         }
       ],
       "facts": [
@@ -308,10 +317,10 @@ window.FPL_NEWS = {
         {
           "topic": "role",
           "tone": "bad",
-          "text": "Best budget defenders for an FPL Wildcard \u2013 how to rotate Hull and Coventry for \u00a38.0m If finding the extra \u00a31.2m for Wirtz is proving tricky, take a look at your fourth and fifth defenders.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+          "text": "The night became even better when Wirtz was benched, who was a big threat to my rank, and Szoboszlai got a 10 pointer himself.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw18-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW18 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
         },
         {
           "topic": "role",
@@ -501,6 +510,14 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gw18-scout-picks-based-on-stats-analysis-and-matchups/",
           "title": "FPL GW18 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Kinsky coming out with a double-digit haul, with Brighton double defence of Vuskovic and De Cuyper bagging 8 and 10 points each.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw18-team-reveal-transfer-plans-3x-top-5k-finishes/",
+          "title": "AK\u2019s FPL GW18 Team Reveal & Transfer Plans | 3x Top 5K Finishes"
         },
         {
           "topic": "price",
@@ -781,6 +798,70 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw18-transfer-tips-2026-27/",
           "title": "FPL GW18 Transfer Tips | Barnes vs \u00d8degaard & Jo\u00e3o Pedro"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Jacquet (LIV) \u2014 Leaning buy (3 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Jacquet",
+      "club": "LIV",
+      "tags": [],
+      "id": 362,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 3
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "Is J\u00e9r\u00e9my Jacquet worth buying before Virgil van Dijk returns?",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        },
+        {
+          "source": "Fix",
+          "text": "With Villa away up next, we\u2019d wait for another update before targeting Jacquet for Coventry at home in Gameweek 19 .",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        },
+        {
+          "source": "Fix",
+          "text": "Our priority would be Wirtz, with Jacquet the defensive option if we get encouraging news on Van Dijk.",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "With Villa away up next, we\u2019d wait for another update before targeting Jacquet for Coventry at home in Gameweek 19 .",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "J\u00e9r\u00e9my Jacquet (\u00a35.3m) remains our pick of the Liverpool defenders.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
+          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
         }
       ],
       "tone": "neutral"
@@ -1073,76 +1154,6 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
           "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
-        }
-      ],
-      "tone": "good"
-    },
-    {
-      "text": "Palmer (CHE) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Palmer",
-      "club": "CHE",
-      "tags": [],
-      "id": 154,
-      "verdict": "Leaning sell / avoid",
-      "stance": {
-        "sell": 1
-      },
-      "quotes": [
-        {
-          "source": "Scout",
-          "text": "Selling Palmer out of frustration cannot recover the money or time we have already invested in him.",
-          "stance": [
-            "sell"
-          ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
-          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Palmer\u2019s reliability, Jo\u00e3o Pedro\u2019s expected minutes, Bournemouth\u2019s place in our squads and the timing of the Free Hit all require consideration.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
-          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
-        },
-        {
-          "topic": "fixture",
-          "tone": "good",
-          "text": "Palmer will not get many better fixtures to get some attacking returns in, so he is worth owning for this run.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27",
-          "title": "Best FPL players for Gameweek 18-20"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Newcastle (H) is also a fine fixture, while Crystal Palace (A) offers another opportunity for Palmer to get among the points.",
-          "source": "Hub",
-          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27",
-          "title": "Best FPL players for Gameweek 18-20"
-        },
-        {
-          "topic": "form",
-          "tone": "good",
-          "text": "Rogers has more goals than Palmer and has only 1 fewer assist, making him a far more attractive asset , especially considering the price difference between the two.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gw18-scout-picks-based-on-stats-analysis-and-matchups/",
-          "title": "FPL GW18 Scout Picks Based on Stats, Analysis and Matchups"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "Cole Palmer (\u00a39.5m) is back, although his return to the sort of FPL reliability we associate with him remains a separate question.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/when-to-trust-your-fpl-instincts-chase-differentials-use-free-hit",
-          "title": "When to trust your FPL instincts, chase differentials + use a Free Hit"
         }
       ],
       "tone": "good"
@@ -1474,8 +1485,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "AAFPL",
+      "title": "AK\u2019s FPL GW18 Team Reveal & Transfer Plans | 3x Top 5K Finishes",
+      "url": "https://allaboutfpl.com/2026/12/aks-fpl-gw18-team-reveal-transfer-plans-3x-top-5k-finishes/"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],
