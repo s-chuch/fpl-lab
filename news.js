@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 18:46 UTC",
+  "generated_at": "2026-12-28 18:51 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1481,14 +1481,10 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL Gameweek 18: Which players are predicted to get goals + assists?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-players-are-predicted-to-get-goals-assists"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
+  "sites_muted": 0,
+  "muted": [],
   "sites_with_articles": 4
 };
