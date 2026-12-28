@@ -632,3 +632,7 @@ details.fold .xi .chip b{font-weight:700}details.fold .xi .chip{min-width:0;over
   #season .table-scroll th, #season .table-scroll td { padding-left: 3px; padding-right: 3px; font-size: 12px; }
   #season .table-scroll .pill { padding-left: 5px; padding-right: 5px; font-size: 10px; }
 }
+/* chip windows card (advisory): one heading row per chip, then its candidate gameweeks */
+.lab-cwl li.lab-cwh{display:block;border-bottom:0;padding:10px 0 2px;font-size:14px}
+.lab-cwl li.lab-cw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:5px 0 5px 10px;font-size:13px;min-width:0}
+.lab-cwl li.lab-cw .note{width:auto;margin:0;flex:1 1 150px;text-align:right;overflow-wrap:anywhere}
