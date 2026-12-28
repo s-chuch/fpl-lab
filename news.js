@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 18:30 UTC",
+  "generated_at": "2026-12-28 18:46 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -747,6 +747,14 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18",
           "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Leading the way for Chelsea, however, is Jo\u00e3o Pedro (\u00a37.7m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-players-are-predicted-to-get-goals-assists",
+          "title": "FPL Gameweek 18: Which players are predicted to get goals + assists?"
         }
       ],
       "tone": "good"
@@ -1081,10 +1089,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "From the impact of interim boss Sone Aluko to the frustrating afternoon for owners of Igor Thiago (\u00a37.9m), we discuss the key Fantasy Premier League (FPL) talking points in our latest Scout Notes.",
+          "text": "The Chelsea striker is competing with the likes of Nicolas Jackson (\u00a37.0m) and Igor Thiago (\u00a37.9m) for a place in FPL squads.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
-          "title": "FPL notes: Ipswich improve, Dango off early + Thiago blank"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-players-are-predicted-to-get-goals-assists",
+          "title": "FPL Gameweek 18: Which players are predicted to get goals + assists?"
         },
         {
           "topic": "captain",
@@ -1307,6 +1315,14 @@ window.FPL_NEWS = {
         },
         {
           "topic": "form",
+          "tone": "good",
+          "text": "Another popular forward who features is Dominic Calvert-Lewin (\u00a36.5m), who has already scored nine league goals this term.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-players-are-predicted-to-get-goals-assists",
+          "title": "FPL Gameweek 18: Which players are predicted to get goals + assists?"
+        },
+        {
+          "topic": "form",
           "tone": "neutral",
           "text": "Read why \ud83d\udc47 https://t.co/vWy0uCkhFy #avfc \u2014 Tom Collomosse (@TomCollomosse) December 27, 2026 REALITY CHECK, BUT NOTHING MORE, FOR A COMPETENT LEEDS SIDE You may have noticed the lack of Dominic Calvert-Lewin (\u00a36.5m) in the xGI table above.",
           "source": "Scout",
@@ -1468,8 +1484,8 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL Gameweek 18: Which teams are projected to score the most goals?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-teams-are-projected-to-score-the-most-goals"
+      "title": "FPL Gameweek 18: Which players are predicted to get goals + assists?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-which-players-are-predicted-to-get-goals-assists"
     }
   ],
   "no_new": false,
