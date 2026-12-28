@@ -1533,6 +1533,25 @@ function labShirt(D,p){
   const img=code!=null?`<img src="https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_${code}${p.pos==="GKP"?"_1":""}-110.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">`:"";
   return `<span class="lab-shirt${img?"":" noimg"}" style="--kit:${kit}">${img}</span>`;
 }
+// Short-rest badge on pitch cards: days between the club's previous match and its first match of the pitch gameweek (<= 3 = "≤3d").
+// Source: data.rest_days cell for that GW (full rest days + 1), else data.team_recovery when it is for the same GW. Fail-quiet.
+const LAB_SHORT_REST=3;
+function labRestMap(D){
+  if(D.__restMap) return D.__restMap;
+  const m={}; D.__restMap=m;
+  try{
+    const gw=(D.deadline||{}).next_gw||(D.plan||{}).next_gw;
+    const RD=D.rest_days||{};
+    for(const c of (RD.clubs||[])){ const cell=(c.cells||[]).find(x=>x.gw===gw); if(cell&&!cell.blank&&cell.rest!=null) m[c.club]={d:Number(cell.rest)+1,prev:cell.prev,opp:cell.opp}; }
+    const TR=D.team_recovery||{};
+    if(TR.target_gw===gw) for(const [k,v] of Object.entries(TR.teams||{})) if(!m[k]&&v&&v.rest_days!=null) m[k]={d:Number(v.rest_days),prev:(v.last_match||{}).competition,opp:(v.next_match||{}).opponent};
+  }catch(e){}
+  return m;
+}
+function labRestBadge(D,p){
+  const r=labRestMap(D)[p.club]; if(!r||!(r.d<=LAB_SHORT_REST)) return "";
+  return `<i class="lab-sr" title="${esc(`Short rest: ${r.d} days after ${r.prev||"his last match"}`)}">≤${LAB_SHORT_REST}d</i>`;
+}
 function labPCard(D,p,team,star,label){
   const a=labAvail(D,p.name);
   const ch=a&&a.chance!=null?Number(a.chance):null;
@@ -1542,7 +1561,7 @@ function labPCard(D,p,team,star,label){
   const tip=[p.name,p.club,p.fix,"xP "+labNum(p.xp,1),a&&a.news?a.news:(a&&ch!=null?ch+"% chance":"")].filter(Boolean).join(" · ");
   const bl=[p.name===team.cap?'<i class="b c">C</i>':p.name===team.vc?'<i class="b v">V</i>':"",p.inn?'<i class="b in">IN</i>':""].join("");
   const br=[out?`<i class="b warn out" title="${esc(a.news||"Out")}">✕</i>`:doubt?`<i class="b warn" title="${esc(a.news||"Doubtful")}">⚠</i>`:"",star?'<i class="b star" title="Top-3 expected points in the XI">★</i>':""].join("");
-  return `<div class="lab-pk${cls}" title="${esc(tip)}">${label?`<span class="lab-pl">${esc(label)}</span>`:""}<span class="lab-bl">${bl}</span><span class="lab-br">${br}</span>${labShirt(D,p)}<span class="lab-pn${p.name.length>10?" long":""}">${esc(p.name)}</span><span class="lab-pf">${esc(p.fix||"–")}${ch!=null&&ch<100?` · ${ch}%`:""}</span></div>`;
+  return `<div class="lab-pk${cls}" title="${esc(tip)}">${label?`<span class="lab-pl">${esc(label)}</span>`:""}<span class="lab-bl">${bl}</span><span class="lab-br">${br}</span>${labShirt(D,p)}${labRestBadge(D,p)}<span class="lab-pn${p.name.length>10?" long":""}">${esc(p.name)}</span><span class="lab-pf">${esc(p.fix||"–")}${ch!=null&&ch<100?` · ${ch}%`:""}</span></div>`;
 }
 function labPitchHtml(D,team,they){
   if(!team) return `<p class="note">No lineup yet.</p>`;
@@ -1561,7 +1580,7 @@ function labPitch(D,they,KEY){
     :m==="ai"?`The AI team's own plan (${mv(S.ai)}) ${S.ai.locked?"- locked.":"- can still change until it locks."}`
     :`${they?"Their":"Your"} squad as it stands now, with the Plan lineup and armband.`;
   const teamOf=m=>m==="rec"?S.recommended:m==="ai"?S.ai:S.current;
-  const legend=`<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out</p>`;
+  const legend=`<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out <i class="lab-sr">≤3d</i> short rest</p>`;
   const html=`<div class="lab-pitchcard card" id="labPitch"><div class="lab-ph"><h2>GW${S.gw} TEAM</h2>${MODES.length>1?`<div class="lab-seg" role="tablist">${MODES.map(m=>`<button data-pm="${m[0]}">${m[1]}</button>`).join("")}</div>`:""}</div><p class="note lab-psub"></p><div class="lab-pbody"></div>${legend}</div>`;
   setTimeout(()=>{
     const el=document.getElementById("labPitch"); if(!el) return;

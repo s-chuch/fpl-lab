@@ -24,6 +24,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 8. **Second-half chips (GW20+):** Passively highlight top candidate BGW/DGW windows under `Chips` without overriding weekly transfer plans.
 9. ~~**Free Hit planner Lock / Exclude:**~~ done — Add a lightweight Lock / Exclude toggle per player on `More → Plan → Free Hit` (both dashboards).
 10. **Plan pitch short-rest badge:** Add a subtle `≤3d` short-rest badge on `Plan` pitch cards (full tables remain under `More → Strategy → Fixtures`).
+10. ~~**Plan pitch short-rest badge:** Add a subtle `≤3d` short-rest badge on `Plan` pitch cards (full tables remain under `More → Strategy → Fixtures`).~~ — done.
 
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
@@ -39,6 +40,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 
 ## Recent Shipped (Last 5)
 - Dec 28, 2026 · Claude · Free Hit planner Lock / Exclude (browser re-optimise, sessionStorage, MILP accepts locked/excluded).
+- Dec 28, 2026 · Claude · Plan pitch `≤3d` short-rest badge (both dashboards, all three pitch modes).
 - Dec 28, 2026 · Claude · scipy tests skip when missing, scipy/numpy pinned, this ledger refreshed.
 - `21990f3` · Dec 28, 2026 · Claude · Review > Captain overhaul (Bench-style fold cards, AI captain, process/variance tags).
 - `3c35fa3` · Dec 28, 2026 12:27 PM ET · Actions refresh · verified live (HTTP 200, full `data.js` 803 KB & `bacalhau-data.js` 810 KB).
