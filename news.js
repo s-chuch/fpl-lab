@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 18,
   "cutoff": "2026-12-26 11:00 UTC",
-  "generated_at": "2026-12-28 00:14 UTC",
+  "generated_at": "2026-12-28 00:34 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -84,6 +84,87 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Jo\u00e3o Pedro (CHE) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "Jo\u00e3o Pedro",
+      "club": "CHE",
+      "tags": [
+        "injury/doubt"
+      ],
+      "id": 165,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "FPL Gameweek 18 Transfer Tips: Players to MONITOR Jo\u00e3o Pedro (\u00a37.5m) \u2013 FWD, Chelsea \u2013 25.1% TSB Joao Pedro made his first start after returning from injury in GW17 and he did mark his comeback in remarkable fashion with a hat-tric...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Xabi Alonso about Joao Pedro\u2019s injury: \u201cHe felt something on the knee so we need to wait.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "Xabi Alonso about Joao Pedro\u2019s injury: \u201cHe felt something on the knee so we need to wait.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "fitness",
+          "tone": "good",
+          "text": "FPL Gameweek 18 Transfer Tips: Players to MONITOR Jo\u00e3o Pedro (\u00a37.5m) \u2013 FWD, Chelsea \u2013 25.1% TSB Joao Pedro made his first start after returning from injury in GW17 and he did mark his comeback in remarkable fashion with a hat-trick and a 17 Point haul.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "Even if he plays for 30-40 minutes, Joao Pedro could explode.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "fixture",
+          "tone": "good",
+          "text": "Chelsea this season when Joao Pedro starts : Chelsea this season when Joao Pedro doesn\u2019t start : Jo\u00e3o Pedro faces Ipswich Town, a side that has kept only one clean sheet this season.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "December 27 16 comments 27 December 2026 16 comments A Joao Pedro (\u00a37.6m) hat-trick \u2013 and early exit \u2013 stole the Fantasy headlines on Sunday, as Chelsea claimed a 3-1 win over Coventry City.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-pedro-injury-latest-will-rudoni-be-fit-for-gameweek-18",
+          "title": "FPL notes: Pedro injury latest + will Rudoni be fit for Gameweek 18?"
+        }
+      ],
+      "tone": "good"
     },
     {
       "text": "Mendy (HUL) \u2014 Mentioned, no clear view \u00b7 3/3 sites with fresh articles (5 checked)",
@@ -307,6 +388,36 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
+      "text": "Barnes (NEW) \u2014 Mixed: some say buy, some say sell (1 buy, 1 sell/avoid mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [],
+      "id": 453,
+      "verdict": "Mixed: some say buy, some say sell",
+      "stance": {
+        "buy": 1,
+        "sell": 1
+      },
+      "quotes": [
+        {
+          "source": "AAFPL",
+          "text": "But Barnes is a classic case of DON\u2019T BUY, DON\u2019T SELL .",
+          "stance": [
+            "buy",
+            "sell"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 18 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -428,6 +539,22 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Gibbs-White (NFO) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "tags": [],
+      "id": 480,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [],
+      "tone": "neutral"
+    },
+    {
       "text": "Gourna-Douath (HUL) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -476,102 +603,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "neutral"
-    },
-    {
-      "text": "J.Angulo (SUN) \u2014 Mentioned, no clear view \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Scout"
-      ],
-      "player": "J.Angulo",
-      "club": "SUN",
-      "tags": [],
-      "id": 651,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "The other was Sunderland\u2019s Nilson Angulo (\u00a34.9m), who registered a match-high 13 defensive contributions alongside his goal.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-everton-woes-3-9m-defender-delivers-again",
-          "title": "FPL notes: Everton woes + \u00a33.9m defender delivers again"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Jacquet (LIV) \u2014 Leaning buy (3 buy mentions) \u00b7 2/3 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Jacquet",
-      "club": "LIV",
-      "tags": [],
-      "id": 362,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 3
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "Is J\u00e9r\u00e9my Jacquet worth buying before Virgil van Dijk returns?",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        },
-        {
-          "source": "Fix",
-          "text": "With Villa away up next, we\u2019d wait for another update before targeting Jacquet for Coventry at home in Gameweek 19 .",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        },
-        {
-          "source": "Fix",
-          "text": "Our priority would be Wirtz, with Jacquet the defensive option if we get encouraging news on Van Dijk.",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "fitness",
-          "tone": "good",
-          "text": "Jeremy Jacquet \u2018s (\u00a35.3m) owners will no doubt find the clean sheet loss galling, then, even if it was the Frenchman who lost Egan for the equaliser.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-wirtz-gakpo-barcola-updates-more-isak-woe",
-          "title": "FPL notes: Wirtz, Gakpo + Barcola updates, more Isak woe"
-        },
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "With Villa away up next, we\u2019d wait for another update before targeting Jacquet for Coventry at home in Gameweek 19 .",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "J\u00e9r\u00e9my Jacquet (\u00a35.3m) remains our pick of the Liverpool defenders.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-best-fixtures-gameweek-18-23-2026-27/",
-          "title": "Best FPL Fixtures GW18\u201323 | Teams and Players to Target"
-        }
-      ],
-      "tone": "good"
     }
   ],
   "links": [
