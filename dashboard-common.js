@@ -1105,6 +1105,34 @@ function labTransfer(D){
   const names=mv.length?mv.map(m=>`${esc(m.out)} → <strong>${esc(m.in)}</strong>`).join("<br>")+(s0.hits?` <span class="neg">−${4*s0.hits}</span>`:""):"Roll: bank the transfer";
   return {ft,names};
 }
+// Advisory only (data.chip_windows, chip_windows.py): where blank / double gameweeks fall for each chip still held this half.
+// Nothing here feeds the transfer plan or the AI team's chip choice. W (per page) words You/Your.
+function chipWindowsCard(D,asCard){
+  const C=D&&D.chip_windows; if(!C||!(C.chips||[]).length) return "";
+  const wy=(typeof W!=="undefined"&&W.Your)||"Your", own=wy.toLowerCase()+" players";
+  const nm=a=>(a||[]).length?" · "+(a||[]).map(esc).join(", "):"";
+  const any=C.chips.some(c=>(c.candidates||[]).length);
+  const held=C.chips.map(c=>`${esc(c.label)} (${(c.window||{}).status==="upcoming"?"opens GW"+c.window.start:"open to GW"+c.window.stop})`).join(" · ");
+  if(!any){
+    const quiet=`<h3 data-keep>Blank / double windows <span class="lab-pill">advisory</span></h3><p class="note" data-keep>No blank or double gameweeks in the fixtures known so far (GW${C.from_gw}-${C.to_gw}), so nothing to highlight yet. Held: ${held}.</p>`;
+    return asCard?`<div class="card"><h2>Chip windows</h2>${quiet}</div>`:quiet;
+  }
+  const rows=C.chips.map(c=>{
+    const w=c.window||{}, soon=w.status==="upcoming";
+    const head=`<b>${esc(c.label)}</b> <span class="note">${soon?"opens GW"+w.start:"open to GW"+w.stop}${c.seen_to<w.stop?` · fixtures known to GW${c.seen_to}`:""}</span>`;
+    const cs=(c.candidates||[]).map(x=>{
+      const bits=[];
+      if(x.blank_clubs.length) bits.push(`${x.blank_clubs.length} club${x.blank_clubs.length===1?"":"s"} blank (${x.own_blank} of ${own})`);
+      if(x.double_clubs.length) bits.push(`${x.double_clubs.length} club${x.double_clubs.length===1?"":"s"} double (${x.own_double} of ${own})`);
+      const play=x.play_gw!=null&&x.play_gw!==x.gw?`play GW${x.play_gw} for GW${x.gw}`:`GW${x.gw}`;
+      const who=c.chip==="freehit"?nm(x.own_blank_players):nm(x.own_double_players);
+      return `<li class="lab-cw"><span><b>${esc(play)}</b></span><span class="note">${esc(bits.join(" · ")||x.reason)}${who}</span></li>`;
+    }).join("");
+    return `<li class="lab-cwh">${head}</li>${cs||`<li class="lab-cw"><span class="note" data-keep>No blank or double ${own} in the gameweeks known so far</span></li>`}`;
+  }).join("");
+  const body=`<h3 data-keep>Blank / double windows <span class="lab-pill">advisory</span></h3><ul class="lab-list col lab-cwl" data-keep>${rows}</ul><p class="note" data-keep>Counts from the fixtures known for GW${C.from_gw}-${C.to_gw} against ${wy.toLowerCase()} current squad. It does not change the weekly transfer plan or the AI team's chip decisions.</p>`;
+  return asCard?`<div class="card"><h2>Chip windows</h2>${body}</div>`:body;
+}
 function labChips(D,they){
   const S=(D.strategy||{}).chips||[]; const nxt=(D.deadline||{}).next_gw||0;
   const rows=S.map(c=>{
@@ -1114,7 +1142,7 @@ function labChips(D,they){
     else st=`<span class="lab-pill ok">Available</span> <span class="note">until GW${cur.stop}</span>`;
     return `<li><b>${esc(c.label||c.chip)}</b><span>${st}</span></li>`;
   }).join("");
-  return `<ul class="lab-list">${rows||'<li class="note">No chip data.</li>'}</ul><p class="note">Full chip history and strategy: More › Review › Chips and More › Strategy › Chips &amp; Hits.</p>`;
+  return `<ul class="lab-list">${rows||'<li class="note">No chip data.</li>'}</ul>${chipWindowsCard(D,false)}<p class="note">Full chip history and strategy: More › Review › Chips and More › Strategy › Chips &amp; Hits.</p>`;
 }
 function labLeague(D,they){
   const L=D.leagues||{}, out=[];

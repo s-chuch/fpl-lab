@@ -1639,6 +1639,9 @@ def main(team_id=TEAM_ID, out_path=None):
     import fixture_windows
     data["fixture_windows"] = section("fixture_windows", fixture_windows.build_fixture_windows, data.get("swing"), fallback={})
     data["rest_days"] = section("rest_days", fixture_windows.build_rest_days, boot, _all_fixtures(), data.get("swing"), fallback={})
+    # Second-half chip windows (chip_windows.py): advisory only, read by the Chips cards and by nothing that decides.
+    import chip_windows
+    data["chip_windows"] = section("chip_windows", chip_windows.build_chip_windows, (data.get("strategy") or {}).get("chips"), data.get("swing"), ds["next_gw"], fallback={})
     data["transfer_signals"] = {"mode": _mode, "players": len(signals)}
     try:
         enrich_with_model(data, boot, ds, teams_by_id, inputs, signals)
