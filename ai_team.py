@@ -33,7 +33,11 @@ FT_CAP = 5                # FPL lets 5 free transfers bank
 HYSTERESIS = MIN_FREE_GAIN   # a new set of transfers must beat the previous (kept) one by this much to replace it
 KEEP_FLOOR = FREE_HURDLE / 2   # kept moves that have decayed below this gain are dropped
 KEEP_AVAIL = 0.75          # a kept "in" player below this fitness forces a re-plan
-MIN_HIT_GAIN = HIT_COST + 1.5
+HIT_HORIZON = 3            # a -4 hit is judged on the gameweeks it will pay back over: this one and the next two
+HIT_NET_MIN = 4.0          # a -4 hit needs this many expected points over HIT_HORIZON gameweeks AFTER the 4 are paid (raw gain >= HIT_COST + 4.0)
+HIT_NET_MIN_FLAGGED = 2.5  # ... or this many when it replaces a flagged starter: out, doubtful under HIT_FLAG_AVAIL, or blank this gameweek
+HIT_FLAG_AVAIL = 0.75
+HIT_CANDIDATES = 25        # a hit's 3-gameweek gain is worked out for this many best swaps (ranked on this + next gameweek)
 MAX_HITS = 2
 LEAGUE_AVG_TEAM_XG = 1.4   # goals per team per match, for scaling bookmaker goal expectations
 HALF_SPLIT = 20            # chips reset at GW20
@@ -124,6 +128,34 @@ def shrunk_per90(raw, minutes, pos):
 def free_need(ft, n):
     """Points the n-th free transfer of a plan must add: low only when waiting would waste one (already at the bank cap), else FREE_HURDLE (x learned)."""
     return (MIN_FREE_GAIN if ft - n >= FT_CAP else FREE_HURDLE) * hurdle_mult()
+
+
+def hit_flagged(out_val):
+    """True when the player a hit would sell is flagged: ruled out / doubtful under HIT_FLAG_AVAIL, or has no match this gameweek."""
+    return out_val["avail"] < HIT_FLAG_AVAIL or out_val.get("fixture") == "Blank"
+
+
+def horizon_views(vals):
+    """vals re-keyed so squad_score reads one gameweek at a time: [gameweek+0, +1, +2], each {id: {..., "value": that gameweek's xp}}.
+    Players without xp3 reuse their xp2."""
+    keys = (("xp", "xp"), ("xp2", "xp2"), ("xp3", "xp2"))[:HIT_HORIZON]
+    return [{i: {**v, "value": v.get(k, v.get(fb, 0.0))} for i, v in vals.items()} for k, fb in keys]
+
+
+def hit_gain3(squad, new_squad, views, signal_delta=0.0):
+    """Expected points a swap adds over HIT_HORIZON gameweeks: the best-XI score (captain doubled, bench a little) of the squad after the swap
+    minus before, summed over the views, plus the capped signal bonus (news, ownership, price)."""
+    return sum(squad_score(new_squad, V) - squad_score(squad, V) for V in views) + signal_delta
+
+
+def hit_check(gain3, flagged):
+    """(allowed, net, need, why): a -4 hit is taken only when gain3 - HIT_COST reaches HIT_NET_MIN (HIT_NET_MIN_FLAGGED for a flagged starter).
+    The same gate is used by the AI team (plan_transfers / rescore_transfers) and the Plan-tab planner."""
+    net = gain3 - HIT_COST
+    need = (HIT_NET_MIN_FLAGGED if flagged else HIT_NET_MIN) * hurdle_mult()
+    why = (f"-4 hit: {gain3:+.1f} over {HIT_HORIZON} gameweeks, {net:+.1f} after the 4 (needs {need:+.1f}"
+           + (", replacing a flagged starter)" if flagged else ")"))
+    return net >= need, round(net, 2), round(need, 2), why
 
 
 def adjust_xp(pos, xp):
@@ -365,8 +397,9 @@ def haul_cal(raw, pos):
     return max(0.0, min(1.0, a + b * raw))
 
 
-def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
-    """{element id: {xp, xp2, value, fixture label...}} for everyone; value = xp + weight * xp2."""
+def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, fix_third=None):
+    """{element id: {xp, xp2, xp3, value, fixture label...}} for everyone; value = xp + weight * xp2. xp3 (the gameweek after next, for the -4 hit
+    test) comes from `fix_third` when given and fades a doubt by half, as the planner does; without it xp3 = xp2."""
     out = {}
     risk = risk or {}
     rec = risk.get("recent_minutes") or {}
@@ -410,13 +443,16 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None):
             xp1 = 0.0
         xp2 = model_xp(el, f2, gws_played, uw, recent) * (1.0 if av > 0.5 else av) * factor
         raw1 = xp1
+        f3 = (fix_third or {}).get(el["team"], []) if fix_third is not None else None
+        xp3 = (model_xp(el, f3, gws_played, uw, recent) * (0.0 if av <= 0 else 1 - (1 - av) * 0.5) * factor) if f3 is not None else None
         pos_ = POS[el["element_type"]]
         haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent), pos_) * factor, pos_) * av if (f1 and av > 0) else 0.0
         xp1, xp2 = adjust_xp(POS[el["element_type"]], xp1), adjust_xp(POS[el["element_type"]], xp2)
+        xp3 = xp2 if xp3 is None else adjust_xp(POS[el["element_type"]], xp3)
         label = " + ".join(f"{fx['opp']} ({fx['side']})" for fx in f1) or "Blank"
         out[el["id"]] = {
             "id": el["id"], "name": el["web_name"], "pos": POS[el["element_type"]], "team": el["team"],
-            "club": teams[el["team"]], "cost": el["now_cost"] / 10, "xp": round(xp1, 2), "xp_raw": round(raw1, 2), "xp2": round(xp2, 2),
+            "club": teams[el["team"]], "cost": el["now_cost"] / 10, "xp": round(xp1, 2), "xp_raw": round(raw1, 2), "xp2": round(xp2, 2), "xp3": round(xp3, 2),
             "value": xp1 + NEXT_WEIGHT * xp2, "fixture": label, "fdr": (f1[0].get("fdr") if f1 else None),
             "avail": av, "status": el.get("status"), "news": el.get("news") or "", "owned": _f(el.get("selected_by_percent")),
             "risks": flags, "adj_factors": adjf, "haul": round(haul, 3),
@@ -590,15 +626,16 @@ def build_squad(vals, budget):
 
 def plan_transfers(squad, buys, bank, ft, vals, signals=None):
     """Best set of swaps from the current squad: free transfers must add MIN_FREE_GAIN each, hits
-    must add MIN_HIT_GAIN each. Prices: sell at FPL sell value, buy at today's price."""
+    must clear hit_check (net HIT_NET_MIN over HIT_HORIZON gameweeks after the -4; HIT_NET_MIN_FLAGGED for a flagged starter). Prices: sell at FPL sell value, buy at today's price."""
     squad = list(squad)
     moves, bank_now = [], bank
-    hits = 0
+    hits, views = 0, None
     signals = signals or {}      # {id: {"adj", "reasons"}}: news, elite ownership, price momentum, set pieces (see ai_run)
     adj = lambda i: (signals.get(i) or {}).get("adj_ai", 0.0)
     for n in range(ft + MAX_HITS):
         cur = squad_score(squad, vals)
         top = (0.0, None, None, 0.0)
+        cands = []
         for out in squad:
             sell = sell_price(buys.get(out, vals[out]["cost"]), vals[out]["cost"])
             for v in vals.values():
@@ -609,16 +646,32 @@ def plan_transfers(squad, buys, bank, ft, vals, signals=None):
                 if not _club_ok(squad, vals, v["id"], out):
                     continue
                 gain = squad_score([v["id"] if i == out else i for i in squad], vals) - cur + adj(v["id"]) - adj(out)
-                if gain > top[0]:
+                if n >= ft:
+                    cands.append((gain, out, v["id"], sell))
+                elif gain > top[0]:
                     top = (gain, out, v["id"], sell)
-        need = (free_need(ft, n) if n < ft else MIN_HIT_GAIN * hurdle_mult())
-        if top[1] is None or top[0] < need:
+        hit_info = None
+        if n >= ft:      # a hit is ranked on its gain over HIT_HORIZON gameweeks (the best few by this-and-next first), the figure hit_check judges
+            views = views or horizon_views(vals)
+            best3 = None
+            for gain, out, inn, sell in sorted(cands, reverse=True)[:HIT_CANDIDATES]:
+                g3 = hit_gain3(squad, [inn if i == out else i for i in squad], views, adj(inn) - adj(out))
+                if best3 is None or g3 > best3[0]:
+                    best3 = (g3, gain, out, inn, sell)
+            if best3 is None:
+                break
+            ok, net, need_h, why_h = hit_check(best3[0], hit_flagged(vals[best3[2]]))
+            if not ok:
+                break
+            top = (best3[1], best3[2], best3[3], best3[4])
+            hit_info = {"gain3": round(best3[0], 2), "hit_net": net, "hit_need": need_h, "hit_why": why_h, "flagged": hit_flagged(vals[best3[2]])}
+        elif top[1] is None or top[0] < free_need(ft, n):
             break
         gain, out, inn, sell = top
         moves.append({"out": out, "in": inn, "gain": round(gain, 2), "hit": n >= ft, "sell": sell,
                       "bought_at": buys.get(out, vals[out]["cost"]), "cost_in": vals[inn]["cost"],
                       "adj": round(adj(inn) - adj(out), 2), "reasons_in": (signals.get(inn) or {}).get("reasons", []),
-                      "reasons_out": (signals.get(out) or {}).get("reasons", [])})
+                      "reasons_out": (signals.get(out) or {}).get("reasons", []), **(hit_info or {})})
         bank_now = round((tenths(bank_now) + tenths(sell) - tenths(vals[inn]["cost"])) / 10, 1)
         buys = dict(buys); buys[inn] = vals[inn]["cost"]
         squad = [inn if i == out else i for i in squad]
@@ -636,7 +689,7 @@ def rescore_transfers(state, vals, prev_moves, signals=None):
     bank_now, ft = state["bank"], state["ft"]
     signals = signals or {}
     adj = lambda i: (signals.get(i) or {}).get("adj_ai", 0.0)
-    moves, hits = [], 0
+    moves, hits, views = [], 0, None
     for n, (out, inn) in enumerate(prev_moves):
         if out not in squad or inn in squad or out not in vals or inn not in vals:
             return None
@@ -647,12 +700,20 @@ def rescore_transfers(state, vals, prev_moves, signals=None):
             return None
         cur = squad_score(squad, vals)
         gain = squad_score([inn if i == out else i for i in squad], vals) - cur + adj(inn) - adj(out)
-        if gain < KEEP_FLOOR + (HIT_COST if n >= ft else 0):     # a kept -4 hit must still pay for itself
+        hit_info = None
+        if n >= ft:                      # a kept -4 hit must still clear the same gate as a new one
+            views = views or horizon_views(vals)
+            g3 = hit_gain3(squad, [inn if i == out else i for i in squad], views, adj(inn) - adj(out))
+            ok, net, need_h, why_h = hit_check(g3, hit_flagged(vals[out]))
+            if not ok:
+                return None
+            hit_info = {"gain3": round(g3, 2), "hit_net": net, "hit_need": need_h, "hit_why": why_h, "flagged": hit_flagged(vals[out])}
+        elif gain < KEEP_FLOOR:
             return None
         moves.append({"out": out, "in": inn, "gain": round(gain, 2), "hit": n >= ft, "sell": sell,
                       "bought_at": buys.get(out, vals[out]["cost"]), "cost_in": vals[inn]["cost"],
                       "adj": round(adj(inn) - adj(out), 2), "reasons_in": (signals.get(inn) or {}).get("reasons", []),
-                      "reasons_out": (signals.get(out) or {}).get("reasons", [])})
+                      "reasons_out": (signals.get(out) or {}).get("reasons", []), **(hit_info or {})})
         bank_now = round((tenths(bank_now) + tenths(sell) - tenths(vals[inn]["cost"])) / 10, 1)
         buys = dict(buys); buys[inn] = vals[inn]["cost"]
         squad = [inn if i == out else i for i in squad]
@@ -720,7 +781,8 @@ def make_plan(gw, deadline, vals, state, uwins, now, signals=None, forced=None):
         "xi": xi, "bench": bench, "captain": captain, "vice": vice, "formation": formation(xi, vals),
         "transfers": [{"out": vals[m["out"]]["name"], "out_id": m["out"], "in": vals[m["in"]]["name"], "in_id": m["in"],
                        "gain": m["gain"], "xp_in": vals[m["in"]]["xp"], "xp_out": vals[m["out"]]["xp"], "hit": m["hit"], "sell": m["sell"], "bought_at": m["bought_at"], "cost_in": m["cost_in"],
-                       "adj": m.get("adj", 0), "reasons_in": m.get("reasons_in", []), "reasons_out": m.get("reasons_out", [])} for m in moves],
+                       "adj": m.get("adj", 0), "reasons_in": m.get("reasons_in", []), "reasons_out": m.get("reasons_out", []),
+                       **{k: m[k] for k in ("gain3", "hit_net", "hit_need", "hit_why", "flagged") if k in m}} for m in moves],
         "hits": hits, "hit_cost": hits * HIT_COST, "ft_before": ft_before, "ft_after": ft_after, "bank": bank,
         "squad_cost": round(sum(vals[i]["cost"] for i in squad), 1),
         # what the squad would sell for today (FPL profit-share rule) - the money that really counts
@@ -888,7 +950,8 @@ def update(state, ctx):
         deadline = datetime.fromisoformat(events[target]["deadline_time"].replace("Z", "+00:00"))
         lock_at = deadline - timedelta(hours=LOCK_HOURS)
         fix1, fix2 = ctx["fix_scan"](target), (ctx["fix_scan"](target + 1) if target + 1 in events else {})
-        vals = player_values(boot, fix1, fix2, gws_played, ctx.get("uwins"), ctx.get("risk"))
+        fix3 = ctx["fix_scan"](target + 2) if target + 2 in events else None
+        vals = player_values(boot, fix1, fix2, gws_played, ctx.get("uwins"), ctx.get("risk"), fix3)
         _el = ctx.get("elite") or {}
         for k, c in ((_el.get("cap") or {}).items() if _el.get("n") else []):      # what the top managers captained (their last locked gameweek)
             if int(k) in vals:

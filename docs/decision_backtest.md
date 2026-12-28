@@ -100,3 +100,31 @@ flags, so the crowd signal partly carries team news the live model already has: 
 | 3.0 | -18 (13) | -38 (9) |
 
 Holding out for bigger moves (banking, then two at once) does not beat the 1.5 hurdle; `FREE_HURDLE` stays.
+
+## -4 hit threshold (28 Dec 2026, `calibrate_hits.py`)
+
+Question: does "take a hit only at net +4.0 expected points over 3 gameweeks after the 4 (net +2.5 for a flagged / blank starter)" beat the old rule
+(`MIN_HIT_GAIN` = 4 + 1.5 on this gameweek + 0.35 x next)? Setup: vaastav 2023-24 to 2025-26, 60 ownership-style squads per gameweek (1,860 per
+season), each squad's best swap is its free move and its next-best swap is the hit candidate (in-price <= out-price + 1.0m); the model's xp for the
+next three gameweeks against the points actually scored. Realised net = realised 3-gameweek gain - 4. Squads in a gameweek share a player pool, so
+the standard errors below are too small (treat differences under ~1 point as noise). No bench or injury-flag effects (a swap is judged player for player).
+
+| season | rule | hits taken | realised net per hit (se) |
+|---|---|---|---|
+| 2023-24 | old (value gain >= 5.5) | 56 | +9.66 (1.50) |
+| | owner (net3 >= 4.0) | 421 | +5.28 (0.52) |
+| 2024-25 | old | 8 | +5.88 (2.59) |
+| | owner | 159 | +6.45 (0.54) |
+| 2025-26 | old | 79 | +5.29 (0.71) |
+| | owner | 493 | +4.42 (0.35) |
+
+By predicted net: below 0: -9.8 / -8.5 / -8.6 realised (hits lose); 0-2.5: -2.1 / +0.9 / -4.0; 2.5-4: +0.8 / +5.3 / +0.6; 4-6: +4.1 / +8.9 / +4.2;
+6-9: +9.3 / +1.7 / +6.2. So a predicted net of 4+ was worth taking in every season, while 2.5-4 was roughly break-even (one season clearly positive), and
+the realised net sits close to the predicted one in the 4-6 band. Reading: the owner's bar is supported and is NOT worse than the old rule: each
+hit earns a little less on average than under the old rule (which almost never fired: 8-79 candidates against 159-493) but the total points gained are
+3-8x larger. The cost is that hits become much more frequent for the AI team and the planner; `MAX_HITS` = 2 per week still caps it. Flagged cases:
+only 8-37 candidates per season had a seller with no match that gameweek (the history has no injury flags), none above the 2.5 bar in two seasons
+and a handful in the third (-0.5 realised, se 3), so the lower 2.5 bar is untested and rests on the owner's judgement.
+Live code: `ai_team.hit_check` (same gate for the AI team and `planner._hit_gate`). The live figure is the squad best-XI score summed over three gameweeks,
+not the player-for-player difference used here, so a bench seller counts for less than in this table. Re-run `python calibrate_hits.py` as seasons are added.
+

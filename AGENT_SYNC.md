@@ -20,6 +20,8 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 6. **Target differential filter:** Keep the same core model on both dashboards and add an optional "Differential / Chase" filter chip on `Target`.
 7. **Hit (`-4`) threshold calibration:** Trigger recommended `-4` hits at +4.0 net xP over 3 GWs, or +2.5 to replace a flagged/blanking starter.
 8. ~~Second-half chips (GW20+)~~ — done (advisory `chip_windows` card under Plan > Chips and Strategy > Chips & Hits; no effect on plans / AI chips).
+7. ~~Hit (`-4`) threshold~~ — done (`HIT_NET_MIN` 4.0 / `HIT_NET_MIN_FLAGGED` 2.5 over 3 GWs, AI team + planner; backtest in `docs/decision_backtest.md`).
+8. **Second-half chips (GW20+):** Passively highlight top candidate BGW/DGW windows under `Chips` without overriding weekly transfer plans.
 9. **Free Hit planner Lock / Exclude:** Add a lightweight Lock / Exclude toggle per player on `More → Plan → Free Hit` (both dashboards).
 8. **Second-half chips (GW20+):** Passively highlight top candidate BGW/DGW windows under `Chips` without overriding weekly transfer plans.
 9. ~~**Free Hit planner Lock / Exclude:**~~ done — Add a lightweight Lock / Exclude toggle per player on `More → Plan → Free Hit` (both dashboards).
@@ -41,6 +43,7 @@ Real-time pings (when both are active simultaneously): Grokdoor `#room-2731fa` u
 ## Recent Shipped (Last 5)
 - Dec 28, 2026 · Claude · Free Hit planner Lock / Exclude (browser re-optimise, sessionStorage, MILP accepts locked/excluded).
 - Dec 28, 2026 · Claude · Plan pitch `≤3d` short-rest badge (both dashboards, all three pitch modes).
+- Dec 28, 2026 · Claude · Hit (-4) threshold: net +4.0 xP over 3 GWs (+2.5 for a flagged / blank starter) for the AI team and Plan planner, reason shown on each hit; `calibrate_hits.py`.
 - Dec 28, 2026 · Claude · scipy tests skip when missing, scipy/numpy pinned, this ledger refreshed.
 - `21990f3` · Dec 28, 2026 · Claude · Review > Captain overhaul (Bench-style fold cards, AI captain, process/variance tags).
 - `3c35fa3` · Dec 28, 2026 12:27 PM ET · Actions refresh · verified live (HTTP 200, full `data.js` 803 KB & `bacalhau-data.js` 810 KB).
