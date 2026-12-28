@@ -1442,6 +1442,9 @@ def main(team_id=TEAM_ID, out_path=None):
     # cache file (not data.js/bacalhau-data.js's `existing`) shared across
     # both runs. Whichever team's run goes first pays the fetch cost; the second
     # reads what the first just wrote.
+    def _all_fixtures():
+        _fixtures_for(1)                      # fills fplbase's whole-season fixtures cache
+        return _fixtures_cache.get("all") or []
     recovery_cache_path = ROOT / "team_recovery_cache.json"
     try:
         recovery_cache = json.loads(recovery_cache_path.read_text())
@@ -1632,6 +1635,10 @@ def main(team_id=TEAM_ID, out_path=None):
         elif _elo.get("stale"):
             health["elo"] = {"ok": True, "stale": True, "note": _elo.get("note") or "using cached ratings"}
     data["swing"] = section("swing", build_swing_data, boot, ds, teams_by_id, plan, data.get("elo_ratings"), fallback={})
+    # Buy/Sell fixture windows and rest-days rotation flags (fixture_windows.py), same on both dashboards.
+    import fixture_windows
+    data["fixture_windows"] = section("fixture_windows", fixture_windows.build_fixture_windows, data.get("swing"), fallback={})
+    data["rest_days"] = section("rest_days", fixture_windows.build_rest_days, boot, _all_fixtures(), data.get("swing"), fallback={})
     data["transfer_signals"] = {"mode": _mode, "players": len(signals)}
     try:
         enrich_with_model(data, boot, ds, teams_by_id, inputs, signals)
@@ -1814,6 +1821,11 @@ def main(team_id=TEAM_ID, out_path=None):
         before = _gw_xp(gw - 2)
         return movers.build(boot, vals, ids, [p["id"] for p in ai_plan.get("squad") or []], gw, before or None, gw - 2)
     data["movers"] = section("movers", _movers, fallback=None)
+    def _freehit_pool():
+        """Free Hit tab planner: per-GW model projections for every player, next 6 open GWs, plus the FH budget."""
+        import freehit_planner
+        return freehit_planner.build_freehit_pool(boot, ds, teams_by_id, inputs, data.get("team") or {}, fixture_scan)
+    data["freehit_planner"] = section("freehit_planner", _freehit_pool, fallback={})
     def _review_overview():
         """Review tab overview: one row per gameweek over the audits built above (review_overview.py, no network)."""
         import review_overview

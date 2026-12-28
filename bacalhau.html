@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Bacalhau · FPL Lab</title>
-<link rel="stylesheet" href="dashboard.css?v=42bb1146">
+<link rel="stylesheet" href="dashboard.css?v=d72f792e">
 <style>footer a{color:var(--gold)}</style></head><body>
 <header><div class="eyebrow">FPL Performance Lab</div><h1 id="teamName">Bacalhau</h1><div class="sub" id="meta"></div></header>
 <div class="kpis" id="kpis"></div>
@@ -12,9 +12,11 @@
 <footer id="foot"></footer>
 <script src="dashboard-common.js?v=2d3ff496"></script>
 <script src="swing.js?v=a8206ab1"></script>
-<script src="bacalhau-data.js?v=ba0c4430"></script>
+<script src="windows.js?v=318f0fa1"></script>
+<script src="bacalhau-data.js?v=8faabfbc"></script>
 <script src="news.js?v=ee9aed73"></script>
 <script src="exa-news.js?v=dc661a6c"></script>
+<script src="freehit-view.js?v=1d0cc34f"></script>
 <script src="bacalhau-wildcard.js?v=e1ba6ac3"></script>
 <script>
 const W={"You":"They","you":"they","Your":"Their","own":"Bacalhau doesn't own"}; // wording for the shared renderers in dashboard-common.js
@@ -350,8 +352,9 @@ function renderStrategy(){
   }).join("");
   const valueCard=`<div class="card"><h2>Best points per £1m</h2><ul class="note-list"><li>Top ${VB.top_n??"?"} value picks per position among players you don't own (${VB.min_minutes??"?"}+ mins to filter out small-sample flukes)</li><li>Recomputed every refresh from current points and price</li><li>Moves as returns and prices change — not a fixed list</li></ul>${valueTables}</div>`;
   document.getElementById("strategy").innerHTML=`<div class="card"><h2>Free transfers</h2><p class="note">Bacalhau has <b>${S.free_transfers??"?"}</b> free transfer${S.free_transfers===1?"":"s"} banked for the next deadline.</p></div>${chips}${p2p3Card}<div class="card"><h2>Hits this season</h2>${hitsBlock}</div>`;
-  document.getElementById("stratFixtures").innerHTML=`<div id="swingHost"></div>`+fixtureTickerCard(F,"Bacalhau")+`<div class="card"><h2>Blank and double gameweeks</h2>${blankNote}${doubleNote}</div>`;
+  document.getElementById("stratFixtures").innerHTML=`<div id="swingHost"></div><div id="windowsHost"></div>`+fixtureTickerCard(F,"Bacalhau")+`<div class="card"><h2>Blank and double gameweeks</h2>${blankNote}${doubleNote}</div>`;
   {const host=document.getElementById("swingHost"); host.innerHTML=fixtureSwingCard(D); initFixtureSwing(host,D);}
+  {const host=document.getElementById("windowsHost"); if(host&&typeof buySellCard==="function") host.innerHTML=buySellCard(D)+restDaysCard(D);}
   document.getElementById("stratPlayers").innerHTML=xgCard;
   document.getElementById("stratDefcon").innerHTML=dcCard;
   document.getElementById("stratRotation").innerHTML=rrCard;
@@ -431,6 +434,7 @@ function renderFh(){
   document.getElementById("fh").innerHTML=`<div class="card"><h2>Free Hit</h2><p class="note">Officially unused. No FH XI to show for Bacalhau.</p></div>`;
 }
 renderFh();
+renderFreeHitPlanner(D,"fh");
 document.getElementById("foot").innerHTML=`<a href="index.html">Shaaland</a> · Bacalhau 1360920 · Leagues: Overall + ESL + Momo Cup.`;
 
 // New app shell (PLAN / TARGET / MORE) around everything rendered above.

@@ -614,3 +614,21 @@ table.lab-cpt .pos,.lab-cp .pos{color:#3fb950}table.lab-cpt .neg,.lab-cp .neg{co
 .track i.ai{background:var(--blue,#4C8DFF)}
 .cpv{margin:10px 0 6px}.cpv.ok b{color:var(--green)}.cpv.process b{color:var(--red)}.cpv.variance b{color:var(--yellow)}
 details.fold .xi .chip b{font-weight:700}details.fold .xi .chip{min-width:0;overflow-wrap:anywhere}
+/* Free Hit planner */
+.fh-gws{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fh-gw,.fh-swap{border:1px solid var(--line);background:#0C141C;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px;cursor:pointer}
+.fh-gw.on{background:var(--teal);border-color:var(--teal);font-weight:700}
+.fh-swap{padding:4px 10px;min-height:32px;font-size:12px}
+.fh-swap[disabled]{opacity:.45;cursor:not-allowed}
+.fh-clubs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.fh-squad tr.fh-row{cursor:pointer}
+.fh-squad tr.fh-sel td{background:#12241f;box-shadow:inset 3px 0 0 var(--teal)}
+.fh-squad tr.fh-bench td{opacity:.8}
+.fh-club{color:var(--muted);font-size:10px}
+.fh-planner td .pill,.fh-pool td .pill{margin-top:2px}
+
+/* Review > Season: keep the Gameweek log's right-hand OR column inside the card on a 390px phone. */
+@media (max-width: 420px) {
+  #season .table-scroll th, #season .table-scroll td { padding-left: 3px; padding-right: 3px; font-size: 12px; }
+  #season .table-scroll .pill { padding-left: 5px; padding-right: 5px; font-size: 10px; }
+}

@@ -1,0 +1,889 @@
+{
+ "season": "2026-27",
+ "note": "Non-Premier-League matches (Champions League, Europa League, Conference League, EFL Cup, FA Cup) for Premier League clubs, used only for rest-days. FPL's API has league fixtures only. Times are UTC kickoffs. Update when new cup rounds are drawn; if this file is missing or unreadable the rest-days grid falls back to Premier League kickoff gaps only.",
+ "sources": "fixturedownload.com feeds (champions-league/europa-league/conference-league-2026) and English Wikipedia cup pages, read 2026-12-27",
+ "matches": [
+  {
+   "club": "COV",
+   "kickoff_utc": "2026-08-25T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Plymouth Argyle"
+  },
+  {
+   "club": "HUL",
+   "kickoff_utc": "2026-08-25T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Stoke City"
+  },
+  {
+   "club": "IPS",
+   "kickoff_utc": "2026-08-25T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Leicester City"
+  },
+  {
+   "club": "BRE",
+   "kickoff_utc": "2026-08-25T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Birmingham City"
+  },
+  {
+   "club": "LEE",
+   "kickoff_utc": "2026-08-25T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Nottingham Forest"
+  },
+  {
+   "club": "NFO",
+   "kickoff_utc": "2026-08-25T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Leeds United"
+  },
+  {
+   "club": "NEW",
+   "kickoff_utc": "2026-08-26T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "West Bromwich Albion"
+  },
+  {
+   "club": "TOT",
+   "kickoff_utc": "2026-08-26T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Charlton Athletic"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2026-08-26T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Preston North End"
+  },
+  {
+   "club": "CHE",
+   "kickoff_utc": "2026-08-27T18:30Z",
+   "competition": "EFL Cup",
+   "opponent": "Luton Town"
+  },
+  {
+   "club": "FUL",
+   "kickoff_utc": "2026-08-27T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "AFC Wimbledon"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-09-08T16:45Z",
+   "competition": "Champions League",
+   "opponent": "Club Brugge"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-09-08T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Lincoln City"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-09-08T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Middlesbrough"
+  },
+  {
+   "club": "HUL",
+   "kickoff_utc": "2026-09-08T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Sunderland"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-09-08T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Hull City"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-09-08T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Porto"
+  },
+  {
+   "club": "NEW",
+   "kickoff_utc": "2026-09-08T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Millwall"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-09-09T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Napoli"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-09-09T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Atleti"
+  },
+  {
+   "club": "CHE",
+   "kickoff_utc": "2026-09-09T19:15Z",
+   "competition": "EFL Cup",
+   "opponent": "Leeds United"
+  },
+  {
+   "club": "LEE",
+   "kickoff_utc": "2026-09-09T19:15Z",
+   "competition": "EFL Cup",
+   "opponent": "Chelsea"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-09-10T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Sabah"
+  },
+  {
+   "club": "FUL",
+   "kickoff_utc": "2026-09-15T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "West Ham United"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-09-15T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Ipswich Town"
+  },
+  {
+   "club": "BRE",
+   "kickoff_utc": "2026-09-15T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Reading"
+  },
+  {
+   "club": "IPS",
+   "kickoff_utc": "2026-09-15T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Arsenal"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-09-15T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Tottenham Hotspur"
+  },
+  {
+   "club": "TOT",
+   "kickoff_utc": "2026-09-15T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Liverpool"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2026-09-16T18:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Wolverhampton Wanderers"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-09-16T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Coventry City"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-09-16T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Manchester United"
+  },
+  {
+   "club": "COV",
+   "kickoff_utc": "2026-09-16T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Aston Villa"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-09-16T19:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Brighton & Hove Albion"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-09-16T19:00Z",
+   "competition": "Europa League",
+   "opponent": "AZ Alkmaar"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-09-17T18:30Z",
+   "competition": "EFL Cup",
+   "opponent": "Norwich City"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-09-17T19:00Z",
+   "competition": "Europa League",
+   "opponent": "Real Sociedad"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-09-17T19:00Z",
+   "competition": "Europa League",
+   "opponent": "Lech Poznan"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-10-13T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Lille"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-10-13T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Atleti"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-10-14T16:45Z",
+   "competition": "Champions League",
+   "opponent": "LASK"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-10-14T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Fenerbahçe"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-10-14T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Paris"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-10-15T16:45Z",
+   "competition": "Europa League",
+   "opponent": "Lyon"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-10-15T16:45Z",
+   "competition": "Europa League",
+   "opponent": "Torreense"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-10-15T19:00Z",
+   "competition": "Conference League",
+   "opponent": "Kauno Žalgiris"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-10-15T19:00Z",
+   "competition": "Europa League",
+   "opponent": "Sturm Graz"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-10-20T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Villarreal"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-10-20T19:00Z",
+   "competition": "Champions League",
+   "opponent": "AEK Athens"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-10-21T16:45Z",
+   "competition": "Champions League",
+   "opponent": "Como"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-10-21T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Bayern München"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-10-21T19:00Z",
+   "competition": "Champions League",
+   "opponent": "Viking"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-10-22T16:45Z",
+   "competition": "Conference League",
+   "opponent": "Jablonec"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-10-22T16:45Z",
+   "competition": "Europa League",
+   "opponent": "Lech Poznan"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-10-22T19:00Z",
+   "competition": "Europa League",
+   "opponent": "Milan"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-10-22T19:00Z",
+   "competition": "Europa League",
+   "opponent": "Besiktas"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-10-27T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Fleetwood Town"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-10-28T19:30Z",
+   "competition": "EFL Cup",
+   "opponent": "Manchester City"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-10-28T19:30Z",
+   "competition": "EFL Cup",
+   "opponent": "Brighton & Hove Albion"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-10-28T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Bournemouth"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-10-28T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Aston Villa"
+  },
+  {
+   "club": "BRE",
+   "kickoff_utc": "2026-10-28T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Sunderland"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-10-28T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Fulham"
+  },
+  {
+   "club": "FUL",
+   "kickoff_utc": "2026-10-28T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Crystal Palace"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-10-28T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Brentford"
+  },
+  {
+   "club": "CHE",
+   "kickoff_utc": "2026-10-28T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Liverpool"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-10-28T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Chelsea"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2026-10-29T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Newcastle United"
+  },
+  {
+   "club": "NEW",
+   "kickoff_utc": "2026-10-29T19:45Z",
+   "competition": "EFL Cup",
+   "opponent": "Everton"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-11-03T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Barcelona"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-11-03T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Roma"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-11-04T17:45Z",
+   "competition": "Champions League",
+   "opponent": "Fenerbahçe"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-11-04T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Slavia Praha"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-11-04T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Leipzig"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-11-05T17:45Z",
+   "competition": "Europa League",
+   "opponent": "Sparta Praha"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-11-05T17:45Z",
+   "competition": "Europa League",
+   "opponent": "Hoffenheim"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-11-05T20:00Z",
+   "competition": "Conference League",
+   "opponent": "Getafe"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-11-05T20:00Z",
+   "competition": "Europa League",
+   "opponent": "GNK Dinamo"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-11-24T17:45Z",
+   "competition": "Champions League",
+   "opponent": "Galatasaray"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-11-24T20:00Z",
+   "competition": "Champions League",
+   "opponent": "B. Dortmund"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-11-24T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Napoli"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-11-25T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Club Brugge"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-11-25T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Sporting CP"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-11-26T17:45Z",
+   "competition": "Conference League",
+   "opponent": "U. Craiova"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-11-26T17:45Z",
+   "competition": "Europa League",
+   "opponent": "Celta"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-11-26T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Real Sociedad"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-11-26T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Jagiellonia"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2026-12-08T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Paris"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-12-08T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Barcelona"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2026-12-08T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Leipzig"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2026-12-09T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Real Madrid"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-12-09T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Porto"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "competition": "Europa League",
+   "opponent": "Jagiellonia"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "competition": "Conference League",
+   "opponent": "Monaco"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Viktoria Plzen"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Milan"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2026-12-15T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Bradford City"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2026-12-16T19:30Z",
+   "competition": "EFL Cup",
+   "opponent": "Sunderland"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2026-12-16T19:30Z",
+   "competition": "EFL Cup",
+   "opponent": "Crystal Palace"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2026-12-16T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Liverpool"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2026-12-16T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Bournemouth"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2026-12-17T20:00Z",
+   "competition": "Conference League",
+   "opponent": "Panathinaikos"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2026-12-17T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Fleetwood Town"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2027-01-08T19:30Z",
+   "competition": "FA Cup",
+   "opponent": "Wolverhampton Wanderers"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2027-01-08T19:45Z",
+   "competition": "FA Cup",
+   "opponent": "Bradford City"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2027-01-09T12:15Z",
+   "competition": "FA Cup",
+   "opponent": "Middlesbrough"
+  },
+  {
+   "club": "BHA",
+   "kickoff_utc": "2027-01-09T15:00Z",
+   "competition": "FA Cup",
+   "opponent": "Fulham"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2027-01-09T15:00Z",
+   "competition": "FA Cup",
+   "opponent": "Ipswich Town"
+  },
+  {
+   "club": "FUL",
+   "kickoff_utc": "2027-01-09T15:00Z",
+   "competition": "FA Cup",
+   "opponent": "Brighton & Hove Albion"
+  },
+  {
+   "club": "IPS",
+   "kickoff_utc": "2027-01-09T15:00Z",
+   "competition": "FA Cup",
+   "opponent": "Bournemouth"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2027-01-09T17:15Z",
+   "competition": "FA Cup",
+   "opponent": "Nottingham Forest"
+  },
+  {
+   "club": "NFO",
+   "kickoff_utc": "2027-01-09T17:15Z",
+   "competition": "FA Cup",
+   "opponent": "Liverpool"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2027-01-09T17:45Z",
+   "competition": "FA Cup",
+   "opponent": "Bristol City"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2027-01-09T17:45Z",
+   "competition": "FA Cup",
+   "opponent": "Leeds United"
+  },
+  {
+   "club": "LEE",
+   "kickoff_utc": "2027-01-09T17:45Z",
+   "competition": "FA Cup",
+   "opponent": "Crystal Palace"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2027-01-09T20:00Z",
+   "competition": "FA Cup",
+   "opponent": "Exeter City"
+  },
+  {
+   "club": "COV",
+   "kickoff_utc": "2027-01-10T12:00Z",
+   "competition": "FA Cup",
+   "opponent": "Barrow"
+  },
+  {
+   "club": "TOT",
+   "kickoff_utc": "2027-01-10T13:30Z",
+   "competition": "FA Cup",
+   "opponent": "Mansfield Town"
+  },
+  {
+   "club": "BRE",
+   "kickoff_utc": "2027-01-10T14:30Z",
+   "competition": "FA Cup",
+   "opponent": "Hull City"
+  },
+  {
+   "club": "HUL",
+   "kickoff_utc": "2027-01-10T14:30Z",
+   "competition": "FA Cup",
+   "opponent": "Brentford"
+  },
+  {
+   "club": "CHE",
+   "kickoff_utc": "2027-01-10T16:30Z",
+   "competition": "FA Cup",
+   "opponent": "Manchester United"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2027-01-10T16:30Z",
+   "competition": "FA Cup",
+   "opponent": "Chelsea"
+  },
+  {
+   "club": "NEW",
+   "kickoff_utc": "2027-01-11T19:30Z",
+   "competition": "FA Cup",
+   "opponent": "Blackburn Rovers"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2027-01-12T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Manchester City"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2027-01-12T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Everton"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2027-01-13T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Liverpool"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2027-01-13T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Crystal Palace"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "competition": "Champions League",
+   "opponent": "B. Dortmund"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Inter"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Real Betis"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Lens"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Bayern München"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "competition": "Europa League",
+   "opponent": "Lillestrøm"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Sparta Praha"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Anderlecht"
+  },
+  {
+   "club": "ARS",
+   "kickoff_utc": "2027-01-27T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Sabah"
+  },
+  {
+   "club": "AVL",
+   "kickoff_utc": "2027-01-27T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Slavia Praha"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2027-01-27T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Lens"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2027-01-27T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Sporting CP"
+  },
+  {
+   "club": "MUN",
+   "kickoff_utc": "2027-01-27T20:00Z",
+   "competition": "Champions League",
+   "opponent": "Villarreal"
+  },
+  {
+   "club": "BOU",
+   "kickoff_utc": "2027-01-28T20:00Z",
+   "competition": "Europa League",
+   "opponent": "H. Beer-Sheva"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2027-01-28T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Salzburg"
+  },
+  {
+   "club": "SUN",
+   "kickoff_utc": "2027-01-28T20:00Z",
+   "competition": "Europa League",
+   "opponent": "Levski Sofia"
+  },
+  {
+   "club": "CRY",
+   "kickoff_utc": "2027-02-03T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Liverpool"
+  },
+  {
+   "club": "LIV",
+   "kickoff_utc": "2027-02-03T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Crystal Palace"
+  },
+  {
+   "club": "EVE",
+   "kickoff_utc": "2027-02-04T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Manchester City"
+  },
+  {
+   "club": "MCI",
+   "kickoff_utc": "2027-02-04T20:00Z",
+   "competition": "EFL Cup",
+   "opponent": "Everton"
+  }
+ ]
+}

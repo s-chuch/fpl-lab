@@ -276,6 +276,12 @@
    "name": "Munoz",
    "side": "over"
   },
+  "379": {
+   "back_gw": null,
+   "flag_gw": 17,
+   "name": "Isak",
+   "side": "under"
+  },
   "385": {
    "back_gw": null,
    "flag_gw": 3,
@@ -535,5 +541,5 @@
    "side": "under"
   }
  },
- "gw": 16
+ "gw": 17
 }
