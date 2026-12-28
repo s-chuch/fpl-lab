@@ -1416,7 +1416,8 @@ const LAB_FILTERS=[   // every filter shows the same players (the start-checked 
   {id:"form",label:"Form",note:"Highest FPL form first (average points per game over the last 30 days).",pick:p=>p.pool&&p.form!=null,sort:(a,b)=>(b.form-a.form)||(a.pord-b.pord),head:()=>[LAB_SVG.bolt,""]},
   {id:"xgi",label:"xGI",note:"Highest expected goal involvement per 90 first (outfield players); rates built on few minutes are pulled towards the average.",pick:p=>p.pool&&p.pos!=="GKP"&&p.xgi90!=null,sort:(a,b)=>((b.xgi90||0)-(a.xgi90||0))||(a.pord-b.pord),head:p=>[LAB_SVG.star,`${labNum(p.xgi90,2)} xGI per 90`]},
   {id:"fixtures",label:"Fixtures",note:"Easiest fixtures first: lowest average FPL difficulty (FDR) over the horizon.",pick:p=>p.pool&&p.fdr!=null,sort:(a,b)=>(a.fdr-b.fdr)||(a.pord-b.pord),head:(p,n)=>[LAB_SVG.cal,`FDR ${labNum(p.fdr,2)} next ${n} GW${n>1?"s":""}`]},
-  {id:"value",label:"Value",note:"Best value first: season points per £1m.",pick:p=>p.pool&&p.vpm!=null,sort:(a,b)=>(b.vpm-a.vpm)||(a.pord-b.pord),head:p=>[LAB_SVG.pound,`${labNum(p.vpm,1)} pts per £1m (${p.pts} pts)`]}
+  {id:"value",label:"Value",note:"Best value first: season points per £1m.",pick:p=>p.pool&&p.vpm!=null,sort:(a,b)=>(b.vpm-a.vpm)||(a.pord-b.pord),head:p=>[LAB_SVG.pound,`${labNum(p.vpm,1)} pts per £1m (${p.pts} pts)`]},
+  {id:"diff",label:"Differential",note:"Differentials: players under 10% owned, best expected points first. Useful when you are chasing in a mini-league and need picks most rivals do not have; the model is the same, only the ownership cut differs.",pick:p=>p.pool&&p.owned!=null&&p.owned<10,sort:(a,b)=>((b.xp||0)-(a.xp||0))||(a.pord-b.pord),head:p=>[LAB_SVG.star,`${labNum(p.owned,1)}% owned`]}
 ];
 function labCard(p,f,n,i){
   const [ic,txt]=f.head(p,n); const pc=LAB_POSC[p.pos]||"#8b95a1";
