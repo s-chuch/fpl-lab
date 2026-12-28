@@ -1301,7 +1301,7 @@ function labScoring(D){
     const vf=X.vs_form, vpm=X.vs_pos_mean;
     const cmp=(l,v)=>v&&v.se!=null?`${l}: ${v.diff<0?"closer by":"further by"} ${labNum(Math.abs(v.diff),2)} pts ±${labNum(v.se,2)}`:"";
     xpT=`<h4 class="lab-ph4">Expected points: average miss</h4><p class="note" data-keep>${X.small?"n too small. ":""}Average miss ${labNum(X.mae,2)} pts per player (model ${X.bias>0?"too high":"too low"} by ${labNum(Math.abs(X.bias),2)} on average). ${[cmp("vs FPL form",vf),cmp("vs position average",vpm)].filter(Boolean).join(" · ")}.</p>
-      <table class="lab-rtab"><thead><tr><th>Expected pts</th><th>n</th><th>Said</th><th>Actual</th><th>Miss</th></tr></thead><tbody>${X.bands.map(b=>`<tr><td>${b[0]}-${b[1]>=99?"+":b[1]}</td><td>${b[2]}</td><td>${labNum(b[3],2)}</td><td>${labNum(b[4],2)}</td><td>${labNum(b[5],2)}</td></tr>`).join("")}${(X.pos||[]).map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${labNum(b[2],2)}</td><td>${labNum(b[3],2)}</td><td>${labNum(b[4],2)}</td></tr>`).join("")}</tbody></table>`;
+      <table class="lab-rtab"><thead><tr><th>Expected pts</th><th>n</th><th>Said</th><th>Actual</th><th>Miss</th></tr></thead><tbody>${X.bands.map(b=>`<tr><td>${b[1]>=99?b[0]+"+":b[0]+"-"+b[1]}</td><td>${b[2]}</td><td>${labNum(b[3],2)}</td><td>${labNum(b[4],2)}</td><td>${labNum(b[5],2)}</td></tr>`).join("")}${(X.pos||[]).map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${labNum(b[2],2)}</td><td>${labNum(b[3],2)}</td><td>${labNum(b[4],2)}</td></tr>`).join("")}</tbody></table>`;
   }
   const V=S.vs_target||{}; let vt="";
   if(V.gi){ const f=(m,ptsMode)=>m.small?"n too small":(m.se==null?"":Math.abs(m.diff)>2*m.se?(m.diff>0?"model ahead":"Target ahead"):"within noise");

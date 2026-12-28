@@ -4,8 +4,15 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "releases": [
+    { "version": "1.4.1", "date": "2026-12-28", "title": "QA fixes and the Pull Request workflow",
+      "changes": [
+        { "area": "Plan pitch (both dashboards)", "text": "The yellow ≤3d short-rest pill now sits on the lower edge of the shirt, so it no longer covers the player name, the C/V badge, the DOUBT or out pill, or the fixture line (Current, Recommended and AI views, bench too).", "test": "Plan > GW team in each of Current, Recommended and AI at 390 px: every ≤3d pill is on the shirt hem and the name below is fully readable." },
+        { "area": "Bacalhau header", "text": "The 'updated' time under the team name now reads like '... PM ET' (same as Shaaland) instead of 'p.m. EST'.", "test": "Open bacalhau.html: the line under the title ends in ET, not EST." },
+        { "area": "More > Scorecard > Probability scores", "text": "The top expected-points band label read '4.5-+'; it now reads '4.5+'.", "test": "Open the Expected pts table: the last row starts with 4.5+." },
+        { "area": "Docs only (no app change)", "text": "Unified Claude and FPL Lab Keeper workflow: AGENT_SYNC.md has four sections (Active Claim, Queue for Claude, Handoff for Bot QA, Recent Shipped); all changes go through a Pull Request; a PR labeled needs-shawn is never merged until Shawn approves; QA is manual; old chat-room references removed.", "test": "Nothing to check on the page; read AGENT_SYNC.md and the top of CLAUDE.md." }
+      ] },
     { "version": "1.4.0", "date": "2026-12-28", "title": "Model backtests, probability scores and this change log",
       "changes": [
         { "area": "More > Change log", "text": "New page: version number, every release and what to check. Tick a test to mark it checked (kept in this browser only).", "test": "Open More > Change log; the newest release is open, tick a box, reload, the tick stays." },
