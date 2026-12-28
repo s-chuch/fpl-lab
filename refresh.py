@@ -478,14 +478,46 @@ def _process_xi(squad, mins_key="mins"):
         picked.append(p); counts[p["pos"]] += 1
     return picked
 
+CAP_NEAR = 0.3        # captain within this many xP of the process pick = effectively the same call
+CAP_MISREAD = 0.5     # the process pick was this many xP ahead and then outscored him = a knowable misread
+CAP_VARIANCE_GAP = 5  # a favourite counts as unlucky only when someone scored this many raw points more
+CAP_FORM_SCALE = 3.0  # trailing form (points per appearance) is a wider scale than xP: the xP thresholds are multiplied by this
+
+
+def captain_verdict(cap_val, proc_val, is_proc, cap_raw, proc_raw, best_raw, scale=1.0):
+    """(tag, why) for one captain decision, the Bench audit's process / variance / ok split.
+    cap_val / proc_val = the captain's and the process pick's value before the deadline (saved xp, or trailing form with scale>1);
+    *_raw = what each scored in the gameweek (one multiple).
+      process  = the model clearly preferred someone else (gap >= CAP_MISREAD) and that player outscored the captain: knowable
+      variance = he took the favourite (the process pick or within CAP_NEAR) and another starter still scored CAP_VARIANCE_GAP+ more
+      ok       = everything else (took the favourite and it was fine, the process pick did no better, or a close call either way)"""
+    gap = None if cap_val is None or proc_val is None else proc_val - cap_val
+    near = is_proc or (gap is not None and gap < CAP_NEAR * scale)
+    if near:
+        if best_raw - cap_raw >= CAP_VARIANCE_GAP and cap_raw < best_raw:
+            return "variance", "Took the model's favourite; another starter simply scored more (not knowable)."
+        return "ok", "Took the model's favourite." if is_proc else "Within a whisker of the model's favourite."
+    if gap is not None and gap >= CAP_MISREAD * scale and proc_raw > cap_raw:
+        return "process", "The model preferred someone else beforehand and he outscored your captain."
+    return "ok", "The model leaned elsewhere but he did no better." if gap is not None and gap >= CAP_MISREAD * scale else "Close call; no clear misread."
+
+
 def build_captain_board(boot, team_id, lookback=3):
     """Per-GW captain audit shaped like the bench audit: You / Process / Hindsight.
     You = what the armband actually returned (the effective captain's points x multiplier,
-    so a vice who took over, or a Triple Captain, is graded as played). Process = the
-    starter who had the best points-per-appearance over the `lookback` finished GWs BEFORE
-    this one - a call you could make at the deadline without the result. Hindsight = the
-    top scorer among the XI that started (the armband can't go on a benched player)."""
+    so a vice who took over, or a Triple Captain, is graded as played). Hindsight = the
+    top scorer among the XI that started (the armband can't go on a benched player).
+    Process (basis "xp") = the XI starter the model rated highest before the deadline, from the saved
+    expected points in player_log.json when it holds at least XP_COVER of your 15 picks (`_gw_xp`, as the Bench
+    audit); order is `ai_team.captain_order` (a defender / keeper yields to the best MID / FWD unless CAPTAIN_DEF_MARGIN
+    ahead - the pick the model would really have made), ties go to trailing form then to your real captain.
+    Otherwise (basis "form") Process = the starter with the best points per appearance over the previous `lookback`
+    finished GWs. `tag` (ok / process / variance, `captain_verdict`) and `why` judge YOUR captain choice (the picked captain,
+    not the vice who took over), `cap_xp` / `process_xp` are the saved xp (null on form basis), `xp` maps XI starters to
+    their saved xp and `option_tags` labels your captain and the process pick. `ai` is added later by add_ai_to_captain_board."""
+    import ai_team
     names = {e["id"]: e["web_name"] for e in boot["elements"]}
+    pmap = {e["id"]: POS[e["element_type"]] for e in boot["elements"]}
     finished = sorted(e["id"] for e in boot["events"] if e.get("finished"))
     live_cache = {}
     def live_for(g):
@@ -522,22 +554,86 @@ def build_captain_board(boot, team_id, lookback=3):
             seen = [live_for(g) for g in prior]
             played = [d[eid][0] for d in seen if d and eid in d and d[eid][1] > 0]
             return sum(played) / len(played) if played else -1
-        proc = max(starters, key=lambda x: (form(x["element"]), x["element"] == cap["element"])) if starters else cap
-        if form(proc["element"]) < 0:
-            proc = cap  # no track record to judge on: the only defensible call is the one made
+        gxp = _gw_xp(gw)
+        basis = "xp" if sum(1 for x in picks if x["element"] in gxp) >= XP_COVER else "form"
+        if basis == "xp" and starters:
+            # unlogged starters rank last; exact ties fall back to trailing form, then to the real captain (stable sort)
+            pool = sorted(starters, key=lambda x: (-form(x["element"]), x["element"] != cap["element"]))
+            vals = {x["element"]: {"xp": gxp.get(x["element"], -99.0), "pos": pmap.get(x["element"], "MID")} for x in pool}
+            proc_id = ai_team.captain_order([x["element"] for x in pool], vals, "xp")[0]
+            proc = next(x for x in pool if x["element"] == proc_id)
+            pval = gxp.get(proc_id)
+        else:
+            proc = max(starters, key=lambda x: (form(x["element"]), x["element"] == cap["element"])) if starters else cap
+            if form(proc["element"]) < 0:
+                proc = cap  # no track record to judge on: the only defensible call is the one made
+            pval = round(form(proc["element"]), 1)
         best = max(starters or [cap], key=lambda x: pts(x["element"]))
         top = sorted(starters, key=lambda x: -pts(x["element"]))[:5]
+        cap_eid = cap["element"]
+        if basis == "xp":
+            cap_val, proc_val, scale = gxp.get(cap_eid), pval, 1.0
+        else:
+            cap_val = form(cap_eid) if form(cap_eid) >= 0 else None
+            proc_val, scale = (form(proc["element"]) if form(proc["element"]) >= 0 else None), CAP_FORM_SCALE
+        tag, why = captain_verdict(cap_val, proc_val, proc["element"] == cap_eid, pts(eff["element"]), pts(proc["element"]), pts(best["element"]), scale)
+        cname, pname = names.get(cap_eid, "?"), names.get(proc["element"], "?")
+        option_tags = {cname: tag}
+        if pname != cname:
+            option_tags[pname] = "process" if tag == "process" else "ok"
         out[f"gw{gw}"] = {
             "you": you, "process": pts(proc["element"]) * mult, "hindsight": pts(best["element"]) * mult,
             "mult": mult, "chip": pk.get("active_chip"),
             "captain": [names.get(cap["element"], "?"), pts(cap["element"])],
             "vice": [names.get(vc["element"], "?"), pts(vc["element"])] if vc else None,
             "effective": names.get(eff["element"], "?"),
-            "process_pick": [names.get(proc["element"], "?"), pts(proc["element"]), round(form(proc["element"]), 1)],
+            "process_pick": [pname, pts(proc["element"]), round(pval, 2) if basis == "xp" and pval is not None else pval],
             "best": [names.get(best["element"], "?"), pts(best["element"])],
             "options": [[names.get(x["element"], "?"), pts(x["element"])] for x in top],
+            "basis": basis, "tag": tag, "why": why,
+            "cap_xp": round(cap_val, 2) if basis == "xp" and cap_val is not None else None,
+            "process_xp": round(pval, 2) if basis == "xp" and pval is not None else None,
+            "xp": {names.get(x["element"], "?"): round(gxp[x["element"]], 2) for x in starters if x["element"] in gxp} if basis == "xp" else {},
+            "option_tags": option_tags,
         }
     return out
+
+
+def add_ai_to_captain_board(board, ai_state):
+    """Put the AI team's captain on the same footing: board[gwN]["ai"] = {name, raw, mult, pts, final, tag, why, process_agrees, cap_xp, process_xp, best}.
+    The AI's XI and expected points are the ones saved in its plan (xp at the time the plan was made); its process pick is
+    `ai_team.captain_order` over that XI (so it differs from its captain only through the elite-captain tie-break), and the tag is
+    the same `captain_verdict` against the AI's own XI after auto-subs. Only gameweeks already on the board and scored get one."""
+    import ai_team
+    hist = (ai_state or {}).get("history") or {}
+    for key, row in (board or {}).items():
+        h = hist.get(key)
+        if not isinstance(row, dict) or not isinstance(h, dict):
+            continue
+        try:
+            res = h.get("result") or {}
+            lines = [l for l in res.get("lines") or [] if isinstance(l, dict)]
+            holders = [l for l in lines if (l.get("mult") or 1) > 1]
+            if not lines or not holders:
+                continue
+            top = max(l["mult"] for l in holders)
+            line = next((l for l in holders if l.get("mult") == top and l.get("id") == h.get("captain")), None) or next(l for l in holders if l.get("mult") == top)
+            sq = {p["id"]: p for p in h.get("squad") or []}
+            xi = [i for i in h.get("xi") or [] if i in sq]
+            vals = {i: {"xp": sq[i].get("xp") if sq[i].get("xp") is not None else -99.0, "pos": sq[i].get("pos", "MID")} for i in xi}
+            proc_id = ai_team.captain_order(xi, vals, "xp")[0] if xi else h.get("captain")
+            cap_id = h.get("captain")
+            cap_xp = (sq.get(cap_id) or {}).get("xp")
+            proc_xp = (sq.get(proc_id) or {}).get("xp")
+            raw_of = {l["id"]: l.get("pts", 0) for l in lines}
+            best_id = max(raw_of, key=raw_of.get)
+            tag, why = captain_verdict(cap_xp, proc_xp, cap_id == proc_id, line.get("pts", 0), raw_of.get(proc_id, 0), raw_of[best_id])
+            row["ai"] = {"name": line.get("name"), "raw": line.get("pts", 0), "mult": line["mult"], "pts": line.get("pts", 0) * line["mult"],
+                         "final": bool(res.get("final")), "tag": tag, "why": why, "process_agrees": cap_id == proc_id,
+                         "cap_xp": cap_xp, "process_xp": proc_xp, "best": [line.get("name") if best_id == line.get("id") else next((l["name"] for l in lines if l["id"] == best_id), "?"), raw_of[best_id]]}
+        except (KeyError, TypeError, ValueError, StopIteration) as e:
+            _warn(f"add_ai_to_captain_board {key}: {e}")
+    return board
 
 def _gw_xp(gw):
     """{element id: pre-deadline expected points} the model saved for that gameweek (player_log.json, kept from GW8 on), or {}."""
@@ -1722,6 +1818,7 @@ def main(team_id=TEAM_ID, out_path=None):
         """Review tab overview: one row per gameweek over the audits built above (review_overview.py, no network)."""
         import review_overview
         return review_overview.build(data)
+    data["captain_board"] = section("captain_ai", lambda: add_ai_to_captain_board(data.get("captain_board") or {}, data.get("ai_team")), key="captain_board", fallback=data.get("captain_board") or {})
     data["review_overview"] = section("review_overview", _review_overview, fallback=None)
     data["_health"] = health
     tmp = data_file.with_name(data_file.name + ".tmp")
