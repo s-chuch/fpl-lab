@@ -223,3 +223,20 @@ class Script(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Bridge(unittest.TestCase):
+    """The old per-position line must survive the first refresh after a model change (learn.update used to overwrite it with the identity)."""
+    def test_old_line_is_carried_until_new_rows_apply(self):
+        import learn
+        doc = {"per_position": {"DEF": {"n": 3, "a": 0.0, "b": 1.0, "applied": False}, "MID": {"n": 200, "a": 0.1, "b": 0.9, "applied": True}}}
+        prev = {"model": "m1", "per_position": {"DEF": {"a": 0.3, "b": 0.8, "applied": True}, "MID": {"a": 0.5, "b": 0.7, "applied": True}}}
+        out = learn.bridge_old_line(doc, prev, "m2")
+        self.assertEqual((out["per_position"]["DEF"]["a"], out["per_position"]["DEF"]["b"], out["per_position"]["DEF"]["applied"]), (0.3, 0.8, True))
+        self.assertEqual(out["per_position"]["DEF"]["n"], 3)                       # shown n is the new count
+        self.assertEqual(out["per_position"]["MID"]["a"], 0.1)                      # a position that has enough new rows uses its own fit
+        self.assertEqual(out["bridge"], {"DEF": "m1"})
+        again = learn.bridge_old_line({"per_position": {"DEF": {"n": 4, "a": 0.0, "b": 1.0, "applied": False}}}, {**out, "model": "m2"}, "m2")
+        self.assertEqual(again["per_position"]["DEF"]["b"], 0.8)                    # a second refresh keeps it, still labelled m1
+        self.assertEqual(again["bridge"], {"DEF": "m1"})
+        self.assertEqual(learn.bridge_old_line({"per_position": {"DEF": {"applied": False}}}, {}, "m2").get("bridge"), None)

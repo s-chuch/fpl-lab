@@ -312,11 +312,31 @@ def fit(plog, now=None, reviews=None, model=None):
     return doc
 
 
+def bridge_old_line(doc, prev, model):
+    """Keep the previous per-position line as a bridge while the new model has too few graded rows. fit() with `model` set counts only rows saved
+    under that tag, so right after a model change every position is unapplied; without this the first refresh would overwrite the old line with the
+    identity and the bridge in ai_team._for_this_model would last one run. A position whose old row was applied keeps it (marked `bridge`, with the tag
+    it was fitted under) until the new fit has MIN_ROWS rows for it; the shown `n` stays the new count."""
+    old = (prev or {}).get("per_position") or {}
+    prev_model = (prev or {}).get("model")
+    carried = {}
+    for pos, row in (doc.get("per_position") or {}).items():
+        o = old.get(pos) or {}
+        if row.get("applied") or not o.get("applied"):
+            continue
+        row.update({"a": o["a"], "b": o["b"], "applied": True, "bridge": o.get("bridge") or prev_model or "m1"})
+        carried[pos] = row["bridge"]
+    if carried:
+        doc["bridge"] = carried
+    return doc
+
+
 def update(plog, path=FILE, reviews=None, model=None):
     if model is None:
         import ai_team
         model = ai_team.MODEL_TAG
     doc = fit(plog, reviews=reviews, model=model)
+    bridge_old_line(doc, load(path), model)
     tmp = Path(str(path) + ".tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")
     os.replace(tmp, path)
