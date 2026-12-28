@@ -4,8 +4,16 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "releases": [
+    { "version": "1.5.0", "date": "2026-12-28", "title": "Model update: clean-sheet level, fixture steepness, minutes",
+      "changes": [
+        { "area": "Expected points (Plan, Target, Predictions, AI team)", "text": "Clean-sheet chance was too high (40% at a neutral fixture, real rate 23%); refitted on three seasons. Defender and keeper expected points are about 0.3 lower and club clean-sheet percentages about 8 points lower. Rankings barely move.", "test": "More > Predictions: the best clean-sheet club is about 40%, not about 49%. Defender and keeper xP on Target are slightly lower than yesterday." },
+        { "area": "Expected points (Target, Plan, Predictions)", "text": "Fixture difficulty now moves attacking returns about 3x as much (0.20 a step instead of 0.06; a neutral fixture is unchanged), so attackers with easy fixtures rise and those with hard ones fall. Backtest on 3 seasons: points error lower in every season, weekly top 10 +0.18 points, captain pick about +0.13 points a gameweek.", "test": "Target (1 gameweek, Overview): attackers facing an easy club (FDR 2) sit about 0.3 xP above equal players facing FDR 4." },
+        { "area": "Expected points (everywhere)", "text": "Appearance points and clean sheets now use the chance a player plays at all and the chance he plays 60+ minutes (what FPL pays for), instead of a minutes share and its square. Squared error about 2% lower on 3 seasons and players rank slightly better; the captain pick is unchanged within noise.", "test": "Plan > Transfers and Target: numbers move by a few tenths; the first Plan transfer should be unchanged. Predictions goal, assist and DEFCON lists are essentially unchanged." },
+        { "area": "More > Scorecard > Model learning", "text": "Learning restarts on the new numbers: only gameweeks saved from now count towards the correction (150 per position needed). Until then the previous per-position correction stays applied as a bridge, and the Predictions clean-sheet scale restarts at 1.", "test": "The card shows the restart note and 0/150 progress bars; Plan and Target keep the same shape as yesterday." },
+        { "area": "Docs only (no app change)", "text": "New backtests behind these changes: calibrate_cs_level.py, calibrate_att_slope.py, calibrate_p60.py (docs/cs_level_backtest.json, att_slope_backtest.json, p60_backtest.json).", "test": "Nothing to check on the page." }
+      ] },
     { "version": "1.4.1", "date": "2026-12-28", "title": "QA fixes and the Pull Request workflow",
       "changes": [
         { "area": "Plan pitch (both dashboards)", "text": "The yellow ≤3d short-rest pill now sits on the lower edge of the shirt, so it no longer covers the player name, the C/V badge, the DOUBT or out pill, or the fixture line (Current, Recommended and AI views, bench too).", "test": "Plan > GW team in each of Current, Recommended and AI at 390 px: every ≤3d pill is on the shirt hem and the name below is fully readable." },
