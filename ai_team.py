@@ -41,6 +41,8 @@ HIT_CANDIDATES = 25        # a hit's 3-gameweek gain is worked out for this many
 MAX_HITS = 2
 LEAGUE_AVG_TEAM_XG = 1.4   # goals per team per match, for scaling bookmaker goal expectations
 HALF_SPLIT = 20            # chips reset at GW20
+MODEL_TAG = "m2"           # which expected-points level the logs and learned.json belong to; bump whenever a change moves xp for many players (learn.py fits only
+                           # rows saved under the current tag). m1 = everything before the clean-sheet level fix (v1.5.0: FDR_CS_BASE 0.40 -> 0.23), untagged rows count as m1
 RESULT_VERSION = 2         # shape of a stored gameweek result; a settled result with an older one is rescored once (v2: subbed-off player kept on the bench)
 
 # Expected-points model knobs (values unchanged; each is a judgement call, backtested by calibrate.py)
@@ -57,7 +59,10 @@ CAPTAIN_DEF_MARGIN = 1.0       # a defender / keeper only wears the armband when
 COMBINED_FACTOR_FLOOR = 0.85    # rest x minutes x rotation together never cut a player below this (GW13: 0.92 x 0.92 x 0.8 = 0.68 put Haaland at 3.6 xP
                                 # at home to Leeds, below Barry; the start-model backtest found rest days add nothing to whether a player starts)
 EP_NEXT_WEIGHT = 0.2            # FPL's ep_next mostly repeats form, so it only gets a light weight
-FDR_CS_BASE, FDR_CS_SLOPE, FDR_CS_RANGE = 0.40, 0.07, (0.08, 0.6)   # clean-sheet chance by difficulty rating
+# Clean-sheet chance by difficulty rating, fitted on three seasons (calibrate_cs_level.py, docs/cs_level_backtest.json): leave-one-season-out
+# it cuts team-level Brier 0.2004 -> 0.1720 and log loss 0.5906 -> 0.5243 and is calibrated in every bucket (the old 0.40 base was against
+# a league rate of 0.23: the chance said 0.40 at a neutral fixture, the real rate there is 0.24; the slope was already right).
+FDR_CS_BASE, FDR_CS_SLOPE, FDR_CS_RANGE = 0.23, 0.077, (0.05, 0.5)
 FDR_ATT_BASE, FDR_ATT_SLOPE = 1.12, 0.06                            # attacking returns by difficulty rating
 
 # Recent volume boost (Scout-style underperformance signal): a player with lots of recent chances but few goals/assists has his
@@ -87,13 +92,17 @@ def _load_doc():
         return {}
 
 
-def _load_learned():
-    """The per-position correction learn.py wrote from this season's graded results (identity until there is enough evidence)."""
-    return {p: v for p, v in (_load_doc().get("per_position") or {}).items() if v.get("applied")}
+def _for_this_model(doc):
+    """learned.json as the current expected-points model may use it. A file fitted on another level (no `model` tag, or a different one) would shift
+    every xp by the old level's bias, so its xp-dependent parts (per-position line, factors, captain-pool shift, top-50 weights) are dropped until
+    learn.py has refitted on rows saved under MODEL_TAG; what does not depend on the xp level (transfer hurdle, start bands) stays."""
+    if not doc or doc.get("model") == MODEL_TAG:
+        return doc
+    return {k: v for k, v in doc.items() if k not in ("per_position", "factors", "top", "elite")}
 
 
-LEARNED_DOC = _load_doc()
-LEARNED = _load_learned()
+LEARNED_DOC = _for_this_model(_load_doc())
+LEARNED = {p: v for p, v in (LEARNED_DOC.get("per_position") or {}).items() if v.get("applied")}
 
 
 def learned_factor(label, prior):

@@ -4,18 +4,18 @@
  "holdout": "2025-26 GW6-38",
  "per_position": {
   "GKP": {
-   "a": 0.2617,
-   "b": 0.8106,
+   "a": 0.3025,
+   "b": 0.8789,
    "n": 952
   },
   "DEF": {
-   "a": 0.4409,
-   "b": 0.7759,
+   "a": 0.4952,
+   "b": 0.849,
    "n": 4070
   },
   "MID": {
-   "a": 0.5029,
-   "b": 0.9515,
+   "a": 0.5192,
+   "b": 0.9676,
    "n": 5287
   },
   "FWD": {
@@ -28,27 +28,27 @@
   "holdout": {
    "uncalibrated": {
     "n": 11508,
-    "mae": 1.9733,
-    "rmse": 2.8923,
-    "pearson": 0.3106,
-    "spearman": 0.3636,
-    "mean_pred": 2.1034,
+    "mae": 1.9386,
+    "rmse": 2.8946,
+    "pearson": 0.314,
+    "spearman": 0.369,
+    "mean_pred": 1.9852,
     "mean_actual": 2.3386,
-    "slope": 0.7505,
-    "intercept": 0.7599,
-    "elite_bias": 0.43
+    "slope": 0.7943,
+    "intercept": 0.7618,
+    "elite_bias": 0.2303
    },
    "calibrated": {
     "n": 11508,
-    "mae": 2.0258,
+    "mae": 2.0298,
     "rmse": 2.8626,
-    "pearson": 0.3163,
-    "spearman": 0.3761,
-    "mean_pred": 2.3183,
+    "pearson": 0.3164,
+    "spearman": 0.3756,
+    "mean_pred": 2.3312,
     "mean_actual": 2.3386,
-    "slope": 0.8903,
-    "intercept": 0.2747,
-    "elite_bias": 0.2334
+    "slope": 0.8879,
+    "intercept": 0.2687,
+    "elite_bias": 0.28
    },
    "fpl_xp": {
     "n": 11508,
@@ -77,27 +77,27 @@
    "GKP": {
     "uncalibrated": {
      "n": 924,
-     "mae": 1.9016,
-     "rmse": 2.5534,
-     "pearson": 0.3971,
-     "spearman": 0.5155,
-     "mean_pred": 2.4509,
+     "mae": 1.8052,
+     "rmse": 2.5371,
+     "pearson": 0.3959,
+     "spearman": 0.5156,
+     "mean_pred": 2.2116,
      "mean_actual": 2.2522,
-     "slope": 0.787,
-     "intercept": 0.3233,
-     "elite_bias": 0.998
+     "slope": 0.852,
+     "intercept": 0.3678,
+     "elite_bias": 0.6314
     },
     "calibrated": {
      "n": 924,
-     "mae": 1.8267,
-     "rmse": 2.5286,
-     "pearson": 0.3971,
-     "spearman": 0.5155,
-     "mean_pred": 2.2484,
+     "mae": 1.8272,
+     "rmse": 2.53,
+     "pearson": 0.3959,
+     "spearman": 0.5156,
+     "mean_pred": 2.2463,
      "mean_actual": 2.2522,
-     "slope": 0.9709,
-     "intercept": 0.0693,
-     "elite_bias": 0.4057
+     "slope": 0.9694,
+     "intercept": 0.0745,
+     "elite_bias": 0.4323
     },
     "fpl_xp": {
      "n": 924,
@@ -125,27 +125,27 @@
    "DEF": {
     "uncalibrated": {
      "n": 4232,
-     "mae": 2.0975,
-     "rmse": 2.9538,
-     "pearson": 0.2959,
-     "spearman": 0.3421,
-     "mean_pred": 2.1456,
+     "mae": 2.0379,
+     "rmse": 2.9581,
+     "pearson": 0.2954,
+     "spearman": 0.3413,
+     "mean_pred": 1.9355,
      "mean_actual": 2.2344,
-     "slope": 0.7076,
-     "intercept": 0.7163,
-     "elite_bias": 0.6581
+     "slope": 0.76,
+     "intercept": 0.7633,
+     "elite_bias": 0.3306
     },
     "calibrated": {
      "n": 4232,
-     "mae": 2.0844,
-     "rmse": 2.9327,
-     "pearson": 0.2959,
-     "spearman": 0.3421,
-     "mean_pred": 2.1057,
+     "mae": 2.0943,
+     "rmse": 2.9325,
+     "pearson": 0.2954,
+     "spearman": 0.3413,
+     "mean_pred": 2.1384,
      "mean_actual": 2.2344,
-     "slope": 0.9119,
-     "intercept": 0.3142,
-     "elite_bias": 0.0869
+     "slope": 0.8952,
+     "intercept": 0.32,
+     "elite_bias": 0.1954
     },
     "fpl_xp": {
      "n": 4232,
@@ -173,27 +173,27 @@
    "MID": {
     "uncalibrated": {
      "n": 5154,
-     "mae": 1.8711,
-     "rmse": 2.8266,
-     "pearson": 0.3155,
-     "spearman": 0.3589,
-     "mean_pred": 2.0516,
+     "mae": 1.86,
+     "rmse": 2.8308,
+     "pearson": 0.3156,
+     "spearman": 0.3588,
+     "mean_pred": 2.0031,
      "mean_actual": 2.3675,
-     "slope": 0.8107,
-     "intercept": 0.7043,
-     "elite_bias": 0.1737
+     "slope": 0.8253,
+     "intercept": 0.7142,
+     "elite_bias": 0.0879
     },
     "calibrated": {
      "n": 5154,
-     "mae": 1.9785,
-     "rmse": 2.8065,
-     "pearson": 0.3155,
-     "spearman": 0.3589,
-     "mean_pred": 2.455,
+     "mae": 1.9792,
+     "rmse": 2.8064,
+     "pearson": 0.3156,
+     "spearman": 0.3588,
+     "mean_pred": 2.4574,
      "mean_actual": 2.3675,
-     "slope": 0.852,
-     "intercept": 0.2759,
-     "elite_bias": 0.4679
+     "slope": 0.853,
+     "intercept": 0.2714,
+     "elite_bias": 0.4703
     },
     "fpl_xp": {
      "n": 5154,
@@ -268,5 +268,5 @@
    }
   }
  },
- "generated": "2026-10-14T23:21:47+00:00"
+ "generated": "2026-12-28T20:59:36+00:00"
 }

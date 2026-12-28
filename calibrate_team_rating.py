@@ -1,6 +1,9 @@
 """Read-only backtest: an xG / goals based team attack-defence rating (Poisson, Dixon-Coles style) against the fixture-difficulty
 inputs ai_team.model_xp uses today (FDR guess; bookmaker hooks where present). Changes NO live constant.
 
+NOTE: docs/team_rating_backtest.* were produced with FDR_CS_BASE 0.40 / SLOPE 0.07 (before v1.5.0, which refitted the level to 0.23 / 0.077,
+see calibrate_cs_level.py); this script reads the live constants, so a rerun now compares the rating with the refitted FDR chance.
+
 Run: python3 calibrate_team_rating.py   (needs numpy; writes docs/team_rating_backtest.json and prints the tables used in
 docs/team_rating_backtest.md)
 
