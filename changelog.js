@@ -4,8 +4,12 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "releases": [
+    { "version": "1.4.2", "date": "2026-12-29", "title": "QA ownership (docs only)",
+      "changes": [
+        { "area": "Docs only (no app change)", "text": "Claude is now in charge of QA: it runs the checks on every Pull Request and posts a QA report as a PR comment; WebKit checks stay with Shawn / FPL Lab Keeper because the sandbox has no WebKit.", "test": "Nothing to check on the page; see the QA report comment on each PR and the rules at the top of CLAUDE.md." }
+      ] },
     { "version": "1.4.1", "date": "2026-12-28", "title": "QA fixes and the Pull Request workflow",
       "changes": [
         { "area": "Plan pitch (both dashboards)", "text": "The yellow ≤3d short-rest pill now sits on the lower edge of the shirt, so it no longer covers the player name, the C/V badge, the DOUBT or out pill, or the fixture line (Current, Recommended and AI views, bench too).", "test": "Plan > GW team in each of Current, Recommended and AI at 390 px: every ≤3d pill is on the shirt hem and the name below is fully readable." },
