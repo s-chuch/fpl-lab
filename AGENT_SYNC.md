@@ -6,6 +6,12 @@ Shared ledger for `s-chuch/fpl-lab` (keep under ~100 lines). Shawn's unified sta
 - **None (idle)**; PR #13 open and awaiting QA — claim before editing: `Owner | Scope | Branch/PR | Started ET`
 
 ## Queue for Claude
+- **APPROVED by Shawn, Dec 29, 2026 · v1.6.0 Intel > News overhaul** (PR #14 has v1.5.0). Rebuild `renderNews()` on BOTH dashboards, each with its own squad and targets; PR only, no merge before WebKit QA.
+  - Replace the Agreed/Emerging themes with two groups, **My squad** and **Transfer targets** (planner buys + Target list), each with four sections: (1) **Confirmed injuries** from official FPL status, chance, news and expected return, confirmed out first and doubts separate; (2) **Best captain picks**, top 3 for next GW by existing xP, matching the Plan captain for My squad; (3) **Most likely to score** by existing goal chance plus penalty duty, ranked without overstating the %; (4) **Good and bad players**, keep/start vs bench/sell for My squad and buy vs avoid for targets, from xP, form and fixtures, consistent with the plan, never calling a flagged or "sell" player good.
+  - Each row: player, fixture, key number, one plain reason, source and ET time; a short "None" line when empty. About 3 iPhone screens collapsed.
+  - Cleanup: reuse existing model outputs (no model changes); match by FPL player id and split same surnames (Dango vs Ipswich Ouattara); drop other players' quotes, "READ MORE", duplicates and "no clear view" items; hide news older than 72h or from before the last deadline, including stale Exa; free sources only, no X, Exa within budget; fix Bacalhau "Theirs" for its own players and the raw `${...}` stale message in `labNews()`; Plan FPL NEWS accordion shows My squad highlights; DOUBT pills stay under names on the pitch only.
+  - Add tests and a `changelog.js` entry, run the full suite, and list QA checks under Handoff for Bot QA.
+
 All ten items from the Dec 28 backlog are shipped. Open leads (not started, need Shawn's go-ahead):
 - `FDR_CS_BASE` 0.40 vs real clean-sheet rate ~0.23 (inflates Predictions probabilities; ranking unaffected) and `FDR_ATT_SLOPE` 0.06 looks too flat (test against the captain pick first). See `docs/team_rating_backtest.md`.
 - Optional: wire P(any) + P(60+) from `start_model.start_prob` into `model_xp` (about 2% lower points error, check captain / transfer ranking first). See `docs/minutes60_backtest.md`.
