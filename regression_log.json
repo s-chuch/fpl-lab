@@ -216,6 +216,12 @@
    "name": "Walton",
    "side": "over"
   },
+  "328": {
+   "back_gw": null,
+   "flag_gw": 6,
+   "name": "Struijk",
+   "side": "over"
+  },
   "330": {
    "back_gw": null,
    "flag_gw": 8,
