@@ -3,7 +3,7 @@ window.FPL_WILDCARD_WATCH = {
   "gw": 6,
   "deadline": "2026-10-10 06:00 ET",
   "status": "confirmed",
-  "captured_at": "2026-12-29",
+  "captured_at": "2026-12-30",
   "chips": {
     "bboost": "played_gw16",
     "3xc": "played_gw3",
@@ -111,7 +111,7 @@ window.FPL_WILDCARD_WATCH = {
     "captain": "Haaland",
     "captain_ep": 5.86,
     "vice": "De Cuyper",
-    "vice_ep": 4.69,
+    "vice_ep": 4.68,
     "bench_swaps": [
       {
         "bench": "Evanilson",
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.69,
+        "ep_next": 4.68,
         "status": "ok"
       },
       {
@@ -186,7 +186,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.49,
+        "ep_next": 4.53,
         "status": "ok"
       },
       {
@@ -258,7 +258,7 @@ window.FPL_WILDCARD_WATCH = {
       }
     },
     "current": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "total_cost": 102.1,
       "prices": {
         "Tzolakis": 4.8,
@@ -406,15 +406,6 @@ window.FPL_WILDCARD_WATCH = {
         "entry_cost": 5.5,
         "delta_since_added": 0.5,
         "status": "added"
-      },
-      {
-        "name": "Isak",
-        "baseline_cost": null,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
       },
       {
         "name": "João Pedro",

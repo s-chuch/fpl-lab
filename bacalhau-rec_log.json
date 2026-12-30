@@ -2809,13 +2809,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "49775dd4e5ca",
+  "code_sha": "ea5d4e04057b",
   "ft": 1,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-30T01:16:38+00:00",
-  "saved_at_et": "2026-12-29 8:16 PM ET",
+  "saved_at": "2026-12-30T10:29:07+00:00",
+  "saved_at_et": "2026-12-30 5:29 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2830,7 +2830,7 @@
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.69
+    "xp": 4.68
    },
    {
     "club": "BHA",
@@ -2865,7 +2865,7 @@
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.49
+    "xp": 4.53
    },
    {
     "club": "ARS",
