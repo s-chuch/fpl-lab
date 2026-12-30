@@ -4,15 +4,12 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-<<<<<<< HEAD
-  "version": "1.4.2",
+  "version": "1.5.1",
   "releases": [
-    { "version": "1.4.2", "date": "2026-12-29", "title": "QA ownership (docs only)",
+    { "version": "1.5.1", "date": "2026-12-29", "title": "QA ownership (docs only)",
       "changes": [
         { "area": "Docs only (no app change)", "text": "Claude is now in charge of QA: it runs the checks on every Pull Request and posts a QA report as a PR comment; WebKit checks stay with Shawn / FPL Lab Keeper because the sandbox has no WebKit.", "test": "Nothing to check on the page; see the QA report comment on each PR and the rules at the top of CLAUDE.md." }
-=======
-  "version": "1.5.0",
-  "releases": [
+      ] },
     { "version": "1.5.0", "date": "2026-12-28", "title": "Model update: clean-sheet level, fixture steepness, minutes",
       "changes": [
         { "area": "Expected points (Plan, Target, Predictions, AI team)", "text": "Clean-sheet chance was too high (40% at a neutral fixture, real rate 23%); refitted on three seasons. Defender and keeper expected points are about 0.3 lower and each club's raw clean-sheet chance about 4 points lower. The percentage shown on Predictions can still rise (Brighton 46% to 48%) because the old 0.88 clean-sheet correction restarts at 1.0 until 30 graded picks exist (about 3 gameweeks). In graded history, clubs in this top range hit about 41%, so the top figure is probably a few points optimistic until it re-learns. Rankings barely move.", "test": "More > Predictions: the best clean-sheet club is Brighton at about 48% and Arsenal about 41% (raw model chance, no correction yet). Defender and keeper xP on Target are slightly lower than yesterday." },
@@ -20,7 +17,6 @@ window.FPL_CHANGELOG = {
         { "area": "Expected points (everywhere)", "text": "Appearance points and clean sheets now use the chance a player plays at all and the chance he plays 60+ minutes (what FPL pays for), instead of a minutes share and its square. Squared error about 2% lower on 3 seasons and players rank slightly better; the captain pick is unchanged within noise.", "test": "Plan > Transfers and Target: numbers move by a few tenths; the first Plan transfer should be unchanged. Predictions goal, assist and DEFCON lists are essentially unchanged." },
         { "area": "More > Scorecard > Model learning", "text": "Learning restarts on the new numbers: gameweeks from the old model are left out of the new fit (150 new rows per position needed). Until then the previous per-position corrections stay applied as a bridge and are labelled 'old fit'; the Predictions clean-sheet scale restarts at 1.", "test": "The card shows the restart note and the old corrections (about x0.93, x0.82, x0.75, x1.00) each labelled 'old fit · 0/150 new'; Plan and Target keep the same shape as yesterday." },
         { "area": "Docs only (no app change)", "text": "New backtests behind these changes: calibrate_cs_level.py, calibrate_att_slope.py, calibrate_p60.py (docs/cs_level_backtest.json, att_slope_backtest.json, p60_backtest.json).", "test": "Nothing to check on the page." }
->>>>>>> origin/main
       ] },
     { "version": "1.4.1", "date": "2026-12-28", "title": "QA fixes and the Pull Request workflow",
       "changes": [
