@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-30T13:04:54.163799+00:00",
+    "fetched_at": "2026-12-30T15:54:04.798558+00:00",
     "target_gw": 19,
     "anchor": "2027-01-01T18:30:00+00:00",
     "teams": {
@@ -65,7 +65,7 @@
           "date": "2026-12-29",
           "competition": "Premier League",
           "opponent": "Leeds",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2027-01-02",
@@ -113,7 +113,7 @@
           "date": "2026-12-29",
           "competition": "Premier League",
           "opponent": "Man City",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2027-01-01",
@@ -242,7 +242,7 @@
           "date": "2026-12-29",
           "competition": "Premier League",
           "opponent": "Hull",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2027-01-01",
@@ -290,7 +290,7 @@
           "date": "2026-12-29",
           "competition": "Premier League",
           "opponent": "Brighton",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2027-01-03",
@@ -311,7 +311,7 @@
           "date": "2026-12-29",
           "competition": "Premier League",
           "opponent": "Spurs",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2027-01-02",
@@ -359,7 +359,7 @@
           "date": "2026-12-29",
           "competition": "Premier League",
           "opponent": "Everton",
-          "scheduled": true
+          "scheduled": false
         },
         "next_match": {
           "date": "2027-01-03",

@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-30 13:07 UTC",
+  "generated_at": "2026-12-30 15:54 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
@@ -244,6 +244,87 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (3 fitness/rotation mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Scout"
+      ],
+      "player": "Haaland",
+      "club": "MCI",
+      "tags": [
+        "rotation risk"
+      ],
+      "id": 411,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 3
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry FPL notes: More Haaland 'rest' talk + why Moyes benched Barry Scout Notes FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry December 30 0 comments 30 Decemb...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        },
+        {
+          "source": "Scout",
+          "text": "There\u2019s probably even less chance of Haaland being rested against Tottenham Hotspur than there was last night.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry",
+          "stance": [
+            "risk"
+          ],
+          "url": "",
+          "title": ""
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "bad",
+          "text": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry FPL notes: More Haaland 'rest' talk + why Moyes benched Barry Scout Notes FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry December 30 0 comments 30 December 2026 0 comments One of the ...",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        },
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "So, he has time to recover.\u201d \u2013 Enzo Maresca on Erling Haaland DONNARUMMA DROPPED, RULLI HAULS One more expected change happened between the sticks.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Above: Erling Haaland\u2019s xGI tally of 0.18 was also his lowest of 2026/27 so far Haaland being Haaland, he could still have scored.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "From high-profile benchings to more talk of a rest for Erling Haaland (\u00a315.9m), here are our Scout Notes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
       "text": "Hughes (CRY) \u2014 Mentioned, no clear view \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
@@ -291,8 +372,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],
