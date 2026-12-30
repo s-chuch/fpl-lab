@@ -2809,13 +2809,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "ea5d4e04057b",
+  "code_sha": "19ed7de81c95",
   "ft": 1,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-30T10:29:07+00:00",
-  "saved_at_et": "2026-12-30 5:29 AM ET",
+  "saved_at": "2026-12-30T13:05:44+00:00",
+  "saved_at_et": "2026-12-30 8:05 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2823,70 +2823,70 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 3.97
+    "xp": 3.59
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.68
+    "xp": 4.61
    },
    {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 4.49
+    "xp": 4.24
    },
    {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
-    "xp": 3.97
+    "xp": 3.77
    },
    {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 3.94
+    "xp": 3.74
    },
    {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 3.92
+    "xp": 3.57
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.53
+    "xp": 4.62
    },
    {
     "club": "ARS",
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
-    "xp": 3.71
+    "xp": 3.81
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.56
+    "xp": 3.52
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.86
+    "xp": 5.78
    },
    {
     "club": "LEE",
@@ -2900,21 +2900,21 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.12
+    "xp": 2.9
    },
    {
     "club": "EVE",
     "id": 236,
     "name": "Dewsbury-Hall",
     "pos": "MID",
-    "xp": 3.42
+    "xp": 3.21
    },
    {
     "club": "BRE",
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 2.88
+    "xp": 2.94
    },
    {
     "club": "BOU",
@@ -2948,7 +2948,7 @@
    411,
    346
   ],
-  "xp": 53.1
+  "xp": 51.6
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

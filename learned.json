@@ -1,67 +1,57 @@
 {
  "version": 1,
- "updated": "2026-12-30T10:29:04+00:00",
- "gws": [
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  16,
-  17
- ],
+ "model": "m2",
+ "updated": "2026-12-30T13:05:43+00:00",
+ "gws": [],
  "per_position": {
   "GKP": {
-   "n": 199,
+   "n": 0,
    "a": 0.088,
    "b": 0.934,
    "applied": true,
-   "a_raw": 1.005,
-   "b_raw": 0.735,
-   "mean_xp": 3.29,
-   "mean_actual": 3.42,
-   "mae": 2.28
+   "bridge": "m1"
   },
   "DEF": {
-   "n": 911,
+   "n": 0,
    "a": 0.414,
    "b": 0.824,
    "applied": true,
-   "a_raw": 0.998,
-   "b_raw": 0.709,
-   "mean_xp": 2.69,
-   "mean_actual": 2.9,
-   "mae": 2.29
+   "bridge": "m1"
   },
   "MID": {
-   "n": 1262,
+   "n": 0,
    "a": 0.684,
    "b": 0.749,
    "applied": true,
-   "a_raw": 1.298,
-   "b_raw": 0.629,
-   "mean_xp": 2.42,
-   "mean_actual": 2.82,
-   "mae": 1.91
+   "bridge": "m1"
   },
   "FWD": {
-   "n": 236,
+   "n": 0,
    "a": 0.135,
    "b": 1.004,
    "applied": true,
-   "a_raw": 0.452,
-   "b_raw": 1.013,
-   "mean_xp": 2.78,
-   "mean_actual": 3.27,
-   "mae": 2.3
+   "bridge": "m1"
   }
  },
- "mae_before": 2.108,
- "mae_after": 2.104,
- "applied": true,
+ "mae_before": null,
+ "mae_after": null,
+ "applied": false,
+ "skipped": {
+  "gws": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "rows": 2608,
+  "model": "m2"
+ },
  "by_gw": [
   {
    "gw": 8,
@@ -235,21 +225,20 @@
   }
  },
  "top": {
-  "n": 38,
-  "shift": -0.066,
+  "n": 0,
+  "shift": 0.0,
   "applied": false,
-  "min_xp": 5.0,
-  "raw": -0.274
+  "min_xp": 5.0
  },
  "elite": {
   "own_n": 2388,
   "own_weight": 0.0,
   "own_applied": true,
-  "cap_n": 201,
-  "cap_weight": 0.0,
+  "cap_n": 303,
+  "cap_weight": 0.137,
   "cap_applied": true,
-  "own_slope": -0.318,
-  "cap_slope": -0.207
+  "own_slope": -0.906,
+  "cap_slope": 0.228
  },
  "transfers": {
   "n": 8,
@@ -318,5 +307,11 @@
     "actual": 0.925
    }
   ]
+ },
+ "bridge": {
+  "GKP": "m1",
+  "DEF": "m1",
+  "MID": "m1",
+  "FWD": "m1"
  }
 }
