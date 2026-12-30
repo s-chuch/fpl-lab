@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-30 13:04 UTC",
+  "generated_at": "2026-12-30 13:07 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [
@@ -64,7 +64,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
+      "text": "Calvert-Lewin (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/2 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -73,9 +73,9 @@ window.FPL_NEWS = {
       "club": "LEE",
       "tags": [],
       "id": 346,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -86,15 +86,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
           "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
-        },
-        {
-          "source": "Scout",
-          "text": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -300,19 +291,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form"
-    },
-    {
-      "source": "Fix",
-      "title": "Best FPL Players for Gameweek 19: Top Five Picks",
-      "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],
