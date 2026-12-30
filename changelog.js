@@ -4,8 +4,12 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "releases": [
+    { "version": "1.5.1", "date": "2026-12-29", "title": "QA ownership (docs only)",
+      "changes": [
+        { "area": "Docs only (no app change)", "text": "Claude is now in charge of QA: it runs the checks on every Pull Request and posts a QA report as a PR comment; WebKit checks stay with Shawn / FPL Lab Keeper because the sandbox has no WebKit.", "test": "Nothing to check on the page; see the QA report comment on each PR and the rules at the top of CLAUDE.md." }
+      ] },
     { "version": "1.5.0", "date": "2026-12-28", "title": "Model update: clean-sheet level, fixture steepness, minutes",
       "changes": [
         { "area": "Expected points (Plan, Target, Predictions, AI team)", "text": "Clean-sheet chance was too high (40% at a neutral fixture, real rate 23%); refitted on three seasons. Defender and keeper expected points are about 0.3 lower and each club's raw clean-sheet chance about 4 points lower. The percentage shown on Predictions can still rise (Brighton 46% to 48%) because the old 0.88 clean-sheet correction restarts at 1.0 until 30 graded picks exist (about 3 gameweeks). In graded history, clubs in this top range hit about 41%, so the top figure is probably a few points optimistic until it re-learns. Rankings barely move.", "test": "More > Predictions: the best clean-sheet club is Brighton at about 48% and Arsenal about 41% (raw model chance, no correction yet). Defender and keeper xP on Target are slightly lower than yesterday." },
