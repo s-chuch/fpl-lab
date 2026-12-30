@@ -34,11 +34,17 @@ def _ols(xs, ys):
     return my - b * mx, b
 
 
-def collect(plog):
-    """{pos: [(model xp, actual points)]} from every graded gameweek in player_log."""
+def _usable(g, model):
+    """A graded gameweek whose logged xp came from the expected-points model `model` (None = any: unit tests and one-off analysis). Rows saved
+    before the tag existed have no `model` and belong to the first model (m1), so after a level change they never mix into the fit."""
+    return bool(g.get("graded")) and (model is None or g.get("model") == model)
+
+
+def collect(plog, model=None):
+    """{pos: [(model xp, actual points)]} from every graded gameweek in player_log saved under `model`."""
     out = {p: [] for p in POSITIONS}
     for g in (plog.get("gws") or {}).values():
-        if not g.get("graded"):
+        if not _usable(g, model):
             continue
         cols = g.get("cols") or []
         try:
@@ -133,10 +139,10 @@ ELITE_K, ELITE_MIN, ELITE_PRIOR = 300, 150, 0.4
 CAP_K, CAP_MIN, CAP_MAX = 200, 60, 0.5
 
 
-def _named(plog):
-    """Every graded row as a dict keyed by column name (only gameweeks that saved the column set)."""
+def _named(plog, model=None):
+    """Every graded row as a dict keyed by column name (only gameweeks that saved the column set, under `model`)."""
     for g in (plog.get("gws") or {}).values():
-        if not g.get("graded"):
+        if not _usable(g, model):
             continue
         cols = g.get("cols") or []
         if "o_pts" not in cols or "xp" not in cols:
@@ -152,14 +158,14 @@ def _corrected(row, per):
     return max(0.0, c.get("a", 0.0) + c.get("b", 1.0) * x) if c.get("applied") and x > 0 else x
 
 
-def fit_factors(plog, priors=None):
+def fit_factors(plog, priors=None, model=None):
     """Test each hand-set multiplier (rest, minutes falling, reported rotation) against results: actual points of players carrying only that
     flag, against what the model would have said without it, relative to the same ratio for players with no flag at all (same position).
     Shrunk towards today's constant, bounded, used from FACTOR_MIN flagged player-gameweeks."""
     if priors is None:
         import ai_team
         priors = {"rest": ai_team.REST_FACTOR, "minutes": ai_team.MINUTES_FALLING_FACTOR, "rotation": ai_team.ROTATION_REPORTED_FACTOR}
-    rows = [r for r in _named(plog) if r.get("fac") is not None and r.get("xp") is not None and r.get("o_pts") is not None and r["fac"] > 0]
+    rows = [r for r in _named(plog, model) if r.get("fac") is not None and r.get("xp") is not None and r.get("o_pts") is not None and r["fac"] > 0]
     out = {}
     base = {}
     for pos in POSITIONS:
@@ -195,10 +201,10 @@ def fit_factors(plog, priors=None):
     return out
 
 
-def fit_top(plog, per):
+def fit_top(plog, per, model=None):
     """Do the players the model rates highest (the captain pool) score what it says? A shrunk, bounded shift for corrected xp >= TOP_XP."""
     res = []
-    for r in _named(plog):
+    for r in _named(plog, model):
         if r.get("xp") is None or r.get("o_pts") is None:
             continue
         c = _corrected(r, per)
@@ -220,10 +226,10 @@ def _slope(xs, ys):
     return (sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx) if sxx > 1e-9 else 0.0
 
 
-def fit_elite(plog, per):
+def fit_elite(plog, per, model=None):
     """Do players the top-50 managers hold / captain beat the model's number? Own weight replaces the hand-set 0.4 in the transfer bonus
     (bonus = weight x min(1, ownership / 50%)); the captain weight is a bounded tie-break on the AI's captain choice."""
-    rows = [r for r in _named(plog) if r.get("e_own") is not None and r.get("xp") is not None and r.get("o_pts") is not None]
+    rows = [r for r in _named(plog, model) if r.get("e_own") is not None and r.get("xp") is not None and r.get("o_pts") is not None]
     out = {"own_n": len(rows), "own_weight": ELITE_PRIOR, "own_applied": False, "cap_n": 0, "cap_weight": 0.0, "cap_applied": False}
     if len(rows) >= 20:
         res = {}
@@ -264,8 +270,10 @@ def fit_transfers(reviews):
     return row
 
 
-def fit(plog, now=None, reviews=None):
-    data = collect(plog)
+def fit(plog, now=None, reviews=None, model=None):
+    """Fit everything from player_log. `model` (ai_team.MODEL_TAG in production) limits the fit to gameweeks saved under that expected-points
+    model, so rows logged at an older xp level cannot bias the corrections; with too few rows left nothing is applied until they accumulate."""
+    data = collect(plog, model)
     per, before, after = {}, [], []
     for pos in POSITIONS:
         pts = data[pos]
@@ -286,23 +294,49 @@ def fit(plog, now=None, reviews=None):
             before += [abs(x - y) for x, y in pts]
             after += [abs(max(0.0, row["a"] + row["b"] * x) - y) for x, y in pts]
         per[pos] = row
-    doc = {"version": 1, "updated": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
-            "gws": sorted(g["gw"] for g in (plog.get("gws") or {}).values() if g.get("graded")),
+    doc = {"version": 1, "model": model, "updated": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+            "gws": sorted(g["gw"] for g in (plog.get("gws") or {}).values() if _usable(g, model)),
             "per_position": per,
             "mae_before": round(sum(before) / len(before), 3) if before else None,
             "mae_after": round(sum(after) / len(after), 3) if after else None,
             "applied": any(r["applied"] for r in per.values())}
+    if model is not None:       # graded gameweeks kept out because their xp came from another model level (shown on the Model learning card)
+        old = [g for g in (plog.get("gws") or {}).values() if g.get("graded") and g.get("model") != model]
+        doc["skipped"] = {"gws": sorted(g["gw"] for g in old), "rows": sum(len(g.get("rows") or []) for g in old), "model": model}
     doc["by_gw"], doc["misses"] = gw_summary(plog)
-    doc["factors"] = fit_factors(plog)
-    doc["top"] = fit_top(plog, per)
+    doc["factors"] = fit_factors(plog)                  # ratios (rest / minutes / rotation) and the elite weight do not depend on the xp level: all graded rows
+    doc["top"] = fit_top(plog, per, model)              # the captain-pool shift is a level shift: current-tag rows only
     doc["elite"] = fit_elite(plog, per)
     doc["transfers"] = fit_transfers(reviews)
     doc["start"], doc["start_cal"] = fit_start(plog)
     return doc
 
 
-def update(plog, path=FILE, reviews=None):
-    doc = fit(plog, reviews=reviews)
+def bridge_old_line(doc, prev, model):
+    """Keep the previous per-position line as a bridge while the new model has too few graded rows. fit() with `model` set counts only rows saved
+    under that tag, so right after a model change every position is unapplied; without this the first refresh would overwrite the old line with the
+    identity and the bridge in ai_team._for_this_model would last one run. A position whose old row was applied keeps it (marked `bridge`, with the tag
+    it was fitted under) until the new fit has MIN_ROWS rows for it; the shown `n` stays the new count."""
+    old = (prev or {}).get("per_position") or {}
+    prev_model = (prev or {}).get("model")
+    carried = {}
+    for pos, row in (doc.get("per_position") or {}).items():
+        o = old.get(pos) or {}
+        if row.get("applied") or not o.get("applied"):
+            continue
+        row.update({"a": o["a"], "b": o["b"], "applied": True, "bridge": o.get("bridge") or prev_model or "m1"})
+        carried[pos] = row["bridge"]
+    if carried:
+        doc["bridge"] = carried
+    return doc
+
+
+def update(plog, path=FILE, reviews=None, model=None):
+    if model is None:
+        import ai_team
+        model = ai_team.MODEL_TAG
+    doc = fit(plog, reviews=reviews, model=model)
+    bridge_old_line(doc, load(path), model)
     tmp = Path(str(path) + ".tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")
     os.replace(tmp, path)

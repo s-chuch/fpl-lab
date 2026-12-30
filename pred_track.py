@@ -19,6 +19,8 @@ ASSIST_PTS = 3          # element_type -> defensive contributions needed for the
 MIN_FOR_SCALE = 30                          # graded picks before a category's probabilities are rescaled
 SCALE_RANGE = (0.6, 1.4)
 SHRINK = 40                                 # pseudo-picks pulling the scale towards 1
+LEVEL_CATS = ("clean_sheets",)              # categories whose raw probability moved when the clean-sheet level was refitted (ai_team.MODEL_TAG m2): their scale
+                                            # is learned only from picks saved under the current tag, or the old level's over-statement would be corrected twice
 
 
 def log_path(data_file):
@@ -43,38 +45,43 @@ def save(path, log):
 
 
 # ---------------------------------------------------------------- calibration
-def calibration(log):
+def calibration(log, model=None):
     """{cat: {n, mean_p, hit_rate, scale}} from every graded pick. scale = how much to multiply a raw probability by: actual hit
-    rate over the average prediction, shrunk towards 1 while there is little history, and only used from MIN_FOR_SCALE picks."""
+    rate over the average prediction, shrunk towards 1 while there is little history, and only used from MIN_FOR_SCALE picks.
+    With `model` (ai_team.MODEL_TAG), a LEVEL_CATS category's scale comes only from gameweeks saved under that tag (n / hit rate / mean
+    stay over every pick, they describe the record)."""
     out = {}
     for c in CATS:
-        n = hits = 0
-        sp = 0.0
+        n = hits = sn = sh = 0
+        sp = ssp = 0.0
         for g in (log.get("gws") or {}).values():
             if not g.get("graded"):
                 continue
+            fit_on = model is None or c not in LEVEL_CATS or g.get("model") == model
             for pick, res in zip((g.get("picks") or {}).get(c, []), (g.get("results") or {}).get(c, [])):
+                if "raw" not in pick:
+                    continue
                 n += 1
                 hits += 1 if res.get("hit") else 0
-                if "raw" not in pick:
-                    n -= 1
-                    hits -= 1 if res.get("hit") else 0
-                    continue
                 sp += pick["raw"] / 100.0
+                if fit_on:
+                    sn += 1
+                    sh += 1 if res.get("hit") else 0
+                    ssp += pick["raw"] / 100.0
         row = {"n": n, "hits": hits, "mean_p": round(100 * sp / n) if n else None, "hit_rate": round(100 * hits / n) if n else None, "scale": 1.0}
-        if n >= MIN_FOR_SCALE and sp > 0:
-            raw = (hits / n) / (sp / n)
-            row["scale"] = round(max(SCALE_RANGE[0], min(SCALE_RANGE[1], 1 + (raw - 1) * n / (n + SHRINK))), 3)
+        if sn >= MIN_FOR_SCALE and ssp > 0:
+            raw = (sh / sn) / (ssp / sn)
+            row["scale"] = round(max(SCALE_RANGE[0], min(SCALE_RANGE[1], 1 + (raw - 1) * sn / (sn + SHRINK))), 3)
         out[c] = row
     return out
 
 
-def scales(log):
-    return {c: v["scale"] for c, v in calibration(log).items()}
+def scales(log, model=None):
+    return {c: v["scale"] for c, v in calibration(log, model).items()}
 
 
 # ---------------------------------------------------------------- recording
-def record(log, gw, picks, now):
+def record(log, gw, picks, now, model=None):
     """Store (or refresh, until the deadline passes) the predictions for `gw`. `picks` = {cat: [{id|club, name, p, raw, ...}]}.
     A graded gameweek is never touched."""
     gws = log.setdefault("gws", {})
@@ -82,6 +89,8 @@ def record(log, gw, picks, now):
     if g and g.get("graded"):
         return log
     gws[str(gw)] = {"gw": gw, "made_at": now.isoformat(), "picks": picks, "graded": False}
+    if model is not None:
+        gws[str(gw)]["model"] = model
     return log
 
 
@@ -233,13 +242,16 @@ PLAYER_COLS = ["id", "team", "pos", "cost", "own", "form", "min", "xg90", "xa90"
 OUTCOME_COLS = ["o_min", "o_goals", "o_assists", "o_dc", "o_pts", "o_start"]
 
 
-def player_record(plog, gw, rows, now):
-    """Save every relevant player's inputs and the model's chances for `gw` (refreshed until the deadline; never once graded)."""
+def player_record(plog, gw, rows, now, model=None):
+    """Save every relevant player's inputs and the model's chances for `gw` (refreshed until the deadline; never once graded). `model` is
+    ai_team.MODEL_TAG: the expected-points level the xp column was made at, so learn.py never fits on rows from another level."""
     gws = plog.setdefault("gws", {})
     g = gws.get(str(gw))
     if g and g.get("graded"):
         return plog
     gws[str(gw)] = {"gw": gw, "made_at": now.isoformat(), "cols": PLAYER_COLS, "rows": rows, "graded": False}
+    if model is not None:
+        gws[str(gw)]["model"] = model
     return plog
 
 
@@ -312,10 +324,10 @@ def legacy_view(leg, volume_log):
 
 
 # ---------------------------------------------------------------- what the page shows
-def view(log, boot_players=None):
+def view(log, boot_players=None, model=None):
     gws = sorted((log.get("gws") or {}).values(), key=lambda g: g["gw"])
     graded = [g for g in gws if g.get("graded")]
-    cal = calibration(log)
+    cal = calibration(log, model)
     per_gw = []
     for g in graded:
         row = {"gw": g["gw"]}
