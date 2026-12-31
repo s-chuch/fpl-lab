@@ -12,13 +12,20 @@ window.FPL_CHANGELOG = {
         {"area": "More > Intel > News", "text": "Rows with a quote or named sites open on tap (More), because iPhones cannot hover. A yellow pill starting with But means news sites disagree with the program.", "test": "Tap a row that says More: the quote, its source and the site names appear."},
         {"area": "More > Intel > News", "text": "Quotes no longer start with dates and comment counts, and photo captions are dropped. The goal-chance note uses the corrected record.", "test": "Open How this works: it says picks rated 35%+ averaged about 45% and scored about 35% of the time."}
       ] },
-    { "version": "1.6.4", "date": "2026-12-31", "title": "Reliability and privacy fixes",
+    { "version": "1.6.5", "date": "2026-12-31", "title": "Reliability and privacy fixes",
       "changes": [
         {"area": "Both dashboards (data files)", "text": "League members' real names are no longer published; only team names are used.", "test": "Open Leagues: every rival shows a team name. Bacalhau's page header starts with ID."},
         {"area": "More > Scorecard > Probability scores", "text": "Goal, assist and goal-or-assist forecasts are scored as chances. They were expected counts, which made the model look more overconfident than it is.", "test": "Open Probability scores: goal-or-assist reads better than the base rate."},
         {"area": "Live tab", "text": "The live updater stops after three errors in a row instead of restarting itself forever.", "test": "On a match day the Live tab updates as before."},
         {"area": "Plan > Log my transfers", "text": "Uses the squad from the last deadline, even while that gameweek is still being played.", "test": "Log a move during a gameweek for a player you just bought: it is accepted."},
         {"area": "Automation", "text": "AI team failures, damaged logs, missing league tables and predictions for the wrong gameweek now turn the run red. A brief Exa rate limit no longer blocks the whole month.", "test": "Actions > Refresh FPL data ends with data checks: OK."}
+    { "version": "1.6.4", "date": "2026-12-31", "title": "Fixes from the code review",
+      "changes": [
+        {"area": "Plan > Next 2 GWs, 'Do this' card", "text": "The league and chip lines were fixed text ('2nd, 2 behind 1st', 'All four already used') and were wrong. They now come from your league standing and the chips left in the current half, and the captain and vice match the Plan XI.", "test": "Plan > Next 2 GWs: the top card's league rank matches the League page, and from GW20 it lists all four chips as left."},
+        {"area": "Plan > intel (Shaaland)", "text": "Players your rivals own were shown as '0 in room', and that alone could suggest a Wildcard. Owners are now counted from every squad in the league and news names no longer suggest the Wildcard.", "test": "The 'WC names this league barely owns' list shows counts such as 3/13 that match the Template table."},
+        {"area": "More > AI team", "text": "The AI team no longer gains an extra free transfer after a Free Hit or Wildcard week.", "test": "After GW19, the Bacalhau AI plan for GW20 starts with the same free transfers it had in GW19."},
+        {"area": "More > AI team > Results", "text": "The 'Why the gap' table no longer runs off the side of a 320 px screen.", "test": "On a narrow phone, open AI team > Results and scroll to Why the gap: no sideways scrolling."},
+        {"area": "Data refresh", "text": "A refused FPL request during the Wildcard step no longer throws away the whole refresh, and playing Triple Captain no longer turns every refresh red until the gameweek ends.", "test": "No screen change: the refresh runs stay green during a Triple Captain week."}
       ] },
     { "version": "1.6.3", "date": "2026-12-31", "title": "News scraper: no longer loses a day of articles",
       "changes": [

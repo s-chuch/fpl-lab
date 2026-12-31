@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 19:15 UTC",
+  "generated_at": "2026-12-31 19:24 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1316,19 +1316,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "Tues team news: Donnarumma + Barry benched",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/29/tues-team-news-donnarumma-barry-benched"
-    },
-    {
-      "source": "Scout",
-      "title": "Saudi Fantasy: Round 17 team reveals",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/29/saudi-fantasy-round-17-team-reveals-2"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],

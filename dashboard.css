@@ -681,3 +681,5 @@ details.nd-d>summary{list-style:none;cursor:pointer}details.nd-d>summary::-webki
 .nd-bar{padding:5px 0}.nd-bar i{display:block;height:6px;margin-top:5px;border-radius:3px;background:var(--line);overflow:hidden}.nd-bar u{display:block;height:100%;border-radius:3px;background:var(--blue,#4C8DFF)}
 .nd-how{padding:12px 14px;font-size:13px;line-height:1.45;color:var(--muted)}.nd-how summary{cursor:pointer;color:var(--ink);font-weight:600}.nd-how ul{margin:8px 0;padding-left:18px}.nd-how li{margin:0 0 6px}.nd-how p{margin:0}
 #news a{color:#7db8ff}
+/* "Why the gap" has seven columns: tighten it on the narrowest phones. */
+@media (max-width:340px){.lab-gap th,.lab-gap td{padding-left:2px;padding-right:2px;font-size:.68rem;letter-spacing:0}}
