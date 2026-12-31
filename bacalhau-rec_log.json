@@ -2801,21 +2801,21 @@
   "backfilled": false,
   "bench": [
    1,
-   236,
+   79,
    95,
-   79
+   60
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "eabe217ac7a7",
+  "code_sha": "cee72e329eb8",
   "ft": 1,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-30T15:54:59+00:00",
-  "saved_at_et": "2026-12-30 10:54 AM ET",
+  "saved_at": "2026-12-31T00:58:24+00:00",
+  "saved_at_et": "2026-12-30 7:58 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2847,13 +2847,6 @@
     "xp": 3.77
    },
    {
-    "club": "BOU",
-    "id": 60,
-    "name": "Hill",
-    "pos": "DEF",
-    "xp": 3.74
-   },
-   {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
@@ -2872,21 +2865,28 @@
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
-    "xp": 3.81
+    "xp": 4.03
+   },
+   {
+    "club": "EVE",
+    "id": 236,
+    "name": "Dewsbury-Hall",
+    "pos": "MID",
+    "xp": 3.21
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.52
+    "xp": 3.2
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.33
+    "xp": 5.78
    },
    {
     "club": "LEE",
@@ -2900,28 +2900,28 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 2.9
-   },
-   {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.21
-   },
-   {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
-    "pos": "MID",
-    "xp": 2.94
+    "xp": 2.86
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 2.36
+    "xp": 2.95
+   },
+   {
+    "club": "BRE",
+    "id": 95,
+    "name": "O.Dango",
+    "pos": "MID",
+    "xp": 2.65
+   },
+   {
+    "club": "BOU",
+    "id": 60,
+    "name": "Hill",
+    "pos": "DEF",
+    "xp": 2.43
    }
   ],
   "status": "pending",
@@ -2940,15 +2940,15 @@
    115,
    504,
    330,
-   60,
    334,
    124,
    15,
+   236,
    68,
    411,
    346
   ],
-  "xp": 50.7
+  "xp": 51.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

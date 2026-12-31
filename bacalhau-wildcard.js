@@ -109,33 +109,33 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW18 squad — the GW18 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.33,
+    "captain_ep": 5.78,
     "vice": "Groß",
     "vice_ep": 4.62,
     "bench_swaps": [
       {
         "bench": "Evanilson",
-        "bench_ep": 2.36,
+        "bench_ep": 2.95,
         "starter": "João Pedro",
-        "starter_ep": 1.66
+        "starter_ep": 2.34
       },
       {
-        "bench": "Tavernier",
-        "bench_ep": 3.52,
+        "bench": "Dewsbury-Hall",
+        "bench_ep": 3.21,
         "starter": "O.Dango",
-        "starter_ep": 2.94
+        "starter_ep": 2.65
       }
     ],
     "bench_order": [
       "Raya",
-      "Tavernier",
       "Dewsbury-Hall",
+      "Tavernier",
       "Evanilson"
     ],
     "bench_order_changed": true,
     "availability_flags": [
       {
-        "name": "João Pedro",
+        "name": "Hill",
         "label": "DOUBT 75%",
         "chance": 75
       }
@@ -156,8 +156,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 3.74,
-        "status": "ok"
+        "ep_next": 2.43,
+        "status": "doubt"
       },
       {
         "name": "Vuskovic",
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.81,
+        "ep_next": 4.03,
         "status": "ok"
       },
       {
@@ -192,39 +192,39 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.94,
+        "ep_next": 2.65,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.33,
+        "ep_next": 5.78,
         "status": "ok"
       },
       {
         "name": "João Pedro",
         "pos": "FWD",
-        "ep_next": 1.66,
-        "status": "doubt"
+        "ep_next": 2.34,
+        "status": "ok"
       }
     ],
     "bench_ep": [
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.9,
+        "ep_next": 2.86,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.52,
+        "ep_next": 3.2,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 2.36,
+        "ep_next": 2.95,
         "status": "ok"
       },
       {
@@ -271,9 +271,9 @@ window.FPL_WILDCARD_WATCH = {
         "Groß": 6.4,
         "O.Dango": 6.4,
         "Haaland": 15.9,
-        "João Pedro": 7.7,
+        "João Pedro": 7.8,
         "Raya": 6.2,
-        "Tavernier": 6.7,
+        "Tavernier": 6.6,
         "Evanilson": 6.5,
         "Dewsbury-Hall": 6.6
       }
@@ -311,8 +311,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "baseline_cost": 6.1,
-        "current_cost": 6.7,
-        "delta": 0.6,
+        "current_cost": 6.6,
+        "delta": 0.5,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -410,10 +410,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "baseline_cost": null,
-        "current_cost": 7.7,
+        "current_cost": 7.8,
         "delta": null,
         "entry_cost": 7.7,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -490,20 +490,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-05",
-        "event": "added",
-        "player": "O.Dango",
-        "price_at_change": 6.2
-      },
-      {
-        "date": "2026-12-05",
-        "event": "price_change",
-        "player": "De Cuyper",
-        "from": 5.6,
-        "to": 5.7,
-        "delta": 0.1
-      },
       {
         "date": "2026-12-06",
         "event": "price_change",
@@ -795,6 +781,22 @@ window.FPL_WILDCARD_WATCH = {
         "event": "added",
         "player": "João Pedro",
         "price_at_change": 7.7
+      },
+      {
+        "date": "2026-12-30",
+        "event": "price_change",
+        "player": "João Pedro",
+        "from": 7.7,
+        "to": 7.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-30",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.7,
+        "to": 6.6,
+        "delta": -0.1
       }
     ]
   },
