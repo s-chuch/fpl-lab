@@ -36,36 +36,71 @@ function fhPoolFor(players,gi){
     return [...new Set([...top,...cheap])];
   });
 }
+// The same search as before with numbers worked out incrementally: a full 15 always starts the best goalkeeper, 3 defenders,
+// 2 midfielders, 1 forward and the 4 best of the rest, so a swap needs no re-sorting of the squad.
+function fhFast(POOL,squad,byId,gi){
+  const idx={}, ids=[], xp=[], cost=[], pos=[], club=[], clubNo={};
+  const add=p=>{ if(!p||idx[p.id]!=null) return; idx[p.id]=ids.length; ids.push(p.id); xp.push(fhXp(p,gi)); cost.push(FH_T(p)); pos.push(FH_POS.indexOf(p.pos));
+    if(clubNo[p.club]==null) clubNo[p.club]=Object.keys(clubNo).length; club.push(clubNo[p.club]); };
+  POOL.forEach(add); squad.forEach(i=>add(byId[i]));
+  return {idx,ids,xp,cost,pos,club,nClub:Object.keys(clubNo).length,pool:POOL.map(p=>idx[p.id]),buf:[[],[],[],[]]};
+}
+// Same number as fhScore for 13-15 base players plus up to two more (all 15 together must be 2/5/5/3).
+function fhFastScore(T,list,skip1,skip2,add1,add2){
+  const xp=T.xp, pos=T.pos, buf=T.buf; let tot=0, cost=0;
+  buf[0].length=buf[1].length=buf[2].length=buf[3].length=0;
+  const put=i=>{ const v=xp[i], b=buf[pos[i]]; tot+=v; cost+=T.cost[i]; let k=b.length; b.push(v); while(k>0&&b[k-1]<v){ b[k]=b[k-1]; k--; } b[k]=v; };
+  for(let k=0;k<list.length;k++){ const i=list[k]; if(i!==skip1&&i!==skip2) put(i); }
+  if(add1>=0) put(add1); if(add2>=0) put(add2);
+  const [g,d,m,f]=buf;
+  let xi=g[0]+d[0]+d[1]+d[2]+m[0]+m[1]+f[0], a=3, b=2, c=1;
+  for(let k=0;k<4;k++){ const x=a<d.length?d[a]:-1e9, y=b<m.length?m[b]:-1e9, z=c<f.length?f[c]:-1e9;
+    if(x>=y&&x>=z){xi+=x;a++;} else if(y>=z){xi+=y;b++;} else {xi+=z;c++;} }
+  return xi+Math.max(g[0],d[0],m[0],f[0])+1e-4*(tot-xi)-1e-7*cost;
+}
 function fhClimb(squad,POOL,byId,gi,B,LK){
   LK=LK||new Set();
+  const T=fhFast(POOL,squad,byId,gi), P=T.pool, {pos,cost,club}=T;
+  let sq=squad.map(i=>T.idx[i]);
+  const lock=i=>LK.has(T.ids[i]), cnt=new Int32Array(T.nClub);
+  const recount=list=>{ cnt.fill(0); let c=0; for(const i of list){ cnt[club[i]]++; c+=cost[i]; } return c; };
+  const legalRest=(skip1,skip2)=>{ for(const i of sq) if(i!==skip1&&i!==skip2&&cnt[club[i]]>3) return false; return true; };
   let improved=true, it=0;
   while(improved&&it<60){
     improved=false; it++;
-    let bm=null, bv=fhScore(squad,byId,gi);
-    for(const out of squad) for(const inn of POOL){
-      if(LK.has(out)||inn.pos!==byId[out].pos||squad.includes(inn.id)) continue;
-      const ns=squad.map(i=>i===out?inn.id:i);
-      if(fhCost(ns,byId)>B||!fhClubsOk(ns,byId)) continue;
-      const v=fhScore(ns,byId,gi); if(v>bv+1e-12){bv=v;bm=ns;}
+    let bm=null, bv=fhFastScore(T,sq,-1,-1,-1,-1), c0=recount(sq);
+    for(const out of sq){ if(lock(out)) continue;
+      cnt[club[out]]--; const okRest=legalRest(out,-1);
+      if(okRest) for(const inn of P){
+        if(pos[inn]!==pos[out]||c0-cost[out]+cost[inn]>B||cnt[club[inn]]>=3||sq.includes(inn)) continue;
+        const v=fhFastScore(T,sq,out,-1,inn,-1); if(v>bv+1e-12){bv=v;bm=sq.map(i=>i===out?inn:i);}
+      }
+      cnt[club[out]]++;
     }
     if(!bm){
       outer:
-      for(let a=0;a<squad.length;a++) for(let b=a+1;b<squad.length;b++){
-        const oA=squad[a],oB=squad[b],pA=byId[oA].pos,pB=byId[oB].pos;
-        if(LK.has(oA)||LK.has(oB)) continue;
-        const base=squad.filter(i=>i!==oA&&i!==oB), bc=fhCost(base,byId);
-        const cA=POOL.filter(p=>p.pos===pA&&!base.includes(p.id)), cB=POOL.filter(p=>p.pos===pB&&!base.includes(p.id));
-        for(const ia of cA) for(const ib of cB){
-          if(ia.id===ib.id||bc+FH_T(ia)+FH_T(ib)>B) continue;
-          const ns=base.concat([ia.id,ib.id]); if(!fhClubsOk(ns,byId)) continue;
-          const v=fhScore(ns,byId,gi); if(v>bv+1e-12){bv=v;bm=ns;}
+      for(let a=0;a<sq.length;a++) for(let b=a+1;b<sq.length;b++){
+        const oA=sq[a], oB=sq[b];
+        if(lock(oA)||lock(oB)) continue;
+        cnt[club[oA]]--; cnt[club[oB]]--;
+        const bc=c0-cost[oA]-cost[oB];
+        if(legalRest(oA,oB)){
+          const free=i=>i===oA||i===oB||!sq.includes(i);
+          const cA=P.filter(i=>pos[i]===pos[oA]&&free(i)), cB=P.filter(i=>pos[i]===pos[oB]&&free(i));
+          for(const ia of cA){ if(cnt[club[ia]]>=3) continue;
+            for(const ib of cB){
+              if(ia===ib||bc+cost[ia]+cost[ib]>B) continue;
+              if(cnt[club[ib]]+(club[ia]===club[ib]?1:0)>=3) continue;
+              const v=fhFastScore(T,sq,oA,oB,ia,ib); if(v>bv+1e-12){bv=v;bm=sq.filter(i=>i!==oA&&i!==oB).concat([ia,ib]);}
+            } }
         }
+        cnt[club[oA]]++; cnt[club[oB]]++;
         if(bm) break outer;
       }
     }
-    if(bm){squad=bm;improved=true;}
+    if(bm){sq=bm;improved=true;}
   }
-  return squad;
+  return sq.map(i=>T.ids[i]);
 }
 function fhCheapest(players,byId,LK){
   let squad=[...(LK||[])].filter(i=>byId[i]);
@@ -177,6 +212,23 @@ window.renderFreeHitPlanner=function(D,hostId){
   let gi=Math.min(st.gi,F.gws.length-1);
   let gw=F.gws[gi].gw;
 
+  // Work for a gameweek that is not in st.opt yet is done off the click, so the tap paints first. `st.job` numbers the clicks:
+  // a job that is no longer the newest one is dropped instead of landing on top of a later choice.
+  const saved=()=>{
+    const pre=((F.optimal||{})[String(F.gws[Math.min(st.gi,F.gws.length-1)].gw)]||[]).filter(id=>byId[id]);
+    return pre.length===15&&!pre.some(id=>st.ex.has(id))&&[...st.lk].every(id=>pre.includes(id));
+  };
+  function later(fn){
+    const job=st.job=(st.job||0)+1;
+    box.classList.add("fh-busy"); box.setAttribute("aria-busy","true");
+    const old=box.querySelector(".fh-wait"); if(old) old.remove();
+    const w=document.createElement("div"); w.className="fh-wait"; w.setAttribute("role","status"); w.textContent="Re-optimising..."; box.prepend(w);
+    const go=()=>setTimeout(()=>{ if(st.job!==job) return; done(); fn(); },0);
+    let ran=false; const once=()=>{ if(!ran){ ran=true; go(); } };
+    requestAnimationFrame(once); setTimeout(once,60);              // rAF does not fire in a hidden tab
+  }
+  function done(){ box.classList.remove("fh-busy"); box.removeAttribute("aria-busy"); const w=box.querySelector(".fh-wait"); if(w) w.remove(); }
+
   function optimal(){
     if(!st.opt[gi]){
       const pre=((F.optimal||{})[String(F.gws[gi].gw)]||[]).filter(id=>byId[id]);
@@ -196,6 +248,7 @@ window.renderFreeHitPlanner=function(D,hostId){
   function squad(){ if(!st.squads[gi]) st.squads[gi]=optimal().slice(); return st.squads[gi]; }
 
   function draw(){
+    st.job=(st.job||0)+1; done();                                 // anything still queued is out of date now
     gi=Math.min(st.gi,F.gws.length-1); gw=F.gws[gi].gw;
     const sq=squad();
     const X=fhBestXI(sq,byId,gi);
@@ -253,7 +306,7 @@ window.renderFreeHitPlanner=function(D,hostId){
 <p class="note" data-keep>Budget <b>${FH_M(budgetT)}</b> (sell value ${FH_M(Math.round(Number(F.sell_value||0)*10))} + bank ${FH_M(Math.round(Number(F.bank||0)*10))}) &middot; spent <b>${FH_M(spent)}</b> &middot; ${status}</p>
 <p class="note" data-keep>Projected XI + captain: <b>${X.pts.toFixed(1)}</b>${edited?` &middot; best possible ${optPts.toFixed(1)} (${(X.pts-optPts).toFixed(1)})`:""} &middot; xP is the lab model's projection for this GW</p>
 <div class="fh-clubs">${clubLine}</div>
-<p class="note" data-keep>Lock keeps a player in the squad, Exclude keeps him out; the best squad is re-found around your choices (choices last for this browser session).</p>${lxLine}
+<p class="note" data-keep>Lock keeps a player in the squad, Exclude keeps him out; the best squad is re-found around ${(typeof W!=="undefined"&&W.You!=="You")?"the":"your"} choices (choices last for this browser session).</p>${lxLine}
 <p class="note" data-keep>${selP?`Swapping out <b>${esc(selP.name)}</b> (${esc(selP.pos)}). Choose a ${esc(selP.pos)} from the pool below.`:"Tap a squad player, then swap in someone from the same position in the pool."}${edited?` <button type="button" class="fh-swap" data-fh-reset="1">Reset to best</button>`:""}</p>
 ${st.msg?`<p class="note neg" data-keep role="status">${esc(st.msg)}</p>`:""}
 <h3>Starting XI</h3><table class="table-compact fh-squad"><thead><tr><th style="width:32%">Player</th><th style="width:12%">Pos</th><th style="width:22%">Fixture</th><th style="width:18%">Price</th><th style="width:16%">xP</th></tr></thead><tbody>${xiRows}</tbody></table>
@@ -266,8 +319,14 @@ ${st.msg?`<p class="note neg" data-keep role="status">${esc(st.msg)}</p>`:""}
     const b=e.target.closest("[data-fh-gw],[data-fh-out],[data-fh-in],[data-fh-reset],[data-fh-lock],[data-fh-ex],[data-fh-clear],[data-fh-clearall]");
     if(!b||!box.contains(b)) return;
     st.msg="";
-    if(b.dataset.fhGw!=null){ st.gi=Number(b.dataset.fhGw); st.sel=null; draw(); return; }
-    if(b.dataset.fhReset){ st.squads[gi]=optimal().slice(); st.sel=null; draw(); return; }
+    if(b.dataset.fhGw!=null){
+      st.gi=Number(b.dataset.fhGw); st.sel=null; gi=Math.min(st.gi,F.gws.length-1);
+      if(st.pend) return st.pend();                               // a lock / exclude is still being worked out: finish that one for the new gameweek
+      if(st.opt[gi]||saved()){ draw(); return; }
+      box.querySelectorAll("[data-fh-gw]").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); });
+      later(draw); return;
+    }
+    if(b.dataset.fhReset&&!st.pend){ st.squads[gi]=optimal().slice(); st.sel=null; draw(); return; }
     if(b.dataset.fhLock!=null||b.dataset.fhEx!=null||b.dataset.fhClear!=null||b.dataset.fhClearall){
       const lk=new Set(st.lk), ex=new Set(st.ex);
       if(b.dataset.fhClearall){ lk.clear(); ex.clear(); }
@@ -275,14 +334,22 @@ ${st.msg?`<p class="note neg" data-keep role="status">${esc(st.msg)}</p>`:""}
       else if(b.dataset.fhLock!=null){ const id=Number(b.dataset.fhLock); if(lk.has(id)) lk.delete(id); else { lk.add(id); ex.delete(id); } }
       else { const id=Number(b.dataset.fhEx); if(ex.has(id)) ex.delete(id); else { ex.add(id); lk.delete(id); } }
       const why=fhCheck(players,budgetT,lk,ex);
-      if(why){ st.msg="Can't do that: "+why; draw(); return; }
-      const oL=st.lk,oX=st.ex,oO=st.opt,oS=st.squads;
+      if(why){ st.msg="Can't do that: "+why; if(st.pend){ st.pend(); return; } draw(); return; }
+      // Keep the last squad that is known to be legal, so a choice that cannot work goes back to it even after several quick taps.
+      const back=st.back||(st.back={lk:st.lk,ex:st.ex,opt:st.opt,squads:st.squads});
       st.lk=lk; st.ex=ex; st.opt={}; st.squads={}; st.sel=null;
-      const r=optimal();
-      const good=r.length===15&&fhCost(r,byId)<=budgetT&&fhClubsOk(r,byId)&&[...lk].every(i=>r.includes(i))&&![...ex].some(i=>r.includes(i));
-      if(!good){ st.lk=oL; st.ex=oX; st.opt=oO; st.squads=oS; st.msg="Can't build a legal Free Hit squad with those choices."; draw(); return; }
-      saveLocks(); draw(); return;
+      const run=()=>{
+        const r=optimal();
+        const good=r.length===15&&fhCost(r,byId)<=budgetT&&fhClubsOk(r,byId)&&[...st.lk].every(i=>r.includes(i))&&![...st.ex].some(i=>r.includes(i));
+        st.back=null; st.pend=null;
+        if(!good){ st.lk=back.lk; st.ex=back.ex; st.opt=back.opt; st.squads=back.squads; st.msg="Can't build a legal Free Hit squad with those choices."; draw(); return; }
+        saveLocks(); draw();
+      };
+      if(saved()) { run(); return; }
+      b.classList.toggle("on"); b.setAttribute("aria-pressed",b.classList.contains("on"));
+      st.pend=()=>later(run); st.pend(); return;
     }
+    if(st.pend) return;                                           // the squad on screen is about to be replaced
     if(b.dataset.fhOut){ const id=Number(b.dataset.fhOut);
       if(st.lk.has(id)){ st.msg=byId[id].name+" is locked; unlock him to swap him out."; draw(); return; } st.sel=st.sel===id?null:id; draw(); return; }
     if(b.dataset.fhIn){

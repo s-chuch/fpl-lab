@@ -114,7 +114,7 @@ class Planner(unittest.TestCase):
         st = {"squad": ids, "bank": 10, "buys": {i: 5.0 for i in ids}, "ft": ft}
         after = {**st, "squad": [20 if i == 10 else i for i in ids]}
         mv = {"out": 10, "in": 20, "sell": 5.0, "cost": 5.0, "adj": 0.0}
-        return planner._hit_gate(mv, 0, st, after, V, 0)
+        return planner._gate(mv, 0, st, after, V, 0)
 
     def test_weak_edge_is_refused_as_a_hit(self):
         self.assertIsNone(self.gate(4.5))
@@ -136,10 +136,15 @@ class Planner(unittest.TestCase):
         self.assertTrue(mv and mv["hit"])
         self.assertTrue(2.5 <= mv["hit_net"] < 4.0)
 
-    def test_free_move_is_not_gated(self):
+    def test_free_move_answers_to_the_free_hurdle_not_the_hit_gate(self):
         mv = self.gate(4.5, ft=1)
         self.assertIsNotNone(mv)
         self.assertNotIn("hit", mv)
+
+    def test_small_free_gain_is_banked_unless_a_transfer_would_be_wasted(self):
+        base = self.V(0.0)[0][10]["xp"]
+        x = next(base + d / 20 for d in range(1, 100) if self.gate(base + d / 20, ft=ai_team.FT_CAP))      # clears MIN_FREE_GAIN at the bank cap
+        self.assertIsNone(self.gate(x, ft=1))                                                               # but not FREE_HURDLE
 
     def test_same_gate_as_the_ai_team(self):
         for x, av in ((4.5, 1.0), (5.5, 1.0), (5.0, 1.0), (5.0, 0.5)):

@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 20:01 UTC",
+  "generated_at": "2026-12-31 20:52 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -1104,7 +1104,522 @@ window.FPL_NEWS = {
     "gw": 19,
     "url": "https://www.fantasyfootballscout.co.uk/team-news",
     "source": "Scout",
-    "clubs": {},
+    "clubs": {
+      "ARS": {
+        "xi": [
+          1,
+          10,
+          31,
+          4,
+          8,
+          13,
+          7,
+          20,
+          15,
+          14,
+          25
+        ],
+        "out": [
+          12
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "AVL": {
+        "xi": [
+          597,
+          32,
+          630,
+          34,
+          36,
+          47,
+          54,
+          52,
+          45,
+          53,
+          166
+        ],
+        "out": [
+          618
+        ],
+        "banned": [
+          33
+        ],
+        "doubt": {
+          "37": 50
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "BOU": {
+        "xi": [
+          57,
+          64,
+          60,
+          566,
+          61,
+          73,
+          69,
+          67,
+          70,
+          68,
+          79
+        ],
+        "out": [
+          72,
+          573,
+          76
+        ],
+        "banned": [
+          75
+        ],
+        "doubt": {
+          "77": 75,
+          "60": 75
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "BRE": {
+        "xi": [
+          82,
+          88,
+          85,
+          87,
+          86,
+          98,
+          565,
+          105,
+          96,
+          95,
+          106
+        ],
+        "out": [
+          84,
+          89,
+          90,
+          97,
+          93,
+          108
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "BHA": {
+        "xi": [
+          109,
+          113,
+          504,
+          328,
+          114,
+          639,
+          124,
+          127,
+          129,
+          115,
+          138
+        ],
+        "out": [
+          116,
+          139,
+          121,
+          605,
+          135
+        ],
+        "banned": [],
+        "doubt": {
+          "137": 50
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "CHE": {
+        "xi": [
+          28,
+          144,
+          151,
+          149,
+          583,
+          159,
+          161,
+          154,
+          40,
+          156,
+          165
+        ],
+        "out": [
+          561,
+          170,
+          148,
+          142,
+          152
+        ],
+        "banned": [],
+        "doubt": {
+          "136": 75
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "COV": {
+        "xi": [
+          110,
+          182,
+          173,
+          91,
+          175,
+          188,
+          584,
+          656,
+          575,
+          186,
+          599
+        ],
+        "out": [
+          492,
+          187,
+          193
+        ],
+        "banned": [
+          104
+        ],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "CRY": {
+        "xi": [
+          198,
+          202,
+          153,
+          203,
+          588,
+          210,
+          212,
+          204,
+          647,
+          222,
+          211
+        ],
+        "out": [
+          633,
+          223,
+          206,
+          208,
+          644
+        ],
+        "banned": [
+          214
+        ],
+        "doubt": {
+          "643": 25,
+          "218": 25
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "EVE": {
+        "xi": [
+          226,
+          232,
+          229,
+          230,
+          233,
+          244,
+          239,
+          243,
+          236,
+          242,
+          209
+        ],
+        "out": [
+          21
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "FUL": {
+        "xi": [
+          250,
+          256,
+          650,
+          257,
+          254,
+          265,
+          580,
+          258,
+          635,
+          261,
+          271
+        ],
+        "out": [
+          264,
+          268,
+          251,
+          269
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "HUL": {
+        "xi": [
+          572,
+          280,
+          279,
+          277,
+          638,
+          289,
+          589,
+          290,
+          286,
+          632,
+          617
+        ],
+        "out": [
+          240,
+          291,
+          295,
+          586,
+          563,
+          576,
+          556
+        ],
+        "banned": [],
+        "doubt": {
+          "280": 75
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "IPS": {
+        "xi": [
+          300,
+          304,
+          259,
+          306,
+          592,
+          310,
+          571,
+          305,
+          315,
+          591,
+          316
+        ],
+        "out": [],
+        "banned": [],
+        "doubt": {
+          "308": 50,
+          "267": 25,
+          "619": 50
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "LEE": {
+        "xi": [
+          385,
+          332,
+          598,
+          334,
+          330,
+          338,
+          345,
+          331,
+          339,
+          260,
+          346
+        ],
+        "out": [
+          337,
+          349
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "LIV": {
+        "xi": [
+          350,
+          579,
+          359,
+          362,
+          358,
+          368,
+          372,
+          377,
+          366,
+          369,
+          379
+        ],
+        "out": [
+          360,
+          380,
+          374
+        ],
+        "banned": [],
+        "doubt": {
+          "627": 75,
+          "367": 75,
+          "371": 25,
+          "377": 75,
+          "356": 50
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "MCI": {
+        "xi": [
+          587,
+          393,
+          388,
+          390,
+          391,
+          481,
+          616,
+          397,
+          155,
+          400,
+          411
+        ],
+        "out": [
+          406
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "MUN": {
+        "xi": [
+          412,
+          422,
+          418,
+          423,
+          417,
+          43,
+          432,
+          427,
+          426,
+          415,
+          429
+        ],
+        "out": [
+          131,
+          439,
+          433,
+          420
+        ],
+        "banned": [
+          162
+        ],
+        "doubt": {
+          "416": 50,
+          "428": 75
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "NEW": {
+        "xi": [
+          567,
+          459,
+          445,
+          447,
+          449,
+          405,
+          456,
+          457,
+          458,
+          453,
+          634
+        ],
+        "out": [
+          444,
+          450
+        ],
+        "banned": [
+          448
+        ],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      },
+      "NFO": {
+        "xi": [
+          467,
+          474,
+          581,
+          472,
+          469,
+          558,
+          486,
+          478,
+          491,
+          480,
+          167
+        ],
+        "out": [
+          475
+        ],
+        "banned": [],
+        "doubt": {
+          "581": 75,
+          "201": 75,
+          "483": 75
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "SUN": {
+        "xi": [
+          529,
+          533,
+          501,
+          539,
+          534,
+          613,
+          545,
+          536,
+          551,
+          542,
+          553
+        ],
+        "out": [
+          552,
+          673,
+          549,
+          544
+        ],
+        "banned": [],
+        "doubt": {
+          "535": 25,
+          "543": 25,
+          "612": 25,
+          "541": 50,
+          "547": 50,
+          "548": 50
+        },
+        "updated": "Thu 31st Dec"
+      },
+      "TOT": {
+        "xi": [
+          496,
+          499,
+          112,
+          503,
+          506,
+          455,
+          516,
+          512,
+          515,
+          514,
+          526
+        ],
+        "out": [
+          147,
+          495,
+          497,
+          401,
+          578,
+          517,
+          513
+        ],
+        "banned": [],
+        "doubt": {},
+        "updated": "Thu 31st Dec"
+      }
+    },
     "read": 20
   },
   "fitness": [
@@ -1575,19 +2090,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night"
-    },
-    {
-      "source": "Scout",
-      "title": "Fantasy EFL Gameweek 21: Scout Picks",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fantasy-efl-gameweek-21-scout-picks-2"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],

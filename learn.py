@@ -5,7 +5,7 @@ Every refresh saves each relevant player's inputs and the model's expected point
 the points he actually scored (`o_pts`). This module compares the two per position and, once there is enough
 evidence, nudges future expected points towards what really happens:
 
-    corrected = a + b * model_xp        (per position)
+    corrected = availability x (a + b * model_xp / availability)        (per position; the line is for a fully fit player)
 
 The correction is conservative on purpose: it is pulled towards "no change" until hundreds of player-gameweeks
 back it, b is kept between 0.7 and 1.3, and a stays within +-1 point. It is written to `learned.json`, which
@@ -24,6 +24,24 @@ MIN_ROWS = 150          # per position before anything is applied
 B_RANGE, A_RANGE = (0.7, 1.3), (-1.0, 1.0)
 
 
+LINE_FROM = 1.0         # below this many expected points the line is not used as fitted: it runs straight to 0 (see apply_line)
+
+
+def apply_line(a, b, x):
+    """The per-position line on a fully fit player's expected points. The rows it is fitted on all have about 1+ expected points, so below LINE_FROM it runs
+    straight from its value there down to 0 instead of adding the intercept: with the full intercept a midfielder rated 0.05 became 0.72, while
+    such players scored 0.08 (three seasons, 2,503 player-gameweeks)."""
+    if x <= 0:
+        return 0.0
+    return max(0.0, a + b * x) if x >= LINE_FROM else max(0.0, (a + b * LINE_FROM) * x / LINE_FROM)
+
+
+def corrected(a, b, xp, avail=1.0):
+    """Line applied to what he would be expected to score if fully fit (xp / avail), then scaled back by his chance of playing."""
+    av = avail if avail and avail > 0 else 1.0
+    return av * apply_line(a, b, xp / av)
+
+
 def _ols(xs, ys):
     n = len(xs)
     mx, my = sum(xs) / n, sum(ys) / n
@@ -34,6 +52,16 @@ def _ols(xs, ys):
     return my - b * mx, b
 
 
+def _ols_avail(xs, avs, ys):
+    """Least squares for y = a x avail + b x xp (no constant)."""
+    saa, sax, sxx = sum(v * v for v in avs), sum(v * x for v, x in zip(avs, xs)), sum(x * x for x in xs)
+    say, sxy = sum(v * y for v, y in zip(avs, ys)), sum(x * y for x, y in zip(xs, ys))
+    det = saa * sxx - sax * sax
+    if det < 1e-9:
+        return (sum(ys) - sum(xs)) / sum(avs), 1.0
+    return (say * sxx - sxy * sax) / det, (sxy * saa - say * sax) / det
+
+
 def _usable(g, model):
     """A graded gameweek whose logged xp came from the expected-points model `model` (None = any: unit tests and one-off analysis). Rows saved
     before the tag existed have no `model` and belong to the first model (m1), so after a level change they never mix into the fit."""
@@ -41,7 +69,7 @@ def _usable(g, model):
 
 
 def collect(plog, model=None):
-    """{pos: [(model xp, actual points)]} from every graded gameweek in player_log saved under `model`."""
+    """{pos: [(model xp, actual points, availability)]} from every graded gameweek in player_log saved under `model`."""
     out = {p: [] for p in POSITIONS}
     for g in (plog.get("gws") or {}).values():
         if not _usable(g, model):
@@ -51,9 +79,11 @@ def collect(plog, model=None):
             ip, ix, io = cols.index("pos"), cols.index("xp"), cols.index("o_pts")
         except ValueError:
             continue
+        ia = cols.index("avail") if "avail" in cols else None
         for r in g.get("rows") or []:
             if len(r) > io and r[ip] in out and r[ix] is not None and r[io] is not None:
-                out[r[ip]].append((float(r[ix]), float(r[io])))
+                av = float(r[ia]) if ia is not None and r[ia] else 1.0
+                out[r[ip]].append((float(r[ix]), float(r[io]), av))
     return out
 
 
@@ -155,7 +185,7 @@ def _named(plog, model=None):
 def _corrected(row, per):
     c = (per or {}).get(row.get("pos")) or {}
     x = float(row["xp"])
-    return max(0.0, c.get("a", 0.0) + c.get("b", 1.0) * x) if c.get("applied") and x > 0 else x
+    return corrected(c.get("a", 0.0), c.get("b", 1.0), x, row.get("avail")) if c.get("applied") and x > 0 else x
 
 
 def fit_factors(plog, priors=None, model=None):
@@ -203,17 +233,18 @@ def fit_factors(plog, priors=None, model=None):
 
 def fit_top(plog, per, model=None):
     """Do the players the model rates highest (the captain pool) score what it says? A shrunk, bounded shift for corrected xp >= TOP_XP."""
-    res = []
+    res, avs = [], []                                  # judged, like adjust_xp applies it, on the fully fit figure
     for r in _named(plog, model):
         if r.get("xp") is None or r.get("o_pts") is None:
             continue
-        c = _corrected(r, per)
-        if c >= TOP_XP:
+        c, av = _corrected(r, per), (r.get("avail") or 1.0)
+        if c / av >= TOP_XP:
             res.append(r["o_pts"] - c)
+            avs.append(av)
     n = len(res)
     row = {"n": n, "shift": 0.0, "applied": False, "min_xp": TOP_XP}
     if n:
-        raw = sum(res) / n
+        raw = sum(res) / sum(avs)
         s = max(TOP_RANGE[0], min(TOP_RANGE[1], raw * n / (n + TOP_K)))
         row.update({"raw": round(raw, 3), "shift": round(s, 3), "applied": n >= TOP_MIN})
     return row
@@ -281,18 +312,23 @@ def fit(plog, now=None, reviews=None, model=None):
         row = {"n": n, "a": 0.0, "b": 1.0, "applied": False}
         if n >= 20:
             xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-            a, b = _ols(xs, ys)
+            avs = [p[2] for p in pts]
+            # actual = avail x (a + b x xp / avail) = a x avail + b x xp: with everyone fit this is the ordinary line
+            if min(avs) < 1.0:
+                a, b = _ols_avail(xs, avs, ys)
+            else:
+                a, b = _ols(xs, ys)
             k = n / (n + K_SHRINK)
             b_s = 1 + (b - 1) * k
             b_s = max(B_RANGE[0], min(B_RANGE[1], b_s))
-            a_s = (sum(ys) / n - b_s * sum(xs) / n) * k
+            a_s = (sum(ys) - b_s * sum(xs)) / sum(avs) * k
             a_s = max(A_RANGE[0], min(A_RANGE[1], a_s))
             row.update({"a_raw": round(a, 3), "b_raw": round(b, 3), "mean_xp": round(sum(xs) / n, 2), "mean_actual": round(sum(ys) / n, 2),
-                        "mae": round(sum(abs(x - y) for x, y in pts) / n, 2)})
+                        "mae": round(sum(abs(x - y) for x, y, _av in pts) / n, 2)})
             if n >= MIN_ROWS:
                 row.update({"a": round(a_s, 3), "b": round(b_s, 3), "applied": True})
-            before += [abs(x - y) for x, y in pts]
-            after += [abs(max(0.0, row["a"] + row["b"] * x) - y) for x, y in pts]
+            before += [abs(x - y) for x, y, _av in pts]
+            after += [abs((corrected(row["a"], row["b"], x, av) if row["applied"] else x) - y) for x, y, av in pts]
         per[pos] = row
     doc = {"version": 1, "model": model, "updated": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
             "gws": sorted(g["gw"] for g in (plog.get("gws") or {}).values() if _usable(g, model)),
@@ -317,6 +353,8 @@ def bridge_old_line(doc, prev, model):
     under that tag, so right after a model change every position is unapplied; without this the first refresh would overwrite the old line with the
     identity and the bridge in ai_team._for_this_model would last one run. A position whose old row was applied keeps it (marked `bridge`, with the tag
     it was fitted under) until the new fit has MIN_ROWS rows for it; the shown `n` stays the new count."""
+    # DECISION FOR SHAWN: kept for DEF / GKP too after the m2 clean-sheet cut. Tested (docs/decision_backtest.md, "Does m2 still need the old line?"): no line
+    # loses 0.12 points a week on the model's top 10 (SE 0.04) and a line refitted on m2 ties with this one.
     old = (prev or {}).get("per_position") or {}
     prev_model = (prev or {}).get("model")
     carried = {}
@@ -331,12 +369,17 @@ def bridge_old_line(doc, prev, model):
     return doc
 
 
-def update(plog, path=FILE, reviews=None, model=None):
+def update(plog, path=FILE, reviews=None, model=None, team_id=None):
     if model is None:
         import ai_team
         model = ai_team.MODEL_TAG
     doc = fit(plog, reviews=reviews, model=model)
-    bridge_old_line(doc, load(path), model)
+    prev = load(path)
+    bridge_old_line(doc, prev, model)
+    # learned.json is shared by both teams' runs: keep the other team's transfer record, replace only this one's
+    doc["transfers_by_team"] = dict(prev.get("transfers_by_team") or {})
+    if team_id is not None:
+        doc["transfers_by_team"][str(team_id)] = doc["transfers"]
     tmp = Path(str(path) + ".tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")
     os.replace(tmp, path)

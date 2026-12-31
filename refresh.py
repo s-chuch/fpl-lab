@@ -1462,6 +1462,8 @@ def main(team_id=TEAM_ID, out_path=None):
             prev = (existing.get("_health") or {}).get(name) or {}
             health[name] = {"ok": False, "error": f"{type(ex).__name__}: {str(ex)[:160]}", "since": prev.get("since") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
             return existing.get(key) if existing.get(key) is not None else fallback
+    import ai_team as _ai
+    _ai.set_team(team_id)          # its own learned transfer hurdle
     boot = get("https://fantasy.premierleague.com/api/bootstrap-static/")
     entry = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/")
     hist = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/history/")
@@ -1523,6 +1525,9 @@ def main(team_id=TEAM_ID, out_path=None):
     caps = section("captain_audit", captain_audit, boot, team_id, fallback=[])
     data = existing or {}
     data["odds"] = data_odds
+    # The planner and the AI team's first copy read the bank from here, long before the full "team" block is written: last run's figure would
+    # plan with money already spent (or miss money just freed) on the first run after a deadline.
+    data["team"] = {**(data.get("team") or {}), "bank": live["bank"] if live else entry.get("last_deadline_bank", 0) / 10}
     if not (data_odds or {}).get("matches") and health.get("odds", {}).get("ok"):
         health["odds"] = {"ok": True, "empty": True, "note": (data_odds or {}).get("error") or "no priced matches"}
     def _model_accuracy():
@@ -1739,7 +1744,7 @@ def main(team_id=TEAM_ID, out_path=None):
             pred_track.player_grade(pl, boot, get)
             try:
                 import learn
-                preds["learning"] = learn.update(pl, reviews=(data.get("ai_team") or {}).get("reviews"))           # compare the model's expected points with what happened; used from the next run
+                preds["learning"] = learn.update(pl, reviews=(data.get("ai_team") or {}).get("reviews"), team_id=team_id)           # compare the model's expected points with what happened; used from the next run
                 _by = {e["id"]: e for e in boot["elements"]}
                 _tm = {t["id"]: t["short_name"] for t in boot["teams"]}
                 for _k in ("under", "over"):
@@ -1774,6 +1779,7 @@ def main(team_id=TEAM_ID, out_path=None):
                 + f" (+{_pl.get('gain')} expected points over rolling, of which {_pl.get('gain_extra')} from news, price, ownership and rivals)") if _follow else \
                f"Rolling is as good as any plan (best found {_pl.get('gain'):+} over rolling). Keep the free transfer."
         plan["transfer"].update({"action": "TRANSFER" if _follow else "ROLL", "reason": _why, "source": "planner",
+                                 "moves": [{"out": m["out"], "inn": m["in"]} for m in _mv] if _follow else [],
                                  "move": ({"out": _mv[0]["out"], "inn": _mv[0]["in"]} if _follow else None)})
     try:
         _pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{plan.get('squad_from_gw')}/picks/") if plan.get("squad_from_gw") else {}

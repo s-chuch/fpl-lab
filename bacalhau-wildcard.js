@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 2.44,
+        "ep_next": 2.33,
         "status": "doubt"
       },
       {

@@ -74,7 +74,7 @@ def cut_of(v):
         prod *= a.get("factor") or 1.0
     if not fs or prod >= CUT_SHOW or prod <= 0:
         return None
-    before = ai_team.adjust_xp(v["pos"], (v.get("xp_raw", v["xp"])) / prod)
+    before = ai_team.adjust_xp(v["pos"], (v.get("xp_raw", v["xp"])) / prod, v.get("avail"))
     return {"before": round(before, 2), "after": round(v["xp"], 2), "mult": round(prod, 3),
             "factors": [{"label": a.get("label"), "factor": a.get("factor"), "why": a.get("why")} for a in fs]}
 

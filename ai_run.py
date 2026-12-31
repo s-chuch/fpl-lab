@@ -260,9 +260,13 @@ def build_transfer_signals(boot, news=None, elite=None, league=None, set_pieces=
     set_pieces: data["set_pieces"]."""
     sig = {}
     def put(eid, part, pts, reason):
-        s = sig.setdefault(int(eid), {"parts": {}, "reasons": []})
+        """One figure and one reason per part: a second signal of the same kind (a player in two news themes) only replaces a weaker one, so the
+        reasons shown are the ones that were counted."""
+        s = sig.setdefault(int(eid), {"parts": {}, "why": {}})
+        if part in s["parts"] and abs(pts) <= abs(s["parts"][part]):
+            return
         s["parts"][part] = round(pts, 2)
-        s["reasons"].append(reason)
+        s["why"][part] = reason
     # 1. what the articles recommend (Claude's read when present, else the rule-based verdict)
     for it in (news or {}).get("agreed", []) + (news or {}).get("split", []):
         if it.get("id") is None:
@@ -343,6 +347,7 @@ def build_transfer_signals(boot, news=None, elite=None, league=None, set_pieces=
                 elif share >= 0.5:
                     put(el["id"], "league", -0.1, f"{c}/{n} rivals own him (no gain on them)")
     for eid, s in sig.items():
+        s["reasons"] = list(s.pop("why").values())
         total_adj = sum(s["parts"].values())
         s["adj"] = round(max(-ADJ_CAP, min(ADJ_CAP, total_adj)), 2)
         s["adj_ai"] = round(max(-ADJ_CAP, min(ADJ_CAP, total_adj - s["parts"].get("league", 0))), 2)
@@ -572,11 +577,12 @@ def build_predictions(boot, ds, teams_by_id, inputs, top_n=10, scale=None):
         x["ap"] = x["goals"] * gpts.get(x["pos"], 4) + x["assists"] * 3          # expected attacking points: goals x 4-6 + assists x 3
     aps = sorted((x for x in rows if x["playing"] and x["pos"] != "GKP"), key=lambda x: -x["ap"])[:top_n]
     gis = sorted((r for r in rows if r["playing"] and r["pos"] != "GKP"), key=lambda r: -(r["goals"] + r["assists"]))[:top_n]
-    # every player's chances for the Target cards and the saved snapshot
+    # every player's chances for the Predictions table and the News digest (display only; the logs keep the uncorrected numbers)
     chances = {}
     for r in rows:
         if r["pos"] != "GKP" and r["xp"] >= 1.0:
-            chances[f"{r['name']}|{r['club']}"] = [raw(r["goals"]), raw(r["assists"]), raw(r["goals"] + r["assists"])]
+            g, a = pct(r["goals"], "goals"), pct(r["assists"], "assists")          # corrected, like `p` in the lists: the page says the correction applies
+            chances[f"{r['name']}|{r['club']}"] = [g, a, max(g, a, pct(r["goals"] + r["assists"], "gi"))]
     scorers = sorted((r for r in rows if r["playing"] and r["pos"] != "GKP"), key=lambda r: -r["goals"])[:top_n]
     assisters = sorted((r for r in rows if r["playing"] and r["pos"] != "GKP"), key=lambda r: -r["assists"])[:top_n]
     dcs = sorted((r for r in rows if r["playing"] and r["pos"] != "GKP"), key=lambda r: -r["defcon"])[:top_n]
@@ -609,8 +615,8 @@ def build_predictions(boot, ds, teams_by_id, inputs, top_n=10, scale=None):
         return out[:2] or [f"started {round(100 * r['start'])}% likely on his minutes history"]
     return {
         "gw": nxt,
-        "goals": [item(r, "goals", r["goals"], {"xg": round(r["goals"], 2)}) for r in scorers],
-        "assists": [item(r, "assists", r["assists"], {"xa": round(r["assists"], 2)}) for r in assisters],
+        "goals": [item(r, "goals", r["goals"], {"xg": round(r["goals"], 2), "xa": round(r["assists"], 2)}) for r in scorers],
+        "assists": [item(r, "assists", r["assists"], {"xg": round(r["goals"], 2), "xa": round(r["assists"], 2)}) for r in assisters],
         "ap": [{"id": x["id"], "name": x["name"], "club": x["club"], "pos": x["pos"], "fixture": x["fixture"], "ap": round(x["ap"], 2), "xg": round(x["goals"], 2), "xa": round(x["assists"], 2)} for x in aps],
         "gi": [item(r, "gi", r["goals"] + r["assists"], {"xg": round(r["goals"], 2), "xa": round(r["assists"], 2)}) for r in gis],
         "defcon": [item(r, "defcon", -math.log(max(1e-9, 1 - min(0.999, r["defcon"]))), {}) for r in dcs],
