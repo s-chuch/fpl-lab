@@ -19,6 +19,7 @@ window.FPL_CHANGELOG = {
         {"area": "Live tab", "text": "The live updater stops after three errors in a row instead of restarting itself forever.", "test": "On a match day the Live tab updates as before."},
         {"area": "Plan > Log my transfers", "text": "Uses the squad from the last deadline, even while that gameweek is still being played.", "test": "Log a move during a gameweek for a player you just bought: it is accepted."},
         {"area": "Automation", "text": "AI team failures, damaged logs, missing league tables and predictions for the wrong gameweek now turn the run red. A brief Exa rate limit no longer blocks the whole month.", "test": "Actions > Refresh FPL data ends with data checks: OK."}
+      ] },
     { "version": "1.6.4", "date": "2026-12-31", "title": "Fixes from the code review",
       "changes": [
         {"area": "Plan > Next 2 GWs, 'Do this' card", "text": "The league and chip lines were fixed text ('2nd, 2 behind 1st', 'All four already used') and were wrong. They now come from your league standing and the chips left in the current half, and the captain and vice match the Plan XI.", "test": "Plan > Next 2 GWs: the top card's league rank matches the League page, and from GW20 it lists all four chips as left."},
