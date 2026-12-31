@@ -41,6 +41,10 @@ def check_watch(name, d):
 MIN_ROWS = {"transfers": 1, "targets": 1, "injury_watch": 1}      # sections that must hold rows, not just exist
 
 
+MAX_AGE_HOURS = 30      # two scheduled refreshes a day: older than this means they have stopped
+FUTURE_HOURS = 1        # clock skew allowed before a timestamp in the future counts as wrong
+
+
 def _age_hours(stamp):
     """Hours since a 'YYYY-MM-DD HH:MM UTC' or ISO timestamp (None if unreadable)."""
     try:
@@ -107,8 +111,20 @@ def check(name, d):
         if len(rows) < n:
             problems.append(f"{name}: section '{k}' has no rows")
     age = _age_hours(d.get("generated_at"))
-    if age is not None and age > 30:
+    if age is None:
+        problems.append(f"{name}: no readable generated_at")
+    elif age > MAX_AGE_HOURS:
         problems.append(f"{name}: data was generated {age:.0f}h ago - scheduled refreshes may have stopped")
+    elif age < -FUTURE_HOURS:
+        problems.append(f"{name}: generated_at is {-age:.1f}h in the future - its age cannot be trusted")
+    if not d.get("_health"):
+        problems.append(f"{name}: no _health record - failed sections would go unnoticed")
+    if not (d.get("leagues") or {}).get("mini"):
+        problems.append(f"{name}: no mini-league tables (leagues.mini is empty)")
+    fin_gw = (d.get("plan") or {}).get("last_finished") or 0
+    for r in (d.get("decision_log") or {}).get("rows") or []:
+        if r.get("status") == "frozen" and r.get("score_error") and (r.get("gw") or 99) <= fin_gw:
+            problems.append(f"{name}: Decision log GW{r['gw']} is finished but could not be scored: {r['score_error']}")
     for sec, h in (d.get("_health") or {}).items():
         if not h.get("ok"):
             problems.append(f"{name}: section '{sec}' failed since {h.get('since')}: {h.get('error')}")
@@ -161,6 +177,9 @@ def check(name, d):
     plan = ai.get("plan") or {}
     if nxt and plan.get("gw") != nxt:
         problems.append(f"{name}: AI team plan is for GW{plan.get('gw')} but the next open gameweek is GW{nxt}")
+    pred_gw = (d.get("predictions") or {}).get("gw")
+    if nxt and pred_gw != nxt:                     # no next gameweek (season over): nothing to predict, so nothing to check
+        problems.append(f"{name}: predictions are for GW{pred_gw} but the next open gameweek is GW{nxt}")
     pa = _age_hours(plan.get("computed_at")) if plan and not plan.get("locked") else None
     if pa is not None and pa > 12:
         problems.append(f"{name}: the unlocked AI plan was last computed {pa:.0f}h ago")
@@ -184,7 +203,9 @@ def check_age_only(files):
             a = _age_hours(load(ROOT / f).get("generated_at"))
         except Exception as e:
             problems.append(f"{f}: could not be read ({e})"); continue
-        if a is None or a > 30:
+        if a is not None and a < -FUTURE_HOURS:
+            problems.append(f"{f}: generated_at is {-a:.1f}h in the future - its age cannot be trusted"); continue
+        if a is None or a > MAX_AGE_HOURS:
             problems.append(f"{f}: data is {'of unknown age' if a is None else f'{a:.0f}h old'} - scheduled refreshes have stopped")
     for p in problems:
         print("::error::" + p)

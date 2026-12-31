@@ -26,7 +26,7 @@ const W={"Squad":"My squad","You":"You","you":"you","Your":"Your","own":"you don
 
 const D=window.FPL_DATA;
 document.getElementById("teamName").textContent=D.team.name;
-document.getElementById("meta").textContent=D.team.manager+" · ID "+D.team.id+" · updated "+(D.generated_at_et||toToronto(D.generated_at));
+document.getElementById("meta").textContent=(D.team.manager?D.team.manager+" · ":"")+"ID "+D.team.id+" · updated "+(D.generated_at_et||toToronto(D.generated_at));
 document.getElementById("kpis").innerHTML=[["Season points",D.team.overall_points],["Overall rank",fmt(D.team.overall_rank)],[(D.team.live_value!=null?"Sell value":"Squad value"),"£"+Number(D.team.live_value??D.team.value).toFixed(1)+"m"],["Bank","£"+Number(D.team.bank).toFixed(1)+"m"]].map(([k,v])=>`<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
 startDeadlineBanner(D,"deadlineBanner");
 document.getElementById("chipAlert").innerHTML=chipAlertBanner(D);
