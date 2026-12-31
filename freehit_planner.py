@@ -199,12 +199,7 @@ def build_freehit_pool(boot, ds, teams_by_id, inputs, team, fixture_scan, horizo
     per_gw = []
     for idx, g in enumerate(gws):
         risk_g = risk if (idx == 0 or not risk) else {**risk, "club_rest": {}, "rot_names": {}}
-        vals = ai_team.player_values(boot, fixture_scan(g, teams_by_id), {}, played, uwins, risk_g)
-        if idx >= 2:      # same fade as planner.py: injuries/doubts matter less further out
-            for p in vals.values():
-                a = p["avail"]
-                if 0 < a < 1:
-                    p["xp"] = round(p["xp"] / a * (1 - (1 - a) * 0.5 ** (idx - 1)), 2)
+        vals = ai_team.player_values(boot, fixture_scan(g, teams_by_id), {}, played, uwins, risk_g, ahead=idx)      # doubts fade with distance (fitness.fade), as in planner.py
         per_gw.append(vals)
     base = per_gw[0]
     els = {e["id"]: e for e in boot["elements"]}

@@ -263,9 +263,13 @@ def build_transfer_signals(boot, news=None, elite=None, league=None, set_pieces=
     set_pieces: data["set_pieces"]."""
     sig = {}
     def put(eid, part, pts, reason):
-        s = sig.setdefault(int(eid), {"parts": {}, "reasons": []})
+        """One figure and one reason per part: a second signal of the same kind (a player in two news themes) only replaces a weaker one, so the
+        reasons shown are the ones that were counted."""
+        s = sig.setdefault(int(eid), {"parts": {}, "why": {}})
+        if part in s["parts"] and abs(pts) <= abs(s["parts"][part]):
+            return
         s["parts"][part] = round(pts, 2)
-        s["reasons"].append(reason)
+        s["why"][part] = reason
     # 1. what the articles recommend (Claude's read when present, else the rule-based verdict)
     for it in (news or {}).get("agreed", []) + (news or {}).get("split", []):
         if it.get("id") is None:
@@ -343,6 +347,7 @@ def build_transfer_signals(boot, news=None, elite=None, league=None, set_pieces=
                 elif share >= 0.5:
                     put(el["id"], "league", -0.1, f"{c}/{n} rivals own him (no gain on them)")
     for eid, s in sig.items():
+        s["reasons"] = list(s.pop("why").values())
         total_adj = sum(s["parts"].values())
         s["adj"] = round(max(-ADJ_CAP, min(ADJ_CAP, total_adj)), 2)
         s["adj_ai"] = round(max(-ADJ_CAP, min(ADJ_CAP, total_adj - s["parts"].get("league", 0))), 2)

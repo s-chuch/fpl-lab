@@ -48,7 +48,10 @@ def free_transfer_ledger(hist):
     From GW2 you gain 1 free transfer per GW, banked up to 5; each transfer uses one and
     extras are -4 hits (never taking the bank below 0). A Wildcard / Free Hit week is
     neutral: its moves are free, nothing is used and no new free transfer is added, so the
-    bank carries through unchanged. Returns (rows, free transfers heading into the next GW)."""
+    bank carries through unchanged: what you could use going into a chip week is what you can use the week after
+    (premierleague.com/en/news/4059225: four saved ahead of GW29, Free Hit, "still have four free transfers for Gameweek 30").
+    Confirmed by the -4 FPL charged entry 1360999 in GW16 of 2026-27, which an extra transfer per chip would have avoided.
+    The AI team follows the same rule (ai_team.update). Returns (rows, free transfers heading into the next GW)."""
     chips = {c["event"]: c["name"] for c in hist.get("chips", []) if c.get("name") in ("wildcard", "freehit")}
     ft, rows = 0, []
     for row in sorted(hist.get("current", []), key=lambda r: r.get("event") or 0):

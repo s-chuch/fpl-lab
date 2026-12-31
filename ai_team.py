@@ -16,6 +16,8 @@ import copy
 import math
 from datetime import datetime, timedelta
 
+import fitness
+import learn
 import minutes_model
 
 POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
@@ -173,14 +175,20 @@ def hit_check(gain3, flagged):
     return net >= need, round(net, 2), round(need, 2), why
 
 
-def adjust_xp(pos, xp):
+def adjust_xp(pos, xp, avail=1.0):
     """Expected points nudged by what this season's graded gameweeks showed (see learn.py): the per-position line, then the shift for the
-    captain pool (players the model rates highest). 0 stays 0 (unavailable)."""
+    captain pool (players the model rates highest). `xp` already carries the chance of playing `avail`; the correction is worked out for the
+    fully fit player (xp / avail) and scaled back, so its intercept cannot lift a doubt. 0 stays 0 (unavailable)."""
     if xp <= 0:
         return xp
+    av = avail if avail and avail > 0 else 1.0
+    return av * _adjust_fit(pos, xp / av)
+
+
+def _adjust_fit(pos, xp):
     c = LEARNED.get(pos)
     if c:
-        xp = max(0.0, c["a"] + c["b"] * xp)
+        xp = learn.apply_line(c["a"], c["b"], xp)
     top = LEARNED_DOC.get("top") or {}        # _for_this_model already dropped it when learned.json belongs to another MODEL_TAG
     if top.get("applied") and xp >= top.get("min_xp", 5.0):
         xp = max(0.0, xp + top.get("shift", 0.0))
@@ -208,7 +216,6 @@ def sell_price(buy, now):
 # --------------------------------------------------------------------------- expected points
 def availability(el):
     """0-1: how likely he is to play (see fitness.chance: next round, else this round, else the news text, else a doubt is 50%)."""
-    import fitness
     pct, _src = fitness.chance(el)
     return max(0.0, min(1.0, pct / 100))
 
@@ -423,15 +430,16 @@ def haul_chance(outlook, pos, scale=1.0):
 
 def haul_cal(raw, pos):
     """The calibrated haul chance shown on the pages (None = no figure: not available or no fixture)."""
-    if raw is None:
+    if raw is None or raw <= 0:          # no minutes, no haul: the intercept is for players who play
         return 0.0
     a, b = HAUL_CAL[pos]
     return max(0.0, min(1.0, a + b * raw))
 
 
-def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, fix_third=None):
+def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, fix_third=None, ahead=0):
     """{element id: {xp, xp2, xp3, value, fixture label...}} for everyone; value = xp + weight * xp2. xp3 (the gameweek after next, for the -4 hit
-    test) comes from `fix_third` when given and fades a doubt by half, as the planner does; without it xp3 = xp2."""
+    test) comes from `fix_third` when given; without it xp3 = xp2. `ahead` = how many gameweeks after the next one `fix_next` is (the planners
+    score later gameweeks one at a time). A doubt fades with distance by the one shared curve, fitness.fade."""
     out = {}
     risk = risk or {}
     rec = risk.get("recent_minutes") or {}
@@ -473,16 +481,16 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, 
         # ep_next mirrors recent form this season (a light recency nudge) and is per fixture, so it is scaled
         # by fitness and by the number of fixtures like the model's own figure
         xp1 = ((1 - EP_NEXT_WEIGHT) * m1 + EP_NEXT_WEIGHT * ep * factor * len(f1)) if ep is not None and f1 else m1      # FPL's ep_next already includes its own chance-of-playing
-        if av == 0:
-            xp1 = 0.0
-        xp2 = model_xp(el, f2, gws_played, uw, recent, mins) * (1.0 if av > 0.5 else av) * factor
+        av1, av2, av3 = (fitness.fade(av, ahead + k) for k in range(3))
+        xp1 = xp1 / av * av1 if av > 0 else 0.0
+        xp2 = model_xp(el, f2, gws_played, uw, recent, mins) * av2 * factor
         raw1 = xp1
         f3 = (fix_third or {}).get(el["team"], []) if fix_third is not None else None
-        xp3 = (model_xp(el, f3, gws_played, uw, recent, mins) * (0.0 if av <= 0 else 1 - (1 - av) * 0.5) * factor) if f3 is not None else None
+        xp3 = (model_xp(el, f3, gws_played, uw, recent, mins) * av3 * factor) if f3 is not None else None
         pos_ = POS[el["element_type"]]
-        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent, mins), pos_) * factor, pos_) * av if (f1 and av > 0) else 0.0
-        xp1, xp2 = adjust_xp(POS[el["element_type"]], xp1), adjust_xp(POS[el["element_type"]], xp2)
-        xp3 = xp2 if xp3 is None else adjust_xp(POS[el["element_type"]], xp3)
+        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent, mins), pos_) * factor, pos_) * av1 if (f1 and av > 0) else 0.0
+        xp1, xp2 = adjust_xp(pos_, xp1, av1), adjust_xp(pos_, xp2, av2)
+        xp3 = xp2 if xp3 is None else adjust_xp(pos_, xp3, av3)
         label = " + ".join(f"{fx['opp']} ({fx['side']})" for fx in f1) or "Blank"
         out[el["id"]] = {
             "id": el["id"], "name": el["web_name"], "pos": POS[el["element_type"]], "team": el["team"],
@@ -531,8 +539,7 @@ def captain_order(xi, vals, key="xp", bonus=None):
 
 def squad_score(ids, vals):
     xi, bench = pick_xi(ids, vals)
-    ranked = sorted(xi, key=lambda i: -vals[i]["value"])
-    score = sum(vals[i]["value"] for i in xi) + vals[ranked[0]]["value"]  # captain doubles the best
+    score = sum(vals[i]["value"] for i in xi) + vals[captain_order(xi, vals, "value")[0]]["value"]  # captain doubled: the one who would wear the armband
     outfield_bench = [i for i in bench if vals[i]["pos"] != "GKP"][:3]
     # the tiny cost term breaks ties towards cheaper cover so spare money can be moved to the XI
     return score + BENCH_WEIGHT * sum(vals[i]["value"] for i in outfield_bench) - 0.004 * sum(vals[i]["cost"] for i in ids)
@@ -906,8 +913,8 @@ def apply_chips(plan, state, gw, deadline, ctx, gws_played, now):
         return plan
     boot = ctx["boot"]
     events = {e["id"]: e for e in boot["events"]}
-    gws = [g for g in range(gw, ai_chips.window_end(gw) + 1) if g in events][:ai_chips.HORIZON]
-    vals_by_gw = [player_values(boot, ctx["fix_scan"](g), ctx["fix_scan"](g + 1) if g + 1 in events else {}, gws_played, ctx.get("uwins"), ctx.get("risk")) for g in gws]
+    gws = [g for g in ai_chips.gws_needed(avail, gw) if g in events]
+    vals_by_gw = [player_values(boot, ctx["fix_scan"](g), ctx["fix_scan"](g + 1) if g + 1 in events else {}, gws_played, ctx.get("uwins"), ctx.get("risk"), ahead=g - gw) for g in gws]
     squad = [p["id"] for p in plan["squad"]]
     buys = {int(k): v for k, v in plan["buys"].items()}
     dec = ai_chips.decide(squad, buys, plan["bank"], gw, state.get("chips_used"), vals_by_gw)
@@ -974,8 +981,12 @@ def update(state, ctx):
             state["squad"] = [p["id"] for p in plan["squad"]]
             state["buys"] = plan["buys"]
             state["bank"] = plan["bank"]
-        left = plan["ft_after"] if plan["ft_after"] is not None else 0
-        state["ft"] = min(5, left + 1)
+        if plan.get("chip") in ("freehit", "wildcard"):
+            # FPL: a chip week keeps the free transfers you went into it with and adds none ("four free transfers saved ahead of Gameweek 29 ...
+            # still have four free transfers for Gameweek 30", premierleague.com/en/news/4059225); same as chips.free_transfer_ledger
+            state["ft"] = min(FT_CAP, plan["ft_before"] if plan.get("ft_before") is not None else 1)
+        else:
+            state["ft"] = min(FT_CAP, (plan["ft_after"] or 0) + 1)
         state["plan"] = plan = None
 
     # 2. plan / lock the target gameweek, logging every change the daily check finds
@@ -1061,9 +1072,12 @@ def update(state, ctx):
             if not res.get("final"):
                 continue
             rv = reviews.get(str(p["gw"]))
-            if rv is None or (not rv.get("elite") and elite and elite.get("gw") == p["gw"]):
+            if rv is None or rv.get("v") != ai_review.REVIEW_VERSION or (not rv.get("elite") and elite and elite.get("gw") == p["gw"]):
                 try:
-                    reviews[str(p["gw"])] = ai_review.review(p, res, ctx["live"](p["gw"]), elite)
+                    new = ai_review.review(p, res, ctx["live"](p["gw"]), elite)
+                    if rv and rv.get("elite") and not new.get("elite"):
+                        new["elite"] = rv["elite"]            # the top managers' picks are only at hand for one gameweek: keep what was stored
+                    reviews[str(p["gw"])] = new
                 except Exception:
                     pass
         state["review_totals"] = ai_review.totals(reviews)
