@@ -159,6 +159,14 @@ def set_odds(by_gw):
     ODDS.update(by_gw or {})
 
 
+def uk_day(kickoff):
+    """ISO day of a match in UK time (the day FPL's return dates refer to), or None when no kick-off is set."""
+    try:
+        return datetime.fromisoformat(str(kickoff).replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/London")).date().isoformat()
+    except ValueError:
+        return None
+
+
 def fixture_scan(event_id, teams):
     """Like fixture_map, but keeps EVERY fixture per team instead of one —
     fixture_map's dict overwrites a team's earlier entry on a double gameweek,
@@ -168,8 +176,9 @@ def fixture_scan(event_id, teams):
     out = {}
     for f in fx:
         h, a = f["team_h"], f["team_a"]
-        out.setdefault(h, []).append({"side": "H", "opp": teams[a]["short_name"], "fdr": f.get("team_h_difficulty")})
-        out.setdefault(a, []).append({"side": "A", "opp": teams[h]["short_name"], "fdr": f.get("team_a_difficulty")})
+        day = uk_day(f.get("kickoff_time"))
+        out.setdefault(h, []).append({"side": "H", "opp": teams[a]["short_name"], "fdr": f.get("team_h_difficulty"), "date": day})
+        out.setdefault(a, []).append({"side": "A", "opp": teams[h]["short_name"], "fdr": f.get("team_a_difficulty"), "date": day})
     for tid, fxs in out.items():
         for entry in (ODDS.get(event_id) or {}).get(tid, []):
             for fx in fxs:
