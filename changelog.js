@@ -4,8 +4,16 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.6.3",
+  "version": "1.6.4",
   "releases": [
+    { "version": "1.6.4", "date": "2026-12-31", "title": "Fixes from the code review",
+      "changes": [
+        {"area": "Plan > Next 2 GWs, 'Do this' card", "text": "The league and chip lines were fixed text ('2nd, 2 behind 1st', 'All four already used') and were wrong. They now come from your league standing and the chips left in the current half, and the captain and vice match the Plan XI.", "test": "Plan > Next 2 GWs: the top card's league rank matches the League page, and from GW20 it lists all four chips as left."},
+        {"area": "Plan > intel (Shaaland)", "text": "Players your rivals own were shown as '0 in room', and that alone could suggest a Wildcard. Owners are now counted from every squad in the league and news names no longer suggest the Wildcard.", "test": "The 'WC names this league barely owns' list shows counts such as 3/13 that match the Template table."},
+        {"area": "More > AI team", "text": "The AI team no longer gains an extra free transfer after a Free Hit or Wildcard week.", "test": "After GW19, the Bacalhau AI plan for GW20 starts with the same free transfers it had in GW19."},
+        {"area": "More > AI team > Results", "text": "The 'Why the gap' table no longer runs off the side of a 320 px screen.", "test": "On a narrow phone, open AI team > Results and scroll to Why the gap: no sideways scrolling."},
+        {"area": "Data refresh", "text": "A refused FPL request during the Wildcard step no longer throws away the whole refresh, and playing Triple Captain no longer turns every refresh red until the gameweek ends.", "test": "No screen change: the refresh runs stay green during a Triple Captain week."}
+      ] },
     { "version": "1.6.3", "date": "2026-12-31", "title": "News scraper: no longer loses a day of articles",
       "changes": [
         {"area": "Intel > News (both dashboards)", "text": "The news scraper read only the newest 12 Scout articles from its feed, so everything Scout published earlier in the window (for example the 30 Dec injury notes on Kudus and Hull) dropped out of the themes after about a day. It now reads older feed pages while the oldest article is still after the last deadline (at most 4 extra pages per site). Scout posts under the deadline day's date (team news at 19:15 UTC after an 18:00 deadline) were also thrown away by their URL date and are kept now. Old feed posts no longer use a full-page fetch slot.", "test": "Intel > News: the 'N sites with fresh articles' count and the sources behind a Scout theme include articles from 30 Dec, not only the last 24 hours. Actions log: '[scout] feed paging added N older item(s)' and the per-site line shows Scout 15+ read."}

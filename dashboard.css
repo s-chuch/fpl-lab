@@ -682,3 +682,5 @@ details.nd-sec[open]>summary::after{content:"\2212"}
 .nd-none{margin:0 0 10px}
 .nd-meta p{margin:0 0 6px}
 #news a{color:#7db8ff}
+/* "Why the gap" has seven columns: tighten it on the narrowest phones. */
+@media (max-width:340px){.lab-gap th,.lab-gap td{padding-left:2px;padding-right:2px;font-size:.68rem;letter-spacing:0}}
