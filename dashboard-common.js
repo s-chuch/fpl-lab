@@ -45,10 +45,10 @@ function rivalExtra(card, pronoun){
 }
 const NEWS_ALIAS=[["de cuyper","De Cuyper"],["decuyper","De Cuyper"],["joao pedro","João Pedro"],["joão pedro","João Pedro"],["szoboszlai","Szoboszlai"],["szobos","Szoboszlai"],["b.fernandes","B.Fernandes"],["fernandes","B.Fernandes"],["calvert-lewin","Calvert-Lewin"],["gakpo","Gakpo"],["isak","Isak"],["rogers","Rogers"],["palmer","Palmer"],["haaland","Haaland"],["wissa","Wissa"],["shaw","Shaw"],["gibbs-white","Gibbs-White"],["gibbs white","Gibbs-White"],["gvardiol","Gvardiol"],["saka","Saka"]];
 function normTxt(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
-// news.js themes older than 3 days are not used (the Python side ignores them too): age in days, or null when undated
-function newsAgeDays(N){const t=new Date(String((N||{}).generated_at||"").replace(" UTC","Z").replace(" ","T")).getTime(); return isNaN(t)?null:Math.floor((Date.now()-t)/86400000);}
-function newsStale(N){const a=newsAgeDays(N); return a==null||a>3;}
-function newsStaleNote(N){const a=newsAgeDays(N); return `<p class="note" data-keep>News themes are ${a==null?"undated":a+" days old"} (limit 3), so they are hidden until the next scrape.</p>`;}
+// news.js themes older than 72 hours are not used (the Python side ignores them too): age in hours / days, or null when undated
+function newsAgeHours(N){const t=new Date(String((N||{}).generated_at||"").replace(" UTC","Z").replace(" ","T")).getTime(); return isNaN(t)?null:(Date.now()-t)/3600000;}
+function newsAgeDays(N){const h=newsAgeHours(N); return h==null?null:Math.floor(h/24);}
+function newsStale(N){const h=newsAgeHours(N); return h==null||h>72;}
 function agreedPool(){const N=window.FPL_NEWS||{}; if(newsStale(N)) return []; return (N.agreed||[]).map(x=>({text:x.text,from:"News",player:x.player,club:x.club,tags:(((window.FPL_DATA||{}).news_players||{})[String(x.id)]||{}).tags||x.tags,sources:x.sources,verdict:String(x.verdict||"").split(" (")[0],llm:(x.llm||{}).verdict}));}
 function namesInText(text){const t=normTxt(text), hits=[]; for(const [key,name] of NEWS_ALIAS){ if(t.includes(normTxt(key)) && !hits.includes(name)) hits.push(name);} return hits;}
 // news_scrape.py now discovers trending players dynamically and tags each theme
@@ -158,14 +158,6 @@ function freshnessMeta(obj, kind){
   const bits=[`Scraped ${gen}`, `cutoff ${cut}`];
   if(obj.mode) bits.push("mode "+esc(obj.mode));
   return `<p class="note">${bits.join(" · ")}</p>`;
-}
-function staleWarn(obj, kind){
-  // News is only stale when the scrape itself is old (a run that finds no new articles on fresh data is normal)
-  const t=new Date(String(obj.generated_at||"").replace(" UTC","Z").replace(" ","T")).getTime();
-  const ageH=isNaN(t)?null:(Date.now()-t)/3600000;
-  if(ageH!=null && ageH>24) return `<div class="warn">News was last scraped ${Math.round(ageH)}h ago - themes may be out of date.</div>`;
-  if(!(obj.agreed||[]).length && !(obj.split||[]).length) return `<div class="warn">No player themes in the latest scrape.</div>`;
-  return "";
 }
 function newsVsSquad(squadNames, startedNames, clubsByName){
   const have=new Set((squadNames||[]).map(n=>n)); const start=new Set(startedNames||[]); const owned=[], missing=[], fade=[], caps=[];
@@ -936,77 +928,62 @@ function renderTargets(){
   document.getElementById("target6").innerHTML=buildCard("6");
 }
 
-// ---- Intel tab renderers (shared). News themes carry FPL numbers from data.news_players (refresh.build_news_players).
-function newsThemeRow(x,NP){
-  const p=(NP||{})[String(x.id)]||null;
-  const TONE={good:{i:"🟢",l:"Good news",c:"pos"},bad:{i:"🔴",l:"Bad news",c:"neg"},mixed:{i:"🟠",l:"Mixed",c:""},neutral:{i:"⚪",l:"Neutral",c:""}};
-  const T=TONE[x.tone]||TONE.neutral;
-  const pills=p?`${p.yours?`<span class="pill used">${W.You==="You"?"Yours":"Theirs"}</span> `:''}${p.top2?'<span class="pill free">1st &amp; 2nd own</span> ':''}${p.status&&p.status!=="a"?`<span class="pill used">${esc(p.chance)}% fit</span> `:""}`:"";
-  const nums=p?`<div class="detail note">${p.owned}% owned · £${Number(p.cost).toFixed(1)} · xP ${p.xp} · ${esc(p.fixture)}${p.news?` · ${esc(p.news)}`:""}</div>`:"";
-  const L=x.llm; const VL={buy:"Buy",keep:"Keep",sell:"Sell",captain:"Captain",avoid:"Avoid",monitor:"Monitor",no_view:"No clear view"};
-  const llmBlock=L?`<div class="detail"><span class="pill ${L.verdict==="buy"||L.verdict==="captain"?"used":"free"}">Claude: ${esc(VL[L.verdict]||L.verdict)}</span> <span class="note">${esc(L.confidence)} confidence</span><div>${esc(L.summary)}</div>${L.risks?`<div class="note">Risk: ${esc(L.risks)}</div>`:""}</div>`:"";
-  // Point form: one short bullet per specific fact, split into good / bad news; neutral facts are folded.
-  const TL={fitness:"fitness",role:"role",fixture:"fixture",form:"form",price:"price",captain:"captain"};
-  const short=t=>{t=String(t).replace(/\s+/g," ").trim(); if(t.length<=150) return t; const cut=t.slice(0,150); const i=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf(", "),cut.lastIndexOf(" "));return cut.slice(0,i>60?i:150)+"…";};
-  const bullet=f=>`<li>${f.tone==="good"?"🟢":f.tone==="bad"?"🔴":"⚪"} <span class="note">${esc(TL[f.topic]||f.topic)}</span> ${esc(short(f.text))} ${f.url?`<a href="${safeHref(f.url)}" target="_blank" rel="noopener" title="${esc(f.title||"")}">${esc(f.source)}</a>`:`<span class="note">${esc(f.source)}</span>`}</li>`;
-  const fl=(x.facts||[]), good=fl.filter(f=>f.tone==="good"), bad=fl.filter(f=>f.tone==="bad"), neu=fl.filter(f=>f.tone!=="good"&&f.tone!=="bad");
-  const main=bad.concat(good);     // bad news first: it is what changes a decision
-  const sayBlock=(main.length?`<ul class="chiplist facts">${main.map(bullet).join("")}</ul>`:"")+(neu.length?`<details class="fold"><summary>${neu.length} neutral</summary><ul class="chiplist facts">${neu.map(bullet).join("")}</ul></details>`:"");
-  const sites=(x.sources||[]).length;
-  return `<li><span class="who">${esc(x.player||"")} <span class="note">${esc(x.club||"")}</span> · ${T.i} <b class="${T.c}">${T.l}</b></span><div class="detail note">${sites} site${sites===1?"":"s"} · ${good.length} good · ${bad.length} bad · ${neu.length} neutral</div>${pills?`<div class="detail">${pills}</div>`:""}${nums}${llmBlock}${sayBlock}</li>`;
+// ---- Intel > News (v1.6.0). One digest per team (data.news_digest, news_digest.py): My squad and Transfer targets, each with confirmed
+// injuries, best captain picks, most likely to score and good / bad players. Every figure is the program's own model or FPL's own
+// status field; press lines are optional and are already filtered on the Python side (72h, last deadline, same-surname split).
+function ndTeamLabel(){return (typeof W!=="undefined"&&W.Squad)||"My squad";}
+function ndEt(iso){ // "Dec 29, 11:20 AM ET" from "2026-12-29T16:20Z" (DST handled by Intl, never a fixed offset)
+  const d=new Date(iso); if(isNaN(+d)) return "";
+  return new Intl.DateTimeFormat("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).format(d)+" ET";
 }
-// Latest team news from Exa (exa_news.py -> exa-news.js): display only, never used by the model. Names first, one line each,
-// tap a row to open the source; FPL's own flag sits beside it so a conflict is visible. Data older than 24h is no longer
-// hidden silently: a note says why (monthly search limit / Exa paused / just stale) and, when the limit is the reason,
-// the cached items stay visible with their age.
+function ndRow(r){
+  const tags=(r.tags||[]).map(t=>`<span class="pill ${/^(Sell|Out|Avoid|Press says sell|Flagged|Bench|Sell later)$/.test(t)||/press says sell/i.test(t)?"used":/penalt|Plan|Keep|Trending/i.test(t)?"free":"mid"}">${esc(t)}</span>`).join(" ");
+  const press=r.press?`<div class="nd-p note">${esc(r.press.text)} <a href="${safeHref(r.press.url)}" target="_blank" rel="noopener">${esc(r.press.source)}</a>${r.press.published?" · "+esc(r.press.published):r.press.at_et?" · checked "+esc(r.press.at_et):""}</div>`:"";
+  const fx=r.fixture&&r.fixture!=="-"?`${esc(r.fixture)}${r.fdr!=null?" · FDR "+esc(r.fdr):""}`:"";
+  return `<li class="nd-row"><div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="note">${esc(r.club)}${r.pos?" · "+esc(r.pos):""}${fx?" · "+fx:""}</span></span><span class="nd-k">${esc(r.key)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span></div>${tags?`<div class="nd-t">${tags}</div>`:""}<div class="nd-w">${esc(r.reason)}</div>${press}<div class="nd-s note">${esc(r.source)} · ${esc(r.at_et||ndEt(r.at))}</div></li>`;
+}
+function ndList(rows,none){return rows&&rows.length?`<ul class="nd-list">${rows.map(ndRow).join("")}</ul>`:`<p class="note nd-none" data-keep>${esc(none)}</p>`;}
+function ndSec(title,sum,body,open){return `<details class="nd-sec"${open?" open":""}><summary><span class="nd-st">${esc(title)}</span><span class="nd-sum note">${esc(sum)}</span></summary>${body}</details>`;}
+function ndGroup(label,G,isSquad){
+  const inj=G.injuries||{out:[],doubt:[]}, nOut=inj.n_out||0, nD=inj.n_doubt||0;
+  const injBody=(nOut||nD)?
+    (inj.out.length?`<h4 class="nd-sub">Confirmed out · ${nOut}</h4>${ndList(inj.out,"")}`:"")+
+    (inj.doubt.length?`<h4 class="nd-sub">Doubts · ${nD}</h4>${ndList(inj.doubt,"")}`:"")+
+    ((nOut>inj.out.length||nD>inj.doubt.length)?`<p class="note" data-keep>Showing the first ${INJ_SHOW} of each; the full list is under Injury.</p>`:"")
+    :`<p class="note nd-none" data-keep>None: no ${isSquad?"squad":"target"} player is flagged by FPL.</p>`;
+  const injSum=(nOut||nD)?[nOut?nOut+" out":"",nD?nD+" doubt"+(nD>1?"s":""):""].filter(Boolean).join(" · "):"None";
+  const cap=G.captains||[], sc=G.scorers||[], gd=G.good||[], bd=G.bad||[];
+  const goodT=isSquad?"Good · keep and start":"Good · buy", badT=isSquad?"Bad · bench or sell":"Bad · avoid";
+  return `<div class="card nd-grp"><h2>${esc(label)}</h2>`+
+    ndSec("Confirmed injuries",injSum,injBody,nOut>0)+
+    ndSec("Best captain picks",cap.length?cap.map(r=>r.name).join(", "):"None",ndList(cap,"None: no fit player with a fixture."),false)+
+    ndSec("Most likely to score",sc.length?sc.map(r=>r.name+" "+r.key).join(", "):"None",ndList(sc,"None: no player has a goal chance worth showing.")+`<p class="note" data-keep>Chance of a goal, to the nearest 5%. Penalty takers come first inside the same band.</p>`,false)+
+    ndSec("Good and bad players",gd.length+" good · "+bd.length+" bad",`<h4 class="nd-sub">${goodT}</h4>${ndList(gd,"None.")}<h4 class="nd-sub">${badT}</h4>${ndList(bd,"None.")}`,false)+
+    `</div>`;
+}
+const INJ_SHOW=6;
+function newsDigestHtml(D){
+  const ND=D.news_digest;
+  if(!ND||ND.error||!ND.groups) return `<div class="card"><h2>News</h2><p class="note" data-keep>The news digest is not available yet${ND&&ND.error?" ("+esc(ND.error)+")":""}. The next data refresh builds it.</p></div>`;
+  const t=Date.parse(ND.generated_at||""), ageH=isNaN(t)?null:(Date.now()-t)/3600000;
+  const warn=ageH!=null&&ageH>24?`<div class="warn">This digest was built ${Math.round(ageH)}h ago, so injuries may have changed.</div>`:"";
+  return warn+ndGroup(ndTeamLabel(),ND.groups.squad||{},true)+ndGroup("Transfer targets",ND.groups.targets||{},false);
+}
+function renderNews(){
+  const N=window.FPL_NEWS||D.news||{}, ND=D.news_digest||{};
+  const stale=newsStale(N);
+  const links=(N.links||[]).map(x=>`<a href="${safeHref(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ");
+  const sites=N.sites_checked?`${N.sites_with_articles??"?"} of ${N.sites_checked} sites had fresh articles${N.sites_muted?` · ${N.sites_muted} muted`:""}`:"";
+  const X=window.EXA_NEWS||{}, xs=X.status==="capped"||X.status==="paused"?X.status:"";
+  const exaLine=xs?`<li>Exa team news is paused (${xs==="capped"?"monthly search limit reached":"Exa is not accepting searches"})${X.reset_at?", resumes "+esc(exaEt(X.reset_at)):""}; no Exa lines are shown.</li>`:"";
+  const head=`<div class="card"><h2>News · GW${ND.gw||N.gw||""}</h2><div class="nd-meta"><p class="note" data-keep>Built ${esc(ND.generated_et||"-")}. Injuries are FPL's own status, chance and news line; captains, goal chances and good / bad come from the program's expected points and the Plan. Nothing here is a new model.</p><p class="note" data-keep>Press lines (FPL sites, Exa) show only when under ${ND.fresh_hours||72} hours old and after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}; each sits under the player it names.</p><p class="note" data-keep>${stale?`The site scrape is ${newsAgeDays(N)==null?"undated":Math.round(newsAgeHours(N))+" hours old"}, so no site press is used until the next scrape.`:esc(sites||"Site scrape fresh.")}</p>${exaLine}${ND.goal_note?`<p class="note" data-keep>${esc(ND.goal_note)}</p>`:""}</div>${links?`<p class="note" data-keep>Sources: ${links}</p>`:""}</div>`;
+  document.getElementById("news").innerHTML=head+newsDigestHtml(D);
+}
 function exaEt(s){   // "Dec 31, 7:00 PM ET" from a UTC ISO string, DST handled by Intl (never a fixed offset)
   const d=new Date(s); if(isNaN(+d)) return "";
   return new Intl.DateTimeFormat("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true,timeZoneName:"short"}).format(d).replace(/\b(EST|EDT)\b/,"ET");
 }
 function exaAge(ms){const h=ms/3600000; return h<48?Math.round(h)+"h":Math.round(h/24)+" days";}
-function exaNewsHtml(D,opts){
-  opts=opts||{};
-  try{
-    const X=window.EXA_NEWS; if(!X||typeof X!=="object") return "";
-    const t=Date.parse(X.generated_at||""), age=isNaN(t)?null:Date.now()-t, old=age==null||age>24*3600*1000;
-    const st=X.status==="capped"||X.status==="paused"?X.status:"";
-    const me=String((D&&D.team&&D.team.id)||"");
-    const flag=it=>{const c=it.fpl_chance,st=it.fpl_status;
-      if(st==="a"&&(c==null||c>=100)) return ["FPL fit","free"];
-      if(c!=null) return ["FPL "+c+"%",c<=25?"used":"mid"];
-      return [st==="s"?"FPL suspended":"FPL out","used"];};
-    const rows=(Array.isArray(X.items)?X.items:[]).filter(it=>it&&it.player&&it.snippet&&it.url).slice().sort((a,b)=>(((b.yours||[]).includes(me))?1:0)-(((a.yours||[]).includes(me))?1:0));
-    const reset=X.reset_at?exaEt(X.reset_at):"";
-    let note="";
-    if(st==="capped") note=`Exa team news is paused: monthly search limit reached${reset?", resumes "+esc(reset):""}`;
-    else if(st==="paused") note=`Exa team news is paused: Exa is not accepting searches${reset?", resumes "+esc(reset):""}`;
-    else if(old) note=`Exa team news is out of date${age==null?"":" (updated "+esc(exaAge(age))+" ago)"}; the next refresh updates it`;
-    if(!old&&!st&&!rows.length) return "";
-    if(!rows.length) return note?`<div class="card exa-card" data-keep><h2>Latest team news (Exa)</h2><p class="note" data-keep>${note}</p></div>`:"";
-    if(old&&!st) return `<div class="card exa-card" data-keep><h2>Latest team news (Exa)</h2><p class="note" data-keep>${note}</p></div>`;
-    const row=it=>{const f=flag(it),mine=(it.yours||[]).includes(me);
-      return `<a class="exa-row" href="${safeHref(it.url)}" target="_blank" rel="noopener"><span class="exa-top"><b>${mine?"★ ":""}${esc(it.player)}</b> <span class="note">${esc(it.team||"")}</span> <span class="pill ${f[1]}">${esc(f[0])}</span></span><span class="exa-snip">${esc(it.snippet)}</span><span class="exa-src">${esc(it.source_domain||"")} · ${esc(it.published||"")}</span></a>`;};
-    const head=rows.slice(0,6).map(row).join(""), rest=rows.slice(6);
-    const more=rest.length?`<details class="fold"><summary>${rest.length} more</summary>${rest.map(row).join("")}</details>`:"";
-    const meta=old?`${note} · showing the last saved items (${esc(exaAge(age))} old)`:`Updated ${esc(toToronto(X.generated_at))} · last 3 days · FPL flag beside each name · tap to open the source`;
-    return `<div class="card exa-card" data-keep><h2>Latest team news (Exa)</h2><p class="note" data-keep>${meta}</p><div class="exa-list">${head}${more}</div></div>`;
-  }catch(e){return "";}
-}
-function renderNews(){
-  const N0=window.FPL_NEWS||D.news||{}, NP=D.news_players||{};
-  const stale=newsStale(N0), N=stale?{...N0,agreed:[],split:[]}:N0;
-  const rank=(x)=>{const p=NP[String(x.id)]||{}; return [p.yours?0:1, -(x.sources||[]).length, -(p.owned||0)];};
-  const order=(a,b)=>{const ra=rank(a), rb=rank(b); for(let i=0;i<3;i++) if(ra[i]!==rb[i]) return ra[i]-rb[i]; return 0;};
-  const rows=list=>(list||[]).slice().sort(order).map(x=>newsThemeRow(x,NP)).join("");
-  const agreed=rows(N.agreed)||`<li><span class="note">No 3-site overlap yet.</span></li>`;
-  const split=rows(N.split)||`<li><span class="note">Nothing below the agreed threshold right now.</span></li>`;
-  const links=(N.links||[]).map(x=>`<a href="${safeHref(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ");
-  const fresh=N.new_articles||[];
-  const rawCap=8;
-  const newBlock=fresh.length?fresh.slice(0,rawCap).map(x=>`<li><span class="who">${esc(x.title)}</span><div class="detail"><span class="pill free">${esc(x.source)}</span> <a href="${safeHref(x.url)}" target="_blank" rel="noopener">open</a></div></li>`).join("")+(fresh.length>rawCap?`<li><span class="note">+${fresh.length-rawCap} more this scrape - already folded into the themes above.</span></li>`:""):`<li><span class="note">No new articles this scrape.</span></li>`;
-  const sites=N.sites_checked?` · ${N.sites_with_articles??"?"} of ${N.sites_checked} sites had fresh articles${N.sites_muted?` · ${N.sites_muted} muted`:""}`:"";
-  document.getElementById("news").innerHTML=`${exaNewsHtml(D)}${stale?newsStaleNote(N0):""}${staleWarn(N,"news")}<div class="card"><h2>News · GW${N.gw||""}</h2>${freshnessMeta(N,"news")}<ul class="note-list"><li>Themes from title + article text${sites}</li><li>Each name gets a verdict from what the articles say about him (buy / keep / sell / captain / fitness), with the sentences behind it. Emerging = 2 sites · Agreed = 3+ sites</li><li>Numbers beside each name are FPL's: ownership, price, the program's expected points and next fixture. ${W.Your} players come first</li><li>Tags are checked against FPL: injury only if FPL flags the player, differential only under 15% owned</li></ul></div><div class="card"><h2>Agreed for GW${N.gw||""}</h2><ul class="chiplist">${agreed}</ul></div><div class="card"><h2>Emerging (2 sources)</h2><ul class="chiplist">${split}</ul></div><div class="card"><details><summary><h2 style="display:inline">New since last scrape (${fresh.length})</h2></summary><p class="note">Sources: ${links||"-"}</p><ul class="chiplist">${newBlock}</ul></details></div>`;
-}
 function renderSetPieces(){
   const S=D.set_pieces||{rows:[]};
   // a taker FPL flags (INJ / SUS / DOUBT 50% ...) shows the flag; when he is out his deputy (next in FPL's order) follows
@@ -1161,12 +1138,19 @@ function labLeague(D,they){
   return (out.join("")||'<p class="note">No mini-league data yet.</p>')+'<p class="note">Locked squads, ownership and the full rival breakdown: More › Leagues.</p>';
 }
 function labNews(D,they){
-  const mine=labMyNames(D); const av=(D.plan||{}).availability||{};
-  const flags=Object.keys(av).map(n=>`<li><b>${esc(n)}</b> <span class="lab-pill ${av[n].kind==="out"?"bad":"warn"}">${esc(av[n].label||av[n].status)}</span><div class="note">${esc(av[n].news||"")}</div></li>`).join("");
-  const aiIds=new Set((((D.ai_team||{}).plan||{}).squad||[]).map(x=>x.id));
-  const N=window.FPL_NEWS||{};
-  const ag=(newsStale(N)?[]:(N.agreed||[])).slice(0,6).map(x=>`<li><b>${esc(x.player||"")}</b> <span class="note">${esc(x.club||"")}</span> · ${esc(x.verdict||"")}<div class="note">${(x.sources||[]).length} sites: ${esc((x.sources||[]).join(", "))}</div></li>`).join("");
-  return exaNewsHtml(D)+`<h3>${they?"Their":"Your"} squad</h3><ul class="lab-list col">${flags||`<li class="note">No injury or suspension flags in ${they?"their":"your"} squad.</li>`}</ul><h3>What the FPL sites agree on${N.gw?" · GW"+N.gw:""}</h3><ul class="lab-list col">${ag||'<li class="note">${newsStale(N)?"News themes are "+(newsAgeDays(N)==null?"undated":newsAgeDays(N)+" days old")+" and hidden until the next scrape.":"No agreed themes yet."}</li>'}</ul><p class="note">Full news, injuries, rotation, price radar and set pieces: More › Intel.</p>`;
+  // Plan tab FPL NEWS accordion: the My squad highlights from the same digest as Intel > News (data.news_digest)
+  const ND=D.news_digest, G=ND&&ND.groups&&ND.groups.squad;
+  const more='<p class="note" data-keep>Full news with targets: More › Intel › News.</p>';
+  if(!G) return `<p class="note" data-keep>The news digest is not available yet. The next data refresh builds it.</p>${more}`;
+  const line=(r,extra)=>`<li><b>${esc(r.name)}</b> <span class="note">${esc(r.club)}${r.fixture&&r.fixture!=="-"?" · "+esc(r.fixture):""}</span> ·${extra?"":" "+esc(r.key)}${extra||""}<div class="note">${esc(r.reason)}</div><div class="note">${esc(r.source)} · ${esc(r.at_et||"")}</div></li>`;
+  const inj=((G.injuries||{}).out||[]).concat((G.injuries||{}).doubt||[]);
+  const injH=inj.length?inj.map(r=>line(r,` <span class="lab-pill ${r.kind==="out"?"bad":"warn"}">${esc(r.key)}</span>`)).join(""):`<li class="note">None: FPL flags nobody in ${they?"their":"your"} squad.</li>`;
+  const cap=(G.captains||[])[0], sc=(G.scorers||[])[0], bad=(G.bad||[])[0];
+  const hi=[];
+  if(cap) hi.push(`<li>Captain: <b>${esc(cap.name)}</b> · ${esc(cap.key)} <span class="note">(the Plan's pick)</span></li>`);
+  if(sc) hi.push(`<li>Likeliest to score: <b>${esc(sc.name)}</b> · ${esc(sc.key)} chance of a goal</li>`);
+  if(bad) hi.push(`<li>Watch: <b>${esc(bad.name)}</b> · ${esc(((bad.tags||[])[0])||"")} <span class="note">${esc(bad.reason)}</span></li>`);
+  return `<h3>Confirmed injuries · ${ndTeamLabel()}</h3><ul class="lab-list col">${injH}</ul><h3>Highlights</h3><ul class="lab-list col">${hi.join("")||'<li class="note">None.</li>'}</ul><p class="note" data-keep>Built ${esc(ND.generated_et||"")}.</p>${more}`;
 }
 // ---------------------------------------------------------------- PREDICTIONS (data.predictions, ai_run.build_predictions)
 // ---------------------------------------------------------------- SCORECARD: the model's top 10 vs the Target tab's top 10, graded the same way

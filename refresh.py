@@ -1829,6 +1829,21 @@ def main(team_id=TEAM_ID, out_path=None):
         before = _gw_xp(gw - 2)
         return movers.build(boot, vals, ids, [p["id"] for p in ai_plan.get("squad") or []], gw, before or None, gw - 2)
     data["movers"] = section("movers", _movers, fallback=None)
+    def _news_digest():
+        """Intel > News and the Plan tab's FPL NEWS card: injuries, captains, goal chances and good / bad players for this team's
+        squad and its transfer targets, from the model's own numbers and FPL's status fields (news_digest.py, no network)."""
+        import ai_team, news_digest
+        gw = (data.get("deadline") or {}).get("next_gw")
+        if not gw:
+            return None
+        uwins, risk, _live = inputs or ({}, {}, None)
+        played = max(1, sum(1 for e in boot["events"] if e.get("finished")))
+        vals = ai_team.player_values(boot, fixture_scan(gw, teams_by_id), {}, played, uwins, risk)
+        out = news_digest.build(boot, data, vals, load_fresh_themes(ROOT), news_digest.load_js(ROOT / "exa-news.js", "EXA_NEWS"))
+        if out.get("error"):
+            raise RuntimeError(out["error"])
+        return out
+    data["news_digest"] = section("news_digest", _news_digest, fallback=None)
     def _freehit_pool():
         """Free Hit tab planner: per-GW model projections for every player, next 6 open GWs, plus the FH budget."""
         import freehit_planner
