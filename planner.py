@@ -70,12 +70,14 @@ def _swaps(state, V, k, cands, adj, idx=0, limit=SWAPS_PER_STATE):
 
 
 def _gate(mv, idx, before, after, V, k):
-    """The AI team's own tests for move number `idx` of a gameweek, so the two pages answer to one rule. A free move must add ai_team.free_need
+    """The AI team's own tests for move number `idx` of a gameweek, so the two pages answer to one rule. A free move this gameweek must add ai_team.free_need
     (FREE_HURDLE, or MIN_FREE_GAIN when waiting would waste one) over this gameweek and the next at NEXT_WEIGHT. Past the state's free transfers
     it is a -4 hit (ai_team.hit_check): it must add HIT_NET_MIN expected points over HIT_HORIZON gameweeks after the 4 (HIT_NET_MIN_FLAGGED when it sells a flagged
     starter). Returns the move (with the reason on a hit) or None when it is not worth the hit."""
     diff = lambda j: squad_gw_score(after["squad"], V[j]) - squad_gw_score(before["squad"], V[j])
     if idx < before["ft"]:
+        if k > 0:          # Shawn, 31 Dec: the free-transfer hurdle is for the move made now; later weeks are an outlook and stay flexible
+            return mv
         gain = diff(k) + (NEXT_WEIGHT * diff(k + 1) if k + 1 < len(V) else 0.0) + mv["adj"]
         return mv if gain >= ai_team.free_need(before["ft"], idx) else None
     g3 = sum(diff(j) for j in range(k, min(len(V), k + ai_team.HIT_HORIZON))) + mv["adj"]
@@ -200,4 +202,4 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
     return {"xp0": {names[i]["name"]: round(names[i]["xp"], 2) for i in squad}, "gws": gws, "steps": steps, "plan_xp": round(total if follow else base_total, 1), "roll_xp": round(base_total, 1),
             "gain": round(gain, 1), "gain_model": round(gain - total_adj, 1), "gain_extra": round(total_adj, 1), "recommend": "follow" if follow else "roll",
             "first": steps[0] if steps else None, "ft": int(clone["ft"]), "bank": float(clone["bank"]),
-            "note": "Expected points from the program's own model, summed over the horizon with hits (-4) included. Chips are not planned. A free transfer must add 1.5+ points over this and the next gameweek, as for the AI team. Treat gains under about 1 point as noise."}
+            "note": "Expected points from the program's own model, summed over the horizon with hits (-4) included. Chips are not planned. A free transfer made this gameweek must add 1.5+ points over this and the next gameweek, as for the AI team; later weeks are an outlook. Treat gains under about 1 point as noise."}
