@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import os, re, time, urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
@@ -339,7 +339,9 @@ def keep_seen(url, gw, cutoff):
     if older_gw_in(url, gw):
         return False
     dt = url_date(url)
-    if dt and cutoff and not after_cutoff(dt, cutoff):
+    # The URL carries only a day (midnight UTC), so a post from the cutoff's own day, published after the deadline hour (Scout's
+    # /2026/12/29/ team news at 19:15 after an 18:00 deadline), must survive here; the feed / page timestamp decides later.
+    if dt and cutoff and not after_cutoff(dt + timedelta(days=1), cutoff):
         return False
     return True
 
@@ -442,6 +444,38 @@ def parse_feed_items(xml_text):
             "html": e.findtext("a:content", default="", namespaces=ns) or e.findtext("a:summary", default="", namespaces=ns) or "",
         })
     return items
+
+
+MAX_FEED_PAGES = 4        # extra feed pages (?paged=N) read per site while the page's oldest item is still inside the window
+
+
+def feed_page_url(feed_url, n):
+    return feed_url + ("&" if "?" in feed_url else "?") + f"paged={n}"
+
+
+def extend_feed(feed_url, items, cutoff, fetch=fetch_html, max_pages=MAX_FEED_PAGES):
+    """A WordPress feed holds only the newest 10-12 posts (Scout posts 20-30 a day, so its feed reached back about a day and
+    the earlier articles of the window dropped out of the themes). While the oldest dated item on the last page read is
+    still after the cutoff, read the next page (`?paged=N`). Stops on an empty / unparseable page, a page with nothing new,
+    an undated item, or `max_pages`. Never raises; returns items (page 1 first) with repeats removed."""
+    out, have = list(items), {i["link"] for i in items}
+    last = items
+    for n in range(2, 2 + max_pages):
+        dates = [i["pub_date"] for i in last]
+        if not cutoff or not last or not all(dates) or min(dates) <= cutoff:
+            break
+        try:
+            page = parse_feed_items(fetch(feed_page_url(feed_url, n)))
+        except Exception as e:
+            print(f"news_scrape.py: feed page {n} of {feed_url} failed: {type(e).__name__}: {e}")
+            break
+        fresh = [i for i in page if i["link"] and i["link"] not in have]
+        if not fresh:
+            break
+        out.extend(fresh)
+        have.update(i["link"] for i in fresh)
+        last = page
+    return out
 
 
 FEED_PATH_CANDIDATES = ("feed/", "feed", "rss/", "rss.xml", "?feed=rss2")
@@ -589,6 +623,11 @@ def main():
             feed_url, feed_items = (override, parse_feed_items(xml_text)) if xml_text else (None, [])
         else:
             feed_url, feed_items = discover_feed_url(base, home_html)
+        if feed_items and feed_url:
+            before = len(feed_items)
+            feed_items = extend_feed(feed_url, feed_items, cutoff)
+            if len(feed_items) > before:
+                print(f"news_scrape.py: {source} feed paging added {len(feed_items) - before} older item(s) inside the window")
         if feed_items or home_html:
             ok_sources += 1
         if time.monotonic() - _t0 <= FETCH_BUDGET_S:      # a skipped fetch (time budget) says nothing about the site
@@ -648,6 +687,9 @@ def main():
             drop_seen_stale += 1
             continue
         url_dt = url_date(art["url"])
+        if art.get("pub_date") and not after_cutoff(art["pub_date"], cutoff):
+            drop_cutoff += 1          # the feed's own timestamp is exact: no page fetch (and no MAX_BODY_FETCHES slot) for an old post
+            continue
         body_html = art.get("body_html") or ""
         # A feed's <content:encoded> already gives the full article for free; only
         # fall back to fetching the rendered page when the feed gave us nothing (or

@@ -42,3 +42,12 @@ class Changelog(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewsExaLine(unittest.TestCase):
+    def test_exa_paused_line_is_a_note_not_a_bare_list_item(self):
+        s = (ROOT / "dashboard-common.js").read_text()
+        i = s.index("const exaLine=")
+        line = s[i:s.index("\n", i)]
+        self.assertIn('<p class="note" data-keep>Exa team news is paused', line)
+        self.assertNotIn("<li>", line)

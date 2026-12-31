@@ -673,6 +673,8 @@ details.nd-sec[open]>summary::after{content:"\2212"}
 .nd-k small{display:block;font-size:10px;font-weight:400;color:var(--muted)}
 .nd-t{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:4px}
 .nd-t .pill{font-size:10px;padding:1px 7px}
+.pill.info{background:#1d2a3a;color:#b9d2f0}
+.nd-t .pill.nd-ag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
 .nd-w{font-size:13px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
 .nd-p{margin-top:3px;font-size:12px;border-left:2px solid var(--line);padding-left:8px;overflow-wrap:anywhere}
 .nd-s{margin-top:2px;font-size:11px}
