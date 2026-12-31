@@ -8,20 +8,20 @@ squad would score over the remaining gameweeks if left alone. Chips are not plan
 Pure functions plus one builder, so it can be tested offline."""
 from __future__ import annotations
 import ai_team
-from ai_team import BENCH_WEIGHT, HIT_COST, pick_xi, sell_price, tenths
+from ai_team import BENCH_WEIGHT, HIT_COST, NEXT_WEIGHT, captain_order, pick_xi, sell_price, tenths
 
 BEAM = 8
 SWAPS_PER_STATE = 3
 CANDIDATES_PER_POS = 14
+GATE_TRIES = 25           # best swaps tried against the transfer gates per state (as ai_team.HIT_CANDIDATES)
 MIN_PLAN_GAIN = 1.0       # below this many expected points the plan says "roll" rather than chase noise
 
 
 def squad_gw_score(ids, vals):
-    """Expected points of the best XI for one gameweek, captain doubled, plus a little for the bench."""
+    """Expected points of the best XI for one gameweek, the armband (ai_team.captain_order) doubled, plus a little for the bench."""
     xi, bench = pick_xi(ids, vals, "xp")
-    xps = sorted((vals[i]["xp"] for i in xi), reverse=True)
     out_bench = [i for i in bench if vals[i]["pos"] != "GKP"][:3]
-    return sum(xps) + xps[0] + BENCH_WEIGHT * sum(vals[i]["xp"] for i in out_bench)
+    return sum(vals[i]["xp"] for i in xi) + vals[captain_order(xi, vals)[0]]["xp"] + BENCH_WEIGHT * sum(vals[i]["xp"] for i in out_bench)
 
 
 def _club_ok(ids, vals):
@@ -35,8 +35,9 @@ def _future(ids, V, k):
     return sum(squad_gw_score(ids, V[j]) for j in range(k, len(V)))
 
 
-def _swaps(state, V, k, cands, adj):
-    """Best single swaps for this state at gameweek k, ranked by the squad's value from k onwards."""
+def _swaps(state, V, k, cands, adj, idx=0, limit=SWAPS_PER_STATE):
+    """The best `limit` single swaps for this state at gameweek k that clear their gate (move number `idx` of the gameweek), ranked by the squad's
+    value from k onwards: [(state after, move)]."""
     squad, bank, buys = state["squad"], state["bank"], state["buys"]
     base = _future(squad, V, k)
     vals0 = V[k]
@@ -57,17 +58,29 @@ def _swaps(state, V, k, cands, adj):
             if gain > 0.05:
                 res.append((gain, out, inn, sell, cost, extra))
     res.sort(key=lambda r: -r[0])
-    return res[:SWAPS_PER_STATE]
+    ok = []
+    for _gain, out, inn, sell, cost, extra in res[:GATE_TRIES]:
+        after = _apply(state, out, inn, sell, cost, V, k)
+        mv = _gate({"out": out, "in": inn, "sell": sell / 10, "cost": cost / 10, "adj": round(extra, 2)}, idx, state, after, V, k)
+        if mv:
+            ok.append((after, mv))
+            if len(ok) >= limit:
+                break
+    return ok
 
 
-def _hit_gate(mv, idx, before, after, V, k):
-    """The same -4 hit test the AI team uses (ai_team.hit_check): move number `idx` of a gameweek is a hit when the state's free transfers
-    are used up; it must add HIT_NET_MIN expected points over HIT_HORIZON gameweeks after the 4 (HIT_NET_MIN_FLAGGED when it sells a flagged
+def _gate(mv, idx, before, after, V, k):
+    """The AI team's own tests for move number `idx` of a gameweek, so the two pages answer to one rule. A free move this gameweek must add ai_team.free_need
+    (FREE_HURDLE, or MIN_FREE_GAIN when waiting would waste one) over this gameweek and the next at NEXT_WEIGHT. Past the state's free transfers
+    it is a -4 hit (ai_team.hit_check): it must add HIT_NET_MIN expected points over HIT_HORIZON gameweeks after the 4 (HIT_NET_MIN_FLAGGED when it sells a flagged
     starter). Returns the move (with the reason on a hit) or None when it is not worth the hit."""
+    diff = lambda j: squad_gw_score(after["squad"], V[j]) - squad_gw_score(before["squad"], V[j])
     if idx < before["ft"]:
-        return mv
-    g3 = sum(squad_gw_score(after["squad"], V[j]) - squad_gw_score(before["squad"], V[j])
-             for j in range(k, min(len(V), k + ai_team.HIT_HORIZON))) + mv["adj"]
+        if k > 0:          # Shawn, 31 Dec: the free-transfer hurdle is for the move made now; later weeks are an outlook and stay flexible
+            return mv
+        gain = diff(k) + (NEXT_WEIGHT * diff(k + 1) if k + 1 < len(V) else 0.0) + mv["adj"]
+        return mv if gain >= ai_team.free_need(before["ft"], idx) else None
+    g3 = sum(diff(j) for j in range(k, min(len(V), k + ai_team.HIT_HORIZON))) + mv["adj"]
     ok, net, need, why = ai_team.hit_check(g3, ai_team.hit_flagged(V[k][mv["out"]]))
     if not ok:
         return None
@@ -101,18 +114,10 @@ def plan_path(squad, buys, bank, ft, V, beam=BEAM, adj=None):
         nxt = []
         for st in states:
             options = [(st, [], 0)]
-            swaps = _swaps(st, V, k, cands_for[k], adj)
-            for gain, out, inn, sell, cost, ex1 in swaps:
-                s1 = _apply(st, out, inn, sell, cost, V, k)
-                mv1 = _hit_gate({"out": out, "in": inn, "sell": sell / 10, "cost": cost / 10, "adj": round(ex1, 2)}, 0, st, s1, V, k)
-                if mv1:
-                    options.append((s1, [mv1], 1))
-                    # a second move on top of the first
-                    for g2, o2, i2, sl2, c2, ex2 in _swaps(s1, V, k, cands_for[k], adj)[:1]:
-                        s2 = _apply(s1, o2, i2, sl2, c2, V, k)
-                        mv2 = _hit_gate({"out": o2, "in": i2, "sell": sl2 / 10, "cost": c2 / 10, "adj": round(ex2, 2)}, 1, s1, s2, V, k)
-                        if mv2:
-                            options.append((s2, [mv1, mv2], 2))
+            for s1, mv1 in _swaps(st, V, k, cands_for[k], adj):
+                options.append((s1, [mv1], 1))
+                for s2, mv2 in _swaps(s1, V, k, cands_for[k], adj, idx=1, limit=1):        # a second move on top of the first
+                    options.append((s2, [mv1, mv2], 2))
             for s, moves, n in options:
                 hits = max(0, n - st["ft"])
                 score_now = squad_gw_score(s["squad"], V[k]) - HIT_COST * hits + sum(m["adj"] for m in moves)
@@ -159,12 +164,7 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
     for idx, g in enumerate(gws):
         # next-match rest and reported rotation only describe the coming gameweek: later gameweeks keep the minutes trend only
         risk_g = risk if (idx == 0 or not risk) else {**risk, "club_rest": {}, "rot_names": {}}
-        vals = ai_team.player_values(boot, fix_scan(g), {}, played, uwins, risk_g)
-        if idx >= 2:      # injuries/doubts fade with distance: pull availability back towards fit
-            for p in vals.values():
-                a = p["avail"]
-                if 0 < a < 1:
-                    p["xp"] = round(p["xp"] / a * (1 - (1 - a) * 0.5 ** (idx - 1)), 2)
+        vals = ai_team.player_values(boot, fix_scan(g), {}, played, uwins, risk_g, ahead=idx)       # doubts fade with distance (fitness.fade)
         V.append(vals)
     squad = [int(i) for i in clone["squad"]]
     buys = {int(k): float(v) for k, v in clone["buys"].items()}
@@ -179,7 +179,7 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
     steps = []
     for st in best["steps"]:
         xi, bench = pick_xi(st["squad"], V[st["k"]], "xp")
-        cap = ai_team.captain_order(xi, V[st["k"]], "xp")[0]         # the shared captain rule
+        cap = captain_order(xi, V[st["k"]])[0]
         steps.append({"gw": gws[st["k"]], "xp": st["xp"], "hits": st["hits"], "ft_before": st["ft_before"], "ft_after": st["ft_after"],
                       "bank": round(st["bank"], 1), "captain": names[cap]["name"],
                       "moves": [{"out": names[m["out"]]["name"], "in": names[m["in"]]["name"], "out_club": names[m["out"]]["club"],
@@ -195,11 +195,11 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
         steps, ft_run = [], int(clone["ft"])
         for k, g in enumerate(gws):
             xi, bench = pick_xi(squad, V[k], "xp")
-            cap = ai_team.captain_order(xi, V[k], "xp")[0]
+            cap = captain_order(xi, V[k])[0]
             steps.append({"gw": g, "xp": round(squad_gw_score(squad, V[k]), 1), "hits": 0, "ft_before": ft_run,
                           "ft_after": min(5, ft_run + 1), "bank": float(clone["bank"]), "captain": names[cap]["name"], "moves": []})
             ft_run = min(5, ft_run + 1)
     return {"xp0": {names[i]["name"]: round(names[i]["xp"], 2) for i in squad}, "gws": gws, "steps": steps, "plan_xp": round(total if follow else base_total, 1), "roll_xp": round(base_total, 1),
             "gain": round(gain, 1), "gain_model": round(gain - total_adj, 1), "gain_extra": round(total_adj, 1), "recommend": "follow" if follow else "roll",
             "first": steps[0] if steps else None, "ft": int(clone["ft"]), "bank": float(clone["bank"]),
-            "note": "Expected points from the program's own model, summed over the horizon with hits (-4) included. Chips are not planned. Treat gains under about 1 point as noise."}
+            "note": "Expected points from the program's own model, summed over the horizon with hits (-4) included. Chips are not planned. A free transfer made this gameweek must add 1.5+ points over this and the next gameweek, as for the AI team; later weeks are an outlook. Treat gains under about 1 point as noise."}

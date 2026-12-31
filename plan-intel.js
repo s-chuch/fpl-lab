@@ -197,7 +197,7 @@ window.planIntel = function(D){
   if(chosen){
     action="CONSIDER";
     moveLine="Consider "+chosen.sell+" → "+chosen.buy+".";
-    reason=(chosen.note?chosen.note+" ":"")+"Agreed missing target with "+(doubleSit(chosen.sell)?"a double-sit/doubt sell":"bank/hit cover")+". Only pull the trigger if you still like the buy after team news.";
+    reason=(chosen.note?chosen.note+" ":"")+"Agreed missing target with "+(doubleSit(chosen.sell)?"a double-sit/doubt sell":"bank/hit cover")+". Check team news before you confirm.";
   } else if(cheapHit && bank>=1){
     reason="A News name this room barely owns could fit. Still only move if the sell is a sit both weeks.";
   } else if(blocked.length && bank<1){
@@ -238,7 +238,7 @@ window.planIntel = function(D){
     }
     action=follow?"MAKE":"ROLL";
     moveLine=follow?("Model pick: "+mv.map(m=>m.out+" → "+m.in).join(", ")+"."):"Roll. The model finds no move worth making.";
-    reason=follow?("+"+PL.gain+" expected points over rolling across GW"+PL.gws[0]+"-"+PL.gws[PL.gws.length-1]+" ("+PL.gain_extra+" of it from news, price, ownership and rivals). Check team news before you confirm."):("Best plan found is "+(PL.gain>=0?"+":"")+PL.gain+" over rolling. Keep the free transfer.");
+    reason=follow?("+"+(PL.gain??"–")+" expected points over rolling across GW"+PL.gws[0]+"-"+PL.gws[PL.gws.length-1]+" ("+(PL.gain_extra??"–")+" of it from news, price, ownership and rivals). Check team news before you confirm."):("Best plan found is "+(PL.gain>=0?"+":"")+PL.gain+" over rolling. Keep the free transfer.");
   }
   // Moves you logged for this gameweek come first: the page must not tell you to do something you have already decided.
   if(PM.logged){

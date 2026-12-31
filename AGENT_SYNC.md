@@ -18,7 +18,9 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
-- **v1.9.1 one plan answer (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Plan DO THIS tiles with a logged move, More > Plan > Next 2 GWs (all cards name the same moves), and on a match day reload while on Live (it should come back to Live). After GW19 settles: Bacalhau AI's GW20 plan offers no Free Hit, `learned.json` has `transfers_by_team`.
+- **v1.10.1 one plan answer (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Plan DO THIS tiles with a logged move, More > Plan > Next 2 GWs (all cards name the same moves), and on a match day reload while on Live (it should come back to Live). After GW19 settles: Bacalhau AI's GW20 plan offers no Free Hit, `learned.json` has `transfers_by_team`.
+- **v1.10.0 AI team / model fixes (PR #25, merged).** Not covered by Claude: Safari on a real iPhone, and the GW20 plan after a real chip week. After GW19 locks, check that Bacalhau's AI starts GW20 with its GW19 free transfers.
+- **v1.9.1 dashboard fixes (PR #24, merged).** Not covered by Claude: Safari on a real iPhone. Check that Free Hit Lock / Exclude responds at once and that a half-filled Log my transfers form survives 10+ minutes in the background.
 - **v1.9.0 Team news (PR from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows `team_news.py: 20 club(s) on Scout's line-ups page` (0 would mean Scout blocks GitHub or changed its page). When Scout updates for the coming gameweek, Intel > News says 'N of 15 start'. Real iPhone WebKit 390x844: Team news section on both pages, source links open.
 - **v1.8.0 News reading (PR #22 from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows no site error and the 'general article(s) not counted as coverage' line names only evergreen pieces. In real iPhone WebKit 390x844 on both pages, Intel > News: no advert or '187 comments' text, pills fit. Fewer pills than before is expected.
 - **v1.7.0 News layout + v1.6.5 reliability.** Claude QA: Chromium and Playwright WebKit at 390 / 320 px on both pages. Not covered: Safari on a real iPhone (tap a More row, switch My squad / Transfer targets), and the live workflow on a real match day (it should stop after the last match).
@@ -32,8 +34,10 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
-- Dec 31, 2026 · Claude · v1.9.1 (PR open): one transfer answer on every Plan card, corrected goal chances shown, no back-to-back AI Free Hit, per-team transfer learning, fresh bank in the planner, Live tab restored after reload.
+- Dec 31, 2026 · Claude · v1.10.1 (PR #26): one transfer answer on every Plan card, corrected goal chances shown, no back-to-back AI Free Hit, per-team transfer learning, fresh bank in the planner, Live tab restored after reload.
 - Dec 31, 2026 · Claude · v1.9.0 (PR #23, merged): Team news section (`team_news.py`: Scout predicted line-ups, single-site injury lines), display only.
+- Dec 31, 2026 · Claude · v1.10.0 (PR #25, merged): chip-week free transfers, chip scheduling, doubt handling, planner rule for this gameweek only.
+- Dec 31, 2026 · Claude · v1.9.1 (PR #24, merged): page guards, faster Free Hit planner, Bacalhau wording, form survives reload.
 - Dec 31, 2026 · Claude · v1.8.0 (PR #22, merged): news cues tied to the right player, curly apostrophes, clean article text, two agreeing sites needed before news moves points.
 - Dec 31, 2026 · Claude · v1.7.0 + v1.6.5 (PR #21): News page shows answers first; reliability fixes; real names removed from the data files.
 - Dec 31, 2026 · Claude · v1.6.1-1.6.3 (PR #19, merged): Exa paused line styled as a note, agreement pill on News rows, Scout feed paging so deadline-day and older posts are not missed.

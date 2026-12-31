@@ -128,3 +128,35 @@ and a handful in the third (-0.5 realised, se 3), so the lower 2.5 bar is untest
 Live code: `ai_team.hit_check` (same gate for the AI team and `planner._hit_gate`). The live figure is the squad best-XI score summed over three gameweeks,
 not the player-for-player difference used here, so a bench seller counts for less than in this table. Re-run `python calibrate_hits.py` as seasons are added.
 
+
+## AI team and model fixes (31 Dec 2026)
+
+Data: vaastav 2023-24, 2024-25, 2025-26, one-match gameweeks from GW6 with the real FDR (47,168 player-gameweeks; "regulars" = 270+ earlier minutes), the
+minutes model fitted leave-one-season-out, points = 0.8 x model + 0.2 x form. Differences are paired, standard errors clustered by gameweek. No fitness or
+odds history exists, so neither is in these tests. Negative MSE differences are better.
+
+**Correction below 1 expected point.** The per-position line (a + b x xP) is fitted on players rated about 1+. Used as it is below that, MSE is 0.180 (SE 0.005)
+worse than running it straight to 0, in all three seasons (20,108 rows; a midfielder rated 0-0.25 was corrected to 0.85 and scored 0.08). Regulars'
+top 10 and captain are unchanged. Adopted (`learn.apply_line`).
+
+**Does m2 still need the old line?** Tested on DEF / GKP, against the line learned under m1 that is still applied as a bridge.
+
+| DEF / GKP line | MSE, regulars | weekly top 10 | captain |
+|---|---|---|---|
+| none | +0.0053 (0.0033) | -0.117 (0.044), negative in all 3 seasons | -0.001 (0.010) |
+| refitted on m2 xP rebuilt for GW8-18 (GKP 0.152 + 0.928x, DEF 0.333 + 0.885x) | +0.0003 (0.0017) | -0.058 (0.035), negative in all 3 seasons | -0.002 (0.007) |
+
+Defenders and keepers rated 3.5+ before correction scored 3.58 against 3.98 raw and 3.72 with the old line, so the top is still too high without it. On this season's
+GW8-18 rows (rebuilt xP matches the logged figure at r = 0.99) old line minus none is -0.007 (0.040) for DEF and +0.077 (0.042) for GKP; refit minus old is
+-0.006 (0.020) and -0.003 (0.030). Old line kept.
+
+Not adopted, worth a decision: refitting only MID (0.484 + 0.849x) and FWD (0.057 + 1.049x) the same way gives MSE -0.0129 (0.0034), better in all three seasons, top 10
++0.046 (0.038), captain +0.036 (0.044), but the 2025-26 top 10 is -0.082 (0.069).
+
+**PRIOR["cs"] 0.30 -> 0.23.** Rejected: MSE -0.0001 (0.0001) for regulars and for everyone, sign differs by season; under 500 minutes (DEF / GKP) -0.0005 (0.0008).
+
+**An hour off the bench as a non-start.** Rejected: the three-match start features then match the fit exactly, but on the 287 rows it touches the start chance reads 66%
+against 54% actual (Brier 0.258, against 0.233 as it was). Refitting both models with "60+ minutes counts as a start" moves their overall Brier by 0.0001 or less.
+
+**Fitness fade.** One curve, the doubt halves each gameweek (`fitness.fade`). Not a backtest: this season's log gives minutes against the usual share of 0.64 / 0.88 / 1.03 for
+75% players in the week, the next and the one after (78 / 67 / 63 rows, relative to fit players) and 0.47 / 0.61 / 0.59 for 50% (24 / 19 / 13 rows).

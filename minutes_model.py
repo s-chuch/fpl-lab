@@ -13,6 +13,8 @@ import json
 import math
 from pathlib import Path
 
+from start_model import started
+
 ROOT = Path(__file__).resolve().parent
 REC_W = (0.2, 0.3, 0.5)             # oldest -> newest, as start_model
 MIN_TEAM_MATCHES = 3
@@ -33,7 +35,7 @@ def features(season_starts, season_minutes, team_matches, recent):
     (p1 = latest) with their recency-weighted share. `recent` = [{"min", "starts"}] oldest first, at least 3 (the last 3 are used)."""
     tm = max(1, int(team_matches))
     r = recent[-3:]
-    starts = [min(1, int(x.get("starts") or (1 if (x.get("min") or 0) >= 60 else 0))) for x in r]
+    starts = [started(x) for x in r]
     mins = [min(90.0, float(x.get("min") or 0)) for x in r]
     f60 = [1 if (x.get("min") or 0) >= 60 else 0 for x in r]
     ss = min(1.0, float(season_starts or 0) / tm)
