@@ -1,7 +1,7 @@
 {
  "version": 1,
  "model": "m2",
- "updated": "2026-12-31T10:11:07+00:00",
+ "updated": "2026-12-31T16:09:00+00:00",
  "gws": [],
  "per_position": {
   "GKP": {
@@ -47,9 +47,10 @@
    14,
    15,
    16,
-   17
+   17,
+   18
   ],
-  "rows": 2608,
+  "rows": 2897,
   "model": "m2"
  },
  "by_gw": [
@@ -122,106 +123,113 @@
    "xp": 2.39,
    "actual": 2.85,
    "mae": 1.98
+  },
+  {
+   "gw": 18,
+   "n": 289,
+   "xp": 2.35,
+   "actual": 2.92,
+   "mae": 2.17
   }
  ],
  "misses": {
-  "gw": 17,
+  "gw": 18,
   "under": [
    {
-    "id": 123,
+    "id": 335,
     "pos": "MID",
-    "xp": 2.4,
+    "xp": 0.5,
+    "actual": 14,
+    "min": 29
+   },
+   {
+    "id": 366,
+    "pos": "MID",
+    "xp": 3.4,
     "actual": 16,
     "min": 90
    },
    {
-    "id": 551,
+    "id": 159,
     "pos": "MID",
-    "xp": 1.5,
-    "actual": 12,
+    "xp": 3.0,
+    "actual": 15,
+    "min": 83
+   },
+   {
+    "id": 40,
+    "pos": "MID",
+    "xp": 4.2,
+    "actual": 16,
     "min": 90
    },
    {
     "id": 429,
     "pos": "MID",
-    "xp": 1.6,
-    "actual": 11,
-    "min": 87
-   },
-   {
-    "id": 592,
-    "pos": "DEF",
-    "xp": 1.6,
-    "actual": 11,
+    "xp": 2.6,
+    "actual": 14,
     "min": 90
-   },
-   {
-    "id": 144,
-    "pos": "DEF",
-    "xp": 0.8,
-    "actual": 10,
-    "min": 74
    }
   ],
   "over": [
    {
-    "id": 366,
-    "pos": "MID",
-    "xp": 5.2,
-    "actual": 1,
-    "min": 19
+    "id": 33,
+    "pos": "DEF",
+    "xp": 1.8,
+    "actual": -4,
+    "min": 39
    },
    {
-    "id": 334,
-    "pos": "DEF",
-    "xp": 4.4,
-    "actual": 1,
+    "id": 411,
+    "pos": "FWD",
+    "xp": 6.7,
+    "actual": 2,
     "min": 90
    },
    {
-    "id": 95,
-    "pos": "MID",
-    "xp": 4.3,
-    "actual": 1,
-    "min": 58
-   },
-   {
-    "id": 453,
-    "pos": "MID",
-    "xp": 5.3,
-    "actual": 2,
-    "min": 84
-   },
-   {
-    "id": 449,
+    "id": 279,
     "pos": "DEF",
+    "xp": 3.6,
+    "actual": -1,
+    "min": 90
+   },
+   {
+    "id": 60,
+    "pos": "DEF",
+    "xp": 4.6,
+    "actual": 0,
+    "min": 44
+   },
+   {
+    "id": 572,
+    "pos": "GKP",
     "xp": 4.3,
-    "actual": 1,
+    "actual": 0,
     "min": 90
    }
   ]
  },
  "factors": {
   "rest": {
-   "n": 1070,
+   "n": 1304,
    "prior": 0.93,
-   "factor": 0.923,
+   "factor": 0.929,
    "applied": true,
-   "raw": 0.922
+   "raw": 0.929
   },
   "minutes": {
-   "n": 131,
+   "n": 132,
    "prior": 0.85,
    "factor": 0.995,
    "applied": true,
-   "raw": 1.084
+   "raw": 1.083
   },
   "rotation": {
    "n": 5,
    "prior": 0.8,
    "factor": 0.82,
    "applied": false,
-   "raw": 1.134
+   "raw": 1.136
   }
  },
  "top": {
@@ -231,14 +239,14 @@
   "min_xp": 5.0
  },
  "elite": {
-  "own_n": 2388,
+  "own_n": 2677,
   "own_weight": 0.0,
   "own_applied": true,
-  "cap_n": 303,
-  "cap_weight": 0.137,
+  "cap_n": 328,
+  "cap_weight": 0.0,
   "cap_applied": true,
-  "own_slope": -0.906,
-  "cap_slope": 0.228
+  "own_slope": -0.667,
+  "cap_slope": -0.432
  },
  "transfers": {
   "n": 8,
@@ -253,58 +261,58 @@
    "applied": false
   },
   "50": {
-   "n": 19,
-   "mult": 1.062,
+   "n": 24,
+   "mult": 1.114,
    "applied": false,
-   "pred": 0.221,
-   "actual": 0.263
+   "pred": 0.192,
+   "actual": 0.25
   },
   "75": {
-   "n": 70,
-   "mult": 1.006,
+   "n": 81,
+   "mult": 0.993,
    "applied": true,
-   "pred": 0.425,
-   "actual": 0.429
+   "pred": 0.424,
+   "actual": 0.42
   }
  },
  "start_cal": {
-  "n": 2608,
-  "brier": 0.1411,
+  "n": 2897,
+  "brier": 0.145,
   "bands": [
    {
     "lo": 0,
     "hi": 0.2,
-    "n": 93,
-    "pred": 0.15,
-    "actual": 0.258
+    "n": 116,
+    "pred": 0.146,
+    "actual": 0.267
    },
    {
     "lo": 0.2,
     "hi": 0.4,
-    "n": 314,
-    "pred": 0.299,
-    "actual": 0.379
+    "n": 355,
+    "pred": 0.297,
+    "actual": 0.397
    },
    {
     "lo": 0.4,
     "hi": 0.6,
-    "n": 356,
-    "pred": 0.511,
-    "actual": 0.556
+    "n": 400,
+    "pred": 0.512,
+    "actual": 0.56
    },
    {
     "lo": 0.6,
     "hi": 0.8,
-    "n": 543,
+    "n": 598,
     "pred": 0.711,
-    "actual": 0.755
+    "actual": 0.746
    },
    {
     "lo": 0.8,
     "hi": 1.0,
-    "n": 1302,
+    "n": 1428,
     "pred": 0.895,
-    "actual": 0.925
+    "actual": 0.923
    }
   ]
  },

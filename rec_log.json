@@ -2594,6 +2594,159 @@
   "hits": 0,
   "saved_at": "2026-12-29T16:20:15+00:00",
   "saved_at_et": "2026-12-29 11:20 AM ET",
+  "score": {
+   "captain": {
+    "diff": 0,
+    "model": "Haaland",
+    "model_mult": 2,
+    "model_pts": 2,
+    "you": "Haaland",
+    "you_mult": 2,
+    "you_pts": 2
+   },
+   "chip": {
+    "model": null,
+    "you": null
+   },
+   "diff": 1,
+   "lineup": {
+    "diff": 2,
+    "model_autosubs": [],
+    "model_bench_pts": 8,
+    "you_autosubs": [],
+    "you_bench_pts": 6
+   },
+   "model": 40,
+   "model_bench_lines": [
+    {
+     "name": "Raya",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "name": "Palmer",
+     "played": true,
+     "pts": 3
+    },
+    {
+     "name": "O.Dango",
+     "played": true,
+     "pts": 1
+    },
+    {
+     "name": "Ajer",
+     "played": true,
+     "pts": 2
+    }
+   ],
+   "model_lines": [
+    {
+     "mult": 1,
+     "name": "Tzolakis",
+     "played": true,
+     "pts": 0
+    },
+    {
+     "mult": 1,
+     "name": "De Cuyper",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Silva",
+     "played": true,
+     "pts": 9
+    },
+    {
+     "mult": 1,
+     "name": "Gabriel",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Muharemović",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 1,
+     "name": "Groß",
+     "played": true,
+     "pts": 5
+    },
+    {
+     "mult": 1,
+     "name": "Gomez",
+     "played": true,
+     "pts": 3
+    },
+    {
+     "mult": 1,
+     "name": "Tavernier",
+     "played": true,
+     "pts": 1
+    },
+    {
+     "mult": 2,
+     "name": "Haaland",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Calvert-Lewin",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 1,
+     "name": "N.Jackson",
+     "played": true,
+     "pts": 2
+    }
+   ],
+   "transfers": {
+    "diff": -1,
+    "model": [
+     {
+      "in": "Calvert-Lewin",
+      "in_pts": 6,
+      "net": 1,
+      "out": "João Pedro",
+      "out_pts": 5
+     }
+    ],
+    "model_hits": 0,
+    "model_net": 1,
+    "you": [],
+    "you_hits": 0,
+    "you_net": 0
+   },
+   "verdict": "You +1",
+   "you": 41,
+   "you_bench": [
+    "Tzolakis",
+    "N.Jackson",
+    "Gomez",
+    "Tavernier"
+   ],
+   "you_xi": [
+    "Raya",
+    "De Cuyper",
+    "Gabriel",
+    "Ajer",
+    "Muharemović",
+    "Silva",
+    "Groß",
+    "Palmer",
+    "O.Dango",
+    "Haaland",
+    "João Pedro"
+   ]
+  },
+  "scored_at_et": "2026-12-31 11:08 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2702,7 +2855,7 @@
     "xp": 2.87
    }
   ],
-  "status": "frozen",
+  "status": "scored",
   "transfers": [
    {
     "in": "Calvert-Lewin",
@@ -2740,13 +2893,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "d0d6687a5bbd",
+  "code_sha": "5451ece9a904",
   "ft": 2,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-31T10:10:46+00:00",
-  "saved_at_et": "2026-12-31 5:10 AM ET",
+  "saved_at": "2026-12-31T16:08:37+00:00",
+  "saved_at_et": "2026-12-31 11:08 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2870,8 +3023,8 @@
     "out_id": 95
    }
   ],
-  "vice": 115,
-  "vice_name": "De Cuyper",
+  "vice": 124,
+  "vice_name": "Groß",
   "xi": [
    572,
    115,
