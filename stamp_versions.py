@@ -13,8 +13,9 @@ PAGES = ["index.html", "bacalhau.html"]
 
 # <script>document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 DOC_WRITE = re.compile(r"""<script>document\.write\('<script src="([^"?]+)\?t='\+Math\.floor\(Date\.now\(\)/60000\)\+'"><\\/script>'\)</script>""")
-# src="x.js?v=..." / href="x.css?v=..."
-VERSIONED = re.compile(r"""\b(src|href)="([^"?:]+\.(?:js|css))\?v=[^"]*\"""")
+# src="x.js?v=..." / href="x.css?v=...", and the same tags with no version yet (changelog.js was added without one and never got it).
+# live-data.js is not in the pages at all: dashboard-common.js loads it with a time query.
+VERSIONED = re.compile(r"""\b(src|href)="([^"?:]+\.(?:js|css))(?:\?v=[^"]*)?\"""")
 
 
 def digest(name: str) -> str | None:
