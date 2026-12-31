@@ -113,7 +113,7 @@ details.more>*:not(summary){margin-top:6px}
 
 .table-compact td .note,.table-compact td.wrap .note{font-size:inherit;line-height:1.3;opacity:.85}
 .table-compact td:has(.note),.table-compact td:has(.detail){white-space:normal;text-overflow:clip;line-height:1.3}
-.table-compact td.rr-tag,.table-compact td[class*="neg"],.table-compact td[class*="pos"]{text-overflow:clip}
+.table-compact td[class*="neg"],.table-compact td[class*="pos"]{text-overflow:clip}
 .table-compact td,.table-compact th{white-space:normal;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
 .table-compact .pill{white-space:nowrap}
 
@@ -216,9 +216,6 @@ body.lab section{display:block!important}
 .lab-info{margin:0 16px 10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .lab-info .kpis{margin:10px 0 0}
 .lab-info footer{margin-top:10px}
-.lab-tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
-.lab-tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:600;font-size:15px;letter-spacing:.04em;padding:14px 0 11px;cursor:pointer}
-.lab-tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
 .lab-main{padding:12px 12px 0}
 .lab-view{display:none}.lab-view.on{display:block}
 .lab-do{border-radius:16px}
@@ -247,13 +244,10 @@ body.lab section{display:block!important}
 .lab-acc>summary>div{flex:1;min-width:0}
 .lab-acc>summary b{display:block;font-size:16px;letter-spacing:.03em}
 .lab-acc>summary span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
-.lab-acc>summary>i,.lab-sub>summary>i{color:var(--muted);line-height:0;transition:transform .15s}
-.lab-acc[open]>summary>i,.lab-sub[open]>summary>i{transform:rotate(180deg)}
+.lab-acc>summary>i{color:var(--muted);line-height:0;transition:transform .15s}
+.lab-acc[open]>summary>i{transform:rotate(180deg)}
 .lab-acc-body{padding:0 12px 12px}
-.lab-acc-body>section .card,.lab-sub section .card{background:#0d1626}
-.lab-sub{border-top:1px solid var(--line)}
-.lab-sub>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-weight:600;cursor:pointer}
-.lab-sub>summary::-webkit-details-marker{display:none}
+.lab-acc-body>section .card{background:#0d1626}
 .lab-list{list-style:none;margin:0;padding:0}
 .lab-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .lab-list.col li{display:block}
@@ -444,7 +438,6 @@ body.lab .lab-dsec h4 span{font-weight:800}
 .lab-hitv{color:#7ee2a8;font-weight:700}
 .lab-live{border-color:#2f6b4f}
 .lab-pr .n em.lab-mn{color:#9fb0c8}
-.lab-pc-ch{font-size:10px;color:var(--muted);margin:3px 0 0 0;line-height:1.3}.lab-pc-ch b{color:var(--ink)}
 .lab-win{color:#7ee2a8;font-weight:700}
 .lab-games{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}.lab-gm{font-size:11px;background:#0d1626;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}.lab-gm.on{color:var(--ink);border-color:#2f6b4f}
 .lab-livecard .lab-ph{display:flex;align-items:center;justify-content:space-between;gap:8px}.lab-livecard h2{margin:0}
@@ -500,9 +493,6 @@ body.lab .lab-dsec h4 span{font-weight:800}
 .lab-tln{margin:4px 0 0;font-size:13px}
 .lab-tl .pos,.lab-tlt .pos{color:#3fb950}.lab-tl .neg,.lab-tlt .neg{color:#f85149}
 
-.lab-tpl .lab-stabs{margin:4px 0 6px}.lab-tpl .lab-tplh{margin:10px 0 5px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.lab-tpl .xi{gap:5px}.lab-tpl .chip{padding:5px 8px;font-size:12px}.lab-tpl .note{font-size:12px}
-.lab-tpl-x{display:none}
 #labTpl .lab-list li{padding:7px 0;font-size:13.5px}#labTpl .lab-list .lab-green{color:var(--green)}#labTpl .lab-list li span.note{width:auto;margin:0}
 #labTpl .lab-tplh{margin:12px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
 #labTpl .lab-stabs{margin:6px 0 4px}
@@ -602,16 +592,7 @@ table.lab-lt tr.me td{background:rgba(59,130,246,.12);font-weight:700}table.lab-
 .lab-cp4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}
 .lab-cp4>div{background:#0d1628;border:1px solid #22314d;border-radius:12px;padding:8px 8px;min-width:0}
 .lab-cp4 .note{display:block;margin:0;font-size:10.5px}.lab-cp4 b{font-size:1.05rem}
-table.lab-cpt{table-layout:fixed;width:100%}
-table.lab-cpt th:first-child{width:15%;text-align:left}table.lab-cpt th:last-child{width:11%}
-table.lab-cpt td.cpn{text-align:left;white-space:normal;line-height:1.25;font-size:12px;padding-left:4px;overflow-wrap:anywhere;vertical-align:top}
-table.lab-cpt th:not(:first-child){text-align:left}table.lab-cpt th:last-child{text-align:right}
-table.lab-cpt .pill{font-size:9.5px;padding:0 5px}
-table.lab-cpt .lab-det td{text-align:left;white-space:normal;font-size:11.5px;color:var(--muted);padding:2px 3px 8px}
-table.lab-cpt .lab-det[hidden]{display:none!important}
-table.lab-cpt .lab-inf{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:2px;padding:0;border:1px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;vertical-align:middle}
-table.lab-cpt .lab-inf[aria-expanded="true"]{background:var(--muted);color:var(--bg,#fff)}
-table.lab-cpt .pos,.lab-cp .pos{color:#3fb950}table.lab-cpt .neg,.lab-cp .neg{color:#f85149}
+.lab-cp .pos{color:#3fb950}.lab-cp .neg{color:#f85149}
 
 .track i.ai{background:var(--blue,#4C8DFF)}
 .cpv{margin:10px 0 6px}.cpv.ok b{color:var(--green)}.cpv.process b{color:var(--red)}.cpv.variance b{color:var(--yellow)}
@@ -681,6 +662,21 @@ details.nd-d>summary{list-style:none;cursor:pointer}details.nd-d>summary::-webki
 .nd-bar{padding:5px 0}.nd-bar i{display:block;height:6px;margin-top:5px;border-radius:3px;background:var(--line);overflow:hidden}.nd-bar u{display:block;height:100%;border-radius:3px;background:var(--blue,#4C8DFF)}
 .nd-how{padding:12px 14px;font-size:13px;line-height:1.45;color:var(--muted)}.nd-how summary{cursor:pointer;color:var(--ink);font-weight:600}.nd-how ul{margin:8px 0;padding-left:18px}.nd-how li{margin:0 0 6px}.nd-how p{margin:0}
 #news a{color:#7db8ff}
+/* narrow phones: these two tables were wider than a 320px screen (328 and 351px) and made the whole page scroll sideways */
+@media(max-width:350px){
+  #labTpl table.lab-tpt th,#labTpl table.lab-tpt td{padding-left:2px;padding-right:2px}
+  #labTpl table.lab-tpt th{font-size:9px;letter-spacing:0}
+  #labTpl table.lab-tpt td{font-size:11px}
+  .lab-cmp.lab-gap th,.lab-cmp.lab-gap td{padding-left:2px;padding-right:2px}
+  .lab-cmp.lab-gap th{font-size:9px;letter-spacing:0}
+}
+/* bigger tap area around the small round buttons; the button itself and the layout stay the same */
+.lab-dots,.lab-inf{position:relative}
+.lab-dots::after,.lab-inf::after{content:"";position:absolute;inset:-12px -12px}
+.lab-pr .lab-inf::after,.lab-atk .lab-inf::after{inset:-9px -12px}
+/* Free Hit planner while the best squad is worked out */
+.fh-wait{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;margin:0;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.5);padding:8px 12px;border-radius:10px;background:#16352e;color:#7dffc8;font-size:13px;font-weight:700;text-align:center}
+.fh-busy>.card{opacity:.6}
 /* "Why the gap" has seven columns: tighten it on the narrowest phones. */
 @media (max-width:340px){.lab-gap th,.lab-gap td{padding-left:2px;padding-right:2px;font-size:.68rem;letter-spacing:0}}
 .nd-s a{color:inherit;text-decoration:underline}

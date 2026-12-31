@@ -116,7 +116,8 @@ class Wiring(unittest.TestCase):
             html = (ROOT / page).read_text()
             self.assertIn('src="windows.js', html, page)
             self.assertIn('id="windowsHost"', html, page)
-            self.assertIn("buySellCard(D)+restDaysCard(D)", html, page)
+            for card in ("buySellCard(D)", "restDaysCard(D)"):          # each is built in its own guard
+                self.assertIn(card, html, page)
             self.assertIn('src="freehit-view.js', html, page)
             self.assertIn('renderFreeHitPlanner(D,"fh")', html, page)
 

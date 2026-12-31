@@ -234,7 +234,7 @@ window.planIntel = function(D){
     }
     action=follow?"MAKE":"ROLL";
     moveLine=follow?("Model pick: "+mv.map(m=>m.out+" → "+m.in).join(", ")+"."):"Roll. The model finds no move worth making.";
-    reason=follow?("+"+PL.gain+" expected points over rolling across GW"+PL.gws[0]+"-"+PL.gws[PL.gws.length-1]+" ("+PL.gain_extra+" of it from news, price, ownership and rivals). Only pull the trigger if you still like the buy after team news."):("Best plan found is "+(PL.gain>=0?"+":"")+PL.gain+" over rolling. Keep the free transfer.");
+    reason=follow?("+"+(PL.gain??"–")+" expected points over rolling across GW"+PL.gws[0]+"-"+PL.gws[PL.gws.length-1]+" ("+(PL.gain_extra??"–")+" of it from news, price, ownership and rivals). Only pull the trigger if you still like the buy after team news."):("Best plan found is "+(PL.gain>=0?"+":"")+PL.gain+" over rolling. Keep the free transfer.");
   }
   return {
     cleared:false,
