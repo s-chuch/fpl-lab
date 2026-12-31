@@ -1,104 +1,15 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 16:08 UTC",
+  "generated_at": "2026-12-31 17:42 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
-      "text": "B.Fernandes (MUN) \u2014 Leaning buy (1 buy mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
+      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
-        "Hub",
-        "Scout"
-      ],
-      "player": "B.Fernandes",
-      "club": "MUN",
-      "tags": [],
-      "id": 426,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "Bruno Fernandes is the only midfielder to register a higher xG tally (3.77) than his 3.45.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Midfielders Diego G\u00f3mez (\u00a35.1m) and Mateus Fernandes (\u00a35.5m) also collected DefCon points.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
-          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Adams",
-      "club": "BOU",
-      "tags": [],
-      "id": 73,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Tyler Adams (\u00a35.0m) is now up to 18 DefCon points for the campaign, the second-highest total among midfielders.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
-          "title": "FPL notes: Hill injury boost, Tavernier a sub + Kluivert still on pens"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Andrey Santos (MUN) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Andrey Santos",
-      "club": "MUN",
-      "tags": [],
-      "id": 162,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
-      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
+        "Ingenuity",
         "Scout"
       ],
       "player": "Calafiori",
@@ -143,44 +54,11 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Gibbs-White (NFO) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 4/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Fix",
-        "Scout"
-      ],
-      "player": "De Cuyper",
-      "club": "BHA",
-      "tags": [],
-      "id": 115,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "He is also ranked third for xG (2.46) with only Jayden Bogle (2.84) and Maxim De Cuyper (4.59) faring better.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 19: Top Five Picks"
-        },
-        {
-          "topic": "price",
-          "tone": "neutral",
-          "text": "Owners of Maxim De Cuyper (\u00a35.9m) can also consider themselves unfortunate.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
-          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "text": "Gibbs-White (NFO) \u2014 Leaning buy (1 buy, 1 captain mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Fix",
+        "Ingenuity",
         "Scout"
       ],
       "player": "Gibbs-White",
@@ -243,10 +121,10 @@ window.FPL_NEWS = {
         {
           "topic": "form",
           "tone": "neutral",
-          "text": "More eye-catching underlying stats from Gibbs-White, who has posted an xGI of 0.37+ in 15 of his 17 appearances.",
+          "text": "READ MORE: FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no Gibbs-White assist?",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
-          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-best-clean-sheet-odds-2",
+          "title": "FPL Gameweek 19: Best clean sheet odds"
         },
         {
           "topic": "price",
@@ -266,6 +144,267 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "good"
+    },
+    {
+      "text": "B.Fernandes (MUN) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Scout"
+      ],
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "tags": [],
+      "id": 426,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
+          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Bruno Fernandes is the only midfielder to register a higher xG tally (3.77) than his 3.45.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
+          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Barnes",
+      "club": "NEW",
+      "tags": [
+        "captain talk"
+      ],
+      "id": 453,
+      "verdict": "Leaning buy",
+      "stance": {
+        "buy": 1
+      },
+      "quotes": [
+        {
+          "source": "Fix",
+          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
+          "stance": [
+            "buy"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
+          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "READ MORE: Ipswich 0-4 Chelsea: Alonso on Pedro\u2019s fitness, Rogers haul + set-piece joy READ MORE: Newcastle 2-2 Nottm Forest: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-still-no-arsenal-shut-out-arteta-to-surely-rotate-in-gw19",
+          "title": "FPL notes: Still no Arsenal shut-out + Arteta to surely rotate in GW19?"
+        },
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
+          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "READ MORE: FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no Gibbs-White assist?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-best-clean-sheet-odds-2",
+          "title": "FPL Gameweek 19: Best clean sheet odds"
+        },
+        {
+          "topic": "price",
+          "tone": "good",
+          "text": "December 31 187 comments 31 December 2026 187 comments Harvey Barnes (\u00a36.8m) surged to the top of the Fantasy Premier League (FPL) midfield points table with his fourth double-digit haul of 2026/27.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
+          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Meanwhile, Gro\u00df has 108 points at \u00a36.4m and Harvey Barnes has 100 at \u00a36.7m.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/fpl-new-years-resolutions/",
+          "title": "10 FPL New Year\u2019s Resolutions for a Better 2027"
+        }
+      ],
+      "tone": "mixed"
+    },
+    {
+      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Bogle",
+      "club": "LEE",
+      "tags": [],
+      "id": 330,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Bogle wasn\u2019t far away from collecting an additional two points for defensive contributions, either.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "He is also ranked third for xG (2.46) with only Jayden Bogle (2.84) and Maxim De Cuyper (4.59) faring better.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 19: Top Five Picks"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "De Cuyper (BHA) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Fix",
+        "Ingenuity"
+      ],
+      "player": "De Cuyper",
+      "club": "BHA",
+      "tags": [],
+      "id": 115,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "He is also ranked third for xG (2.46) with only Jayden Bogle (2.84) and Maxim De Cuyper (4.59) faring better.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 19: Top Five Picks"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Elvedi (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Elvedi",
+      "club": "LEE",
+      "tags": [],
+      "id": 598,
+      "verdict": "Mentioned, no clear view",
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form FPL notes: Hull injury latest, Elvedi's appeal + Calvert-Lewin's away form Scout Notes FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s awa...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "However, Elvedi, who has firmly established himself in Daniel Farke\u2019s starting XI in recent months, could be an excellent alternative for those looking to free up funds elsewhere.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "The Bosnian averages 10.06 defensive contributions per 90 minutes, Elvedi 9.07.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Elvedi offers similar goal threat to his more popular teammate: 1.02 xG over the season compared to his fellow centre-half\u2019s 1.22.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Whilst many FPL managers have invested in Tarik Muharemovi\u0107 (\u00a35.5m), another route into the Leeds defence has opened up in recent weeks: Nico Elvedi (\u00a34.5m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Gro\u00df (BHA) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Gro\u00df",
+      "club": "BHA",
+      "tags": [],
+      "id": 124,
+      "verdict": "Leaning keep / hold",
+      "stance": {
+        "hold": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "So, let\u2019s see when it will be.\u201d \u2013 Fabian Hurzeler on how he will decide whether Pascal Gross and Luka Vuskovic can keep starting every game or not \u201cWe have to see who is the freshest, physically and mentally, to be in a good shape...",
+          "stance": [
+            "hold"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+          "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+        }
+      ],
+      "facts": [],
+      "tone": "neutral"
     },
     {
       "text": "Haaland (MCI) \u2014 Fitness or rotation doubts (2 captain, 2 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -469,23 +608,6 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Janelt (BRE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "Janelt",
-      "club": "BRE",
-      "tags": [],
-      "id": 98,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "Jo\u00e3o Pedro (CHE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -514,90 +636,169 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "McGinn (AVL) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Justin (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Hub",
+        "Ingenuity",
         "Scout"
       ],
-      "player": "McGinn",
-      "club": "AVL",
+      "player": "Justin",
+      "club": "LEE",
       "tags": [],
-      "id": 45,
+      "id": 332,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
       "facts": [
         {
-          "topic": "role",
+          "topic": "fixture",
           "tone": "neutral",
-          "text": "Pau Torres (\u00a34.4m) poked in from a corner and John McGinn (\u00a35.3m) \u2013 taking a third successive Villa penalty \u2013 netted a spot-kick to put the hosts 2-0 up.",
+          "text": "On the opposite flank, James Justin (\u00a34.6m) could easily have come away with two goals.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence",
-          "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Yet, each of their double-digit FPL scorers \u2013 Nico Elvedi, Anton Stach, James Justin and Sean Longstaff \u2013 was owned by fewer than 5% of managers.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
       "tone": "neutral"
     },
     {
-      "text": "Mendy (HUL) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Wirtz (LIV) \u2014 Fitness or rotation doubts (2 buy, 3 captain, 5 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Hub",
+        "Fix",
         "Scout"
       ],
-      "player": "Mendy",
-      "club": "HUL",
+      "player": "Wirtz",
+      "club": "LIV",
       "tags": [
-        "injury/doubt"
+        "captain talk",
+        "transfer target"
       ],
-      "id": 586,
-      "verdict": "Mentioned, no clear view",
+      "id": 366,
+      "verdict": "Fitness or rotation doubts",
       "stance": {
-        "risk": 1
+        "risk": 5,
+        "captain": 3,
+        "buy": 2
       },
       "quotes": [
         {
           "source": "Scout",
-          "text": "\u201cWe will have some players back for this \u2013 Brooke Norton-Cuffy and Lucas Gourna \u2013 and I expect Lewie Coyle will also be back in training on Thursday (after concussion protocols).\u201d \u2013 Sergej Jakirovi\u0107 However, Jakirovi\u0107 confirmed th...",
+          "text": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts Dugout Discussion Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts December 30...",
           "stance": [
             "risk"
           ],
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
-          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
+          "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
+        },
+        {
+          "source": "Fix",
+          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
+          "stance": [
+            "captain"
+          ],
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
+          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+        },
+        {
+          "source": "AAFPL",
+          "text": "Wirtz was the most obvious Liverpool selection , and injuries and uncertainty in the forward line means that Szoboszlai comes in for his security of minutes and diverse points scoring avenues.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw19-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW19 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "source": "Scout",
+          "text": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence",
+          "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?"
         }
       ],
       "facts": [
         {
           "topic": "fitness",
           "tone": "bad",
-          "text": "We have tomorrow a training session, then the trip to Sunderland, but tomorrow is the final decision [on] who will be available and who will play.\u201d \u2013 Sergej Jakirovic when asked about Hull\u2019s team news Based on previous updates, Oli McBurnie (thigh), Hidemasa M...",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
-          "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+          "text": "Wirtz was the most obvious Liverpool selection , and injuries and uncertainty in the forward line means that Szoboszlai comes in for his security of minutes and diverse points scoring avenues.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw19-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW19 Scout Picks Based on Stats, Analysis and Matchups"
         },
         {
           "topic": "fitness",
           "tone": "neutral",
-          "text": "\u201cWe will have some players back for this \u2013 Brooke Norton-Cuffy and Lucas Gourna \u2013 and I expect Lewie Coyle will also be back in training on Thursday (after concussion protocols).\u201d \u2013 Sergej Jakirovi\u0107 However, Jakirovi\u0107 confirmed that Mendy faces around four wee...",
+          "text": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
-          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence",
+          "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?"
+        },
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "As for Liverpool, Konstantinos Tsimikas, Ronald Araujo, Florian Wirtz and Bradley Barcola are back in the starting XI.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
+          "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Liverpool\u2019s next two opponents are Sunderland and Crystal Palace, giving Wirtz three consecutive fixtures against sides with defensive vulnerabilities.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "SZOBOSZLAI AT RIGHT-BACK = DEFCON POINTS Szoboszlai, again part of the back four in this match, teed up Wirtz and Alexis Mac Allister (\u00a35.4m) for goals with excellent passes from deep.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence",
+          "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Both players shone in FPL GW19, producing a combined 5 goal involvements between them in Liverpool\u2019s 2-5 victory over Aston Villa (2A for Szobo, 2A/1G for Wirtz).",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gw19-scout-picks-based-on-stats-analysis-and-matchups/",
+          "title": "FPL GW19 Scout Picks Based on Stats, Analysis and Matchups"
+        },
+        {
+          "topic": "captain",
+          "tone": "neutral",
+          "text": "FPL GW19 Captain Picks: Back Florian Wirtz?",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
+          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
         }
       ],
-      "tone": "bad"
-    },
+      "tone": "mixed"
+    }
+  ],
+  "split": [
     {
-      "text": "Muharemovi\u0107 (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Adams (BOU) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
-        "Hub",
         "Scout"
       ],
-      "player": "Muharemovi\u0107",
-      "club": "LEE",
+      "player": "Adams",
+      "club": "BOU",
       "tags": [],
-      "id": 334,
+      "id": 73,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
@@ -605,33 +806,14 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "He\u2019s now got 20 points for the season, the same number as Tarik Muharemovic (\u00a35.5m)!",
+          "text": "Tyler Adams (\u00a35.0m) is now up to 18 DefCon points for the campaign, the second-highest total among midfielders.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
-          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+          "title": "FPL notes: Hill injury boost, Tavernier a sub + Kluivert still on pens"
         }
       ],
       "tone": "neutral"
     },
-    {
-      "text": "N.Gonzalez (NEW) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "AAFPL",
-        "Hub",
-        "Scout"
-      ],
-      "player": "N.Gonzalez",
-      "club": "NEW",
-      "tags": [],
-      "id": 405,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    }
-  ],
-  "split": [
     {
       "text": "Alysson (AVL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
@@ -658,29 +840,20 @@ window.FPL_NEWS = {
       "tone": "bad"
     },
     {
-      "text": "Araujo (LIV) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Andrey Santos (MUN) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
-        "Hub",
+        "AAFPL",
         "Scout"
       ],
-      "player": "Araujo",
-      "club": "LIV",
+      "player": "Andrey Santos",
+      "club": "MUN",
       "tags": [],
-      "id": 579,
+      "id": 162,
       "verdict": "Mentioned, no clear view",
       "stance": {},
       "quotes": [],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "good",
-          "text": "As for Liverpool, Konstantinos Tsimikas, Ronald Araujo, Florian Wirtz and Bradley Barcola are back in the starting XI.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
-          "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
-        }
-      ],
-      "tone": "good"
+      "facts": [],
+      "tone": "neutral"
     },
     {
       "text": "Armstrong (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -789,94 +962,6 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "mixed"
-    },
-    {
-      "text": "Barnes (NEW) \u2014 Leaning buy (1 buy mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Barnes",
-      "club": "NEW",
-      "tags": [
-        "captain talk"
-      ],
-      "id": 453,
-      "verdict": "Leaning buy",
-      "stance": {
-        "buy": 1
-      },
-      "quotes": [
-        {
-          "source": "Fix",
-          "text": "\ud83c\udf84 FESTIVE OFFER: Get 30 days of Premium Plus for just \u00a31 \ud83d\udcf2 Get your FPL tools on the go with the free Fix app \ud83d\udc40 Get live alerts when elite FPL managers change their teams \ud83e\udde0 Find your next Gameweek move with our latest FPL tips and...",
-          "stance": [
-            "buy"
-          ],
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
-        }
-      ],
-      "facts": [
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "READ MORE: Ipswich 0-4 Chelsea: Alonso on Pedro\u2019s fitness, Rogers haul + set-piece joy READ MORE: Newcastle 2-2 Nottm Forest: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-still-no-arsenal-shut-out-arteta-to-surely-rotate-in-gw19",
-          "title": "FPL notes: Still no Arsenal shut-out + Arteta to surely rotate in GW19?"
-        },
-        {
-          "topic": "form",
-          "tone": "bad",
-          "text": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
-          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
-        },
-        {
-          "topic": "price",
-          "tone": "good",
-          "text": "December 31 187 comments 31 December 2026 187 comments Harvey Barnes (\u00a36.8m) surged to the top of the Fantasy Premier League (FPL) midfield points table with his fourth double-digit haul of 2026/27.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
-          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
-        }
-      ],
-      "tone": "mixed"
-    },
-    {
-      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Scout"
-      ],
-      "player": "Bogle",
-      "club": "LEE",
-      "tags": [],
-      "id": 330,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "fixture",
-          "tone": "neutral",
-          "text": "Bogle wasn\u2019t far away from collecting an additional two points for defensive contributions, either.",
-          "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
-          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
-        },
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "He is also ranked third for xG (2.46) with only Jayden Bogle (2.84) and Maxim De Cuyper (4.59) faring better.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 19: Top Five Picks"
-        }
-      ],
-      "tone": "neutral"
     },
     {
       "text": "Caicedo (CHE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -997,22 +1082,6 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Canvot (CRY) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Hub",
-        "Scout"
-      ],
-      "player": "Canvot",
-      "club": "CRY",
-      "tags": [],
-      "id": 203,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [],
-      "tone": "neutral"
-    },
-    {
       "text": "Christie (BOU) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -1058,6 +1127,96 @@ window.FPL_NEWS = {
         }
       ],
       "tone": "bad"
+    },
+    {
+      "text": "Delap (NFO) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Delap",
+      "club": "NFO",
+      "tags": [],
+      "id": 167,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "form",
+          "tone": "good",
+          "text": "Still, it wouldn\u2019t be \u2018MGW\u2019 without his owners bleating about more perceived misfortune; why wasn\u2019t he awarded the assist for Delap\u2019s goal?",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
+          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Liam Delap (\u00a35.3m) lashed in a loose ball to reduce the arrears before Gibbs-White latched onto a Burn error to race clear and score.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
+          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+        }
+      ],
+      "tone": "good"
+    },
+    {
+      "text": "Diomande (NFO) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Scout"
+      ],
+      "player": "Diomande",
+      "club": "NFO",
+      "tags": [
+        "injury/doubt",
+        "rotation risk"
+      ],
+      "id": 581,
+      "verdict": "Fitness or rotation doubts",
+      "stance": {
+        "risk": 2
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "It looks like he will miss a couple of games.\u201d \u2013 Oliver Glasner on Dan Ndoye Glasner hinted at other issues from the match, while Ousmane Diomande and Daniel Munoz missed out through illness and injury, respectively.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+          "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+        },
+        {
+          "source": "Scout",
+          "text": "It looks like he will miss a couple of games.\u201d \u2013 Oliver Glasner on Dan Ndoye Oliver Glasner hinted at other issues from the match, while Ousmane Diomande (\u00a35.3m) and Daniel Munoz (\u00a35.2m) missed out through illness and injury, resp...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
+          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+        }
+      ],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "It looks like he will miss a couple of games.\u201d \u2013 Oliver Glasner on Dan Ndoye Oliver Glasner hinted at other issues from the match, while Ousmane Diomande (\u00a35.3m) and Daniel Munoz (\u00a35.2m) missed out through illness and injury, respectively.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-burn-ban-boost-for-chelsea-10-goal-barnes-why-no-mgw-assist",
+          "title": "FPL notes: Burn ban boost for Chelsea, 10-goal Barnes + why no MGW assist?"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "\u201cWe hope he can play against Fulham and hopefully Ousmane Diomande is back.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+          "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+        }
+      ],
+      "tone": "bad"
     }
   ],
   "links": [
@@ -1085,28 +1244,13 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates"
+      "title": "FPL Gameweek 19: Best clean sheet odds",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-best-clean-sheet-odds-2"
     },
     {
       "source": "Scout",
-      "title": "FPL notes: Still no Arsenal shut-out + Arteta to surely rotate in GW19?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-still-no-arsenal-shut-out-arteta-to-surely-rotate-in-gw19"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL GW19 Scout Picks Based on Stats, Analysis and Matchups",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gw19-scout-picks-based-on-stats-analysis-and-matchups/"
-    },
-    {
-      "source": "AAFPL",
-      "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold",
-      "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence"
+      "title": "FPL Gameweek 19: Which teams are projected to score the most goals?",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-which-teams-are-projected-to-score-the-most-goals"
     }
   ],
   "no_new": false,

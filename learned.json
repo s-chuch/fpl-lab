@@ -1,7 +1,7 @@
 {
  "version": 1,
  "model": "m2",
- "updated": "2026-12-31T16:09:00+00:00",
+ "updated": "2026-12-31T17:43:06+00:00",
  "gws": [],
  "per_position": {
   "GKP": {
@@ -249,10 +249,10 @@
   "cap_slope": -0.432
  },
  "transfers": {
-  "n": 8,
-  "mult": 1.444,
+  "n": 9,
+  "mult": 1.474,
   "applied": false,
-  "ratio": 0.0
+  "ratio": 0.087
  },
  "start": {
   "25": {
