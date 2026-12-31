@@ -100,6 +100,25 @@ def atk_pts(st, el):
     return int(st.get("goals_scored") or 0) * GOAL_PTS.get((el or {}).get("element_type"), 4) + int(st.get("assists") or 0) * ASSIST_PTS
 
 
+def match_stats(x, el=None):
+    """One player's live stats with double gameweeks read match by match. FPL adds the matches up, but DEFCON points need the threshold inside one match
+    (6 + 6 earns nothing) and 45 + 45 minutes is a player who was rotated twice. `explain` lists the matches, and lists defensive contributions only
+    where they earned points; where they did not, the total is capped just under the threshold. Adds `per_match` = minutes in each match."""
+    st, ex = dict(x.get("stats") or {}), x.get("explain") or []
+    if len(ex) < 2:
+        return st
+    val = lambda f, k: [s.get("value") or 0 for s in f.get("stats") or [] if s.get("identifier") == k]
+    earned = [v for f in ex for v in val(f, "defensive_contribution")]
+    thr = DEFCON_THR.get((el or {}).get("element_type"), 12)
+    st["defensive_contribution"] = max(earned) if earned else min(int(st.get("defensive_contribution") or 0), thr - 1)
+    st["per_match"] = [sum(val(f, "minutes")) for f in ex]
+    return st
+
+
+def _settled(get, gw, boot_el):
+    return {x["id"]: match_stats(x, boot_el.get(x["id"])) for x in get(f"https://fantasy.premierleague.com/api/event/{gw}/live/").get("elements", [])}
+
+
 def grade_pick(cat, pick, live, fixtures, boot_el):
     """-> {hit, why} for one pick. live = {element id: stats}; fixtures = this gameweek's finished fixtures; boot_el = {id: element}."""
     if cat == "clean_sheets":
@@ -196,7 +215,7 @@ def grade(log, boot, get, process=None):
         if g.get("graded") or g["gw"] not in done:
             continue
         try:
-            live = {x["id"]: x["stats"] for x in get(f"https://fantasy.premierleague.com/api/event/{g['gw']}/live/").get("elements", [])}
+            live = _settled(get, g["gw"], boot_el)
             fixtures = [f for f in get(f"https://fantasy.premierleague.com/api/fixtures/?event={g['gw']}") if f.get("finished") or f.get("finished_provisional")]
         except Exception:
             continue
@@ -219,9 +238,12 @@ def grade(log, boot, get, process=None):
 
 
 def grade_rotation(pick, live):
-    """A predicted rotation came off when he did not start, or played under an hour."""
+    """A predicted rotation came off when he did not start, or played under an hour; in a double gameweek, when that happened in either match."""
     st = live.get(pick.get("id")) or {}
     starts, m = int(st.get("starts") or 0), int(st.get("minutes") or 0)
+    pm = st.get("per_match") or []
+    if m and pm and (starts < len(pm) or min(pm) < 60):
+        return {"hit": True, "why": "double gameweek: " + " and ".join(str(v) for v in pm) + f" min, {starts} start{'s' if starts != 1 else ''}"}
     if starts == 0:
         return {"hit": True, "why": "benched" if m == 0 else f"started on the bench, came on for {m} min"}
     if m < 60:
@@ -238,7 +260,7 @@ def grade_target(pick, live, boot_el=None):
 
 # ---------------------------------------------------------------- per-player snapshot (training data)
 PLAYER_FILE = Path(__file__).resolve().parent / "player_log.json"
-PLAYER_COLS = ["id", "team", "pos", "cost", "own", "form", "min", "xg90", "xa90", "fdr", "home", "mp", "avail", "xp", "p_goal", "p_assist", "p_gi", "p_cs", "p_dc", "t_rank", "t_score", "sh4", "sot4", "big4", "cc4", "bcc4", "p_start", "fac", "f_rest", "f_min", "f_rot", "e_own", "e_cap", "crowd", "haul"]
+PLAYER_COLS = ["id", "team", "pos", "cost", "own", "form", "min", "xg90", "xa90", "fdr", "home", "mp", "avail", "xp", "p_goal", "p_assist", "p_gi", "p_cs", "p_dc", "t_rank", "t_score", "sh4", "sot4", "big4", "cc4", "bcc4", "p_start", "fac", "f_rest", "f_min", "f_rot", "e_own", "e_cap", "crowd", "haul", "xp_adj"]
 OUTCOME_COLS = ["o_min", "o_goals", "o_assists", "o_dc", "o_pts", "o_start"]
 
 
@@ -258,11 +280,12 @@ def player_record(plog, gw, rows, now, model=None):
 def player_grade(plog, boot, get):
     """Append what each saved player did (minutes, goals, assists, defensive contributions, points) once FPL has settled the gameweek."""
     done = {e["id"] for e in boot["events"] if e.get("finished") and e.get("data_checked")}
+    boot_el = {e["id"]: e for e in boot["elements"]}
     for g in (plog.get("gws") or {}).values():
         if g.get("graded") or g["gw"] not in done:
             continue
         try:
-            live = {x["id"]: x["stats"] for x in get(f"https://fantasy.premierleague.com/api/event/{g['gw']}/live/").get("elements", [])}
+            live = _settled(get, g["gw"], boot_el)
         except Exception:
             continue
         for r in g["rows"]:
@@ -287,7 +310,7 @@ def grade_legacy(leg, boot, get):
         if g.get("graded") or g["gw"] not in done:
             continue
         try:
-            live = {x["id"]: x["stats"] for x in get(f"https://fantasy.premierleague.com/api/event/{g['gw']}/live/").get("elements", [])}
+            live = _settled(get, g["gw"], boot_el)
         except Exception:
             continue
         res = []

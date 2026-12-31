@@ -3,7 +3,7 @@
 Shared ledger for `s-chuch/fpl-lab` (keep under ~100 lines). Shawn's unified standard (Dec 28, 2026): **Claude** (~95%) builds features, model/backtest tuning, scrapers, CSS/UI and unit tests; **FPL Lab Keeper** (~5%) does audits, live Pages and Actions log checks, iPhone WebKit (390×844) QA and GitHub ops. Every UI/data change goes to **both** dashboards (`index.html`/`data.js` Shaaland `1360999`, `bacalhau.html`/`bacalhau-data.js` Bacalhau `1360920`); times in ET (`America/Toronto`); never touch `x-posts.js`; issue assignee is `s-chuch`; never commit secrets; every change adds a `changelog.js` entry and bumps its version. **All code, UI, model and workflow changes ship as a Pull Request** (no direct pushes to `main` that skip mobile WebKit QA); a PR labeled `needs-shawn` is a hard no-merge until Shawn approves. **Claude is in charge of QA** (Shawn, Dec 29): Claude runs the QA checks on every PR and posts a QA report as a PR comment; iPhone WebKit is not available in Claude's sandbox, so those checks stay with Shawn / FPL Lab Keeper (no GitHub listener or routine).
 
 ## Active Claim
-- Claude | review fixes in three PRs (1: one plan answer + AI chip rules, merged; 2: AI / rest-day / fixture logic, in review; 3: audits and grading) | `claude/intelligent-euler-8qr2tj` | Dec 31 3 PM ET
+- Claude | review fixes in three PRs (1: one plan answer + AI chip rules, merged; 2: AI / rest-day / fixture logic, merged; 3: audits and grading, in review) | `claude/intelligent-euler-8qr2tj` | Dec 31 3 PM ET
 
 ## Queue for Claude
 - **DONE, MERGED (PR #15, Dec 31) · v1.6.0 Intel > News overhaul** (approved by Shawn, Dec 29, 2026; v1.5.0 is merged). Rebuild `renderNews()` on BOTH dashboards, each with its own squad and targets; PR only, no merge before WebKit QA.
@@ -18,6 +18,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
+- **v1.11.1 reviews and grading (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Review > Captain and Bench, More > Plan > Wildcard. After GW19 settles: the captain Process pick equals the frozen recommendation. First double gameweek: DEFCON and rotation results.
 - **v1.11.0 return dates, windows, failed sources (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Strategy > Fixtures > Buy / Sell windows. After the first refresh on `main`: `team_recovery_cache.json` has a `sources` block with five competitions.
 - **v1.10.1 one plan answer (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Plan DO THIS tiles with a logged move, More > Plan > Next 2 GWs (all cards name the same moves), and on a match day reload while on Live (it should come back to Live). After GW19 settles: Bacalhau AI's GW20 plan offers no Free Hit, `learned.json` has `transfers_by_team`.
 - **v1.10.0 AI team / model fixes (PR #25, merged).** Not covered by Claude: Safari on a real iPhone, and the GW20 plan after a real chip week. After GW19 locks, check that Bacalhau's AI starts GW20 with its GW19 free transfers.
@@ -35,7 +36,8 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
-- Dec 31, 2026 · Claude · v1.11.0 (PR open): players count again from FPL's return date, approved AI hits survive later updates, blanks / doubles in Buy / Sell windows, last good copy when a cup feed or a league table fails.
+- Dec 31, 2026 · Claude · v1.11.1 (PR open): captain regret halved to the real figure, audits read the picked lineup with equal auto-sub rules, chip weeks out of you-vs-model, back-at-the-mean players shown, Wildcard tab labels, doubles graded per match, news page reads shared between sites.
+- Dec 31, 2026 · Claude · v1.11.0 (PR #27, merged): players count again from FPL's return date, approved AI hits survive later updates, blanks / doubles in Buy / Sell windows, last good copy when a cup feed or a league table fails.
 - Dec 31, 2026 · Claude · v1.10.1 (PR #26, merged): one transfer answer on every Plan card, corrected goal chances shown, no back-to-back AI Free Hit, per-team transfer learning, fresh bank in the planner, Live tab restored after reload.
 - Dec 31, 2026 · Claude · v1.9.0 (PR #23, merged): Team news section (`team_news.py`: Scout predicted line-ups, single-site injury lines), display only.
 - Dec 31, 2026 · Claude · v1.10.0 (PR #25, merged): chip-week free transfers, chip scheduling, doubt handling, planner rule for this gameweek only.

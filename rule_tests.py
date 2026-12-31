@@ -20,9 +20,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import ai_team
+import fpl_common
 from fplbase import get
 
-RULE_TESTS_VERSION = 1
+RULE_TESTS_VERSION = 2      # v2: the real XI is the one that was picked, before auto-subs
 FORM_DAYS = 30
 MIN_WEEKS = 8                      # before the page says anything about who is ahead (same bar as the Decision log)
 POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
@@ -197,7 +198,7 @@ def _compute(boot, team_id, todo, fetch, out_w, skipped):
             if code == 404:
                 return g, None, f"FPL has no squad for this gameweek (HTTP {code})", False
             return g, None, f"picks or live data unavailable ({type(e).__name__})", True
-        picks = sorted(pk.get("picks") or [], key=lambda p: p["position"])
+        picks = fpl_common.as_picked(pk)
         if len(picks) != 15:
             return g, None, f"the squad has {len(picks)} players, not 15", False
         eh = pk.get("entry_history") or {}

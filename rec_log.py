@@ -14,10 +14,12 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import ai_team
+import fpl_common
 
 ROOT = Path(__file__).resolve().parent
 ET = ZoneInfo("America/Toronto")
 HIT = 4
+PICKED = 1            # scored weeks without it still list your XI as it stood after auto-subs: filled again once
 XI_MIN = {"DEF": 3, "MID": 2, "FWD": 1}
 XI_MAX = {"DEF": 5, "MID": 5, "FWD": 3}
 POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
@@ -202,7 +204,7 @@ def score_entry(rec, actual, live):
         "chip": {"you": chip, "model": rec.get("chip")},
         "model_lines": [{k: l[k] for k in ("name", "pts", "mult", "played")} for l in m["lines"]],
         "model_bench_lines": _bench_lines(m),
-        "you_xi": [p["name"] for p in a_squad[:11]], "you_bench": [p["name"] for p in a_squad[11:]],
+        "you_xi": [p["name"] for p in a_squad[:11]], "you_bench": [p["name"] for p in a_squad[11:]], "picked": PICKED,
     }
     if y["gross"] != you_gross:
         out["you_check"] = y["gross"]     # our own recount of your picks, if it differs from FPL's total
@@ -219,8 +221,8 @@ def fill_lineup(e, boot, team_id, get):
     live = _live(get, e["gw"])
     m = _side(e["squad"], e["xi"], e["bench"], e["captain"], e["vice"], e.get("chip"), e.get("hit_cost", 0), live)
     name = {el["id"]: el["web_name"] for el in boot["elements"]}
-    picks = sorted(get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{e['gw']}/picks/").get("picks") or [], key=lambda p: p["position"])
-    e["score"]["model_bench_lines"] = _bench_lines(m)
+    picks = fpl_common.as_picked(get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{e['gw']}/picks/"))
+    e["score"]["model_bench_lines"], e["score"]["picked"] = _bench_lines(m), PICKED
     e["score"]["you_xi"] = [name.get(p["element"]) for p in picks[:11]]
     e["score"]["you_bench"] = [name.get(p["element"]) for p in picks[11:]]
 
@@ -232,9 +234,10 @@ MIN_CLEAN_WEEKS = 8      # fewer clean weeks than this is too few to call a winn
 
 def _counts(e):
     """A scored week counts towards the comparison only when it is like for like: a real frozen recommendation (not rebuilt afterwards from an
-    old snapshot) and no Wildcard / Free Hit played by the manager (those weeks are a different decision, not a transfer comparison)."""
+    old snapshot) and no chip played by the manager: the model side never plays one, so a Bench Boost would credit your bench to your lineup, a Triple
+    Captain your third multiple to your captaincy, and a Wildcard / Free Hit week is a different decision altogether."""
     s = e.get("score") or {}
-    return (not e.get("backfilled") and (s.get("chip") or {}).get("you") not in ("wildcard", "freehit")
+    return (not e.get("backfilled") and not (s.get("chip") or {}).get("you")
             and (e.get("code_sha") or "")[:7] not in KNOWN_ISSUES)
 
 
@@ -270,7 +273,7 @@ def totals(log):
     t["disagree"] = dis
     t["all"] = {"gws": len(scored), "you": sum(e["score"]["you"] for e in scored), "model": sum(e["score"]["model"] for e in scored)}
     t["excluded"] = {"backfilled": sum(1 for e in scored if e.get("backfilled")),
-                     "chip": sum(1 for e in scored if not e.get("backfilled") and (e["score"].get("chip") or {}).get("you") in ("wildcard", "freehit")),
+                     "chip": sum(1 for e in scored if not e.get("backfilled") and (e["score"].get("chip") or {}).get("you")),
                      "known_issue": sum(1 for e in scored if not e.get("backfilled") and (e.get("code_sha") or "")[:7] in KNOWN_ISSUES)}
     diffs = [e["score"]["diff"] for e in rows]
     n = len(diffs)
@@ -301,7 +304,7 @@ def _actual(get, boot, team_id, gw):
         now_ids = {p["element"] for p in pk.get("picks") or []}
         if before:
             transfers = net_moves(before, now_ids, pos, name)
-    picks = [{**p, "pos": pos.get(p["element"]), "name": name.get(p["element"])} for p in pk.get("picks") or []]
+    picks = [{**p, "pos": pos.get(p["element"]), "name": name.get(p["element"])} for p in fpl_common.as_picked(pk)]
     return {"picks": picks, "chip": pk.get("active_chip"), "points": eh.get("points"), "hit_cost": eh.get("event_transfers_cost") or 0,
             "transfers": transfers}
 
@@ -347,7 +350,7 @@ def update(log, data, boot, team_id, get, now=None, sha=None):
                 e["scored_at_et"] = et_text(now)
             except Exception as ex:
                 e["score_error"] = f"{type(ex).__name__}: {str(ex)[:160]}"
-        if e.get("status") == "scored" and e.get("score") and "model_bench_lines" not in e["score"] and e.get("squad") and not e.get("backfilled"):
+        if e.get("status") == "scored" and e.get("score") and e["score"].get("picked") != PICKED and e.get("squad") and not e.get("backfilled"):
             try:
                 fill_lineup(e, boot, team_id, get)
             except Exception as ex:

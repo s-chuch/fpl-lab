@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "regression_log.json"
 BASELINE = ROOT / "regression_baseline.json"
-MAX_TRACKED = 45
+MAX_TRACKED = 45         # rows on the page
 BACK_AT = 1.0            # |gap| under this = back to the mean
 MOVE = 0.5               # last-four-gameweek swing needed to call a player heating up or cooling down
 KEEP_BACK_GWS = 3        # a player stays on the page this many gameweeks after he is back to the mean
@@ -108,10 +108,11 @@ def build_regression(boot, xg, get, last_gw, log_path=LOG, baseline_path=BASELIN
     log = load_log(log_path)
     flagged = log.get("flagged") or {}
     ids, owned = _ids(boot, xg)
+    n_now = len(ids)
     for k in flagged:                                     # earlier flags stay on the page until they have been back to the mean for a while
         if int(k) not in ids:
             ids.append(int(k))
-    ids = ids[:MAX_TRACKED]
+    listed = set(ids[:n_now])
     els = {e["id"]: e for e in boot["elements"]}
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
     pos_of = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
@@ -164,5 +165,9 @@ def build_regression(boot, xg, get, last_gw, log_path=LOG, baseline_path=BASELIN
         base = json.loads(Path(baseline_path).read_text())
     except (OSError, ValueError):
         base = None
+    # Every flagged player is measured, so one who left the lists because he is back to normal is seen; only then is the page cut to MAX_TRACKED:
+    # yours and those back at the mean always stay, then today's lists, then the widest gaps.
+    rows.sort(key=lambda r: (not (r["yours"] or r["status"] == "back"), r["id"] not in listed, -abs(r["gap"])))
+    rows = rows[:MAX_TRACKED]
     rows.sort(key=lambda r: (r["status"] == "back", -abs(r["gap"])))
     return {"gw": last_gw, "rows": rows, "baseline": base}

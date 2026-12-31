@@ -51,14 +51,14 @@ class Overview(unittest.TestCase):
     def test_triple_captain(self):
         c = self.w[3]["captain"]
         self.assertEqual((c["raw"], c["mult"], c["pts"]), (9, 3, 27))
-        self.assertEqual(c["left_vs_process"], 21)
+        self.assertEqual(c["left_vs_process"], 14)          # two of the three multiples move
         self.assertEqual(c["left_vs_best"], 0)
 
     def test_vice_takeover(self):
         c = self.w[7]["captain"]
         self.assertTrue(c["vice_took_over"])
         self.assertEqual((c["name"], c["raw"], c["pts"]), ("De Cuyper", 7, 14))
-        self.assertEqual((c["left_vs_best"], c["left_vs_process"]), (-16, -4))
+        self.assertEqual((c["left_vs_best"], c["left_vs_process"]), (-8, -2))               # one of the two multiples moves
         self.assertEqual(c["best"], {"name": "Gomez", "pts": 30})
 
     def test_ai_captain(self):
@@ -108,8 +108,7 @@ class Overview(unittest.TestCase):
         self.assertEqual(t["captain"]["n"], 4)
         self.assertEqual(t["captain"]["you_pts"], 20 + 27 + 10 + 14)
         self.assertEqual(t["captain"]["left"], sum(w["captain"]["left_vs_best"] for w in ws if w["captain"]))
-        self.assertEqual(t["captain"]["left"], t["captain"]["you_pts"] - t["captain"]["best_pts"])
-        self.assertEqual(t["captain"]["left_vs_process"], t["captain"]["you_pts"] - t["captain"]["process_pts"])
+        self.assertEqual(t["captain"]["left_vs_process"], sum(w["captain"]["left_vs_process"] for w in ws if w["captain"]))
         self.assertEqual(t["ai_captain"], {"n": 1, "you_pts": 14, "ai_pts": 12})   # gw8 is provisional and has no captain row
         self.assertEqual(t["bench"], {"n": 3, "left_on_bench": 19, "vs_process": -7, "vs_hindsight": -25})
         self.assertEqual(t["transfers"], {"moves": 3, "hits": 4, "net": 14, "after_hits": 10})

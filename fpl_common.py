@@ -764,3 +764,15 @@ def build_themes(blobs, gw, player_index, unit="sites", checked=None):
         (agreed if is_agreed else split).append(item)
     concept_agreed, concept_split = concept_themes(blobs, gw, unit)
     return (agreed + concept_agreed)[:15], (split + concept_split)[:10]
+
+
+def as_picked(entry_picks):
+    """The 15 picks in the order the manager set them. After a gameweek FPL swaps the two players of every auto-sub in /picks/, so position <= 11 then
+    means "ended up scoring", not "was picked to start". `multiplier` is left alone: it says who really scored."""
+    picks = [dict(p) for p in (entry_picks or {}).get("picks") or []]
+    by = {p["element"]: p for p in picks}
+    for sub in reversed((entry_picks or {}).get("automatic_subs") or []):
+        a, b = by.get(sub.get("element_in")), by.get(sub.get("element_out"))
+        if a and b:
+            a["position"], b["position"] = b["position"], a["position"]
+    return sorted(picks, key=lambda p: p.get("position") or 99)

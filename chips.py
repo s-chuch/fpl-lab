@@ -1,5 +1,6 @@
 """Chips and free transfers: per-half chip history, chip results, Free Hit / Wildcard audit, free-transfer ledger, chip strategy."""
 from __future__ import annotations
+import fpl_common
 from fplbase import *
 from fplbase import _warn, _fixtures_for
 
@@ -293,7 +294,7 @@ def build_fh_audit(boot, team_id, chips_used, chip_key="freehit", label="FH", pr
         own auto-sub and captain-fallback rules - no hindsight reshuffle. A Triple Captain played the
         week before is not carried over (the captain counts double)."""
         import ai_team
-        picks = sorted(pk.get("picks") or [], key=lambda p: p.get("position") or 99)
+        picks = fpl_common.as_picked(pk)
         squad = [{"id": p["element"], "name": elements[p["element"]]["web_name"], "pos": POS[elements[p["element"]]["element_type"]]}
                  for p in picks if p["element"] in elements]
         plan = {"squad": squad, "xi": [p["element"] for p in picks if (p.get("position") or 99) <= 11 and p["element"] in elements],
