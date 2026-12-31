@@ -51,6 +51,22 @@ def gw_ease(cell):
     return round(sum(vals) / len(vals), 2) if vals else None
 
 
+BLANK_EASE = 4.0        # a gameweek with no match offers nothing, like a very hard one (fixture swing counts it as 0 too)
+
+
+def gw_rating(cell):
+    """What a gameweek is worth on the same 1-5 scale, counting matches as fixture swing does (sum of 4 - difficulty): a blank is BLANK_EASE, a double is
+    easier than either match alone, and never rated worse than its better match."""
+    vals = []
+    for f in cell.get("fixtures") or []:
+        e = gw_ease({"fixtures": [f]})
+        if e is not None:
+            vals.append(e)
+    if not vals:
+        return None if cell.get("fixtures") else BLANK_EASE
+    return round(max(1.0, min(min(vals), 4.0 - sum(4.0 - v for v in vals))), 2)
+
+
 def easy_runs(eases, easy_max=EASY_MAX):
     """[(start, end)] index ranges of 2+ consecutive easy gameweeks. Blanks break a run."""
     runs, i, n = [], 0, len(eases)
@@ -68,7 +84,7 @@ def easy_runs(eases, easy_max=EASY_MAX):
 
 
 def classify(eases, own, easy_max=EASY_MAX):
-    """Buy / Prepare / Hold / Sell / Avoid for one club, plus a short reason."""
+    """Buy / Prepare / Hold / Sell / Avoid for one club, plus a short reason. An easier fixture never makes the label worse."""
     runs = easy_runs(eases, easy_max)
     near = _mean(eases[:3])
     first = eases[0] if eases else None
@@ -80,13 +96,13 @@ def classify(eases, own, easy_max=EASY_MAX):
         a = min(soon)
         b = next(b for s, b in runs if s == a)
         return "Prepare", f"easy run starts in {a} GW{'s' if a > 1 else ''} ({b - a + 1} GWs)", runs
-    if first is not None and first <= easy_max:
-        return ("Sell" if own else "Avoid"), "easy this GW only, then harder", runs
+    later = [x for x, _ in runs if x > PREPARE_WITHIN]
+    more = f"; easy run from +{min(later)} GWs" if later else ""
+    easy_first = first is not None and first <= easy_max
     if near is not None and near >= HARD_NEAR:
-        later = [a for a, b in runs if a > PREPARE_WITHIN]
-        why = "hard next 3 GWs" + (f"; easy run only from +{min(later)} GWs" if later else "; no easy run ahead")
+        why = ("easy this GW, then hard" if easy_first else "hard next 3 GWs") + (more or "; no easy run ahead")
         return ("Sell" if own else "Avoid"), why, runs
-    return "Hold", "mixed fixtures, no clear window", runs
+    return "Hold", ("easy this GW, then mixed" if easy_first else "mixed fixtures, no clear window") + more, runs
 
 
 def build_fixture_windows(swing, window=WINDOW):
@@ -96,7 +112,7 @@ def build_fixture_windows(swing, window=WINDOW):
     clubs = []
     for c in swing["clubs"]:
         cells = (c.get("cells") or [])[:window]
-        eases = [gw_ease(x) for x in cells]
+        shown, eases = [gw_ease(x) for x in cells], [gw_rating(x) for x in cells]      # the figure on the page, and the one the label uses
         own = int(c.get("own") or 0)
         label, why, runs = classify(eases, own)
         out_cells = []
@@ -105,7 +121,7 @@ def build_fixture_windows(swing, window=WINDOW):
             out_cells.append({
                 "gw": x.get("gw"),
                 "fx": [f"{f.get('opp')} ({f.get('side')})" for f in x.get("fixtures") or []],
-                "ease": eases[i],
+                "ease": shown[i],
                 "easy": eases[i] is not None and eases[i] <= EASY_MAX,
                 "run": in_run,
                 "blank": not (x.get("fixtures") or []),

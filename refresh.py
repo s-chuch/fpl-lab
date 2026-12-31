@@ -140,6 +140,12 @@ def pick_lineup(players, gw_key):
     rest_of = [p["name"] for _s, p in sorted([(_s, p) for pos in ("DEF", "MID", "FWD") for _s, p in ranked[pos] if p["name"] not in started()], key=lambda x: x[0], reverse=True)]
     return picked[:11], (rest_gk + rest_of)[:4]
 
+def _ahead(boot, gw):
+    """How many gameweeks after the next open one `gw` is (0 for the next one or an earlier one)."""
+    nxt = deadline_state(boot).get("next_gw")
+    return max(0, gw - nxt) if nxt else 0
+
+
 def _lineup_by_xp(boot, gw, players, teams, inputs=None):
     """The XI, bench order, captain and vice for a gameweek, all from the program's expected-points model
     (ai_team.player_values with the same Understat / rotation / congestion inputs the AI team uses): the best legal XI
@@ -149,7 +155,7 @@ def _lineup_by_xp(boot, gw, players, teams, inputs=None):
         import ai_team
         uwins, risk, _live = inputs or ({}, {}, None)
         played = max(1, sum(1 for e in boot["events"] if e.get("finished")))
-        vals = ai_team.player_values(boot, fixture_scan(gw, teams), {}, played, uwins, risk)
+        vals = ai_team.player_values(boot, fixture_scan(gw, teams), {}, played, uwins, risk, ahead=_ahead(boot, gw))
         ids = [p["id"] for p in players]
         if len(ids) != 15 or any(i not in vals for i in ids):
             return None
@@ -175,7 +181,7 @@ def _armband_by_xp(boot, gw, xi, players, teams, inputs=None):
         uwins, risk, _live = inputs or ({}, {}, None)
         finished = sum(1 for e in boot["events"] if e.get("finished"))
         played = max(1, finished)
-        vals = ai_team.player_values(boot, fixture_scan(gw, teams), {}, played, uwins, risk)
+        vals = ai_team.player_values(boot, fixture_scan(gw, teams), {}, played, uwins, risk, ahead=_ahead(boot, gw))
         by_name = {p["name"]: p["id"] for p in players}
         clean = [bare(x) for x in xi]
         ids = [by_name[n] for n in clean if by_name.get(n) in vals]
@@ -1254,7 +1260,7 @@ def _prefetch_picks(entries, gw, workers=6):
     with ThreadPoolExecutor(max_workers=workers) as ex:
         return dict(ex.map(one, list(entries)))
 
-def analyze_leagues(boot, entry, team_id, picks_gw, deadline_passed=False, my_last_gw_pts=None, last_fin_gw=None, next_fixture_map=None):
+def analyze_leagues(boot, entry, team_id, picks_gw, deadline_passed=False, my_last_gw_pts=None, last_fin_gw=None, next_fixture_map=None, prev=None):
     teams = {t["id"]: t for t in boot["teams"]}
     elements = {e["id"]: e for e in boot["elements"]}
     classic = entry.get("leagues", {}).get("classic") or []
@@ -1281,11 +1287,18 @@ def analyze_leagues(boot, entry, team_id, picks_gw, deadline_passed=False, my_la
     tracked = [x for x in classic if x.get("id") in tracked_ids]
     tracked.sort(key=lambda x: 0 if x.get("id") == 125784 else 1)
     for L in tracked:
+        stale_since = None
         try:
             rows = (get(f"https://fantasy.premierleague.com/api/leagues-classic/{L['id']}/standings/?page_standings=1").get("standings") or {}).get("results") or []
         except Exception as e:
-            _warn(f"analyze_leagues: could not load standings for league {L['id']}: {e}")
-            continue
+            # The members barely change, so last run's table still says whose squads to read: ownership, rivals and the defend / chase signal stay right,
+            # only the points in the table are one run old. Dropping the league used to switch the transfer advice to "chase" without a word.
+            old = next((x for x in (prev or {}).get("mini") or [] if x.get("id") == L["id"]), {})
+            rows = [{"rank": r.get("rank"), "entry_name": r.get("team"), "total": r.get("pts"), "entry": r["entry"]} for r in old.get("table") or [] if r.get("entry")]
+            _warn(f"analyze_leagues: could not load standings for league {L['id']}{', using the last table' if rows else ''}: {e}")
+            if not rows:
+                continue
+            stale_since = old.get("stale_since") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         table = [{"rank": r.get("rank"), "team": r.get("entry_name"), "pts": r.get("total"), "me": r.get("entry") == team_id, "entry": r.get("entry")} for r in rows[:15]]
         counts, n, owned_by, cap_by = {}, 0, {}, {}
         member_squads = []
@@ -1357,6 +1370,8 @@ def analyze_leagues(boot, entry, team_id, picks_gw, deadline_passed=False, my_la
             "deadline_passed": bool(deadline_passed),
             "picks_unlocked": bool(deadline_passed and picks_available > 0),
         }
+        if stale_since:
+            league_obj["stale_since"] = stale_since
         if deadline_passed:
             # Prefer rank order for display
             member_squads.sort(key=lambda s: (s.get("rank") is None, s.get("rank") or 999))
@@ -1516,11 +1531,13 @@ def main(team_id=TEAM_ID, out_path=None):
     next_fixture_map = fixture_map(ds["next_gw"], teams_by_id) if ds["next_gw"] else None
     def _leagues():
         out = analyze_leagues(boot, entry, team_id, league_picks_gw, deadline_passed=bool(ds["deadline_passed"]),
-                              my_last_gw_pts=my_last_gw_pts, last_fin_gw=last_fin, next_fixture_map=next_fixture_map)
+                              my_last_gw_pts=my_last_gw_pts, last_fin_gw=last_fin, next_fixture_map=next_fixture_map, prev=existing.get("leagues"))
         if not out["mini"] and (existing.get("leagues") or {}).get("mini"):
             raise RuntimeError("no mini-league standings could be loaded")      # keeps the previous tables
         return out
     leagues = section("leagues", _leagues, fallback={"mini": [], "public": []})
+    if health["leagues"]["ok"] and any(l.get("stale_since") for l in leagues["mini"]):
+        health["leagues"] = {"ok": True, "stale": True, "note": "standings not loaded for " + ", ".join(str(l.get("name")) for l in leagues["mini"] if l.get("stale_since")) + "; last table used"}
     counts_by_league = leagues.pop("_counts_by_league", {})  # transient, not serialized into data.js
     caps = section("captain_audit", captain_audit, boot, team_id, fallback=[])
     data = existing or {}
@@ -1573,6 +1590,8 @@ def main(team_id=TEAM_ID, out_path=None):
     data["defcon"] = section("defcon", build_defcon, boot, team_id, plan.get("squad_from_gw"), exclude=owned, fallback={})
     data["rotation_risk"] = section("rotation_risk", build_rotation_risk, boot, team_id, plan.get("squad_from_gw"), team_recovery=team_recovery.get("teams"), target_gw=team_recovery.get("target_gw"), fallback={})
     data["team_recovery"] = team_recovery
+    if team_recovery.get("stale"):
+        health["team_recovery"] = {"ok": True, "stale": True, "note": "; ".join(team_recovery["stale"])}
     # name -> position for every player (None where two players share a name in different positions): lets the
     # Plan tab's transfer advice only ever swap like for like
     _pos = {}

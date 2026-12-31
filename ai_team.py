@@ -485,19 +485,23 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, 
         f1, f2 = fix_next.get(el["team"], []), fix_after.get(el["team"], [])
         uw = (uwins or {}).get(el["id"])
         mins = minutes_model.minute_probs(el, rstats.get(el["id"]), tmatches.get(el["team"]))       # None without history: the old mp formula runs
-        m1 = model_xp(el, f1, gws_played, uw, recent, mins) * av * factor
+        days = lambda fx: [x["date"] for x in fx if x.get("date")]
+        av1 = fitness.ahead_avail(el, av, ahead, days(f1))
+        av2 = fitness.ahead_avail(el, av, ahead + 1, days(f2))
+        full = model_xp(el, f1, gws_played, uw, recent, mins) * factor
+        m1 = full * av
         ep = _f(el.get("ep_next"), None) if el.get("ep_next") not in (None, "") else None
         # ep_next mirrors recent form this season (a light recency nudge) and is per fixture, so it is scaled
         # by fitness and by the number of fixtures like the model's own figure
         xp1 = ((1 - EP_NEXT_WEIGHT) * m1 + EP_NEXT_WEIGHT * ep * factor * len(f1)) if ep is not None and f1 else m1      # FPL's ep_next already includes its own chance-of-playing
-        av1, av2, av3 = (fitness.fade(av, ahead + k) for k in range(3))
-        xp1 = xp1 / av * av1 if av > 0 else 0.0
+        xp1 = xp1 / av * av1 if av > 0 else full * av1       # out now, back by then: the model's own figure (his ep_next is 0)
         xp2 = model_xp(el, f2, gws_played, uw, recent, mins) * av2 * factor
         raw1 = xp1
         f3 = (fix_third or {}).get(el["team"], []) if fix_third is not None else None
+        av3 = fitness.ahead_avail(el, av, ahead + 2, days(f3 or []))
         xp3 = (model_xp(el, f3, gws_played, uw, recent, mins) * av3 * factor) if f3 is not None else None
         pos_ = POS[el["element_type"]]
-        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent, mins), pos_) * factor, pos_) * av1 if (f1 and av > 0) else 0.0
+        haul = haul_cal(haul_chance(model_outlook(el, f1, gws_played, uw, recent, mins), pos_) * factor, pos_) * av1 if (f1 and av1 > 0) else 0.0
         xp1, xp2 = adjust_xp(pos_, xp1, av1), adjust_xp(pos_, xp2, av2)
         xp3 = xp2 if xp3 is None else adjust_xp(pos_, xp3, av3)
         label = " + ".join(f"{fx['opp']} ({fx['side']})" for fx in f1) or "Blank"
@@ -505,7 +509,7 @@ def player_values(boot, fix_next, fix_after, gws_played, uwins=None, risk=None, 
             "id": el["id"], "name": el["web_name"], "pos": POS[el["element_type"]], "team": el["team"],
             "club": teams[el["team"]], "cost": el["now_cost"] / 10, "xp": round(xp1, 2), "xp_raw": round(raw1, 2), "xp2": round(xp2, 2), "xp3": round(xp3, 2),
             "value": xp1 + NEXT_WEIGHT * xp2, "fixture": label, "fdr": (f1[0].get("fdr") if f1 else None),
-            "avail": av, "status": el.get("status"), "news": el.get("news") or "", "owned": _f(el.get("selected_by_percent")),
+            "avail": av if av > 0 else av1, "status": el.get("status"), "news": el.get("news") or "", "owned": _f(el.get("selected_by_percent")),
             "risks": flags, "adj_factors": adjf, "haul": round(haul, 3),
         }
     return out
@@ -783,7 +787,9 @@ def keep_previous(state, vals, prev, new_plan, signals=None):
 
 
 def _net_gain(moves):
-    return sum(m["gain"] for m in moves) - HIT_COST * sum(1 for m in moves if m["hit"])
+    """What a set of moves is worth. A hit counts as the gate judged it, net of the 4 over HIT_HORIZON gameweeks: on this gameweek's gain alone every
+    approved hit looked like a loss, so a hit that appeared after the first plan of the week was always thrown out again."""
+    return sum((m["hit_net"] if m.get("hit_net") is not None else m["gain"] - HIT_COST) if m["hit"] else m["gain"] for m in moves)
 
 
 # --------------------------------------------------------------------------- plans

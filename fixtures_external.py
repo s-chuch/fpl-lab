@@ -243,11 +243,31 @@ def next_deadline(boot, now):
     return None, None
 
 
+def _keep_source(cache, competition, year, now, got):
+    """Remember a cup or European competition's matches, so one failed fetch does not make clubs that just played midweek look rested."""
+    cache.setdefault("sources", {})[competition] = {"year": year, "fetched_at": now.isoformat(),
+                                                    "matches": [[sn, m["date"].isoformat(), m["opponent"], bool(m["played"])] for sn, m in got]}
+
+
+def _last_good(cache, competition, year, now):
+    """(matches, note) from the last good fetch of this season. A match that has kicked off since then counts as played."""
+    src = (cache.get("sources") or {}).get(competition) or {}
+    if src.get("year") != year:
+        return [], f"{competition} not loaded and no earlier copy"
+    out = []
+    for sn, when, opp, played in src["matches"]:
+        d = datetime.fromisoformat(when)
+        out.append((sn, {"date": d, "competition": competition, "opponent": opp, "played": played or d < now - timedelta(hours=IN_PROGRESS_HOURS)}))
+    return out, f"{competition} not loaded, using the copy from {src['fetched_at'][:16].replace('T', ' ')} UTC"
+
+
 def get_team_recovery(boot, existing, now=None):
     """Entry point for refresh.py's main(). Returns
     {"fetched_at", "teams": {short_name: record}}; refetches the four feeds
     only if the last fetch is older than REFETCH_MINUTES. If the Premier League
-    feed fails the previous result is kept (never replaced by partial data)."""
+    feed fails the previous result is kept. When a European or cup source fails its last
+    good matches are used (kept in `existing["sources"]`, which the caller saves) and
+    the result lists it under "stale"."""
     now = now or datetime.now(timezone.utc)
     prev = (existing or {}).get("team_recovery") or {}
     target_gw, anchor = next_deadline(boot, now)
@@ -257,16 +277,28 @@ def get_team_recovery(boot, existing, now=None):
     except ValueError:
         pass
     idx = build_name_index(boot["teams"])
-    per_club, pl_ok, pl_seen = {}, False, set()
+    per_club, pl_ok, pl_seen, stale = {}, False, set(), []
+    cache = existing if isinstance(existing, dict) else {}
+    year = season_year(now)
+    def fall_back(competition):
+        got, note = _last_good(cache, competition, year, now)
+        _warn(note)
+        stale.append(note)
+        for sn, m in got:
+            per_club.setdefault(sn, []).append(m)
     for competition, slug in FEEDS:
         try:
             rows = _fetch_feed(slug, season_year(now))
         except (urllib.error.URLError, OSError, ValueError) as e:
             _warn(f"{slug} feed failed: {e}")
+            if slug != "epl":
+                fall_back(competition)
             continue
         pl_ok = pl_ok or slug == "epl"
         got = matches_from_feed(rows, competition, idx)
         _log.info(f"{slug}: {len(rows)} rows, {len(got)} PL-club matches")
+        if slug != "epl":
+            _keep_source(cache, competition, year, now, got)
         for sn, m in got:
             per_club.setdefault(sn, []).append(m)
             if slug == "epl":
@@ -278,9 +310,11 @@ def get_team_recovery(boot, existing, now=None):
             text = _fetch_wiki_wikitext(tmpl.format(y=y, yy=yy(y)))
         except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
             _warn(f"{competition} wikipedia page failed: {e}")
+            fall_back(competition)
             continue
         got = matches_from_wikitext(text, competition, idx)
         _log.info(f"{competition} (wikipedia): {len(got)} PL-club matches")
+        _keep_source(cache, competition, year, now, got)
         for sn, m in got:
             per_club.setdefault(sn, []).append(m)
     if not pl_ok:
@@ -289,4 +323,4 @@ def get_team_recovery(boot, existing, now=None):
     if missing:
         _warn(f"no Premier League feed match for: {', '.join(missing)} (rename? add to NAME_HINTS)")
     teams = {sn: r for sn, r in ((sn, recovery_from_matches(ms, now, anchor)) for sn, ms in per_club.items()) if r}
-    return {"schema": SCHEMA, "fetched_at": now.isoformat(), "target_gw": target_gw, "anchor": anchor.isoformat() if anchor else None, "teams": teams}
+    return {"schema": SCHEMA, "fetched_at": now.isoformat(), "target_gw": target_gw, "anchor": anchor.isoformat() if anchor else None, "teams": teams, **({"stale": stale} if stale else {})}

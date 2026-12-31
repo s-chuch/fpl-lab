@@ -47,11 +47,11 @@
 <div style="${GRID(gws.length,46)}">${gws.map(g=>`<div style="${LBL}">GW${E(g)}</div>`).join("")}${gws.map((g,i)=>fxCell((c.cells||[])[i])).join("")}</div></div>`;
     }).join("");
     return `<div class="card" data-buysell="1"><h2>Buy / Sell windows${W.gw?` · from GW${E(W.gw)}`:""}</h2>
-<p class="note">Fixture-ease runs for the next ${gws.length} gameweeks, from the lab's own fixture ratings (1 easiest – 5 hardest). A boxed run is 2+ easy gameweeks (ease ${E(W.easy_max??2.6)} or lower) in a row.</p>
+<p class="note">Fixture-ease runs for the next ${gws.length} gameweeks, from the lab's own fixture ratings (1 easiest – 5 hardest). A boxed run is 2+ easy gameweeks (ease ${E(W.easy_max??2.6)} or lower) in a row. A double counts both matches and a blank counts as hard.</p>
 ${groups}
 <h3>All clubs</h3>
 <div class="bs-grid" style="overflow-x:auto;-webkit-overflow-scrolling:touch">${body}</div>
-<ul class="legend-list"><li>Buy: an easy run starts this gameweek. Prepare: an easy run starts within the next 2 gameweeks.</li><li>Sell: a club ${own()} whose fixtures turn hard (easy this week only, or hard over the next 3). Avoid: the same fixtures for a club ${bac()?"Bacalhau doesn't":"you don't"} own.</li><li>Hold: mixed fixtures with no clear window. Clubs ${own()} are marked &bull;n and highlighted.</li></ul></div>`;
+<ul class="legend-list"><li>Buy: an easy run starts this gameweek. Prepare: an easy run starts within the next 2 gameweeks.</li><li>Sell: a club ${own()} whose fixtures turn hard (hard on average over the next 3). Avoid: the same fixtures for a club ${bac()?"Bacalhau doesn't":"you don't"} own.</li><li>Hold: mixed fixtures with no clear window. Clubs ${own()} are marked &bull;n and highlighted.</li></ul></div>`;
   };
 
   const REST_BG={"dark-green":"rgba(22,120,70,.75)","light-green":"rgba(61,220,151,.32)",yellow:"rgba(230,195,92,.40)",red:"rgba(232,93,76,.50)"};
