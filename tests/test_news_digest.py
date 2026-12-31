@@ -283,14 +283,32 @@ class Agreement(unittest.TestCase):
         self.assertEqual(nd.agree_of(p[4], "injury")["fit"], "agrees")
         self.assertEqual(nd.agree_of(p[4], "good")["fit"], "differs")
 
-    def test_split_is_info_and_one_site_or_no_view_gives_nothing(self):
-        p = nd.theme_press(self.c, self.th(split=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b"], "facts": []}],
+    def test_emerging_theme_with_two_sites_uses_its_verdict_and_odd_cases_give_nothing(self):
+        # news.js "split" means "emerging" (exactly 2 sites), not that the sites disagree: two sites that both lean sell must read as a sell consensus
+        p = nd.theme_press(self.c, self.th(split=[{"id": 3, "verdict": "Leaning sell / avoid", "sources": ["a", "b"], "facts": []},
+                                                  {"id": 6, "verdict": "Mixed: some say buy, some say sell", "sources": ["a", "b"], "facts": []}],
                                            agreed=[{"id": 4, "verdict": "Leaning buy", "sources": ["a"], "facts": []},
                                                    {"id": 5, "verdict": "Mentioned, no clear view", "sources": ["a", "b", "c"], "facts": []}]))
         s = nd.agree_of(p[3], "good")
-        self.assertEqual((s["label"], s["fit"], s["view"]), ("sites split", "info", "split"))
+        self.assertEqual((s["label"], s["fit"], s["view"]), ("2 sites lean sell", "differs", "sell"))
+        self.assertEqual(nd.agree_of(p[3], "bad")["fit"], "agrees")
+        self.assertIsNone(nd.agree_of(p[6], "good"))               # a mixed verdict is no consensus either way
+        self.assertIsNone(nd.agree_of(p[6], "bad"))
         self.assertIsNone(nd.agree_of(p[4], "good"))               # one site only
         self.assertNotIn(5, p)                                     # no clear view dropped
+
+    def test_the_theme_more_sites_back_wins_when_a_player_is_in_both_lists(self):
+        p = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b", "c"], "facts": []}],
+                                           split=[{"id": 3, "verdict": "Leaning sell / avoid", "sources": ["a", "b"], "facts": []}]))
+        self.assertEqual((p[3]["verdict"], len(p[3]["names"])), ("Leaning buy", 3))
+
+    def test_a_broken_row_or_group_never_stops_the_other_pills(self):
+        press = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b", "c"], "facts": []}]))
+        groups = {"squad": {"captains": [{"name": "no id"}, {"id": 3}], "scorers": [], "good": [], "bad": [], "injuries": None},
+                  "targets": None}
+        nd.attach_agreement(groups, press)
+        self.assertEqual(groups["squad"]["captains"][1]["agree"]["label"], "3 sites lean buy")
+        self.assertNotIn("agree", groups["squad"]["captains"][0])
 
     def test_attach_covers_every_section_by_id_and_a_stale_scrape_gives_no_tag(self):
         def rows():

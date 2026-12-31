@@ -265,7 +265,9 @@ def theme_press(c, themes):
             seen.add(k)
             facts.append({"text": t[:200], "tone": f.get("tone"), "source": f.get("source") or "", "url": f.get("url") or "", "topic": f.get("topic")})
         names = sorted({str(n) for n in it.get("sources") or [] if n})
-        out[i] = {"verdict": str(it.get("verdict") or "").split(" (")[0], "sites": len(it.get("sources") or []), "facts": facts, "at": gen,
+        if i in out and len(out[i]["names"]) >= len(names):
+            continue                                    # the same player in both lists: keep the theme more sites back
+        out[i] = {"verdict": str(it.get("verdict") or "").split(" (")[0], "sites": len(names), "facts": facts, "at": gen,
                   "names": names, "kind": kind}
     return out
 
@@ -279,8 +281,8 @@ _POSITIVE, _NEGATIVE = {"buy", "keep"}, {"sell", "doubts"}
 def view_of(verdict):
     """'buy' / 'sell' / 'keep' / 'doubts' from a news.js verdict string, else None ('Mentioned, no clear view' and unknowns)."""
     v = str(verdict or "").lower()
-    if v.startswith("mentioned") or "no clear" in v:
-        return None
+    if v.startswith("mentioned") or "no clear" in v or v.startswith("mixed"):
+        return None                                      # "Mixed: some say buy, some say sell" is no consensus either way
     if "fitness" in v or "rotation" in v:
         return "doubts"
     if "sell" in v or "avoid" in v:
@@ -298,16 +300,11 @@ def agree_of(t, section):
     if not t or len(t.get("names") or []) < AGREE_MIN_SITES:
         return None
     sites = len(t["names"])
-    if t.get("kind") == "split":
-        view, label = "split", "sites split"
-    else:
-        view = view_of(t.get("verdict"))
-        if not view:
-            return None
-        label = f"{sites} sites {_VIEW_TEXT[view]}"
-    if view == "split":
-        fit = "info"
-    elif section == "injury":
+    view = view_of(t.get("verdict"))                    # kind "split" in news.js means "emerging" (exactly 2 sites), not that the sites disagree
+    if not view:
+        return None
+    label = f"{sites} sites {_VIEW_TEXT[view]}"
+    if section == "injury":
         fit = "agrees" if view == "doubts" else "info"
     elif section == "bad":
         fit = "agrees" if view in _NEGATIVE else "differs"
@@ -318,11 +315,16 @@ def agree_of(t, section):
 
 def attach_agreement(groups, press_t):
     """Set `agree` on every row of every section of both groups (one helper, so no section is forgotten). Matching is by FPL id."""
-    for G in groups.values():
+    for G in (groups or {}).values():
+        if not isinstance(G, dict):
+            continue
         for sec, rows in (("injury", (G.get("injuries") or {}).get("out", []) + (G.get("injuries") or {}).get("doubt", [])),
                           ("good", G.get("captains", []) + G.get("scorers", []) + G.get("good", [])), ("bad", G.get("bad", []))):
             for r in rows:
-                a = agree_of(press_t.get(r["id"]), sec)
+                try:
+                    a = agree_of(press_t.get(r.get("id")), sec)
+                except Exception:                       # one odd row must not take the whole digest down
+                    a = None
                 if a:
                     r["agree"] = a
                 else:
