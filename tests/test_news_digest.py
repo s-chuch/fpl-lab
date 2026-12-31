@@ -209,20 +209,6 @@ class GoodBad(unittest.TestCase):
         self.assertEqual(good, [])
         self.assertIn("Haaland", [r["name"] for r in bad] + [])
 
-    def test_targets_buy_avoid(self):
-        pool = [{"id": 9, "start": 90, "trend": {"dir": "up"}}, {"id": 10, "start": 60, "trend": {"dir": "flat"}}, {"id": 4, "start": 95, "trend": {"dir": "down", "why": ["form 2 vs 5"]}},
-                {"id": 5, "start": 90, "trend": {}}, {"id": 99, "start": 90}]
-        buys = {9: {"gw": 18, "out": "Rival", "gain": 1.0, "n": 2}, 5: {"gw": 19, "out": "X", "gain": 2.0, "n": 2}}
-        buy, avoid = nd.target_good_bad(self.c, [9, 10, 4, 5], buys, pool, {})
-        self.assertEqual([r["name"] for r in buy], ["Taker"])                        # flagged planned buy (Hurt) is not a buy; weak start / falling are not buys
-        names = {r["name"]: r for r in avoid}
-        self.assertIn("Hurt", names)
-        self.assertIn("check this before using the transfer", names["Hurt"]["reason"])
-        self.assertIn("Rival", names)
-        self.assertIn("Barnes", names)
-        self.assertNotIn("Taker", names)
-
-
 class Whole(unittest.TestCase):
     def data(self):
         return {"deadline": {"next_gw": 18},
@@ -231,20 +217,15 @@ class Whole(unittest.TestCase):
                 "predictions": {"chances": {"Haaland|NEW": [61, 5, 62], "Taker|IPS": [33, 3, 35]}},
                 "model_scoring": {"players": {"goal": {"bins": [[0, 0.05, 100, 0.02, 0.03], [0.35, 1.0, 94, 0.505, 0.298]]}}}}
 
-    def test_shape_and_squad_targets_are_separate(self):
+    def test_shape(self):
         out = nd.build(boot(), self.data(), vals(), {}, {}, NOW)
         self.assertNotIn("error", out)
         self.assertEqual(out["plan_captain"], "Haaland")
         self.assertEqual(out["generated_et"], "Dec 29, 12:00 PM ET")
-        self.assertEqual(set(out["groups"]), {"squad", "targets"})
+        self.assertEqual(set(out["groups"]), {"squad"})
         for g in out["groups"].values():
-            self.assertEqual(set(g), {"injuries", "captains", "scorers", "good", "bad", "team_news"})
-        sq = {r["id"] for sec in ("captains", "scorers", "good", "bad") for r in out["groups"]["squad"][sec]}
-        tg = {r["id"] for sec in ("captains", "scorers", "good", "bad") for r in out["groups"]["targets"][sec]}
-        self.assertFalse(sq & tg)                                                    # a squad player is never also a target
+            self.assertEqual(set(g), {"injuries", "captains", "scorers", "good", "bad"})
         self.assertEqual(out["groups"]["squad"]["captains"][0]["name"], "Haaland")
-        self.assertIn("35%+", out["goal_note"])
-        self.assertIn("30%", out["goal_note"])
 
     def test_never_raises(self):
         out = nd.build({}, {}, {}, None, None, NOW)                 # nothing to read: an empty digest, not a crash
@@ -254,86 +235,6 @@ class Whole(unittest.TestCase):
 
     def test_load_js_missing_file(self):
         self.assertEqual(nd.load_js(ROOT / "nope.js", "X"), {})
-
-
-class Agreement(unittest.TestCase):
-    """The agreement pill on every row: 2+ sites, real view, fit against the section, matched by FPL id, fresh scrape only."""
-    def setUp(self):
-        self.c = nd._Ctx(boot(), {}, vals(), NOW)
-
-    def th(self, **kw):
-        t = {"generated_at": "2026-12-29 16:00 UTC", "agreed": [], "split": []}
-        t.update(kw)
-        return t
-
-    def test_three_sites_lean_buy_agrees_in_good_differs_in_bad(self):
-        p = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning buy (1 buy mentions)", "sources": ["Scout", "Fix", "AAFPL"], "facts": []}]))
-        g = nd.agree_of(p[3], "good")
-        self.assertEqual((g["sites"], g["label"], g["fit"], g["names"]), (3, "3 sites lean buy", "agrees", ["AAFPL", "Fix", "Scout"]))
-        self.assertEqual(nd.agree_of(p[3], "bad")["fit"], "differs")
-        self.assertEqual(nd.agree_of(p[3], "injury")["fit"], "info")
-
-    def test_sell_and_doubts(self):
-        p = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning sell / avoid", "sources": ["a", "b"], "facts": []},
-                                                   {"id": 4, "verdict": "Fitness or rotation doubts", "sources": ["a", "b", "c", "d"], "facts": []}]))
-        self.assertEqual(nd.agree_of(p[3], "bad")["fit"], "agrees")
-        self.assertEqual(nd.agree_of(p[3], "good")["fit"], "differs")
-        self.assertEqual(nd.agree_of(p[3], "good")["label"], "2 sites lean sell")
-        self.assertEqual(nd.agree_of(p[4], "injury")["label"], "4 sites flag fitness doubts")
-        self.assertEqual(nd.agree_of(p[4], "injury")["fit"], "agrees")
-        self.assertEqual(nd.agree_of(p[4], "good")["fit"], "differs")
-
-    def test_emerging_theme_with_two_sites_uses_its_verdict_and_odd_cases_give_nothing(self):
-        # news.js "split" means "emerging" (exactly 2 sites), not that the sites disagree: two sites that both lean sell must read as a sell consensus
-        p = nd.theme_press(self.c, self.th(split=[{"id": 3, "verdict": "Leaning sell / avoid", "sources": ["a", "b"], "facts": []},
-                                                  {"id": 6, "verdict": "Mixed: some say buy, some say sell", "sources": ["a", "b"], "facts": []}],
-                                           agreed=[{"id": 4, "verdict": "Leaning buy", "sources": ["a"], "facts": []},
-                                                   {"id": 5, "verdict": "Mentioned, no clear view", "sources": ["a", "b", "c"], "facts": []}]))
-        s = nd.agree_of(p[3], "good")
-        self.assertEqual((s["label"], s["fit"], s["view"]), ("2 sites lean sell", "differs", "sell"))
-        self.assertEqual(nd.agree_of(p[3], "bad")["fit"], "agrees")
-        self.assertIsNone(nd.agree_of(p[6], "good"))               # a mixed verdict is no consensus either way
-        self.assertIsNone(nd.agree_of(p[6], "bad"))
-        self.assertIsNone(nd.agree_of(p[4], "good"))               # one site only
-        self.assertNotIn(5, p)                                     # no clear view dropped
-
-    def test_the_theme_more_sites_back_wins_when_a_player_is_in_both_lists(self):
-        p = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b", "c"], "facts": []}],
-                                           split=[{"id": 3, "verdict": "Leaning sell / avoid", "sources": ["a", "b"], "facts": []}]))
-        self.assertEqual((p[3]["verdict"], len(p[3]["names"])), ("Leaning buy", 3))
-
-    def test_a_broken_row_or_group_never_stops_the_other_pills(self):
-        press = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b", "c"], "facts": []}]))
-        groups = {"squad": {"captains": [{"name": "no id"}, {"id": 3}], "scorers": [], "good": [], "bad": [], "injuries": None},
-                  "targets": None}
-        nd.attach_agreement(groups, press)
-        self.assertEqual(groups["squad"]["captains"][1]["agree"]["label"], "3 sites lean buy")
-        self.assertNotIn("agree", groups["squad"]["captains"][0])
-
-    def test_attach_covers_every_section_by_id_and_a_stale_scrape_gives_no_tag(self):
-        def rows():
-            r = lambda i: {"id": i, "name": "x"}
-            return {"squad": {"injuries": {"out": [r(4)], "doubt": [r(3)]}, "captains": [r(3)], "scorers": [r(3)], "good": [r(3)], "bad": [r(3)]},
-                    "targets": {"injuries": {"out": [], "doubt": []}, "captains": [], "scorers": [], "good": [r(3)], "bad": []}}
-        th = self.th(agreed=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b"], "facts": []}])
-        g = rows()
-        nd.attach_agreement(g, nd.theme_press(self.c, th))
-        s = g["squad"]
-        self.assertEqual([x["agree"]["fit"] for x in (s["captains"][0], s["scorers"][0], s["good"][0], s["bad"][0], s["injuries"]["doubt"][0])],
-                         ["agrees", "agrees", "agrees", "differs", "info"])
-        self.assertNotIn("agree", s["injuries"]["out"][0])         # another player id with the same name: no tag (matched by id only)
-        self.assertEqual(g["targets"]["good"][0]["agree"]["label"], "2 sites lean buy")
-        th["generated_at"] = "2026-12-25 16:00 UTC"
-        g = rows()
-        nd.attach_agreement(g, nd.theme_press(self.c, th))
-        self.assertFalse(any("agree" in x for x in s_rows(g)))
-
-    def test_page_shows_the_pill_and_the_note(self):
-        js = (ROOT / "dashboard-common.js").read_text()
-        row = js[js.index("function ndTags"):js.index("function ndList")]
-        self.assertIn("r.agree", row)
-        self.assertIn("Sites: ", row)          # names open on tap: iOS has no hover
-        self.assertIn("sites lean buy", js)
 
 
 class CleanFacts(unittest.TestCase):
@@ -359,7 +260,9 @@ class PageCode(unittest.TestCase):
         a, b = self.js.index("function labNews"), self.js.index("// ---------------------------------------------------------------- PREDICTIONS")
         self.assertNotIn("'${", self.js[a:b])                       # the old single-quoted string that printed "${newsStale(N)...}"
         self.assertNotIn("Theirs", self.js)
-        self.assertNotIn("agreed", self.js[self.js.index("function ndRow"):self.js.index("function renderSetPieces")])
+        news = self.js[self.js.index("function ndTeamLabel"):self.js.index("function renderSetPieces")]
+        for w in ("news_digest", "xP", "captains", "scorers", "agreed"):      # Intel > News carries no model output
+            self.assertNotIn(w, news)
 
     def test_wording_comes_from_the_w_table(self):
         self.assertIn('"Squad":"My squad"', (ROOT / "index.html").read_text())

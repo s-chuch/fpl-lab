@@ -72,11 +72,11 @@ class MainRun(unittest.TestCase):
     """Whole main() with every fetch mocked: a dead site is recorded; a site with no recent article is not a failure."""
     def run_main(self, fetch, health_path, today_health=None):
         import os
-        old = (ns.fetch_html, ns.HEALTH_PATH, ns.SEEN_PATH, ns.NEWS_PATH, ns.load_player_index, ns.event_window, ns.site_listings)
+        old = (ns.fetch_html, ns.HEALTH_PATH, ns.SEEN_PATH, ns.NEWS_PATH, ns.PLAYERS_PATH, ns.load_player_index, ns.event_window, ns.site_listings)
         with tempfile.TemporaryDirectory() as d:
             ns.fetch_html = fetch
             ns.HEALTH_PATH = Path(d) / "health.json"
-            ns.SEEN_PATH, ns.NEWS_PATH = Path(d) / "seen.json", Path(d) / "news.js"
+            ns.SEEN_PATH, ns.NEWS_PATH, ns.PLAYERS_PATH = Path(d) / "seen.json", Path(d) / "news.js", Path(d) / "players.json"
             ns.load_player_index = lambda: []
             ns.event_window = lambda prev: (18, None)
             ns.site_listings = lambda gw: [("Dead", "https://dead.test/"), ("Quiet", "https://quiet.test/")]
@@ -86,7 +86,7 @@ class MainRun(unittest.TestCase):
                 ns.main()
                 return ns.load_health(), ns.NEWS_PATH.read_text()
             finally:
-                (ns.fetch_html, ns.HEALTH_PATH, ns.SEEN_PATH, ns.NEWS_PATH, ns.load_player_index, ns.event_window, ns.site_listings) = old
+                (ns.fetch_html, ns.HEALTH_PATH, ns.SEEN_PATH, ns.NEWS_PATH, ns.PLAYERS_PATH, ns.load_player_index, ns.event_window, ns.site_listings) = old
 
     def test_dead_site_recorded_quiet_site_not(self):
         calls = []

@@ -1873,8 +1873,7 @@ def main(team_id=TEAM_ID, out_path=None):
         return movers.build(boot, vals, ids, [p["id"] for p in ai_plan.get("squad") or []], gw, before or None, gw - 2)
     data["movers"] = section("movers", _movers, fallback=None)
     def _news_digest():
-        """Intel > News and the Plan tab's FPL NEWS card: injuries, captains, goal chances and good / bad players for this team's
-        squad and its transfer targets, from the model's own numbers and FPL's status fields (news_digest.py, no network)."""
+        """The Plan tab's FPL NEWS card: injuries, captains, goal chances and good / bad players for this team's squad, from the model's own numbers and FPL's status fields (news_digest.py, no network)."""
         import ai_team, news_digest
         gw = (data.get("deadline") or {}).get("next_gw")
         if not gw:
@@ -1887,6 +1886,14 @@ def main(team_id=TEAM_ID, out_path=None):
             raise RuntimeError(out["error"])
         return out
     data["news_digest"] = section("news_digest", _news_digest, fallback=None)
+    def _news_page():
+        """Intel > News: only what the scraped sites wrote (news_page.py, no network, no model numbers)."""
+        import news_digest, news_page
+        out = news_page.build(boot, data, news_page.load_themes(ROOT, load_fresh_themes(ROOT)), news_digest.load_js(ROOT / "exa-news.js", "EXA_NEWS"))
+        if out.get("error"):
+            raise RuntimeError(out["error"])
+        return out
+    data["news_page"] = section("news_page", _news_page, fallback=None)
     def _freehit_pool():
         """Free Hit tab planner: per-GW model projections for every player, next 6 open GWs, plus the FH budget."""
         import freehit_planner

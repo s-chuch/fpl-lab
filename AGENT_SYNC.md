@@ -18,6 +18,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
+- **v2.0.0 News from the scraped sites only (PR from `claude/nice-archimedes-j0m1cn`).** Real iPhone WebKit 390x844: Intel > News, both buttons, '2 more' and 'Show N more' folds, the Injury tab link.
 - **v1.9.0 Team news (PR from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows `team_news.py: 20 club(s) on Scout's line-ups page` (0 would mean Scout blocks GitHub or changed its page). When Scout updates for the coming gameweek, Intel > News says 'N of 15 start'. Real iPhone WebKit 390x844: Team news section on both pages, source links open.
 - **v1.8.0 News reading (PR #22 from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows no site error and the 'general article(s) not counted as coverage' line names only evergreen pieces. In real iPhone WebKit 390x844 on both pages, Intel > News: no advert or '187 comments' text, pills fit. Fewer pills than before is expected.
 - **v1.7.0 News layout + v1.6.5 reliability.** Claude QA: Chromium and Playwright WebKit at 390 / 320 px on both pages. Not covered: Safari on a real iPhone (tap a More row, switch My squad / Transfer targets), and the live workflow on a real match day (it should stop after the last match).
@@ -31,7 +32,8 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
-- Dec 31, 2026 · Claude · v1.9.0 (PR open): Team news section (`team_news.py`: Scout predicted line-ups, single-site injury lines), display only.
+- Dec 31, 2026 · Claude · v2.0.0 (PR open): Intel > News shows only scraped sentences (`news_page.py`), your squad + every other player written about.
+- Dec 31, 2026 · Claude · v1.9.0 (PR #23, merged): Team news section (`team_news.py`: Scout predicted line-ups, single-site injury lines), display only.
 - Dec 31, 2026 · Claude · v1.8.0 (PR #22, merged): news cues tied to the right player, curly apostrophes, clean article text, two agreeing sites needed before news moves points.
 - Dec 31, 2026 · Claude · v1.7.0 + v1.6.5 (PR #21): News page shows answers first; reliability fixes; real names removed from the data files.
 - Dec 31, 2026 · Claude · v1.6.1-1.6.3 (PR #19, merged): Exa paused line styled as a note, agreement pill on News rows, Scout feed paging so deadline-day and older posts are not missed.
