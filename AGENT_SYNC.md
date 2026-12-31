@@ -18,6 +18,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
+- **v1.9.0 Team news (PR from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows `team_news.py: 20 club(s) on Scout's line-ups page` (0 would mean Scout blocks GitHub or changed its page). When Scout updates for the coming gameweek, Intel > News says 'N of 15 start'. Real iPhone WebKit 390x844: Team news section on both pages, source links open.
 - **v1.8.0 News reading (PR #22 from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows no site error and the 'general article(s) not counted as coverage' line names only evergreen pieces. In real iPhone WebKit 390x844 on both pages, Intel > News: no advert or '187 comments' text, pills fit. Fewer pills than before is expected.
 - **v1.7.0 News layout + v1.6.5 reliability.** Claude QA: Chromium and Playwright WebKit at 390 / 320 px on both pages. Not covered: Safari on a real iPhone (tap a More row, switch My squad / Transfer targets), and the live workflow on a real match day (it should stop after the last match).
 - **v1.6.4 review fixes (PR open, needs Shawn's go-ahead).** Not covered by Claude's QA (no WebKit): iPhone WebKit 390×844 on both pages: Shaaland Plan > Next 2 GWs 'Do this' card (league rank, chips line) and the 'WC names' counts. After merge: refresh green, no failed `_health`; Bacalhau AI GW20 plan starts with the same free transfers as GW19. The other review findings are not fixed yet.
@@ -30,7 +31,8 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
-- Dec 31, 2026 · Claude · v1.8.0 (PR #22): news cues tied to the right player, curly apostrophes, clean article text, two agreeing sites needed before news moves points.
+- Dec 31, 2026 · Claude · v1.9.0 (PR open): Team news section (`team_news.py`: Scout predicted line-ups, single-site injury lines), display only.
+- Dec 31, 2026 · Claude · v1.8.0 (PR #22, merged): news cues tied to the right player, curly apostrophes, clean article text, two agreeing sites needed before news moves points.
 - Dec 31, 2026 · Claude · v1.7.0 + v1.6.5 (PR #21): News page shows answers first; reliability fixes; real names removed from the data files.
 - Dec 31, 2026 · Claude · v1.6.1-1.6.3 (PR #19, merged): Exa paused line styled as a note, agreement pill on News rows, Scout feed paging so deadline-day and older posts are not missed.
 - Dec 31, 2026 · Claude · v1.6.4 (PR open): 'Do this' card built from data, owners counted from league squads (no news-driven Wildcard), AI no extra free transfer after FH/WC, wildcard recompute failure no longer drops a refresh, Triple Captain line while in play.

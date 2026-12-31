@@ -238,7 +238,7 @@ class Whole(unittest.TestCase):
         self.assertEqual(out["generated_et"], "Dec 29, 12:00 PM ET")
         self.assertEqual(set(out["groups"]), {"squad", "targets"})
         for g in out["groups"].values():
-            self.assertEqual(set(g), {"injuries", "captains", "scorers", "good", "bad"})
+            self.assertEqual(set(g), {"injuries", "captains", "scorers", "good", "bad", "team_news"})
         sq = {r["id"] for sec in ("captains", "scorers", "good", "bad") for r in out["groups"]["squad"][sec]}
         tg = {r["id"] for sec in ("captains", "scorers", "good", "bad") for r in out["groups"]["targets"][sec]}
         self.assertFalse(sq & tg)                                                    # a squad player is never also a target
