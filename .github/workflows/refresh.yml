@@ -232,8 +232,10 @@ jobs:
               # on main, so take the REMOTE copy and recompute the generated blocks
               # (recommend, worth_tracker) from that squad instead of reverting the edit.
               git checkout origin/main -- $WILD
-              python wildcard_recommend.py bacalhau-wildcard.js
-              python wildcard_recommend.py shaaland-wildcard.js
+              # A failure here (FPL refusing the request) must not stop the push: keep the remote copy.
+              for f in $WILD; do
+                python wildcard_recommend.py "$f" || { echo "::warning::wildcard recompute failed for $f"; git checkout origin/main -- "$f"; }
+              done
               git add $WILD
               if ! git diff --staged --quiet; then
                 git commit -m "Recompute wildcard recommendations on current squad"
@@ -256,7 +258,7 @@ jobs:
       # Last on purpose: the data above is already committed, so a failure here turns the run red
       # (and emails you) without blocking the refresh.
       - name: Fail the run if a builder failed
-        if: steps.gate.outputs.run != 'false' && steps.pull.outputs.failed != ''
+        if: always() && steps.gate.outputs.run != 'false' && steps.pull.outputs.failed != ''
         run: |
           echo "::error::failed: ${{ steps.pull.outputs.failed }}"
           exit 1

@@ -991,6 +991,10 @@ def update(state, ctx):
             if int(k) in vals:
                 vals[int(k)]["e_cap"] = round(c / _el["n"], 3)
         if not (plan and plan["locked"]):
+            # A Free Hit / Wildcard week adds no new free transfer: the next week starts with what the chip week had.
+            last = state.get("history", {}).get(f"gw{target - 1}") or {}
+            if last.get("chip") in ("freehit", "wildcard") and last.get("ft_before") is not None:
+                state["ft"] = last["ft_before"]
             prev = plan
             ref = ctx.get("model_ref")
             plan = make_plan(target, deadline, vals, state, ctx.get("uwins"), now, ctx.get("signals"))
