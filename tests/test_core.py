@@ -296,7 +296,7 @@ class PlannerSignals(unittest.TestCase):
         for k in range(3):
             V[k][7] = {**V[k][8], "id": 7, "name": "Other", "team": 77}      # a second identical candidate, not in the squad
         V[0][8]["xp"] = V[1][8]["xp"] = V[2][8]["xp"] = 1.0
-        best, _ = planner.plan_path(ids, buys, 0, 1, V, adj={99: 0.5})
+        best, _ = planner.plan_path(ids, buys, 0, 1, V, adj={99: 1.0})      # a free move must clear FREE_HURDLE, so the bonus has to be worth it
         self.assertIn(99, best["steps"][0]["squad"])        # the signalled player wins the tie
 
 

@@ -62,6 +62,14 @@ def doubt_factor(pct, learned=None):
     return max(0.0, min(1.0, f * L.get(b, 1.0))) if b else f
 
 
+def started(x):
+    """1 when he started that gameweek or came on early enough to play 60+ minutes. The second half is deliberate, although the models were fitted on FPL's
+    real `starts`: over three seasons 287 of 47,168 player-gameweeks had such an appearance in the last three matches, and reading it as "did not start" pushed
+    his start chance to 66% (54% happened; the weights mostly answer to minutes), against 50% this way (Brier 0.258 -> 0.233, -0.025 +- 0.010). Refitting
+    both models with this definition changes their overall Brier score by 0.0001 or less, so the fitted files stand."""
+    return min(1, int(x.get("starts") or 0)) or int((x.get("min") or 0) >= 60)
+
+
 def features(starts, mins, team_matches):
     """starts / mins: per match he could have played, oldest first (at least 3). Same arithmetic as calibrate_start.features_from."""
     ss = sum(starts) / team_matches
@@ -79,7 +87,7 @@ def base_start(el, recent, team_matches):
     if not MODEL or tm < MIN_TEAM_MATCHES or not recent or len(recent) < 3:
         return max(0.0, min(1.0, 0.5 * min(1.0, season_min / (90.0 * tm)) + 0.5 * ss))     # new / returning player: his season share
     r = recent[-3:]
-    starts = [min(1, int(x.get("starts") or (1 if (x.get("min") or 0) >= 60 else 0))) for x in r]
+    starts = [started(x) for x in r]
     mins = [min(90, float(x.get("min") or 0)) for x in r]
     # season totals feed ss / ms; the last three matches feed the rest
     ss_, ms_ = ss, min(1.0, season_min / (90.0 * tm))

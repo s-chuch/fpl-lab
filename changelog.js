@@ -4,8 +4,15 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.9.1",
+  "version": "1.10.0",
   "releases": [
+    { "version": "1.10.0", "date": "2026-12-31", "title": "AI team and model fixes",
+      "changes": [
+        {"area": "More > AI team > Plan", "text": "After a Free Hit or Wildcard the AI keeps its free transfers and gains none, as FPL does. When it holds as many chips as gameweeks left in the half, each chip gets its own week. A Wildcard is scored past the end of the half.", "test": "After GW19 locks with the Free Hit, Bacalhau's AI plan for GW20 starts with the same free transfers it had in GW19."},
+        {"area": "Plan > Transfer planner", "text": "A free transfer made this gameweek must add 1.5+ points over this and the next gameweek, the same rule as the AI team. Later weeks stay flexible. The planner also uses the shared captain rule.", "test": "Open the planner: the note states the 1.5 rule for this gameweek."},
+        {"area": "Expected points (all pages)", "text": "Doubtful and fringe players are no longer lifted by the learned correction, and a doubt fades steadily each gameweek.", "test": "In the Free Hit planner a player at 75% is cut most this week and less each week after."},
+        {"area": "More > AI team > Decision", "text": "The captain review judges whoever wore the armband, including a vice who took over.", "test": "Captain lines show the player whose points were doubled."}
+      ] },
     { "version": "1.9.1", "date": "2026-12-31", "title": "Dashboard fixes: no blank pages, faster Free Hit planner",
       "changes": [
         {"area": "Whole app (both dashboards)", "text": "One missing or broken section now shows a short note instead of blanking the page.", "test": "Open every page from More: the menu always works."},

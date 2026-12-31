@@ -2,7 +2,7 @@
 (fplbase.player_availability), so the two never disagree.
 
 FPL gives `chance_of_playing_next_round` and `chance_of_playing_this_round` (0-100 or None) plus a status
-(a available, d doubtful, i injured, s suspended, u unavailable) and a news line. A doubtful player sometimes has
+(a available, d doubtful, i injured, s suspended, u unavailable, n not available for this match) and a news line. A doubtful player sometimes has
 no percentage at all: the old code then guessed 75%. FPL's own doubtful buckets are 25 / 50 / 75, so a doubt with
 nothing stated is read from the news text ("50% chance of playing") and, failing that, assumed to be 50%, the
 middle of the buckets, and flagged as assumed."""
@@ -17,7 +17,7 @@ def chance(el):
     """-> (percent 0-100, source) with source one of "next", "this", "news", "assumed" (a doubt with no number) or "status"
     (no number needed: available / out)."""
     st = (el.get("status") or "a").lower()
-    if st in ("u", "s", "i"):
+    if st in ("u", "s", "i", "n"):
         return 0, "status"
     for key, src in (("chance_of_playing_next_round", "next"), ("chance_of_playing_this_round", "this")):
         v = el.get(key)
@@ -29,3 +29,16 @@ def chance(el):
     if st == "d":
         return ASSUMED_DOUBT, "assumed"
     return 100, "status"
+
+
+FADE_HALVING = 0.5
+
+
+def fade(avail, ahead=0):
+    """Availability (0-1) of a player `ahead` gameweeks after the next one: the doubt halves every gameweek, a player ruled out stays out until FPL
+    says otherwise. One curve for the AI team, the planner, the chips and the Free Hit planner; it never falls with distance and never puts a
+    25% player level with a 75% one. This season's log agrees at 75% (minutes against his usual share: 0.64 that week, 0.88 the next, 1.03 after;
+    the curve says 0.75 / 0.88 / 0.94) and is slower to recover at 50% (0.47 / 0.61 / 0.59 on 13-24 rows), too few rows for its own curve."""
+    if avail <= 0:
+        return 0.0
+    return 1.0 - (1.0 - min(1.0, avail)) * FADE_HALVING ** max(0, ahead)

@@ -18,6 +18,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
+- **v1.10.0 AI team / model fixes (PR open, `needs-shawn`).** Not covered by Claude: Safari on a real iPhone, and the GW20 plan after a real chip week. After GW19 locks, check that Bacalhau's AI starts GW20 with its GW19 free transfers.
 - **v1.9.1 dashboard fixes (PR open).** Not covered by Claude: Safari on a real iPhone. Check that Free Hit Lock / Exclude responds at once and that a half-filled Log my transfers form survives 10+ minutes in the background.
 - **v1.9.0 Team news (PR from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows `team_news.py: 20 club(s) on Scout's line-ups page` (0 would mean Scout blocks GitHub or changed its page). When Scout updates for the coming gameweek, Intel > News says 'N of 15 start'. Real iPhone WebKit 390x844: Team news section on both pages, source links open.
 - **v1.8.0 News reading (PR #22 from `claude/nice-archimedes-j0m1cn`).** After the first refresh on `main`: 'Pull news' log shows no site error and the 'general article(s) not counted as coverage' line names only evergreen pieces. In real iPhone WebKit 390x844 on both pages, Intel > News: no advert or '187 comments' text, pills fit. Fewer pills than before is expected.
@@ -32,6 +33,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
+- Dec 31, 2026 · Claude · v1.10.0 (PR open, needs Shawn): chip-week free transfers, chip scheduling, doubt handling, planner rule for this gameweek only.
 - Dec 31, 2026 · Claude · v1.9.1 (PR open): page guards, faster Free Hit planner, Bacalhau wording, form survives reload.
 - Dec 31, 2026 · Claude · v1.8.0 (PR #22): news cues tied to the right player, curly apostrophes, clean article text, two agreeing sites needed before news moves points.
 - Dec 31, 2026 · Claude · v1.9.0 (PR open): Team news section (`team_news.py`: Scout predicted line-ups, single-site injury lines), display only.

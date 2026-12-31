@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import ai_team
 
+REVIEW_VERSION = 2      # v2: captain judged on who wore the armband (vice takeover); bump when stored reviews must be recomputed
+
 
 def _cause(exp, pts, mins):
     if mins is None:
@@ -33,15 +35,19 @@ def review(plan, result, live, elite=None):
     pts = lambda i: (live.get(i) or {}).get("points", 0)
     mins = lambda i: (live.get(i) or {}).get("minutes")
     mult = 3 if plan.get("chip") == "3xc" else 2
-    out = {"gw": plan["gw"], "final": bool(result.get("final"))}
+    out = {"v": REVIEW_VERSION, "gw": plan["gw"], "final": bool(result.get("final"))}
     # captain
     xi = [l["id"] for l in result.get("lines") or []]
-    cap_id = plan["captain"]
+    picked = plan["captain"]
+    # who really wore the armband: the scored lines carry the multiplier, so a captain who did not play has already handed it to the vice
+    cap_id = next((l["id"] for l in result.get("lines") or [] if (l.get("mult") or 1) > 1), picked)
     if xi:
         best = max(xi, key=pts)
         rank = sorted(xi, key=lambda i: -xp.get(i, 0)).index(best) + 1
         out["captain"] = {"id": cap_id, "name": name.get(cap_id), "pts": pts(cap_id), "best_id": best, "best": name.get(best), "best_pts": pts(best),
                           "best_xp_rank": rank, "regret": (pts(best) - pts(cap_id)) * (mult - 1), "mult": mult}
+        if cap_id != picked:
+            out["captain"]["picked"] = name.get(picked)
         # the vice, and the runner-up by expected points: did the second choice beat the first?
         ranked = sorted(xi, key=lambda i: -xp.get(i, 0))
         if len(ranked) > 1:
@@ -85,7 +91,7 @@ def review(plan, result, live, elite=None):
         out["elite"] = {"n": n, "captain": (names.get(str(top)) or names.get(top) or [None])[0] if top is not None else None,
                         "captain_share": round(cap[top] / n, 2) if top is not None else None,
                         "captain_pts": pts(int(top)) if top is not None else None,
-                        "agrees": top is not None and int(top) == cap_id,
+                        "agrees": top is not None and int(top) == picked,
                         "not_held": [{"name": (names.get(str(k)) or names.get(k) or ["?"])[0], "share": round(elite["own"][k] / n, 2), "pts": pts(int(k))} for k in miss_owned]}
     return out
 
