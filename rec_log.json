@@ -2740,13 +2740,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "cee72e329eb8",
+  "code_sha": "d0d6687a5bbd",
   "ft": 2,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-31T01:00:20+00:00",
-  "saved_at_et": "2026-12-30 8:00 PM ET",
+  "saved_at": "2026-12-31T10:10:46+00:00",
+  "saved_at_et": "2026-12-31 5:10 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2768,7 +2768,7 @@
     "id": 566,
     "name": "Silva",
     "pos": "DEF",
-    "xp": 4.04
+    "xp": 4.05
    },
    {
     "club": "LEE",
@@ -2845,14 +2845,14 @@
     "id": 154,
     "name": "Palmer",
     "pos": "MID",
-    "xp": 3.16
+    "xp": 3.18
    },
    {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 3.02
+    "xp": 3.03
    }
   ],
   "status": "pending",

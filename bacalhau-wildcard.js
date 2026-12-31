@@ -3,7 +3,7 @@ window.FPL_WILDCARD_WATCH = {
   "gw": 6,
   "deadline": "2026-10-10 06:00 ET",
   "status": "confirmed",
-  "captured_at": "2026-12-30",
+  "captured_at": "2026-12-31",
   "chips": {
     "bboost": "played_gw16",
     "3xc": "played_gw3",
@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Dewsbury-Hall",
         "bench_ep": 3.21,
         "starter": "O.Dango",
-        "starter_ep": 2.65
+        "starter_ep": 2.66
       }
     ],
     "bench_order": [
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 4.03,
+        "ep_next": 4.06,
         "status": "ok"
       },
       {
@@ -192,7 +192,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.65,
+        "ep_next": 2.66,
         "status": "ok"
       },
       {
@@ -258,7 +258,7 @@ window.FPL_WILDCARD_WATCH = {
       }
     },
     "current": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "total_cost": 102.1,
       "prices": {
         "Tzolakis": 4.8,

@@ -3,7 +3,7 @@ window.FPL_WILDCARD_WATCH = {
   "gw": 6,
   "deadline": "2026-10-10 06:00 ET",
   "status": "confirmed",
-  "captured_at": "2026-12-30",
+  "captured_at": "2026-12-31",
   "chips": {
     "bboost": "played_gw1",
     "3xc": "played_gw3",
@@ -123,7 +123,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Gomez",
         "bench_ep": 3.92,
         "starter": "O.Dango",
-        "starter_ep": 2.65
+        "starter_ep": 2.66
       },
       {
         "bench": "Tzolakis",
@@ -135,7 +135,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Tavernier",
         "bench_ep": 3.2,
         "starter": "Palmer",
-        "starter_ep": 3.16
+        "starter_ep": 3.18
       }
     ],
     "bench_order": [
@@ -168,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.02,
+        "ep_next": 3.03,
         "status": "ok"
       },
       {
@@ -180,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.04,
+        "ep_next": 4.05,
         "status": "ok"
       },
       {
@@ -192,13 +192,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 3.16,
+        "ep_next": 3.18,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.65,
+        "ep_next": 2.66,
         "status": "ok"
       },
       {
@@ -264,7 +264,7 @@ window.FPL_WILDCARD_WATCH = {
       }
     },
     "current": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "total_cost": 105.6,
       "prices": {
         "Raya": 6.2,

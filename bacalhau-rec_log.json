@@ -2809,13 +2809,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "cee72e329eb8",
+  "code_sha": "d0d6687a5bbd",
   "ft": 1,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-31T01:00:43+00:00",
-  "saved_at_et": "2026-12-30 8:00 PM ET",
+  "saved_at": "2026-12-31T10:11:09+00:00",
+  "saved_at_et": "2026-12-31 5:11 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2865,7 +2865,7 @@
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
-    "xp": 4.03
+    "xp": 4.06
    },
    {
     "club": "EVE",
@@ -2914,7 +2914,7 @@
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 2.65
+    "xp": 2.66
    },
    {
     "club": "BOU",
