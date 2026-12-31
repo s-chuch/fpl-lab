@@ -252,7 +252,7 @@ def theme_press(c, themes):
     gen = _utc((themes or {}).get("generated_at"))
     if not gen or gen < c.cutoff:
         return out
-    for it in list((themes or {}).get("agreed") or []) + list((themes or {}).get("split") or []):
+    for kind, it in [("agreed", t) for t in (themes or {}).get("agreed") or []] + [("split", t) for t in (themes or {}).get("split") or []]:
         i = it.get("id")
         if i not in c.els or str(it.get("verdict") or "").lower().startswith("mentioned, no clear"):
             continue
@@ -264,8 +264,69 @@ def theme_press(c, themes):
                 continue
             seen.add(k)
             facts.append({"text": t[:200], "tone": f.get("tone"), "source": f.get("source") or "", "url": f.get("url") or "", "topic": f.get("topic")})
-        out[i] = {"verdict": str(it.get("verdict") or "").split(" (")[0], "sites": len(it.get("sources") or []), "facts": facts, "at": gen}
+        names = sorted({str(n) for n in it.get("sources") or [] if n})
+        out[i] = {"verdict": str(it.get("verdict") or "").split(" (")[0], "sites": len(it.get("sources") or []), "facts": facts, "at": gen,
+                  "names": names, "kind": kind}
     return out
+
+
+# ---------------------------------------------------------------------------------------------- agreement tag
+AGREE_MIN_SITES = 2
+_VIEW_TEXT = {"buy": "lean buy", "sell": "lean sell", "keep": "lean keep", "doubts": "flag fitness doubts"}
+_POSITIVE, _NEGATIVE = {"buy", "keep"}, {"sell", "doubts"}
+
+
+def view_of(verdict):
+    """'buy' / 'sell' / 'keep' / 'doubts' from a news.js verdict string, else None ('Mentioned, no clear view' and unknowns)."""
+    v = str(verdict or "").lower()
+    if v.startswith("mentioned") or "no clear" in v:
+        return None
+    if "fitness" in v or "rotation" in v:
+        return "doubts"
+    if "sell" in v or "avoid" in v:
+        return "sell"
+    if "keep" in v or "hold" in v:
+        return "keep"
+    if "buy" in v:
+        return "buy"
+    return None
+
+
+def agree_of(t, section):
+    """The agreement tag for one player's theme in a section ("good" / "bad" / "injury"), or None: needs 2+ sites and a real view.
+    fit = agrees / differs / info against what the section says about the player (a split is always info)."""
+    if not t or len(t.get("names") or []) < AGREE_MIN_SITES:
+        return None
+    sites = len(t["names"])
+    if t.get("kind") == "split":
+        view, label = "split", "sites split"
+    else:
+        view = view_of(t.get("verdict"))
+        if not view:
+            return None
+        label = f"{sites} sites {_VIEW_TEXT[view]}"
+    if view == "split":
+        fit = "info"
+    elif section == "injury":
+        fit = "agrees" if view == "doubts" else "info"
+    elif section == "bad":
+        fit = "agrees" if view in _NEGATIVE else "differs"
+    else:
+        fit = "agrees" if view in _POSITIVE else "differs"
+    return {"sites": sites, "names": t["names"], "view": view, "label": label, "fit": fit}
+
+
+def attach_agreement(groups, press_t):
+    """Set `agree` on every row of every section of both groups (one helper, so no section is forgotten). Matching is by FPL id."""
+    for G in groups.values():
+        for sec, rows in (("injury", (G.get("injuries") or {}).get("out", []) + (G.get("injuries") or {}).get("doubt", [])),
+                          ("good", G.get("captains", []) + G.get("scorers", []) + G.get("good", [])), ("bad", G.get("bad", []))):
+            for r in rows:
+                a = agree_of(press_t.get(r["id"]), sec)
+                if a:
+                    r["agree"] = a
+                else:
+                    r.pop("agree", None)
 
 
 # ---------------------------------------------------------------------------------------------- sections
@@ -555,6 +616,7 @@ def _build(boot, data, vals, themes, exa, now):
         "targets": {"injuries": injuries(c, target_ids, press_x), "captains": captains(c, target_ids, None, None, squad=False),
                     "scorers": scorers(c, target_ids, chances), "good": tgood, "bad": tbad},
     }
+    attach_agreement(groups, press_t)
     return {"gw": c.gw, "generated_at": now.strftime("%Y-%m-%dT%H:%MZ"), "generated_et": et_text(now),
             "fresh_hours": FRESH_HOURS, "since": c.cutoff.strftime("%Y-%m-%dT%H:%MZ"), "since_et": et_text(c.cutoff),
             "last_deadline_et": et_text(last_deadline(boot, now)), "plan_captain": c.els[plan_cap]["web_name"] if plan_cap else None,

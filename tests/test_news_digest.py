@@ -256,6 +256,73 @@ class Whole(unittest.TestCase):
         self.assertEqual(nd.load_js(ROOT / "nope.js", "X"), {})
 
 
+class Agreement(unittest.TestCase):
+    """The agreement pill on every row: 2+ sites, real view, fit against the section, matched by FPL id, fresh scrape only."""
+    def setUp(self):
+        self.c = nd._Ctx(boot(), {}, vals(), NOW)
+
+    def th(self, **kw):
+        t = {"generated_at": "2026-12-29 16:00 UTC", "agreed": [], "split": []}
+        t.update(kw)
+        return t
+
+    def test_three_sites_lean_buy_agrees_in_good_differs_in_bad(self):
+        p = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning buy (1 buy mentions)", "sources": ["Scout", "Fix", "AAFPL"], "facts": []}]))
+        g = nd.agree_of(p[3], "good")
+        self.assertEqual((g["sites"], g["label"], g["fit"], g["names"]), (3, "3 sites lean buy", "agrees", ["AAFPL", "Fix", "Scout"]))
+        self.assertEqual(nd.agree_of(p[3], "bad")["fit"], "differs")
+        self.assertEqual(nd.agree_of(p[3], "injury")["fit"], "info")
+
+    def test_sell_and_doubts(self):
+        p = nd.theme_press(self.c, self.th(agreed=[{"id": 3, "verdict": "Leaning sell / avoid", "sources": ["a", "b"], "facts": []},
+                                                   {"id": 4, "verdict": "Fitness or rotation doubts", "sources": ["a", "b", "c", "d"], "facts": []}]))
+        self.assertEqual(nd.agree_of(p[3], "bad")["fit"], "agrees")
+        self.assertEqual(nd.agree_of(p[3], "good")["fit"], "differs")
+        self.assertEqual(nd.agree_of(p[3], "good")["label"], "2 sites lean sell")
+        self.assertEqual(nd.agree_of(p[4], "injury")["label"], "4 sites flag fitness doubts")
+        self.assertEqual(nd.agree_of(p[4], "injury")["fit"], "agrees")
+        self.assertEqual(nd.agree_of(p[4], "good")["fit"], "differs")
+
+    def test_split_is_info_and_one_site_or_no_view_gives_nothing(self):
+        p = nd.theme_press(self.c, self.th(split=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b"], "facts": []}],
+                                           agreed=[{"id": 4, "verdict": "Leaning buy", "sources": ["a"], "facts": []},
+                                                   {"id": 5, "verdict": "Mentioned, no clear view", "sources": ["a", "b", "c"], "facts": []}]))
+        s = nd.agree_of(p[3], "good")
+        self.assertEqual((s["label"], s["fit"], s["view"]), ("sites split", "info", "split"))
+        self.assertIsNone(nd.agree_of(p[4], "good"))               # one site only
+        self.assertNotIn(5, p)                                     # no clear view dropped
+
+    def test_attach_covers_every_section_by_id_and_a_stale_scrape_gives_no_tag(self):
+        def rows():
+            r = lambda i: {"id": i, "name": "x"}
+            return {"squad": {"injuries": {"out": [r(4)], "doubt": [r(3)]}, "captains": [r(3)], "scorers": [r(3)], "good": [r(3)], "bad": [r(3)]},
+                    "targets": {"injuries": {"out": [], "doubt": []}, "captains": [], "scorers": [], "good": [r(3)], "bad": []}}
+        th = self.th(agreed=[{"id": 3, "verdict": "Leaning buy", "sources": ["a", "b"], "facts": []}])
+        g = rows()
+        nd.attach_agreement(g, nd.theme_press(self.c, th))
+        s = g["squad"]
+        self.assertEqual([x["agree"]["fit"] for x in (s["captains"][0], s["scorers"][0], s["good"][0], s["bad"][0], s["injuries"]["doubt"][0])],
+                         ["agrees", "agrees", "agrees", "differs", "info"])
+        self.assertNotIn("agree", s["injuries"]["out"][0])         # another player id with the same name: no tag (matched by id only)
+        self.assertEqual(g["targets"]["good"][0]["agree"]["label"], "2 sites lean buy")
+        th["generated_at"] = "2026-12-25 16:00 UTC"
+        g = rows()
+        nd.attach_agreement(g, nd.theme_press(self.c, th))
+        self.assertFalse(any("agree" in x for x in s_rows(g)))
+
+    def test_page_shows_the_pill_and_the_note(self):
+        js = (ROOT / "dashboard-common.js").read_text()
+        row = js[js.index("function ndRow"):js.index("function ndList")]
+        self.assertIn("r.agree", row)
+        self.assertIn("title=", row)
+        self.assertIn("(2+ only)", js)
+
+
+def s_rows(g):
+    for G in g.values():
+        yield from G["injuries"]["out"] + G["injuries"]["doubt"] + G["captains"] + G["scorers"] + G["good"] + G["bad"]
+
+
 class PageCode(unittest.TestCase):
     """Source checks on the shared page code (both dashboards load it)."""
     js = (ROOT / "dashboard-common.js").read_text()

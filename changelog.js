@@ -4,8 +4,12 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.6.1",
+  "version": "1.6.2",
   "releases": [
+    { "version": "1.6.2", "date": "2026-12-31", "title": "News: agreement pill on every row",
+      "changes": [
+        { "area": "More > Intel > News (both dashboards)", "text": "Every row in all four sections and both groups now shows a small pill when 2 or more news sites back a view about that player: '3 sites lean buy', '2 sites lean sell', '4 sites flag fitness doubts', or 'sites split' when the sites disagree. The pill ends in 'agrees' (green) or 'differs' (yellow) against the section the row is in, so a Good row never looks backed by a sell view; hovering or tapping it lists the site names. Injury rows say 'agrees' only for fitness doubts. A stale scrape (over 72 hours, or from before the last deadline) shows no pill, and players are matched by FPL id.", "test": "More > Intel > News on both pages at 390 px: rows for players the sites cover show the pill under the name; hover or tap it for the site names. A Good row never carries a yellow 'differs · lean sell' pill without it being visibly yellow. The note at the top says the pill shows how many sites back a view (2+ only)." }
+      ] },
     { "version": "1.6.1", "date": "2026-12-31", "title": "News page: Exa paused line styling",
       "changes": [
         { "area": "More > Intel > News", "text": "The 'Exa team news is paused' line was drawn as a big bullet item (a list item outside a list) on iPhone; it is now a normal grey note like the lines around it.", "test": "Open More > Intel > News on your phone: the Exa paused line is the same small grey text as the lines above and below it, with no bullet. (Exa resumes at 7:00 PM ET on Dec 31 and then the line disappears.)" }
