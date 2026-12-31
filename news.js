@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 18:37 UTC",
+  "generated_at": "2026-12-31 19:15 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -94,6 +94,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
           "title": "Best FPL Players for Gameweek 19: Top Five Picks"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Owners of Maxim De Cuyper (\u00a35.9m) can also consider themselves unfortunate.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
         }
       ],
       "tone": "neutral"
@@ -173,6 +181,14 @@ window.FPL_NEWS = {
         },
         {
           "topic": "price",
+          "tone": "good",
+          "text": "Still, while numbers are short, owners of Morgan Gibbs-White (\u00a37.9m) may feel like it\u2019s a good time to meet the Tigers in Gameweek 20.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "price",
           "tone": "neutral",
           "text": "Not the worst time for Morgan Gibbs-White (\u00a37.9m) and Nottingham Forest to be entertaining Fulham.",
           "source": "Scout",
@@ -180,7 +196,7 @@ window.FPL_NEWS = {
           "title": "FPL notes: Still no Arsenal shut-out + Arteta to surely rotate in GW19?"
         }
       ],
-      "tone": "mixed"
+      "tone": "good"
     },
     {
       "text": "B.Fernandes (MUN) \u2014 Leaning buy (1 buy mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
@@ -216,6 +232,14 @@ window.FPL_NEWS = {
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
           "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Midfielders Diego G\u00f3mez (\u00a35.1m) and Mateus Fernandes (\u00a35.5m) also collected DefCon points.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
         }
       ],
       "tone": "neutral"
@@ -293,7 +317,41 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Elvedi (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Fix",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Bogle",
+      "club": "LEE",
+      "tags": [],
+      "id": 330,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "Bogle wasn\u2019t far away from collecting an additional two points for defensive contributions, either.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "He is also ranked third for xG (2.46) with only Jayden Bogle (2.84) and Maxim De Cuyper (4.59) faring better.",
+          "source": "Fix",
+          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
+          "title": "Best FPL Players for Gameweek 19: Top Five Picks"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
+      "text": "Elvedi (LEE) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
         "Ingenuity",
@@ -304,9 +362,37 @@ window.FPL_NEWS = {
       "tags": [],
       "id": 598,
       "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
+      "stance": {
+        "risk": 1
+      },
+      "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form FPL notes: Hull injury latest, Elvedi's appeal + Calvert-Lewin's away form Scout Notes FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s awa...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        }
+      ],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "However, Elvedi, who has firmly established himself in Daniel Farke\u2019s starting XI in recent months, could be an excellent alternative for those looking to free up funds elsewhere.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "The Bosnian averages 10.06 defensive contributions per 90 minutes, Elvedi 9.07.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
         {
           "topic": "fixture",
           "tone": "neutral",
@@ -316,18 +402,26 @@ window.FPL_NEWS = {
           "title": "Who to sell for Pedro, best Liverpool picks + keep Palmer? FPL Q&A"
         },
         {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Elvedi offers similar goal threat to his more popular teammate: 1.02 xG over the season compared to his fellow centre-half\u2019s 1.22.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
           "topic": "price",
           "tone": "neutral",
-          "text": "Yet, each of their double-digit FPL scorers \u2013 Nico Elvedi, Anton Stach, James Justin and Sean Longstaff \u2013 was owned by fewer than 5% of managers.",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "text": "Whilst many FPL managers have invested in Tarik Muharemovi\u0107 (\u00a35.5m), another route into the Leeds defence has opened up in recent weeks: Nico Elvedi (\u00a34.5m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
         }
       ],
-      "tone": "neutral"
+      "tone": "good"
     },
     {
-      "text": "Gro\u00df (BHA) \u2014 Leaning keep / hold (1 keep mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
+      "text": "Gro\u00df (BHA) \u2014 Leaning keep / hold (1 keep, 1 fitness/rotation mentions) \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -339,7 +433,8 @@ window.FPL_NEWS = {
       "id": 124,
       "verdict": "Leaning keep / hold",
       "stance": {
-        "hold": 1
+        "hold": 1,
+        "risk": 1
       },
       "quotes": [
         {
@@ -350,9 +445,27 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
           "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+        },
+        {
+          "source": "Scout",
+          "text": "We assess the latest injury news, Pascal Gross \u2019s (\u00a36.4m) consistency, Brighton\u2019s defensive concerns and Tottenham\u2019s improving appeal ahead of a favourable fixture run.",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
         }
       ],
-      "facts": [],
+      "facts": [
+        {
+          "topic": "fitness",
+          "tone": "neutral",
+          "text": "We assess the latest injury news, Pascal Gross \u2019s (\u00a36.4m) consistency, Brighton\u2019s defensive concerns and Tottenham\u2019s improving appeal ahead of a favourable fixture run.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
+        }
+      ],
       "tone": "neutral"
     },
     {
@@ -604,6 +717,48 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Justin (LEE) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "AAFPL",
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Justin",
+      "club": "LEE",
+      "tags": [],
+      "id": 332,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "James Justin will presumably move to wing-back, then.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/29/tues-team-news-donnarumma-barry-benched",
+          "title": "Tues team news: Donnarumma + Barry benched"
+        },
+        {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "On the opposite flank, James Justin (\u00a34.6m) could easily have come away with two goals.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Yet, each of their double-digit FPL scorers \u2013 Nico Elvedi, Anton Stach, James Justin and Sean Longstaff \u2013 was owned by fewer than 5% of managers.",
+          "source": "AAFPL",
+          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/",
+          "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
       "text": "Verbruggen (BHA) \u2014 Mentioned, no clear view \u00b7 3/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -774,6 +929,31 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
+      "text": "Ajayi (HUL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
+      "sources": [
+        "Ingenuity",
+        "Scout"
+      ],
+      "player": "Ajayi",
+      "club": "HUL",
+      "tags": [],
+      "id": 279,
+      "verdict": "Mentioned, no clear view",
+      "stance": {},
+      "quotes": [],
+      "facts": [
+        {
+          "topic": "price",
+          "tone": "neutral",
+          "text": "Semi Ajayi managed it in five of those six, and he\u2019s only \u00a34.2m.",
+          "source": "Ingenuity",
+          "url": "https://ingenuityfantasy.com/game-week-tips/fpl-new-years-resolutions/",
+          "title": "10 FPL New Year\u2019s Resolutions for a Better 2027"
+        }
+      ],
+      "tone": "neutral"
+    },
+    {
       "text": "Alysson (AVL) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "AAFPL",
@@ -923,31 +1103,6 @@ window.FPL_NEWS = {
       "tone": "mixed"
     },
     {
-      "text": "Bogle (LEE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
-      "sources": [
-        "Fix",
-        "Ingenuity"
-      ],
-      "player": "Bogle",
-      "club": "LEE",
-      "tags": [],
-      "id": 330,
-      "verdict": "Mentioned, no clear view",
-      "stance": {},
-      "quotes": [],
-      "facts": [
-        {
-          "topic": "form",
-          "tone": "neutral",
-          "text": "He is also ranked third for xG (2.46) with only Jayden Bogle (2.84) and Maxim De Cuyper (4.59) faring better.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw19-top-5-players-2026-27/",
-          "title": "Best FPL Players for Gameweek 19: Top Five Picks"
-        }
-      ],
-      "tone": "neutral"
-    },
-    {
       "text": "Branthwaite (EVE) \u2014 Mentioned, no clear view \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Ingenuity",
@@ -1005,7 +1160,7 @@ window.FPL_NEWS = {
       "tone": "good"
     },
     {
-      "text": "Calvert-Lewin (LEE) \u2014 Leaning sell / avoid (1 sell/avoid mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
+      "text": "Calvert-Lewin (LEE) \u2014 Leaning sell / avoid (1 sell/avoid, 1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Scout"
@@ -1016,9 +1171,19 @@ window.FPL_NEWS = {
       "id": 346,
       "verdict": "Leaning sell / avoid",
       "stance": {
+        "risk": 1,
         "sell": 1
       },
       "quotes": [
+        {
+          "source": "Scout",
+          "text": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form FPL notes: Hull injury latest, Elvedi's appeal + Calvert-Lewin's away form Scout Notes FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s awa...",
+          "stance": [
+            "risk"
+          ],
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
         {
           "source": "Scout",
           "text": "After Gameweek 19, however, you have a much better exit point for both forwards\u2026 If you absolutely want to make the Pedro move this week, I\u2019d probably sell Calvert-Lewin first, but I\u2019m not a massive fan of it.",
@@ -1031,6 +1196,22 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "fitness",
+          "tone": "bad",
+          "text": "We assess Hull\u2019s mounting injury problems, an alternative route into the Leeds defence, and the home and away form of Dominic Calvert-Lewin (\u00a36.6m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "CALVERT-LEWIN\u2019S AWAY FORM Calvert-Lewin wasted little time in getting himself on the scoresheet against Hull, converting a penalty inside five minutes.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
           "topic": "fixture",
           "tone": "bad",
           "text": "Calvert-Lewin probably has the tougher match-up against Everton, a team with the tools to make life difficult for physical centre-forwards.",
@@ -1040,14 +1221,30 @@ window.FPL_NEWS = {
         },
         {
           "topic": "fixture",
+          "tone": "good",
+          "text": "As widely noted, just three of Calvert-Lewin\u2019s 12 attacking returns this season have come away from home.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "fixture",
           "tone": "neutral",
-          "text": "He is also top for shots in the box (18) while only Dominic Calvert-Lewin beats him for big chances (nine vs 11) and xG (4.90 vs 5.43).",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+          "text": "Calvert-Lewin has accumulated 7.32 xG at home, a total only one other forward can better.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+        },
+        {
+          "topic": "form",
+          "tone": "neutral",
+          "text": "Only Calvert-Lewin bettered Justin\u2019s 0.70 xGI on the night.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+          "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
         }
       ],
-      "tone": "bad"
+      "tone": "mixed"
     },
     {
       "text": "Christie (BOU) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 2/4 sites with fresh articles (5 checked)",
@@ -1122,8 +1319,13 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "Who to sell for Pedro, best Liverpool picks + keep Palmer? FPL Q&A",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/who-to-sell-for-pedro-best-liverpool-picks-keep-palmer-fpl-qa"
+      "title": "Tues team news: Donnarumma + Barry benched",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/29/tues-team-news-donnarumma-barry-benched"
+    },
+    {
+      "source": "Scout",
+      "title": "Saudi Fantasy: Round 17 team reveals",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/29/saudi-fantasy-round-17-team-reveals-2"
     }
   ],
   "no_new": false,
