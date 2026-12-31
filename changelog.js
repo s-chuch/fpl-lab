@@ -4,8 +4,12 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "releases": [
+    { "version": "1.6.1", "date": "2026-12-31", "title": "News scraper: no longer loses a day of articles",
+      "changes": [
+        { "area": "Intel > News (both dashboards)", "text": "The news scraper read only the newest 12 Scout articles from its feed, so everything Scout published earlier in the window (for example the 30 Dec injury notes on Kudus and Hull) dropped out of the themes after about a day. It now reads older feed pages while the oldest article is still after the last deadline (at most 4 extra pages per site). Scout posts under the deadline day's date (team news at 19:15 UTC after an 18:00 deadline) were also thrown away by their URL date and are kept now. Old feed posts no longer use a full-page fetch slot.", "test": "Intel > News: the 'N sites with fresh articles' count and the sources behind a Scout theme include articles from 30 Dec, not only the last 24 hours. Actions log: '[scout] feed paging added N older item(s)' and the per-site line shows Scout 15+ read." }
+      ] },
     {"version": "1.6.0", "date": "2026-12-29", "title": "Intel > News rebuilt: My squad and Transfer targets", "changes": [
         {"area": "More > Intel > News (both dashboards)", "text": "The Agreed / Emerging site themes are gone. News now has two groups, your squad and the transfer targets (the planner's buys plus the Target list), each with four folded sections: Confirmed injuries, Best captain picks, Most likely to score, Good and bad players. Each dashboard uses its own squad and targets. Every row gives the player, fixture, one key number, one plain reason, the source and the time in ET.", "test": "More > Intel > News on index.html and bacalhau.html at 390 px: two cards (My squad / Transfer targets; Bacalhau says Their squad), four sections each, folded with a one-line summary. Open each: rows show fixture, key figure, reason and 'FPL · Dec 29, ... ET' or 'FPL Lab model · ...'. A section with nothing says None."}, 
         {"area": "News > Confirmed injuries", "text": "Read straight from FPL's own status, chance of playing and news line, with the expected return when the text gives one (otherwise 'no return date given'). Confirmed out come first, doubts are listed apart.", "test": "Compare a flagged player with FPL's own news text: the chance, the news line and the ET time FPL added it match; confirmed out are above doubts."}, 
