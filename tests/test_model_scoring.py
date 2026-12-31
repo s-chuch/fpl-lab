@@ -9,7 +9,10 @@ def plog(rows_by_gw, cols=None):
 
 
 def row(i, pos="MID", xp=2.0, form=2.0, p_goal=0.2, goals=0, assists=0, pts=2, start=1, p_start=0.8, dc=0, p_dc=0.1, haul=0.05, p_assist=0.1):
-    p_gi = min(1, p_goal + p_assist)
+    """p_goal / p_assist are the CHANCES a test wants; the log stores expected counts, so they are converted here (1 - exp(-x) back again)."""
+    count = lambda p: -math.log(max(1e-12, 1 - p))
+    p_goal, p_assist = count(p_goal), count(p_assist)
+    p_gi = p_goal + p_assist
     return [i, pos, xp, form, p_goal, p_assist, p_gi, p_dc, p_start, haul, 90 if start else 0, goals, assists, dc, pts, start]
 
 
@@ -89,6 +92,16 @@ class Build(unittest.TestCase):
         self.assertLess(g["diff"], 0)
         few = ms.build(plog({8: [row(i) for i in range(10)], 9: [row(i) for i in range(10)]}), {})
         self.assertTrue(few["players"]["goal"]["small"])               # 20 rows: honest "n too small"
+
+    def test_logged_counts_are_scored_as_chances(self):
+        self.assertAlmostEqual(ms.chance(1.15), 1 - math.exp(-1.15)); self.assertEqual(ms.chance(0), 0)
+        cols = ["id", "pos", "p_goal", "p_assist", "p_gi", "p_dc", "o_min", "o_goals", "o_assists", "o_dc"]
+        raw = {g: [[i, "MID", 1.2, 0.3, 1.5, 0.4, 90, 1, 0, 5] for i in range(20)] for g in (8, 9)}
+        p = ms.build(plog(raw, cols), {})["players"]
+        for k, x in (("goal", 1.2), ("assist", 0.3), ("gi", 1.5)):
+            self.assertAlmostEqual(p[k]["mean_p"], 1 - math.exp(-x), places=4)
+        self.assertAlmostEqual(p["dc"]["mean_p"], 0.4)                   # already a probability
+        self.assertEqual(sum(b[2] for b in p["goal"]["bins"]), 40)      # a count over 1 used to fall outside every bucket
 
     def test_no_skill_when_forecast_is_the_base_rate(self):
         rows = {g: [row(i, p_goal=0.5, goals=i % 2) for i in range(20)] for g in (8, 9)}

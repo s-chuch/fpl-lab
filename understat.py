@@ -7,7 +7,7 @@ one is fetched once and kept in understat_cache.json; later runs only fetch new 
 Everything here fails soft: on any error the caller falls back to FPL's xG/xA."""
 from __future__ import annotations
 import fpl_common
-import difflib, gzip, json, re, unicodedata, urllib.request
+import difflib, gzip, json, os, re, unicodedata, urllib.request
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -110,7 +110,9 @@ def fetch_matches(season):
                        for m in played if m["id"] in cache["matches"]]
     cache["fetched_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
-        CACHE.write_text(json.dumps(cache, separators=(",", ":")))
+        tmp = CACHE.with_name(CACHE.name + ".tmp")
+        tmp.write_text(json.dumps(cache, separators=(",", ":")))
+        os.replace(tmp, CACHE)          # a run killed mid-write must not leave half a cache
     except Exception as e:
         _log.warning(f"could not write cache: {e}")
     return played, cache["matches"]

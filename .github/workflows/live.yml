@@ -45,11 +45,23 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # live_update.py prints LIVE_STATE=live / idle / error. Only "live" keeps this going: an error (or no marker at all) never counts as
+          # live, one or two in a row do not end a live session, and the third in a row stops the loop without re-dispatching.
           live=0
+          errs=0
           for i in $(seq 1 13); do
-            out=$(python live_update.py 2>&1); echo "$out"
-            if echo "$out" | grep -q "no gameweek in play"; then live=0; break; fi
+            out=$(python live_update.py 2>&1) || true
+            echo "$out"
+            if echo "$out" | grep -qx "LIVE_STATE=idle"; then live=0; break; fi
+            if ! echo "$out" | grep -qx "LIVE_STATE=live"; then
+              errs=$((errs + 1))
+              echo "live_update.py failed ($errs in a row)"
+              if [ "$errs" -ge 3 ]; then live=0; break; fi
+              sleep 180
+              continue
+            fi
             live=1
+            errs=0
             git add live-data.js
             if ! git diff --staged --quiet; then
               git commit -m "Live snapshot $(date -u +%Y-%m-%dT%H:%MZ)"

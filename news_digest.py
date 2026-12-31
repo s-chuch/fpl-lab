@@ -103,9 +103,13 @@ def round5(p):
     return max(GOAL_ROUND, int(GOAL_ROUND * round(float(p) / GOAL_ROUND))) if p and p > 0 else 0
 
 
+_BYLINE = re.compile(rf"^(?:(?:\d{{1,2}}\s+)?(?:{_MONTHS})\w*(?:\s+\d{{1,2}})?(?:,?\s+\d{{4}})?\s+[\d,]+\s+comments?\s*)+", re.I)
+
+
 def _clean_fact(text):
     t = re.sub(r"\bREAD\s+MORE\b\.?", "", str(text or ""), flags=re.I)
-    return re.sub(r"\s+", " ", t).strip(" -:|")
+    t = re.sub(r"\s+", " ", t).strip(" -:|")
+    return _BYLINE.sub("", t).strip(" -:|")      # "December 31 187 comments 31 December 2026 187 comments Harvey Barnes ..."
 
 
 # ---------------------------------------------------------------------------------------------- the builder
@@ -216,7 +220,7 @@ def usable_fact(c, i, text):
         return None
     if re.search(r"sign[- ]?up|subscribe|newsletter|click here|follow us|further read|also read|related:|read more|top fpl gw", t, re.I):
         return None
-    if len(t.split()) < 7:
+    if len(t.split()) < 7 or re.match(r"(?:above|below|pictured|left|right)\s*:", t, re.I):      # photo captions
         return None
     t = re.sub(r"\s+([.,;:!?])", r"\1", t)
     if not mentions(c, i, t) or names_other_player(c, i, t):
@@ -567,11 +571,11 @@ def goal_note(data):
         g = ((data.get("model_scoring") or {}).get("players") or {}).get("goal") or {}
         top = (g.get("bins") or [])[-1]
         if top and top[2] >= 30 and top[4] is not None:
-            return (f"Goal chances are rounded to 5% and run high at the top: when the model said {round(top[0] * 100)}%+ ({top[2]} cases) "
-                    f"it said {round(top[3] * 100)}% on average and {round(top[4] * 100)}% scored. Use the order, not the number.")
+            return (f"Goal chances are to the nearest 5%. Picks rated {round(top[0] * 100)}%+ averaged {round(top[3] * 100)}% "
+                    f"and scored {round(top[4] * 100)}% of the time ({top[2]} cases).")
     except Exception:
         pass
-    return "Goal chances are rounded to 5%; read the order, not the number."
+    return "Goal chances are to the nearest 5%."
 
 
 def build(boot, data, vals, themes=None, exa=None, now=None):

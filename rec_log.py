@@ -31,10 +31,15 @@ def log_path(data_file):
 
 
 def load(path):
+    """The saved log; {} only when the file does not exist yet. A corrupt file raises, so the caller's section fails and nothing is saved over
+    the decision history."""
     try:
-        return json.loads(Path(path).read_text())
-    except Exception:
+        d = json.loads(Path(path).read_text())
+    except FileNotFoundError:
         return {}
+    if not isinstance(d, dict):
+        raise ValueError(f"{Path(path).name} does not hold a JSON object")
+    return d
 
 
 def save(path, log):
@@ -337,6 +342,7 @@ def update(log, data, boot, team_id, get, now=None, sha=None):
             try:
                 e["score"] = score_entry(e, _actual(get, boot, team_id, e["gw"]), _live(get, e["gw"]))
                 e["status"] = "scored"
+                e.pop("score_error", None)                # an earlier failed attempt is history once the week is scored
                 e["scored_at_et"] = et_text(now)
             except Exception as ex:
                 e["score_error"] = f"{type(ex).__name__}: {str(ex)[:160]}"
@@ -386,6 +392,8 @@ def view(log):
         r = {x: e.get(x) for x in ("gw", "status", "backfilled", "backfill_note", "saved_at_et", "code_sha", "transfers", "hit_cost",
                                    "captain_name", "vice_name", "chip", "xp")}
         r["known_issue"] = KNOWN_ISSUES.get((e.get("code_sha") or "")[:7])
+        if e.get("score_error") and e.get("status") == "frozen":
+            r["score_error"] = e["score_error"]           # check_data fails on it: a finished week that cannot be scored
         if e.get("score"):
             r["score"] = {x: v for x, v in e["score"].items() if x not in ("model_lines", "model_bench_lines", "you_xi", "you_bench")}
         r["lineup"] = lineup_of(e)
