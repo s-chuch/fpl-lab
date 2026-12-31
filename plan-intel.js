@@ -218,8 +218,12 @@ window.planIntel = function(D){
   if(have.has("Calvert-Lewin") && blocked.includes("Wissa")) optional.push("DCL → Wissa is the cheap forward version.");
   if(have.has("Tzolis") && blocked.includes("Gakpo")) optional.push("Tzolis → Gakpo needs another £0.5m. Sit Tzolis instead.");
   if(fadeUnited && (have.has("B.Fernandes")||have.has("Shaw"))) optional.push("News fade United. Shaw is already a sit. Do not fire Fernandes this week to match a fade.");
-  const they=(Tac.they_share||[]).map(x=>x.name);
-  if(they.length) optional.push("Do not buy "+they.join(", ")+" this week. 1st and 2nd already own "+(they.length===1?"him":"them")+" — that is insurance, not a differential.");
+  // Never warn against a player the model plan (or your logged move) buys: one page, one answer.
+  const PM=(typeof planMoves==="function")?planMoves(D):{moves:[],logged:null,follow:false};
+  const buying=new Set([].concat(PM.moves, PM.logged||[]).map(m=>m.in));
+  const they=(Tac.they_share||[]).map(x=>x.name).filter(n=>!buying.has(n));
+  const rivals=[Tac.first,Tac.second].map((c,i)=>(c&&c.name)||["1st","2nd"][i]).join(" and ");
+  if(they.length) optional.push(rivals+" both own "+they.join(", ")+". Buying "+(they.length===1?"him":"them")+" covers those rivals; it does not gain on them.");
   // The transfer line is the model plan (planner.py: expected points plus news, ownership, price and rivals), so Plan,
   // AI team and Planner agree. The news-driven idea above stays as an advisory line with its expected-points cost.
   const PL=D.planner||{};
@@ -234,8 +238,16 @@ window.planIntel = function(D){
     }
     action=follow?"MAKE":"ROLL";
     moveLine=follow?("Model pick: "+mv.map(m=>m.out+" → "+m.in).join(", ")+"."):"Roll. The model finds no move worth making.";
-    reason=follow?("+"+PL.gain+" expected points over rolling across GW"+PL.gws[0]+"-"+PL.gws[PL.gws.length-1]+" ("+PL.gain_extra+" of it from news, price, ownership and rivals). Only pull the trigger if you still like the buy after team news."):("Best plan found is "+(PL.gain>=0?"+":"")+PL.gain+" over rolling. Keep the free transfer.");
+    reason=follow?("+"+PL.gain+" expected points over rolling across GW"+PL.gws[0]+"-"+PL.gws[PL.gws.length-1]+" ("+PL.gain_extra+" of it from news, price, ownership and rivals). Check team news before you confirm."):("Best plan found is "+(PL.gain>=0?"+":"")+PL.gain+" over rolling. Keep the free transfer.");
   }
+  // Moves you logged for this gameweek come first: the page must not tell you to do something you have already decided.
+  if(PM.logged){
+    const model=PM.follow?PM.moves.map(m=>m.out+" → "+m.in).join(", "):"roll";
+    action="LOGGED";
+    moveLine="You logged: "+PM.logged.map(m=>m.out+" → "+m.in).join(", ")+".";
+    reason="The model's own pick was: "+model+".";
+  }
+  const decided=!!PM.logged||(PL.steps||[]).length>0;
   return {
     cleared:false,
     waiting:false,
@@ -244,7 +256,7 @@ window.planIntel = function(D){
     league: {
       league: esl.name||"",
       mode,
-      cap, transfer: mode==="defend"?defendTransfer:reason,
+      cap, transfer: decided?moveLine:(mode==="defend"?defendTransfer:reason),
       start, bench, wc, threat,
       gap: Tac.gap_to_first,
       first: Tac.first&&Tac.first.name,

@@ -179,7 +179,7 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
     steps = []
     for st in best["steps"]:
         xi, bench = pick_xi(st["squad"], V[st["k"]], "xp")
-        cap = max(xi, key=lambda i: V[st["k"]][i]["xp"])
+        cap = ai_team.captain_order(xi, V[st["k"]], "xp")[0]         # the shared captain rule
         steps.append({"gw": gws[st["k"]], "xp": st["xp"], "hits": st["hits"], "ft_before": st["ft_before"], "ft_after": st["ft_after"],
                       "bank": round(st["bank"], 1), "captain": names[cap]["name"],
                       "moves": [{"out": names[m["out"]]["name"], "in": names[m["in"]]["name"], "out_club": names[m["out"]]["club"],
@@ -195,7 +195,7 @@ def build_planner(boot, clone, ds, fix_scan, uwins=None, risk=None, horizon=5, s
         steps, ft_run = [], int(clone["ft"])
         for k, g in enumerate(gws):
             xi, bench = pick_xi(squad, V[k], "xp")
-            cap = max(xi, key=lambda i: V[k][i]["xp"])
+            cap = ai_team.captain_order(xi, V[k], "xp")[0]
             steps.append({"gw": g, "xp": round(squad_gw_score(squad, V[k]), 1), "hits": 0, "ft_before": ft_run,
                           "ft_after": min(5, ft_run + 1), "bank": float(clone["bank"]), "captain": names[cap]["name"], "moves": []})
             ft_run = min(5, ft_run + 1)

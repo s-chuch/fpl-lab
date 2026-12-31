@@ -331,12 +331,17 @@ def bridge_old_line(doc, prev, model):
     return doc
 
 
-def update(plog, path=FILE, reviews=None, model=None):
+def update(plog, path=FILE, reviews=None, model=None, team_id=None):
     if model is None:
         import ai_team
         model = ai_team.MODEL_TAG
     doc = fit(plog, reviews=reviews, model=model)
-    bridge_old_line(doc, load(path), model)
+    prev = load(path)
+    bridge_old_line(doc, prev, model)
+    # learned.json is shared by both teams' runs: keep the other team's transfer record, replace only this one's
+    doc["transfers_by_team"] = dict(prev.get("transfers_by_team") or {})
+    if team_id is not None:
+        doc["transfers_by_team"][str(team_id)] = doc["transfers"]
     tmp = Path(str(path) + ".tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")
     os.replace(tmp, path)

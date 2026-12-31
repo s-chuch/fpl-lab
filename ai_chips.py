@@ -32,9 +32,14 @@ def window_end(gw):
 
 
 def available(chips_used, gw):
-    """Chips not yet played in this gameweek's half (the first-half plays stop counting from GW20)."""
+    """Chips not yet played in this gameweek's half (the first-half plays stop counting from GW20). FPL does not allow a Free Hit in two
+    gameweeks running, so one played last week (GW19, then GW20's new one) is left out."""
     second = gw >= T.HALF_SPLIT
-    return [c for c in ("wildcard", "freehit", "bboost", "3xc") if not (chips_used or {}).get(c + "_h2" if second else c)]
+    used = chips_used or {}
+    held = [c for c in ("wildcard", "freehit", "bboost", "3xc") if not used.get(c + "_h2" if second else c)]
+    if gw - 1 in (used.get("freehit"), used.get("freehit_h2")):
+        held = [c for c in held if c != "freehit"]
+    return held
 
 
 def used_key(chip, gw):

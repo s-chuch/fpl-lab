@@ -636,6 +636,10 @@ def _planner_buys(c, planner):
 def goal_note(data):
     """One honest line about the goal chance, from the scored record when it exists."""
     try:
+        sc = float(((data.get("predictions") or {}).get("scale") or {}).get("goals") or 1)
+        if sc != 1:
+            return (f"Goal chances are to the nearest 5% and already {'lowered' if sc < 1 else 'raised'} by {abs(round((1 - sc) * 100))}% "
+                    "to match how often the model's scorer picks have come off this season.")
         g = ((data.get("model_scoring") or {}).get("players") or {}).get("goal") or {}
         top = (g.get("bins") or [])[-1]
         if top and top[2] >= 30 and top[4] is not None:
