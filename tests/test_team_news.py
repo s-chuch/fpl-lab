@@ -70,7 +70,11 @@ class Reports(unittest.TestCase):
         self.assertEqual((r["source"], r["url"], r["sites"]), ("Scout", "https://x/a", ["Scout"]))
 
     def test_benched_or_all_clear_is_not_an_injury(self):
-        self.assertEqual(self.got("Tavernier was benched as part of the rotation.\nBoscagli is fine after he missed out in midweek with an illness."), {})
+        self.assertEqual(self.got("Barcola is suspended, so a winger comes in.\nTavernier was benched as part of the rotation.\nBoscagli is fine after he missed out in midweek with an illness."), {})
+
+    def test_teasers_and_another_mans_absence_are_dropped(self):
+        self.assertEqual(self.got("We also discuss the fitness of Barcola after his cameo.\nToney’s suspension for yellow cards means I’ll start Tavernier in his place."), {})
+        self.assertIn(1, self.got("Barcola’s hamstring injury will keep him out for a month."))
 
 
 class Section(unittest.TestCase):
@@ -91,6 +95,14 @@ class Section(unittest.TestCase):
         self.assertEqual([(r["id"], r["key"]) for r in T["rows"]], [(1, "Out"), (9, "Reported"), (4, "Not starting")])
         self.assertEqual(T["note"], "1 of 4 start in Scout's predicted line-ups.")
         self.assertEqual(inj["out"][0]["press"]["source"], "Scout")          # Hurt is FPL-flagged: his own row gets the line
+
+    def test_own_first_name_is_not_another_player(self):
+        b = boot()
+        b["elements"] += [el(30, "Hill", 3, first="James"), el(31, "James", 1, first="Reece")]
+        c = nd._Ctx(b, {}, vals(), NOW)
+        self.assertTrue(nd.usable_fact(c, 30, "The club will assess James Hill after he suffered a facial injury."))
+        self.assertIsNone(nd.usable_fact(c, 30, "Reece James and James Hill are both doubts with a hamstring injury."))
+        self.assertEqual(nd._clip("word " * 60)[-5:], "word…")
 
     def test_old_scrape_or_other_gameweek(self):
         c = self.ctx()

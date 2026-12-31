@@ -14,12 +14,18 @@ import fpl_common as fc
 URL = "https://www.fantasyfootballscout.co.uk/team-news"
 SOURCE = "Scout"
 MIN_CLUBS = 15            # fewer blocks than this means the page layout changed: use nothing
-MAX_REPORTS = 60
-# injury / absence words only: "benched" and "rotation" say what happened in the last match, not who is hurt
-FITNESS = r"\b(?:injur\w*|doubt\w*|knock|fitness|illness|unwell|suspend\w*|suspension|banned|ruled out|miss(?:es|ed)? out|sidelined|limped|hamstring|hobbled|scan|surgery)\b"
+MAX_REPORTS = 200         # a busy week has about 60; the cap only stops a runaway file
+# injury words only. Bans are left to FPL, which flags them itself: "Kerkez is suspended" in a match report is about the match
+# just played, so an unflagged player has served it. Also: "benched" and "rotation" say what happened in the last match, not who is hurt
+FITNESS = r"\b(?:injur\w*|doubt\w*|knock|fitness|illness|unwell|ruled out|miss(?:es|ed)? out|sidelined|limped|hamstring|hobbled|scan|surgery)\b"
 
 # the sentence says he is all right now
 ALL_CLEAR = re.compile(r"\b(?:is|are|was) (?:fine|fit|available)\b|\binjury-free\b|\bfit again\b|\bfully fit\b|\bnow return\b|\breturns? from\b", re.I)
+
+# "we discuss the fitness of ...": says there is news, not what it is
+TEASER = re.compile(r"\bwe (?:also |will |'ll )*(?:discuss|assess|look at|cover|analyse|round up)\b", re.I)
+# "Toney's suspension means I'll start Dominguez": the absence belongs to the name with the 's
+OWNER = re.compile(r"([A-Z][\w-]+)'s? (?:\w+ )?(?:injury|injuries|suspension|absence|illness|knock|ban)\b")
 
 
 def _text(s):
@@ -105,7 +111,7 @@ def lineups(clubs, boot, fixtures, gw):
 
 
 def fitness_reports(blobs, player_index, gw=None):
-    """[{id, player, club, text, source, url, title, sites}] one line per player who any site says is hurt, doubtful or suspended:
+    """[{id, player, club, text, source, url, title, sites}] one line per player who any site says is hurt or doubtful:
     the most informative sentence that is about him (sentence_stance rules), headlines last."""
     everything = "\n".join(fc.norm_keep_case(t) for t in blobs.values())
     here = [p for p in player_index if p["match"] in everything]
@@ -113,16 +119,19 @@ def fitness_reports(blobs, player_index, gw=None):
     for source, raw in blobs.items():
         for url, title, sents in fc._sentences_of(raw):
             for sent, plain in sents:
-                if not re.search(FITNESS, plain, re.I) or ALL_CLEAR.search(sent) or fc._BOILERPLATE.search(sent) or len(sent) > 400 or fc.names_old_gameweek(sent, gw):
+                if not re.search(FITNESS, plain, re.I) or ALL_CLEAR.search(sent) or TEASER.search(plain) or fc._BOILERPLATE.search(sent) or len(sent) > 400 or fc.names_old_gameweek(sent, gw):
                     continue
+                owner = OWNER.search(plain)
                 for p in here:
+                    if owner and owner.group(1).lower() not in _tokens(p["match"]):
+                        continue
                     if not fc._name_re(p["match"]).search(plain) or not fc.sentence_stance(sent, p["match"], names, {"risk": FITNESS}):
                         continue
                     rec = best.setdefault(p["id"], {"id": p["id"], "player": p["web_name"], "club": p["club"], "sites": set(), "rank": None})
                     rec["sites"].add(source)
                     rank = (sent.strip() == title.strip() or sent.strip().endswith("?"), len(fc._groups(plain, p["match"], names)), len(sent))
                     if rec["rank"] is None or rank < rec["rank"]:
-                        rec.update(rank=rank, text=sent[:260], source=source, url=url, title=title[:120])
+                        rec.update(rank=rank, text=sent, source=source, url=url, title=title[:120])
     out = [dict({k: v for k, v in r.items() if k != "rank"}, sites=sorted(r["sites"])) for r in best.values() if not r["rank"][0]]
     return sorted(out, key=lambda r: (-len(r["sites"]), r["player"]))[:MAX_REPORTS]
 

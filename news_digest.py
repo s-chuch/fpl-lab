@@ -209,6 +209,9 @@ def names_other_player(c, i, text):
     stand as a one-line reason for `i`. Tokens this player shares with another (same surname) do not count against him."""
     t = _fold(text)
     mine = _name_keys(c.els[i])
+    first = _fold(c.els[i].get("first_name") or "")
+    if first:                       # his own first name is not somebody else: "James Hill" does not name Reece James
+        t = re.sub(rf"(?<![\w-]){re.escape(first)}\s+(?={'|'.join(map(re.escape, mine)) or '$^'})", "", t)
     return any(k not in mine and re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", t) for k in _owners(c))
 
 
@@ -369,6 +372,10 @@ def injuries(c, ids, press):
 TEAM_NEWS_MAX = 6
 
 
+def _clip(t, n=220):
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def team_news(c, ids, themes, injuries_block=None):
     """Line-up and injury news that a single site is enough for, always with its source: {rows, note, n_start, n}. Display only.
     A player FPL already flags is in Injuries, so he is not repeated here; his row there gets the site's line when it has none."""
@@ -411,9 +418,9 @@ def team_news(c, ids, themes, injuries_block=None):
             continue
         if c.avail(i)["kind"] != "ok":
             if i in listed and not listed[i].get("press"):
-                listed[i]["press"] = {"text": text[:220], "source": f.get("source") or "", "url": f.get("url") or ""}
+                listed[i]["press"] = {"text": _clip(text), "source": f.get("source") or "", "url": f.get("url") or ""}
             continue
-        r = _row(c, i, "Reported", text[:220], source=f.get("source") or "", url=f.get("url") or "", sev=1)
+        r = _row(c, i, "Reported", _clip(text), source=f.get("source") or "", url=f.get("url") or "", sev=1)
         r["at_et"] = "FPL has no flag for him"
         rows.append(r)
         seen.add(i)
