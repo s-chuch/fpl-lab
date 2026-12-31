@@ -2594,6 +2594,159 @@
   "hits": 0,
   "saved_at": "2026-12-29T16:20:15+00:00",
   "saved_at_et": "2026-12-29 11:20 AM ET",
+  "score": {
+   "captain": {
+    "diff": 0,
+    "model": "Haaland",
+    "model_mult": 2,
+    "model_pts": 2,
+    "you": "Haaland",
+    "you_mult": 2,
+    "you_pts": 2
+   },
+   "chip": {
+    "model": null,
+    "you": null
+   },
+   "diff": 1,
+   "lineup": {
+    "diff": 2,
+    "model_autosubs": [],
+    "model_bench_pts": 8,
+    "you_autosubs": [],
+    "you_bench_pts": 6
+   },
+   "model": 40,
+   "model_bench_lines": [
+    {
+     "name": "Raya",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "name": "Palmer",
+     "played": true,
+     "pts": 3
+    },
+    {
+     "name": "O.Dango",
+     "played": true,
+     "pts": 1
+    },
+    {
+     "name": "Ajer",
+     "played": true,
+     "pts": 2
+    }
+   ],
+   "model_lines": [
+    {
+     "mult": 1,
+     "name": "Tzolakis",
+     "played": true,
+     "pts": 0
+    },
+    {
+     "mult": 1,
+     "name": "De Cuyper",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Silva",
+     "played": true,
+     "pts": 9
+    },
+    {
+     "mult": 1,
+     "name": "Gabriel",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Muharemović",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 1,
+     "name": "Groß",
+     "played": true,
+     "pts": 5
+    },
+    {
+     "mult": 1,
+     "name": "Gomez",
+     "played": true,
+     "pts": 3
+    },
+    {
+     "mult": 1,
+     "name": "Tavernier",
+     "played": true,
+     "pts": 1
+    },
+    {
+     "mult": 2,
+     "name": "Haaland",
+     "played": true,
+     "pts": 2
+    },
+    {
+     "mult": 1,
+     "name": "Calvert-Lewin",
+     "played": true,
+     "pts": 6
+    },
+    {
+     "mult": 1,
+     "name": "N.Jackson",
+     "played": true,
+     "pts": 2
+    }
+   ],
+   "transfers": {
+    "diff": -1,
+    "model": [
+     {
+      "in": "Calvert-Lewin",
+      "in_pts": 6,
+      "net": 1,
+      "out": "João Pedro",
+      "out_pts": 5
+     }
+    ],
+    "model_hits": 0,
+    "model_net": 1,
+    "you": [],
+    "you_hits": 0,
+    "you_net": 0
+   },
+   "verdict": "You +1",
+   "you": 41,
+   "you_bench": [
+    "Tzolakis",
+    "N.Jackson",
+    "Gomez",
+    "Tavernier"
+   ],
+   "you_xi": [
+    "Raya",
+    "De Cuyper",
+    "Gabriel",
+    "Ajer",
+    "Muharemović",
+    "Silva",
+    "Groß",
+    "Palmer",
+    "O.Dango",
+    "Haaland",
+    "João Pedro"
+   ]
+  },
+  "scored_at_et": "2026-12-31 11:08 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -2702,7 +2855,7 @@
     "xp": 2.87
    }
   ],
-  "status": "frozen",
+  "status": "scored",
   "transfers": [
    {
     "in": "Calvert-Lewin",
@@ -2733,20 +2886,20 @@
   "bench": [
    1,
    68,
-   87,
-   95
+   154,
+   87
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "ea5d4e04057b",
+  "code_sha": "b24e352813e2",
   "ft": 2,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-30T10:28:46+00:00",
-  "saved_at_et": "2026-12-30 5:28 AM ET",
+  "saved_at": "2026-12-31T17:42:44+00:00",
+  "saved_at_et": "2026-12-31 12:42 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2754,105 +2907,105 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 3.97
+    "xp": 3.61
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.68
+    "xp": 4.64
    },
    {
     "club": "BOU",
     "id": 566,
     "name": "Silva",
     "pos": "DEF",
-    "xp": 4.02
+    "xp": 4.08
    },
    {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 3.92
+    "xp": 3.6
    },
    {
     "club": "ARS",
     "id": 4,
     "name": "Gabriel",
     "pos": "DEF",
-    "xp": 3.7
+    "xp": 3.56
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.53
+    "xp": 4.64
    },
    {
     "club": "NEW",
     "id": 453,
     "name": "Barnes",
     "pos": "MID",
-    "xp": 4.2
+    "xp": 4.5
    },
    {
     "club": "BHA",
     "id": 127,
     "name": "Gomez",
     "pos": "MID",
-    "xp": 3.89
+    "xp": 3.94
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.86
+    "xp": 5.82
    },
    {
     "club": "LEE",
     "id": 346,
     "name": "Calvert-Lewin",
     "pos": "FWD",
-    "xp": 4.6
+    "xp": 4.7
    },
    {
     "club": "AVL",
     "id": 166,
     "name": "N.Jackson",
     "pos": "FWD",
-    "xp": 4.07
+    "xp": 4.31
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 3.12
+    "xp": 2.88
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.56
+    "xp": 3.21
+   },
+   {
+    "club": "CHE",
+    "id": 154,
+    "name": "Palmer",
+    "pos": "MID",
+    "xp": 3.2
    },
    {
     "club": "BRE",
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 3.21
-   },
-   {
-    "club": "BRE",
-    "id": 95,
-    "name": "O.Dango",
-    "pos": "MID",
-    "xp": 2.88
+    "xp": 3.04
    }
   ],
   "status": "pending",
@@ -2866,8 +3019,8 @@
    {
     "in": "Barnes",
     "in_id": 453,
-    "out": "Palmer",
-    "out_id": 154
+    "out": "O.Dango",
+    "out_id": 95
    }
   ],
   "vice": 115,
@@ -2885,7 +3038,7 @@
    346,
    166
   ],
-  "xp": 53.3
+  "xp": 53.2
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

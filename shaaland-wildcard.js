@@ -3,7 +3,7 @@ window.FPL_WILDCARD_WATCH = {
   "gw": 6,
   "deadline": "2026-10-10 06:00 ET",
   "status": "confirmed",
-  "captured_at": "2026-12-30",
+  "captured_at": "2026-12-31",
   "chips": {
     "bboost": "played_gw1",
     "3xc": "played_gw3",
@@ -109,33 +109,33 @@ window.FPL_WILDCARD_WATCH = {
   "note": "Confirmed GW18 squad — the GW18 deadline has passed and this matches the lineup FPL locked in (synced from Shaaland's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.86,
+    "captain_ep": 5.82,
     "vice": "De Cuyper",
-    "vice_ep": 4.68,
+    "vice_ep": 4.64,
     "bench_swaps": [
       {
         "bench": "N.Jackson",
-        "bench_ep": 4.07,
+        "bench_ep": 4.31,
         "starter": "João Pedro",
-        "starter_ep": 1.66
+        "starter_ep": 2.35
       },
       {
         "bench": "Gomez",
-        "bench_ep": 3.89,
-        "starter": "Palmer",
-        "starter_ep": 2.77
+        "bench_ep": 3.94,
+        "starter": "O.Dango",
+        "starter_ep": 2.68
       },
       {
         "bench": "Tzolakis",
-        "bench_ep": 3.97,
+        "bench_ep": 3.61,
         "starter": "Raya",
-        "starter_ep": 3.12
+        "starter_ep": 2.88
       },
       {
         "bench": "Tavernier",
-        "bench_ep": 3.56,
-        "starter": "O.Dango",
-        "starter_ep": 2.88
+        "bench_ep": 3.21,
+        "starter": "Palmer",
+        "starter_ep": 3.2
       }
     ],
     "bench_order": [
@@ -145,104 +145,98 @@ window.FPL_WILDCARD_WATCH = {
       "Tavernier"
     ],
     "bench_order_changed": false,
-    "availability_flags": [
-      {
-        "name": "João Pedro",
-        "label": "DOUBT 75%",
-        "chance": 75
-      }
-    ],
+    "availability_flags": [],
     "xi_ep": [
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 3.12,
+        "ep_next": 2.88,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.68,
+        "ep_next": 4.64,
         "status": "ok"
       },
       {
         "name": "Gabriel",
         "pos": "DEF",
-        "ep_next": 3.7,
+        "ep_next": 3.56,
         "status": "ok"
       },
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 3.21,
+        "ep_next": 3.04,
         "status": "ok"
       },
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.92,
+        "ep_next": 3.6,
         "status": "ok"
       },
       {
         "name": "Silva",
         "pos": "DEF",
-        "ep_next": 4.02,
+        "ep_next": 4.08,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.53,
+        "ep_next": 4.64,
         "status": "ok"
       },
       {
         "name": "Palmer",
         "pos": "MID",
-        "ep_next": 2.77,
+        "ep_next": 3.2,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.88,
+        "ep_next": 2.68,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.86,
+        "ep_next": 5.82,
         "status": "ok"
       },
       {
         "name": "João Pedro",
         "pos": "FWD",
-        "ep_next": 1.66,
-        "status": "doubt"
+        "ep_next": 2.35,
+        "status": "ok"
       }
     ],
     "bench_ep": [
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.97,
+        "ep_next": 3.61,
         "status": "ok"
       },
       {
         "name": "N.Jackson",
         "pos": "FWD",
-        "ep_next": 4.07,
+        "ep_next": 4.31,
         "status": "ok"
       },
       {
         "name": "Gomez",
         "pos": "MID",
-        "ep_next": 3.89,
+        "ep_next": 3.94,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.56,
+        "ep_next": 3.21,
         "status": "ok"
       }
     ]
@@ -270,7 +264,7 @@ window.FPL_WILDCARD_WATCH = {
       }
     },
     "current": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "total_cost": 105.6,
       "prices": {
         "Raya": 6.2,
@@ -283,11 +277,11 @@ window.FPL_WILDCARD_WATCH = {
         "Palmer": 9.5,
         "O.Dango": 6.4,
         "Haaland": 15.9,
-        "João Pedro": 7.7,
+        "João Pedro": 7.8,
         "Tzolakis": 4.8,
         "N.Jackson": 7.0,
         "Gomez": 5.1,
-        "Tavernier": 6.7
+        "Tavernier": 6.6
       }
     },
     "entry_prices": {
@@ -415,10 +409,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "João Pedro",
         "baseline_cost": null,
-        "current_cost": 7.7,
+        "current_cost": 7.8,
         "delta": null,
         "entry_cost": 7.5,
-        "delta_since_added": 0.2,
+        "delta_since_added": 0.3,
         "status": "added"
       },
       {
@@ -523,10 +517,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tavernier",
         "baseline_cost": null,
-        "current_cost": 6.7,
+        "current_cost": 6.6,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.2,
+        "delta_since_added": 0.1,
         "status": "added"
       },
       {
@@ -540,20 +534,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-05",
-        "event": "added",
-        "player": "Ajer",
-        "price_at_change": 4.6
-      },
-      {
-        "date": "2026-12-05",
-        "event": "price_change",
-        "player": "Barnes",
-        "from": 6.3,
-        "to": 6.4,
-        "delta": 0.1
-      },
       {
         "date": "2026-12-05",
         "event": "price_change",
@@ -841,6 +821,22 @@ window.FPL_WILDCARD_WATCH = {
         "from": 4.7,
         "to": 4.8,
         "delta": 0.1
+      },
+      {
+        "date": "2026-12-30",
+        "event": "price_change",
+        "player": "João Pedro",
+        "from": 7.7,
+        "to": 7.8,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-30",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.7,
+        "to": 6.6,
+        "delta": -0.1
       }
     ]
   },
