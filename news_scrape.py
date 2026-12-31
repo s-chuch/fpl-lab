@@ -831,6 +831,8 @@ def main():
         print(f"news_scrape.py: language-model step skipped: {e}")
     for it in agreed + split:
         it.pop("excerpts", None)
+    import team_news
+    lineup_block, reports = team_news.collect(blobs, player_index, gw, fetch_html)
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     if not ok_sources:
         # Every source failed: any themes here are carried over, not fresh — keep the
@@ -844,6 +846,8 @@ def main():
         "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
         "agreed": agreed,
         "split": split,
+        "lineups": lineup_block,          # Scout's predicted line-ups, only clubs whose page is about this gameweek (team_news.py)
+        "fitness": reports,               # injury lines from any single site
         "links": links,
         "new_articles": new_articles[:12],
         "no_new": not new_articles,

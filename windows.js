@@ -5,18 +5,20 @@
   const E=(typeof esc==="function")?esc:s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const f1=v=>v==null?"-":Number(v).toFixed(1);
   const LABEL={Buy:["free","Buy"],Prepare:["mid","Prepare"],Hold:["","Hold"],Sell:["used","Sell"],Avoid:["used","Avoid"]};
+  const bac=()=>typeof W!=="undefined"&&W.You!=="You";      // Bacalhau's page words ownership in the third person
+  const own=()=>bac()?"Bacalhau owns":"you own";
   const LABEL_NOTE={
     Buy:"easy run of 2+ GWs starts now",
     Prepare:"easy run starts in the next 1-2 GWs",
     Hold:"mixed fixtures, no clear window",
-    Sell:"you own them and fixtures turn hard",
+    Sell:()=>own()+" them and fixtures turn hard",
     Avoid:"hard fixtures and not worth buying"
   };
   const EASE_BG=e=>e==null?"":e<=2.0?"rgba(61,220,151,.45)":e<=2.6?"rgba(61,220,151,.22)":e<3.5?"rgba(230,195,92,.25)":e<4.3?"rgba(232,93,76,.30)":"rgba(232,93,76,.55)";
   const GRID=(cols,min)=>`display:grid;grid-template-columns:repeat(${cols},minmax(${min}px,1fr));gap:4px;align-items:stretch`;
   const LBL='font-size:9px;color:var(--muted);text-align:center;letter-spacing:.02em';
   const OWN="box-shadow:inset 3px 0 0 var(--teal);";
-  const ownTag=n=>n?` <span class="pill free" title="Players from this club in the squad">you own ${E(n)}</span>`:"";
+  const ownTag=n=>n?` <span class="pill free" title="Players from this club in the squad">${own()} ${E(n)}</span>`:"";
   const plainPill=(cls,txt)=>`<span class="pill ${cls}"${cls?"":' style="border:1px solid var(--line)"'}>${E(txt)}</span>`;
 
   function fxCell(x){
@@ -36,7 +38,7 @@
       const items=rows.map(c=>`<li style="${c.own?OWN+"padding-left:8px":""}"><span class="who">${E(c.club)}${ownTag(c.own)}</span><span style="font-size:12px;color:var(--muted)">${E(c.why||"")}</span></li>`).join("")
         ||`<li><span class="note">None this week</span></li>`;
       const cls=(LABEL[l]||[""])[0];
-      return `<h3>${plainPill(cls,l)} <span style="font-weight:400;font-size:12px;color:var(--muted)">${E(LABEL_NOTE[l]||"")}</span></h3><ul class="chiplist">${items}</ul>`;
+      return `<h3>${plainPill(cls,l)} <span style="font-weight:400;font-size:12px;color:var(--muted)">${E((n=>typeof n==="function"?n():n||"")(LABEL_NOTE[l]))}</span></h3><ul class="chiplist">${items}</ul>`;
     }).join("");
     const body=(W.clubs||[]).map(c=>{
       const cls=(LABEL[c.label]||[""])[0];
@@ -49,7 +51,7 @@
 ${groups}
 <h3>All clubs</h3>
 <div class="bs-grid" style="overflow-x:auto;-webkit-overflow-scrolling:touch">${body}</div>
-<ul class="legend-list"><li>Buy: an easy run starts this gameweek. Prepare: an easy run starts within the next 2 gameweeks.</li><li>Sell: a club you own whose fixtures turn hard (easy this week only, or hard over the next 3). Avoid: the same fixtures for a club you don't own.</li><li>Hold: mixed fixtures with no clear window. Clubs you own are marked &bull;n and highlighted.</li></ul></div>`;
+<ul class="legend-list"><li>Buy: an easy run starts this gameweek. Prepare: an easy run starts within the next 2 gameweeks.</li><li>Sell: a club ${own()} whose fixtures turn hard (easy this week only, or hard over the next 3). Avoid: the same fixtures for a club ${bac()?"Bacalhau doesn't":"you don't"} own.</li><li>Hold: mixed fixtures with no clear window. Clubs ${own()} are marked &bull;n and highlighted.</li></ul></div>`;
   };
 
   const REST_BG={"dark-green":"rgba(22,120,70,.75)","light-green":"rgba(61,220,151,.32)",yellow:"rgba(230,195,92,.40)",red:"rgba(232,93,76,.50)"};
@@ -82,6 +84,6 @@ ${groups}
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px">${[["dark-green","5+ days"],["light-green","4 days"],["yellow","3 days"],["red","2 days or fewer"]].map(([b,t])=>`<span style="background:${REST_BG[b]};color:${REST_FG[b]||"inherit"};border-radius:4px;padding:1px 7px">${t}</span>`).join("")}</div>
 <h3>Rotation-risk flags (&le;3 days' rest)</h3>
 <ul class="chiplist">${byGw||`<li><span class="note">No club is on 3 or fewer days' rest in this window.</span></li>`}</ul>
-<ul class="legend-list"><li>Full days' rest = days between the previous match and this one, minus 1 (Sat to Tue = 2).</li><li>* = the previous match was a European or cup tie. &bull; after a club = you own players there.</li><li>Source: ${src}.</li></ul></div>`;
+<ul class="legend-list"><li>Full days' rest = days between the previous match and this one, minus 1 (Sat to Tue = 2).</li><li>* = the previous match was a European or cup tie. &bull; after a club = ${own()} players there.</li><li>Source: ${src}.</li></ul></div>`;
   };
 })();

@@ -209,6 +209,9 @@ def names_other_player(c, i, text):
     stand as a one-line reason for `i`. Tokens this player shares with another (same surname) do not count against him."""
     t = _fold(text)
     mine = _name_keys(c.els[i])
+    first = _fold(c.els[i].get("first_name") or "")
+    if first:                       # his own first name is not somebody else: "James Hill" does not name Reece James
+        t = re.sub(rf"(?<![\w-]){re.escape(first)}\s+(?={'|'.join(map(re.escape, mine)) or '$^'})", "", t)
     return any(k not in mine and re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", t) for k in _owners(c))
 
 
@@ -364,6 +367,71 @@ def injuries(c, ids, press):
     for r in out + doubt:
         r.pop("sort", None)
     return {"out": out[:INJ_MAX], "doubt": doubt[:INJ_MAX], "n_out": len(out), "n_doubt": len(doubt)}
+
+
+TEAM_NEWS_MAX = 6
+
+
+def _clip(t, n=220):
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def team_news(c, ids, themes, injuries_block=None):
+    """Line-up and injury news that a single site is enough for, always with its source: {rows, note, n_start, n}. Display only.
+    A player FPL already flags is in Injuries, so he is not repeated here; his row there gets the site's line when it has none."""
+    rows, seen = [], set()
+    L = (themes or {}).get("lineups") or {}
+    fresh = (_utc((themes or {}).get("generated_at")) or c.cutoff) > c.cutoff
+    clubs = (L.get("clubs") or {}) if fresh and L.get("gw") == c.gw else {}
+    n = n_start = 0
+    for i in ids:
+        b = clubs.get(c.club[i])
+        if not b:
+            continue
+        n += 1
+        if i in (b.get("xi") or []):
+            n_start += 1
+            continue
+        if c.avail(i)["kind"] != "ok":
+            continue
+        pct = (b.get("doubt") or {}).get(str(i))
+        if i in (b.get("banned") or []):
+            key, why, sev = "Banned", "Listed as suspended. FPL has no flag for him yet.", 0
+        elif i in (b.get("out") or []):
+            key, why, sev = "Out", "Listed as out. FPL has no flag for him yet.", 0
+        elif str(i) in (b.get("doubt") or {}):
+            key, why, sev = (f"{pct}% fit" if pct is not None else "Doubt"), "Listed as a doubt. FPL has no flag for him yet.", 1
+        else:
+            key, why, sev = "Not starting", "Left out of the predicted XI.", 2
+        r = _row(c, i, key, why, source=f"{L.get('source') or 'Scout'} predicted line-ups", url=L.get("url") or "", sev=sev)
+        r["at_et"] = f"updated {b['updated']}" if b.get("updated") else ""
+        rows.append(r)
+        seen.add(i)
+    listed = {r["id"]: r for r in ((injuries_block or {}).get("out") or []) + ((injuries_block or {}).get("doubt") or [])}
+    want = set(ids)
+    for f in ((themes or {}).get("fitness") or []) if fresh else []:
+        i = f.get("id")
+        if i not in want or i in seen:
+            continue
+        text = usable_fact(c, i, f.get("text"))
+        if not text:
+            continue
+        if c.avail(i)["kind"] != "ok":
+            if i in listed and not listed[i].get("press"):
+                listed[i]["press"] = {"text": _clip(text), "source": f.get("source") or "", "url": f.get("url") or ""}
+            continue
+        r = _row(c, i, "Reported", _clip(text), source=f.get("source") or "", url=f.get("url") or "", sev=1)
+        r["at_et"] = "FPL has no flag for him"
+        rows.append(r)
+        seen.add(i)
+    rows.sort(key=lambda r: (r["sev"], -(c.vals.get(r["id"], {}).get("xp") or 0)))
+    if n:
+        note = f"{n_start} of {n} start in Scout's predicted line-ups."
+    elif fresh and L.get("read"):
+        note = f"Scout has not updated its predicted line-ups for GW{c.gw} yet."
+    else:
+        note = ""
+    return {"rows": rows[:TEAM_NEWS_MAX], "note": note, "n_start": n_start, "n": n}
 
 
 def _fit(c, i):
@@ -623,6 +691,8 @@ def _build(boot, data, vals, themes, exa, now):
                     "scorers": scorers(c, target_ids, chances), "good": tgood, "bad": tbad},
     }
     attach_agreement(groups, press_t)
+    for k, ids in (("squad", squad_ids), ("targets", target_ids)):
+        groups[k]["team_news"] = team_news(c, ids, themes, groups[k]["injuries"])
     return {"gw": c.gw, "generated_at": now.strftime("%Y-%m-%dT%H:%MZ"), "generated_et": et_text(now),
             "fresh_hours": FRESH_HOURS, "since": c.cutoff.strftime("%Y-%m-%dT%H:%MZ"), "since_et": et_text(c.cutoff),
             "last_deadline_et": et_text(last_deadline(boot, now)), "plan_captain": c.els[plan_cap]["web_name"] if plan_cap else None,

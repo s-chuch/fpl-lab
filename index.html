@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Shaaland · FPL Lab</title>
-<link rel="stylesheet" href="dashboard.css?v=84c608be">
+<link rel="stylesheet" href="dashboard.css?v=a65016db">
 <style>footer a{color:var(--gold)}</style></head><body>
 <header><div class="eyebrow">FPL Performance Lab</div><h1 id="teamName">Shaaland</h1><div class="sub" id="meta"></div></header>
 <div class="kpis" id="kpis"></div>
@@ -10,26 +10,25 @@
 <section id="season" class="on"></section><section id="bench"></section><section id="captain"></section><section id="aiPlan"></section><section id="aiResults"></section><section id="aiDecision"></section><section id="transfers"></section>
 <section id="plan"></section><section id="wildcard"></section><section id="strategy"></section><section id="stratFixtures"></section><section id="stratPlayers"></section><section id="stratRegress"></section><section id="revRegress"></section><section id="stratDefcon"></section><section id="stratRotation"></section><section id="stratFormFdr"></section><section id="stratValue"></section><section id="stratPrice"></section><section id="stratInjury"></section><section id="target1"></section><section id="target3"></section><section id="target6"></section><section id="leagues"></section><section id="news"></section><section id="setPieces"></section><section id="fh"></section><section id="chips"></section>
 <footer id="foot"></footer>
-<script src="dashboard-common.js?v=ed267dac"></script>
-<script src="changelog.js?v=d5abcd2e"></script>
-<script src="swing.js?v=a8206ab1"></script>
-<script src="windows.js?v=318f0fa1"></script>
-<script src="data.js?v=2782f9c9"></script>
-<script src="news.js?v=6797b523"></script>
+<script src="dashboard-common.js?v=ed6ae64c"></script>
+<script src="changelog.js?v=e0040115"></script>
+<script src="swing.js?v=d8a0883f"></script>
+<script src="windows.js?v=86ab3d94"></script>
+<script src="data.js?v=5cdc8dec"></script>
+<script src="news.js?v=1a22501a"></script>
 <script src="exa-news.js?v=dc661a6c"></script>
-<script src="freehit-view.js?v=e883c9c7"></script>
-<script src="fh.js?v=138865b2"></script>
-<script src="plan-intel.js?v=302ae797"></script>
+<script src="freehit-view.js?v=544c4ba4"></script>
+<script src="plan-intel.js?v=fb990bc1"></script>
 <script src="shaaland-wildcard.js?v=a4cd7874"></script>
 <script>
-const W={"Squad":"My squad","You":"You","you":"you","Your":"Your","own":"you don't own"}; // wording for the shared renderers in dashboard-common.js
+const W={"Squad":"My squad","You":"You","you":"you","Your":"Your","own":"you don't own","notown":"you do not own","ownp":"you own","players":"your players","yours":"yours","squad":"your squad","notplaying":"you're not playing","YourP":"Your"}; // wording for the shared renderers in dashboard-common.js
 
-const D=window.FPL_DATA;
-document.getElementById("teamName").textContent=D.team.name;
-document.getElementById("meta").textContent=(D.team.manager?D.team.manager+" · ":"")+"ID "+D.team.id+" · updated "+(D.generated_at_et||toToronto(D.generated_at));
-document.getElementById("kpis").innerHTML=[["Season points",D.team.overall_points],["Overall rank",fmt(D.team.overall_rank)],[(D.team.live_value!=null?"Sell value":"Squad value"),"£"+Number(D.team.live_value??D.team.value).toFixed(1)+"m"],["Bank","£"+Number(D.team.bank).toFixed(1)+"m"]].map(([k,v])=>`<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
-startDeadlineBanner(D,"deadlineBanner");
-document.getElementById("chipAlert").innerHTML=chipAlertBanner(D);
+const D=window.FPL_DATA||{}; D.team=D.team||{};      // a missing section must not stop the page
+document.getElementById("teamName").textContent=D.team.name||"Shaaland";
+document.getElementById("meta").textContent=[D.team.manager,D.team.id!=null?"ID "+D.team.id:"","updated "+(D.generated_at_et||toToronto(D.generated_at))].filter(Boolean).join(" · ");
+document.getElementById("kpis").innerHTML=[["Season points",D.team.overall_points??"–"],["Overall rank",fmt(D.team.overall_rank)],[(D.team.live_value!=null?"Sell value":"Squad value"),money(D.team.live_value??D.team.value)+"m"],["Bank",money(D.team.bank)+"m"]].map(([k,v])=>`<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
+labTry("Deadline",()=>startDeadlineBanner(D,"deadlineBanner"));
+document.getElementById("chipAlert").innerHTML=window.FPL_DATA?labTry("Chip alert",()=>chipAlertBanner(D))||"":`<div class="warn">The data file did not load. Check the connection and reload the page.</div>`;
 loadLive("Shaaland");
 const TAB_GROUPS=[
   {id:"review",label:"Review",tabs:[["season","Season"],["bench","Bench"],["captain","Captain"],["transfers","Transfers"],["chips","Chips"],["revRegress","Regression"]]},
@@ -66,12 +65,12 @@ document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button"); 
   paintTabs();};
 window.addEventListener("hashchange",()=>{const r=restoreTab(TAB_GROUPS,TAB_KEY,activeGroup,activeTab); if(r.tab!==activeTab){activeGroup=r.group; activeTab=r.tab; paintTabs();}});
 paintTabs();
-document.getElementById("season").innerHTML=dailyCheckCard(D)+gwTable();
+document.getElementById("season").innerHTML=labSafe("Daily check",()=>dailyCheckCard(D))+labSafe("Gameweek log",gwTable);
 const benchKeys=Object.keys(D.bench_audit||{}).sort((a,b)=>Number(String(b).replace(/\D/g,""))-Number(String(a).replace(/\D/g,"")));  // newest GW first
-document.getElementById("bench").innerHTML=(benchKeys.length?benchKeys.map((k,i)=>benchBlock(k,k.toUpperCase(),i===0)).join(""):`<div class="card"><h2>Bench audit</h2><p class="note">No finished GW bench audit yet.</p></div>`)+`<ul class="note-list"><li>Green You = matched or beat the process benchmark; red You = fell short of it</li><li>Process/Hindsight are reference lines, not verdicts</li><li>Chips: green = correct sit, red = process miss, yellow = variance</li></ul>`;
-renderCaptain(D);
-renderRegression(D);
-renderAiTeam(D,"you");
+document.getElementById("bench").innerHTML=(benchKeys.length?benchKeys.map((k,i)=>labSafe("Bench audit "+k.toUpperCase(),()=>benchBlock(k,k.toUpperCase(),i===0))).join(""):`<div class="card"><h2>Bench audit</h2><p class="note">No finished GW bench audit yet.</p></div>`)+`<ul class="note-list"><li>Green You = matched or beat the process benchmark; red You = fell short of it</li><li>Process/Hindsight are reference lines, not verdicts</li><li>Chips: green = correct sit, red = process miss, yellow = variance</li></ul>`;
+labTry("Captain",()=>renderCaptain(D),"captain");
+labTry("Regression",()=>renderRegression(D),"stratRegress");
+labTry("AI team",()=>renderAiTeam(D,"you"),"aiPlan");
 function renderTransfers(){
   const rows=D.transfers||[];
   const total=rows.reduce((s,t)=>s+trNet(t),0);
@@ -84,7 +83,7 @@ function renderTransfers(){
   const ftCard=ftRows?`<div class="card"><h2>Free transfers · ${FL.next??"?"} for GW${FL.next_gw??"?"}</h2><ul class="note-list"><li>+1 free transfer each GW, banked up to 5; each transfer uses one, extras cost −4</li><li>Free Hit / Wildcard weeks: moves are free and the bank is carried through unchanged (nothing used, nothing added)</li><li>GW1 is the initial squad, so it banks nothing</li></ul><table class="table-compact"><thead><tr><th style="width:26%">GW</th><th style="width:18%">Had</th><th style="width:24%">Made</th><th style="width:16%">Hit</th><th style="width:16%">Left</th></tr></thead><tbody>${ftRows}</tbody></table></div>`:"";
   document.getElementById("transfers").innerHTML=ftCard+`<div class="card"><h2>Transfer points</h2><p class="note">Season net <b class="${cls(total)}">${sign(total)}</b></p><div class="xi">${gwLines}</div></div><div class="card"><h2>Transfers</h2><ul class="note-list"><li>Price = what you sold the outgoing player for → what you paid for the incoming player, per FPL's own transfer record</li></ul><table><thead><tr><th>GW</th><th>Move</th><th>Price</th><th>Net</th><th>Verdict</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
-renderTransfers();
+labTry("Transfers",()=>renderTransfers(),"transfers");
 function renderPlan(){
   const P=D.plan||{},up=P.upcoming||[];
   if(!up.length){document.getElementById("plan").innerHTML=`<div class="warn">Waiting for refresh.</div>`;return;}
@@ -107,7 +106,7 @@ function renderPlan(){
   const squad=(P.rows||[]).map(r=>r[1]); const clubs={}; (P.rows||[]).forEach(r=>clubs[r[1]]=r[2]);
   const gw0=up[0]&&up[0].gw; const started=((((P.xis||{})["gw"+gw0]||{}).xi)||[]).map(n=>String(n).split(" (")[0]);
   const vs=newsVsSquad(squad, started, clubs);
-  const benches=(P.bench_calls||[]).map(b=>`<div class="card"><h2>GW${b.gw} bench</h2><p class="note">Sit first: <b>${esc(b.worst||"-")}</b> · ${esc(b.why||"")}</p><div class="xi">${(b.sit||[]).map(x=>`<div class="chip sit">${esc(x)}</div>`).join("")}</div></div>`).join("");
+  const benches=(P.bench_calls||[]).map(b=>`<div class="card"><h2>GW${b.gw} bench</h2><p class="note" data-keep>Sit first: <b>${esc(b.worst||"-")}</b> · ${esc(b.why||"")}</p><div class="xi">${(b.sit||[]).map(x=>`<div class="chip sit">${esc(x)}</div>`).join("")}</div></div>`).join("");
   const I=(window.planIntel&&window.planIntel(D))||{};
   const dlHeads=up.map(u=>{
     const when=u.deadline?u.deadline:(u.deadline_utc?toToronto(u.deadline_utc):"");
@@ -133,13 +132,13 @@ function renderPlan(){
     } else if(Ltac.mode==="climb"&&(Ltac.threat||[]).length){
       threatBlock=`<ul class="note-list">${Ltac.threat.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="note">1st and 2nd aren't this week's problem — closing the gap to the team right above you is.</p>`;
     }
-    vsLead=`<div class="card"><h2>${esc(heading)}${Ltac.league?" · "+esc(Ltac.league):""}</h2>${threatBlock}<p class="note"><b>${esc(Ltac.cap||"Captain Haaland if the room owns him.")}</b></p><p class="note">${esc(Ltac.transfer||"")}</p>${(Ltac.start||[]).length?`<p class="note">Start these league diffs</p><div class="xi">${Ltac.start.map(x=>`<div class="chip ok">${esc(x)}</div>`).join("")}</div>`:""}${(Ltac.bench||[]).length?`<p class="note">Owned diffs that are sits — not tactics</p><div class="xi">${Ltac.bench.map(x=>`<div class="chip sit">${esc(x)}</div>`).join("")}</div>`:""}${(Ltac.wc||[]).length?`<p class="note">WC names this league barely owns</p><div class="xi">${Ltac.wc.map(x=>`<div class="chip">${esc(x)}</div>`).join("")}</div>`:""}</div>`;
+    vsLead=`<div class="card"><h2>${esc(heading)}${Ltac.league?" · "+esc(Ltac.league):""}</h2>${threatBlock}<p class="note" data-keep><b>${esc(Ltac.cap||"Captain Haaland if the room owns him.")}</b></p><p class="note" data-keep>${esc(Ltac.transfer||"")}</p>${(Ltac.start||[]).length?`<p class="note">Start these league diffs</p><div class="xi">${Ltac.start.map(x=>`<div class="chip ok">${esc(x)}</div>`).join("")}</div>`:""}${(Ltac.bench||[]).length?`<p class="note">Owned diffs that are sits — not tactics</p><div class="xi">${Ltac.bench.map(x=>`<div class="chip sit">${esc(x)}</div>`).join("")}</div>`:""}${(Ltac.wc||[]).length?`<p class="note">WC names this league barely owns</p><div class="xi">${Ltac.wc.map(x=>`<div class="chip">${esc(x)}</div>`).join("")}</div>`:""}</div>`;
     newsBlock=newsCard("News vs this squad",vs);
   }
   const injuryNote=Object.keys(avail).length?`<p class="note">Availability from FPL: ${esc(Object.entries(avail).map(([n,a])=>n+" "+(a.label||a.kind)).join(" · "))}</p>`:"";
   const TT=D.transfer_targets||{};
-  const ttXgRows=(TT.xg||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td>${Number(r.xgi_p90).toFixed(2)}</td><td>${r.goals}+${r.assists}</td></tr>`).join("")||`<tr><td colspan="5"><span class="note">No qualifying non-owned players yet.</span></td></tr>`;
-  const ttDcRows=(TT.defcon||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td>${r.per90}/${r.threshold}</td></tr>`).join("")||`<tr><td colspan="4"><span class="note">No non-owned players reliably hitting the threshold yet.</span></td></tr>`;
+  const ttXgRows=(TT.xg||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td>${labNum(r.xgi_p90,2)}</td><td>${r.goals}+${r.assists}</td></tr>`).join("")||`<tr><td colspan="5"><span class="note">No qualifying non-owned players yet.</span></td></tr>`;
+  const ttDcRows=(TT.defcon||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td>${r.per90}/${r.threshold}</td></tr>`).join("")||`<tr><td colspan="4"><span class="note">No non-owned players reliably hitting the threshold yet.</span></td></tr>`;
   const targetsCard=`<div class="card"><h2>Transfer targets · not owned</h2><ul class="note-list"><li>Players you don't own yet (${TT.min_minutes??"?"}+ mins)</li><li>Same signals used to audit your own squad, scouted league-wide</li></ul><h3>Strong underlying (xGI per 90)</h3><table class="table-compact"><thead><tr><th style="width:36%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:20%">xGI/90</th><th style="width:20%">G+A</th></tr></thead><tbody>${ttXgRows}</tbody></table><h3>Reliable DEFCON</h3><table class="table-compact"><thead><tr><th style="width:38%">Player</th><th style="width:12%">Pos</th><th style="width:16%">Cost</th><th style="width:34%">P90/Thr</th></tr></thead><tbody>${ttDcRows}</tbody></table></div>`;
   const W=window.FPL_WILDCARD_WATCH;
   const wildcardNote=(W&&W.chips&&W.chips.wildcard==="active")?`<div class="warn">You have Wildcard <b>active</b> for GW${W.gw} (${esc(W.status)} — captured ${esc(W.captured_at)}). See the Wildcard tab for the squad and captain call.</div>`:"";
@@ -166,9 +165,9 @@ function renderPlan(){
   const news='<div class="do-row"><b>FPL NEWS</b><span>Open Intel for injuries and flags</span></div>';
   return `<div class="card do-this"><h2>Do this</h2><div class="do-grid"><div class="do-tile"><span class="do-k">Captain</span><b>${esc(cap)}</b><span>${vice?"vice "+esc(vice):"this gameweek"}</span></div><div class="do-tile"><span class="do-k">Transfer</span><b>${move}</b><span>${ft} free transfer${ft===1?"":"s"}</span></div></div>${chips}${league}${news}</div>`;
 }
-document.getElementById("plan").innerHTML=`${doThisCard(D)}${thisGwCard(D)}${plannerCardCompact(D)}${wildcardNote}${intel}${vsLead}${newsBlock}${benches}<div class="card"><h2>Fixtures</h2><p class="note">${dlHeads}</p>${injuryNote}<table><thead><tr><th>Player</th><th>Pos</th>${heads}</tr></thead><tbody>${rows}</tbody></table></div>${targetsCard}`;
+document.getElementById("plan").innerHTML=`${labSafe("Do this",()=>doThisCard(D))}${labSafe("This gameweek",()=>thisGwCard(D))}${labSafe("Transfer plan",()=>plannerCardCompact(D))}${wildcardNote}${intel}${vsLead}${newsBlock}${benches}<div class="card"><h2>Fixtures</h2><p class="note">${dlHeads}</p>${injuryNote}<table><thead><tr><th>Player</th><th>Pos</th>${heads}</tr></thead><tbody>${rows}</tbody></table></div>${targetsCard}`;
 }
-renderPlan();
+labTry("Plan",()=>renderPlan(),"plan");
 function renderWildcardWatch(){
   const W=window.FPL_WILDCARD_WATCH;
   if(!W){document.getElementById("wildcard").innerHTML=`<div class="card"><h2>Wildcard watch</h2><p class="note">No wildcard squad captured yet.</p></div>`;return;}
@@ -193,12 +192,12 @@ function renderWildcardWatch(){
     const yourCapEp=yourCap&&epByName[yourCap.name]?epByName[yourCap.name].ep_next:null;
     const capDiffers=yourCap&&R.captain&&yourCap.name!==R.captain;
     const capLine=capDiffers
-      ?`<p class="note">Your captain: <b>${esc(yourCap.name)}</b>${yourCapEp!=null?` (${yourCapEp} EP)`:""} · model pick: <b>${esc(R.captain)}</b> (${R.captain_ep??"?"} EP).</p>`
-      :`<p class="note">Recommended captain matches your pick: <b>${esc(R.captain||"?")}</b> (${R.captain_ep??"?"} EP).</p>`;
+      ?`<p class="note" data-keep>Your captain: <b>${esc(yourCap.name)}</b>${yourCapEp!=null?` (${yourCapEp} EP)`:""} · model pick: <b>${esc(R.captain)}</b> (${R.captain_ep??"?"} EP).</p>`
+      :`<p class="note" data-keep>Recommended captain matches your pick: <b>${esc(R.captain||"?")}</b> (${R.captain_ep??"?"} EP).</p>`;
     const yourVice=(W.xi||[]).find(p=>p.vice);
     const viceDiffers=yourVice&&R.vice&&yourVice.name!==R.vice;
-    const viceLine=`<p class="note">Recommended vice: <b>${esc(R.vice||"?")}</b> (${R.vice_ep??"?"} EP)${viceDiffers?` — your vice is <b>${esc(yourVice.name)}</b>${epByName[yourVice.name]&&epByName[yourVice.name].ep_next!=null?` (${epByName[yourVice.name].ep_next} EP)`:""}`:""}.</p>`;
-    const benchOrderLine=(R.bench_order&&R.bench_order.length)?`<p class="note">${R.bench_order_changed?"Suggested bench order (auto-subs go in this order — yours differs)":"Bench order looks right"}: ${R.bench_order.map((n,i)=>`${i+1}. <b>${esc(n)}</b>${epByName[n]&&epByName[n].ep_next!=null?` (${epByName[n].ep_next})`:""}${epByName[n]&&epByName[n].status&&epByName[n].status!=="ok"?` <span class="pill used">${esc(epByName[n].status)}</span>`:""}`).join(" → ")}</p>`:"";
+    const viceLine=`<p class="note" data-keep>Recommended vice: <b>${esc(R.vice||"?")}</b> (${R.vice_ep??"?"} EP)${viceDiffers?` — your vice is <b>${esc(yourVice.name)}</b>${epByName[yourVice.name]&&epByName[yourVice.name].ep_next!=null?` (${epByName[yourVice.name].ep_next} EP)`:""}`:""}.</p>`;
+    const benchOrderLine=(R.bench_order&&R.bench_order.length)?`<p class="note" data-keep>${R.bench_order_changed?"Suggested bench order (auto-subs go in this order — yours differs)":"Bench order looks right"}: ${R.bench_order.map((n,i)=>`${i+1}. <b>${esc(n)}</b>${epByName[n]&&epByName[n].ep_next!=null?` (${epByName[n].ep_next})`:""}${epByName[n]&&epByName[n].status&&epByName[n].status!=="ok"?` <span class="pill used">${esc(epByName[n].status)}</span>`:""}`).join(" → ")}</p>`:"";
     const swapRows=(R.bench_swaps||[]).map(s=>`<li><span class="who">${esc(s.bench)} (${s.bench_ep}) over ${esc(s.starter)} (${s.starter_ep})</span><div class="detail">This bench player projects higher than a starter in the same position — worth reconsidering before the deadline.</div></li>`).join("")||`<li><span class="note">No bench player currently out-projects a starter in their position.</span></li>`;
     const flagRows=(R.availability_flags||[]).map(f=>`<li><span class="who">${esc(f.name)}</span> <span class="pill used">${esc(f.label||"Flagged")}</span></li>`).join("")||`<li><span class="note">No injury/doubt flags on this squad right now.</span></li>`;
     recCard=`<div class="card"><h2>Captain &amp; bench recommendation</h2><ul class="note-list"><li>Based on the program's own expected points for the next gameweek (xG/xA model, fixture, minutes security, availability) — not FPL's ep_next, which just repeats last week's form · a doubtful player (under 75% to play) isn't picked as captain or vice · each starter is offered up for swap only once</li><li>Recomputed every refresh — a pre-deadline read, not a locked call</li></ul>${capLine}${viceLine}${benchOrderLine}<p class="note">Bench-swap watch</p><ul class="chiplist">${swapRows}</ul><p class="note">Availability flags</p><ul class="chiplist">${flagRows}</ul></div>`;
@@ -213,33 +212,33 @@ function renderWildcardWatch(){
     const wtHead=`<thead><tr><th style="width:37%">Player</th><th style="width:15%">Then</th><th style="width:15%">Now</th><th style="width:15%">Δ</th><th style="width:18%">New Δ</th></tr></thead>`;
     const wtRow=p=>{
       const statusTag=p.status==="removed"?` <span class="pill used">Dropped</span>`:p.status==="added"?` <span class="pill free">Added</span>`:"";
-      const thenCell=p.baseline_cost!=null?`£${p.baseline_cost.toFixed(1)}`:"–";
-      const nowCell=p.current_cost!=null?`£${p.current_cost.toFixed(1)}`:"–";
+      const thenCell=p.baseline_cost!=null?`${money(p.baseline_cost)}`:"–";
+      const nowCell=p.current_cost!=null?`${money(p.current_cost)}`:"–";
       const deltaCell=p.delta!=null?`<span class="${wtDeltaCls(p.delta)}">${sign(p.delta)}</span>`:"–";
-      const sinceCell=p.delta_since_added!=null?`<span class="${wtDeltaCls(p.delta_since_added)}" title="Added at £${p.entry_cost.toFixed(1)}">${sign(p.delta_since_added)}</span>`:"–";
+      const sinceCell=p.delta_since_added!=null?`<span class="${wtDeltaCls(p.delta_since_added)}" title="Added at ${money(p.entry_cost)}">${sign(p.delta_since_added)}</span>`:"–";
       return `<tr><td>${esc(p.name)}${statusTag}</td><td>${thenCell}</td><td>${nowCell}</td><td>${deltaCell}</td><td>${sinceCell}</td></tr>`;
     };
     const wtRows=(WT.players||[]).map(wtRow).join("")||`<tr><td colspan="5"><span class="note">No target squad captured yet.</span></td></tr>`;
     const logLi=e=>{
       if(e.event==="captured") return `<li><span class="who">${esc(e.date)}</span><div class="detail">${esc(e.detail)}</div></li>`;
-      if(e.event==="price_change") return `<li><span class="who">${esc(e.date)} · ${esc(e.player)}</span><div class="detail">£${e.from.toFixed(1)} → £${e.to.toFixed(1)} (<span class="${wtDeltaCls(e.delta)}">${sign(e.delta)}</span>)</div></li>`;
-      if(e.event==="removed") return `<li><span class="who">${esc(e.date)} · ${esc(e.player)}</span><div class="detail">Dropped from target squad at £${e.price_at_change.toFixed(1)}</div></li>`;
-      if(e.event==="added") return `<li><span class="who">${esc(e.date)} · ${esc(e.player)}</span><div class="detail">Added to target squad at £${e.price_at_change.toFixed(1)}</div></li>`;
+      if(e.event==="price_change") return `<li><span class="who">${esc(e.date)} · ${esc(e.player)}</span><div class="detail">${money(e.from)} → ${money(e.to)} (<span class="${wtDeltaCls(e.delta)}">${sign(e.delta)}</span>)</div></li>`;
+      if(e.event==="removed") return `<li><span class="who">${esc(e.date)} · ${esc(e.player)}</span><div class="detail">Dropped from target squad at ${money(e.price_at_change)}</div></li>`;
+      if(e.event==="added") return `<li><span class="who">${esc(e.date)} · ${esc(e.player)}</span><div class="detail">Added to target squad at ${money(e.price_at_change)}</div></li>`;
       return "";
     };
     const logRows=(WT.log||[]).slice().reverse().map(logLi).join("")||`<li><span class="note">No changes logged yet.</span></li>`;
-    worthCard=`<div class="card"><h2>Team worth &amp; price tracker</h2><ul class="note-list"><li>Market cost to rebuild this exact target squad from scratch at today's prices, first captured ${esc(WT.baseline.date)}</li><li>Not the same as your live squad value below — that one nets in the sell-price you'd actually get for players you already own, via FPL's real profit-share rule; this one is a flat "buy every one of these 15 today" total</li><li>Your live squad value reflects your last CONFIRMED squad — FPL can't expose an unconfirmed wildcard draft before its own deadline, not even to you, so the two numbers below won't match while you're still drafting; this "Market cost to rebuild" line is the one that tracks the draft itself</li><li>Updated every refresh until the GW${W.gw} deadline</li></ul><p class="note">Market cost to rebuild now: <b>£${WT.current.total_cost.toFixed(1)}m</b> · vs first captured: <b class="${wtDeltaCls(WT.total_delta)}">${sign(WT.total_delta)}</b></p><p class="note">Your live squad value (today's sell prices, FPL's profit-share rule): <b>£${Number(D.team.live_value??D.team.value).toFixed(1)}m</b> · FPL's last-deadline snapshot: <b>£${Number(D.team.value).toFixed(1)}m</b></p><table class="table-compact">${wtHead}<tbody>${wtRows}</tbody></table><h3>Change log</h3><ul class="chiplist">${logRows}</ul><ul class="legend-list"><li>Then/Now = price when first captured vs current price</li><li>Δ = price change since first captured — green = price went up, red = price went down (same colours as the Price-change radar) — an up-move means a pick you hold is worth more, but also that the plan costs more to buy until you own him</li><li>New Δ = price change since you added this specific pick — shown only when it differs from Δ (i.e. for names added after the original baseline capture)</li></ul></div>`;
+    worthCard=`<div class="card"><h2>Team worth &amp; price tracker</h2><ul class="note-list"><li>Market cost to rebuild this exact target squad from scratch at today's prices, first captured ${esc(WT.baseline.date)}</li><li>Not the same as your live squad value below — that one nets in the sell-price you'd actually get for players you already own, via FPL's real profit-share rule; this one is a flat "buy every one of these 15 today" total</li><li>Your live squad value reflects your last CONFIRMED squad — FPL can't expose an unconfirmed wildcard draft before its own deadline, not even to you, so the two numbers below won't match while you're still drafting; this "Market cost to rebuild" line is the one that tracks the draft itself</li><li>Updated every refresh until the GW${W.gw} deadline</li></ul><p class="note">Market cost to rebuild now: <b>${money(WT.current.total_cost)}m</b> · vs first captured: <b class="${wtDeltaCls(WT.total_delta)}">${sign(WT.total_delta)}</b></p><p class="note">Your live squad value (today's sell prices, FPL's profit-share rule): <b>${money(D.team.live_value??D.team.value)}m</b> · FPL's last-deadline snapshot: <b>${money(D.team.value)}m</b></p><table class="table-compact">${wtHead}<tbody>${wtRows}</tbody></table><h3>Change log</h3><ul class="chiplist">${logRows}</ul><ul class="legend-list"><li>Then/Now = price when first captured vs current price</li><li>Δ = price change since first captured — green = price went up, red = price went down (same colours as the Price-change radar) — an up-move means a pick you hold is worth more, but also that the plan costs more to buy until you own him</li><li>New Δ = price change since you added this specific pick — shown only when it differs from Δ (i.e. for names added after the original baseline capture)</li></ul></div>`;
   } else {
     worthCard=`<div class="card"><h2>Team worth &amp; price tracker</h2><p class="note">Not computed yet — lands after the next refresh run.</p></div>`;
   }
 
   const wc3=(D.targets&&D.targets.wc_top3)||[];
   const wcUsedNow=!!(D.chips_official&&D.chips_official.wildcard)&&(((D.deadline||{}).next_gw)||0)<20;
-  const wc3Card=(wc3.length&&!wcUsedNow)?`<div class="card"><h2>WC names the room barely owns</h2><ul class="chiplist">${wc3.map(r=>`<li><span class="who">${esc(r.name)} · £${r.cost.toFixed(1)}</span><div class="detail">${esc((r.why||[]).join(" · ")||"–")}${r.esl_own!=null?" · ESL own "+r.esl_own+"/"+(r.esl_n??"?"):""}</div></li>`).join("")}</ul></div>`:"";
+  const wc3Card=(wc3.length&&!wcUsedNow)?`<div class="card"><h2>WC names the room barely owns</h2><ul class="chiplist">${wc3.map(r=>`<li><span class="who">${esc(r.name)} · ${money(r.cost)}</span><div class="detail">${esc((r.why||[]).join(" · ")||"–")}${r.esl_own!=null?" · ESL own "+r.esl_own+"/"+(r.esl_n??"?"):""}</div></li>`).join("")}</ul></div>`:"";
 
-  document.getElementById("wildcard").innerHTML=`<div class="warn">${esc(W.note||"Provisional squad — hand-captured from your own Pick Team screen, not the FPL API. Can still change before the deadline.")}</div><div class="card"><h2>Your Wildcard · GW${W.gw}</h2><p class="note">Deadline <b>${esc(W.deadline)}</b> · Captured ${esc(W.captured_at)} · Status: <b>${esc(W.status)}</b></p><p class="note">Starting XI</p><table class="table-compact">${head}<tbody>${xiRows}</tbody></table><p class="note">Bench</p><table class="table-compact">${head}<tbody>${benchRows}</tbody></table></div>${recCard}${worthCard}${wc3Card}${eslWildcardCard(W,D,W.team)}`;
+  document.getElementById("wildcard").innerHTML=`<div class="warn">${esc(W.note||"Provisional squad — hand-captured from your own Pick Team screen, not the FPL API. Can still change before the deadline.")}</div><div class="card"><h2>Your Wildcard · GW${W.gw}</h2><p class="note">Deadline <b>${esc(W.deadline)}</b> · Captured ${esc(W.captured_at)} · Status: <b>${esc(W.status)}</b></p><p class="note">Starting XI</p><table class="table-compact">${head}<tbody>${xiRows}</tbody></table><p class="note">Bench</p><table class="table-compact">${head}<tbody>${benchRows}</tbody></table></div>${recCard}${worthCard}${wc3Card}${labSafe("League comparison",()=>eslWildcardCard(W,D,W.team))}`;
 }
-renderWildcardWatch();
+labTry("Wildcard watch",()=>renderWildcardWatch(),"wildcard");
 function fmtSquadLine(sq){
   if(!sq) return "";
   const xi=(sq.xi||[]).map(p=>{
@@ -291,38 +290,32 @@ function renderLeagues(){
   const ov=(L.public||[]).find(p=>p.id===314)||{rank:D.team&&D.team.overall_rank};
   const ot=(L.overall_template||[]).map(x=>`<div class="chip">${esc(x.name)} · ${esc(x.club)} · ${x.own}%</div>`).join("")||`<p class="note">You own the overall template (25%+).</p>`;
   const od=(L.overall_diffs||[]).map(x=>`<div class="chip">${esc(x.name)} · ${esc(x.club)} · ${x.own}%</div>`).join("")||`<p class="note">No overall differentials under 12%.</p>`;
-  document.getElementById("leagues").innerHTML=`<div class="warn">Mini-league tactics use 1st and 2nd, not Overall %.</div><div class="card"><h2>Overall</h2><p class="note">Rank <b>${fmt(ov.rank)}</b> · ${D.team.overall_points} pts</p><p class="note">Template missing (25%+)</p><div class="xi">${ot}</div><p class="note">Differentials (≤12%)</p><div class="xi">${od}</div></div>${mini}`;
+  document.getElementById("leagues").innerHTML=`<div class="warn">Mini-league tactics use 1st and 2nd, not Overall %.</div><div class="card"><h2>Overall</h2><p class="note">Rank <b>${fmt(ov.rank)}</b> · ${D.team.overall_points??"–"} pts</p><p class="note">Template missing (25%+)</p><div class="xi">${ot}</div><p class="note">Differentials (≤12%)</p><div class="xi">${od}</div></div>${mini}`;
 }
-renderLeagues();
+labTry("Leagues",()=>renderLeagues(),"leagues");
 const co=D.chips_official||{};
-const FHNET=(D.fh_audit||(window.FPL_FH&&window.FPL_FH.audit)||null);
+const FHNET=D.fh_audit||null;
 const CN=D.chip_net||{};
 const CHIP_NET={bboost:CN.bboost||null,"3xc":CN["3xc"]||null,wildcard:CN.wildcard||null,freehit:CN.freehit||(FHNET?{net:FHNET.net,label:"vs unchanged squad (estimate)",note:FHNET.why}:null)};
 for(const k of ["bboost_h2","3xc_h2","freehit_h2","wildcard_h2"]) CHIP_NET[k]=CN[k]||null;
 const CHIP_ROWS=[["Bench Boost","bboost"],["Triple Captain","3xc"],["Free Hit","freehit"],["Wildcard","wildcard"]];
 const secondHalf=((D.deadline||{}).next_gw||0)>=20||Object.keys(co).some(k=>/_h2$/.test(k)&&co[k]!=null);
-document.getElementById("chips").innerHTML=`<div class="card"><h2>Chips</h2><p class="note">Updated ${esc(D.generated_at_et||"?")}${secondHalf?" · every chip can be played once in each half (reset at GW20)":""}</p>${secondHalf?`<h3>Second half (GW20+)</h3><ul class="chiplist">${CHIP_ROWS.map(([l,k])=>chipRow(l,k+"_h2")).join("")}</ul><h3>First half (GW1-19)</h3>`:""}<ul class="chiplist">${CHIP_ROWS.map(([l,k])=>chipRow(l,k)).join("")}</ul></div>`;
-renderNews();
-renderSetPieces();
+labInto("chips","Chips",()=>`<div class="card"><h2>Chips</h2><p class="note">Updated ${esc(D.generated_at_et||"?")}${secondHalf?" · every chip can be played once in each half (reset at GW20)":""}</p>${secondHalf?`<h3>Second half (GW20+)</h3><ul class="chiplist">${CHIP_ROWS.map(([l,k])=>chipRow(l,k+"_h2")).join("")}</ul><h3>First half (GW1-19)</h3>`:""}<ul class="chiplist">${CHIP_ROWS.map(([l,k])=>chipRow(l,k)).join("")}</ul></div>`);
+labTry("News",()=>renderNews(),"news");
+labTry("Set pieces",()=>renderSetPieces(),"setPieces");
 function renderFh(){
-  const F=window.FPL_FH||{}; const A=Object.assign({}, F.audit||{}, (D.fh_audit||{}));
-  // Once refresh.py auto-computes fh_audit for this GW, its own numbers/XIs are
-  // the consistent source — fh.js's static xi/recs are one-off hand-written text
-  // that can (and did) end up contradicting a corrected number, so don't mix
-  // stale prose in under a fresh number once real data exists for this GW.
-  const hasAuto = !!(D.fh_audit && D.fh_audit.gw === A.gw);
+  const A=D.fh_audit, used=(D.chips_official||{}).freehit;
+  if(!A){ document.getElementById("fh").innerHTML=`<div class="card"><h2>Free Hit</h2><p class="note" data-keep>${used!=null?`Used GW${esc(used)}. The comparison with the original squad is not available right now; it returns with the next refresh.`:"Not used yet, so there is no result to show."}</p></div>`; return; }
   const posOrder={GKP:0,DEF:1,MID:2,FWD:3};
   const xiChips=list=>(list||[]).slice().sort((a,b)=>(posOrder[a.pos]??9)-(posOrder[b.pos]??9)).map(p=>{
-    const isCap=p.captain||p.mult>1||p.tag==="C";
+    const isCap=p.captain||p.mult>1;
     return `<div class="chip ${isCap?"ok":""}">${p.pos?esc(p.pos)+" · ":""}${esc(p.name)}${p.got!=null?" · "+p.got:""}${isCap?" (C)":""}</div>`;
   }).join("")||`<p class="note">No XI recorded.</p>`;
-  const origXi=hasAuto?xiChips(D.fh_audit.original_xi):xiChips(A.original_xi);
-  const fhXi=hasAuto?xiChips(D.fh_audit.fh_xi):xiChips((F.xi||[]).length?F.xi:A.fh_xi);
-  const recs=hasAuto?"":(F.recs||[]).map(r=>`<li><span class="who">${esc(r.verdict)}</span><div class="detail">${esc(r.text)}</div></li>`).join("");
-  document.getElementById("fh").innerHTML=`<div class="warn">GW${A.gw||F.gw||""} Free Hit is done.</div><div class="card"><h2>FH vs original</h2>${fhHead(A)}<div class="compare2"><div><h3>Original XI${A.original_cap?" · C "+esc(A.original_cap):""}</h3><div class="xi">${origXi}</div></div><div><h3>Free Hit XI${A.fh_cap?" · C "+esc(A.fh_cap):""}</h3><div class="xi">${fhXi}</div></div></div></div>${recs?`<div class="card"><h2>Notes</h2><ul class="chiplist">${recs}</ul></div>`:""}`;
+  const origXi=xiChips(A.original_xi), fhXi=xiChips(A.fh_xi);
+  document.getElementById("fh").innerHTML=`<div class="warn">GW${A.gw||""} Free Hit is done.</div><div class="card"><h2>FH vs original</h2>${fhHead(A)}<div class="compare2"><div><h3>Original XI${A.original_cap?" · C "+esc(A.original_cap):""}</h3><div class="xi">${origXi}</div></div><div><h3>Free Hit XI${A.fh_cap?" · C "+esc(A.fh_cap):""}</h3><div class="xi">${fhXi}</div></div></div></div>`;
 }
-renderFh();
-renderFreeHitPlanner(D,"fh");
+labTry("Free Hit",()=>renderFh(),"fh");
+labTry("Free Hit planner",()=>renderFreeHitPlanner(D,"fh"));
 function renderStrategy(){
   const S=D.strategy||{};
   const STATUS_LABEL={used:"Used",open:"Open now",upcoming:"Not open yet",expired:"Expired"};
@@ -331,28 +324,25 @@ function renderStrategy(){
   // scroll for 8 short facts total.
   const chipCellTxt=w=>{
     if(!w) return "–";
-    if(w.status==="used") return `Used GW${w.used_gw}`;
-    if(w.status==="open") return `Open (GW${w.start}-${w.stop})`;
-    if(w.status==="upcoming") return `Opens GW${w.start}`;
-    return STATUS_LABEL[w.status]||w.status;
+    if(w.status==="used") return `Used GW${esc(w.used_gw)}`;
+    if(w.status==="open") return `Open (GW${esc(w.start)}-${esc(w.stop)})`;
+    if(w.status==="upcoming") return `Opens GW${esc(w.start)}`;
+    return esc(STATUS_LABEL[w.status]||w.status);
   };
+  const chips=labSafe("Chips",()=>{
   const chipRows=(S.chips||[]).map(c=>{
     const w1=(c.windows||[])[0], w2=(c.windows||[])[1];
     return `<tr><td>${esc(c.label)}</td><td class="${w1&&w1.status==="open"?"pos":""}">${chipCellTxt(w1)}</td><td class="${w2&&w2.status==="open"?"pos":""}">${chipCellTxt(w2)}</td></tr>`;
   }).join("");
-  const chips=`<div class="card"><h2>Chips</h2><table class="table-compact"><thead><tr><th style="width:34%">Chip</th><th style="width:33%">#1</th><th style="width:33%">#2</th></tr></thead><tbody>${chipRows}</tbody></table></div>`;
+  return `<div class="card"><h2>Chips</h2><table class="table-compact"><thead><tr><th style="width:34%">Chip</th><th style="width:33%">#1</th><th style="width:33%">#2</th></tr></thead><tbody>${chipRows}</tbody></table></div>`;});
   const H=S.hits||{};
-  const hitsBlock=(H.rows&&H.rows.length)
-    ?`<p class="note">Total hit cost <b class="neg">-${H.total_cost}</b> · Those moves netted <b class="${cls(H.total_moves_net)}">${sign(H.total_moves_net)}</b> · After cost <b class="${cls(H.net_after_cost)}">${sign(H.net_after_cost)}</b></p><ul class="chiplist">${H.rows.map(r=>`<li><span class="who">GW${r.gw}</span><div class="detail">Cost -${r.cost} · moves netted ${sign(r.moves_net)} · <b class="${r.paid_off?"pos":"neg"}">${r.paid_off?"Paid off":"Not worth it"}</b></div></li>`).join("")}</ul>`
-    :`<p class="note">No hits taken this season.</p>`;
+  const hitsBlock=labSafe("Hits this season",()=>(H.rows&&H.rows.length)
+    ?`<p class="note">Total hit cost <b class="neg">-${H.total_cost??"–"}</b> · Those moves netted <b class="${cls(H.total_moves_net)}">${sign(H.total_moves_net)}</b> · After cost <b class="${cls(H.net_after_cost)}">${sign(H.net_after_cost)}</b></p><ul class="chiplist">${H.rows.map(r=>`<li><span class="who">GW${r.gw}</span><div class="detail">Cost -${r.cost??"–"} · moves netted ${sign(r.moves_net)} · <b class="${r.paid_off?"pos":"neg"}">${r.paid_off?"Paid off":"Not worth it"}</b></div></li>`).join("")}</ul>`
+    :`<p class="note">No hits taken this season.</p>`);
   const eslLg=((D.leagues&&D.leagues.mini)||[]).find(x=>x.id===125784);
   const eslTac=(eslLg&&eslLg.tactics)||null;
-  const p2p3Card=rivalsCard(eslTac,"ESL","you");
+  const p2p3Card=labSafe("Rivals",()=>rivalsCard(eslTac,"ESL","you"));
   const F=S.fixtures||{};
-  const fRows=(F.rows||[]).map(r=>{
-    const flags=[(r.blanks&&r.blanks.length)?`Blank: ${r.blanks.join(", ")}`:"",(r.doubles&&r.doubles.length)?`Dbl: ${r.doubles.join(", ")}`:""].filter(Boolean).join(" · ");
-    return `<tr><td>GW${r.gw}</td><td>${r.avg_fdr??"-"}</td><td>${esc(flags)||"–"}</td></tr>`;
-  }).join("");
   // A hard week or a double is only a chip hint if that chip actually has an
   // open window for this team — a used/upcoming chip donates nothing to a
   // leader, and naming it as live advice when it isn't is exactly the stale
@@ -363,8 +353,9 @@ function renderStrategy(){
   const NO_LIVE_CHIP="No live FH/BB/TC this half. "+(wcOpen?"A Wildcard is still available.":"The Wildcard is already used this half, so sit tight.");
   const easiest=F.easiest?`<p class="note">Easiest run: <b>GW${F.easiest.gw}</b> (avg FDR ${F.easiest.avg_fdr}) — a good week to sit tight rather than chip.</p>`:"";
   const hardest=F.hardest?`<p class="note">Toughest stretch: <b>GW${F.hardest.gw}</b> (avg FDR ${F.hardest.avg_fdr}) — ${fhOpen?"worth watching for a Free Hit.":NO_LIVE_CHIP}</p>`:"";
-  const blankNote=F.first_blank?`<p class="note">Blank gameweek ahead: <b>GW${F.first_blank.gw}</b> — ${esc(F.first_blank.blanks.join(", "))} have no fixture.</p>`:`<p class="note">No blank gameweeks detected in this window.</p>`;
-  const doubleNote=F.first_double?`<p class="note">Double gameweek ahead: <b>GW${F.first_double.gw}</b> — ${esc(F.first_double.doubles.join(", "))} play twice. ${(bbOpen||tcOpen)?"Bench Boost / Triple Captain candidate.":NO_LIVE_CHIP}</p>`:`<p class="note">No double gameweeks detected in this window.</p>`;
+  const blankNote=labSafe("Blank and double gameweeks",()=>F.first_blank?`<p class="note">Blank gameweek ahead: <b>GW${F.first_blank.gw}</b> — ${esc(F.first_blank.blanks.join(", "))} have no fixture.</p>`:`<p class="note">No blank gameweeks detected in this window.</p>`);
+  const doubleNote=labSafe("Blank and double gameweeks",()=>F.first_double?`<p class="note">Double gameweek ahead: <b>GW${F.first_double.gw}</b> — ${esc(F.first_double.doubles.join(", "))} play twice. ${(bbOpen||tcOpen)?"Bench Boost / Triple Captain candidate.":NO_LIVE_CHIP}</p>`:`<p class="note">No double gameweeks detected in this window.</p>`);
+  const xgCard=labSafe("XGA",()=>{
   const XG=D.xg_signal||{};
   const xgTagText=r=>{
     const bits=[];
@@ -387,13 +378,13 @@ function renderStrategy(){
   const xgRow=r=>`<tr><td class="wrap">${nameCell(r.name,r.club)}${xgNext(r)}</td><td>${esc(r.pos)}</td><td>${r.gi}/${r.xgi}</td><td class="${xgDiffCls(r)}">${sign(r.diff)}</td><td class="wrap ${xgTagCls(r)}">${xgTagText(r)}</td></tr>`;
   const xgRows=(XG.rows||[]).map(xgRow).join("")||`<tr><td colspan="5"><span class="note">No squad players with ${XG.min_minutes??"?"}+ minutes yet.</span></td></tr>`;
   const xgTopHead=`<thead><tr><th style="width:36%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:20%">xGI/90</th><th style="width:20%">G+A</th></tr></thead>`;
-  const xgTopRow=r=>`<tr><td class="wrap">${nameCell(r.name,r.club)}${xgNext(r)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td>${Number(r.xgi_p90).toFixed(2)}</td><td>${r.goals}+${r.assists}</td></tr>`;
+  const xgTopRow=r=>`<tr><td class="wrap">${nameCell(r.name,r.club)}${xgNext(r)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td>${labNum(r.xgi_p90,2)}</td><td>${r.goals}+${r.assists}</td></tr>`;
   const xgTopRows=(XG.top||[]).map(xgTopRow).join("")||`<tr><td colspan="5"><span class="note">No qualifying players yet.</span></td></tr>`;
   const IM=XG.imminent||{};
   const imUS=IM.source==="understat", imPL=IM.source==="pl", imES=IM.source==="espn", imVol=imUS||imPL||imES;
   const fdrCls=r=>r.fdr==null?"":(r.fdr<=2?"pos":(r.fdr>=4?"neg":""));
   const imHead=k=>`<thead><tr><th style="width:24%">Player</th><th style="width:8%">Pos</th><th style="width:11%">Cost</th>${imVol?(k==="goal"?`<th style="width:11%">SoT</th><th style="width:10%">Big</th><th style="width:10%">G</th>`:`<th style="width:11%">Key</th><th style="width:10%">Big</th><th style="width:10%">A</th>`):`<th style="width:25%">${k==="goal"?"xG / goals":"xA / assists"}</th><th style="width:24%">Last</th>`}${imVol?`<th style="width:16%">Next</th>`:""}</tr></thead>`;
-  const imRow=k=>r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td>${imVol?(k==="goal"?`<td class="pos">${r.sot}</td><td class="pos">${r.big}</td><td>${r.goals}</td>`:`<td class="pos">${r.cc}</td><td class="pos">${r.big_cc}</td><td>${r.assists}</td>`):`<td class="pos">${k==="goal"?r.xg+" / "+r.goals:r.xa+" / "+r.assists}</td><td>${r.gws} GWs</td>`}${imVol?`<td class="${fdrCls(r)}" title="${r.owned_pct}% owned">${esc(r.next||"–")}</td>`:""}</tr>`;
+  const imRow=k=>r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td>${imVol?(k==="goal"?`<td class="pos">${r.sot}</td><td class="pos">${r.big}</td><td>${r.goals}</td>`:`<td class="pos">${r.cc}</td><td class="pos">${r.big_cc}</td><td>${r.assists}</td>`):`<td class="pos">${k==="goal"?r.xg+" / "+r.goals:r.xa+" / "+r.assists}</td><td>${r.gws} GWs</td>`}${imVol?`<td class="${fdrCls(r)}" title="${r.owned_pct}% owned">${esc(r.next||"–")}</td>`:""}</tr>`;
   const imCols=imVol?7:5;
   const imRows=k=>(IM[k]||[]).map(imRow(k)).join("")||`<tr><td colspan="${imCols}"><span class="note">None meet the threshold right now.</span></td></tr>`;
   const imLegend=imUS
@@ -430,7 +421,8 @@ function renderStrategy(){
   const earlyNote=(XG.finished_gws!=null&&XG.finished_gws<10)?`<p class="note">Only ${XG.finished_gws} gameweeks played: treat these as a watch list, not a sell list.</p>`:"";
   const xgOverRows=(XG.top_over||[]).slice(0,6).map(xgRegRow).join("")||`<tr><td colspan="4"><span class="note">No qualifying players yet.</span></td></tr>`;
   const xgUnderRows=(XG.top_under||[]).slice(0,6).map(xgRegRow).join("")||`<tr><td colspan="4"><span class="note">No qualifying players yet.</span></td></tr>`;
-  const xgCard=`<div class="card"><h2>XGA · underlying numbers</h2><ul class="note-list"><li>Squad players with ${XG.min_minutes??"?"}+ mins: actual goals + assists vs FPL's expected numbers (defenders and keepers: goals conceded vs expected)</li><li>A gap of ${XG.threshold??2}+ is tagged Overperforming / Underperforming</li></ul><h3>Your squad</h3><p class="note">Source: FPL season xG/xA</p><table class="table-compact">${xgHead}<tbody>${xgRows}</tbody></table><h3>Top ${XG.top_n??"?"} xGI/90 · players you don't own</h3><p class="note">Source: FPL season xG/xA</p><table class="table-compact">${xgTopHead}<tbody>${xgTopRows}</tbody></table><h3>Returns vs xGI · players you don't own</h3><p class="note">Source: FPL season xG/xA. Red = above xGI, green = below; two seasons of history say these gaps mostly persist, so check the Regression tab to see who is really cooling (gap ${XG.under_soft??1.5}+)</p><table class="table-compact">${xgRegHead}<tbody>${xgOverRows}${xgUnderRows}</tbody></table>${earlyNote}<h3>Defence running lucky — goals conceded below xGC (defenders and keepers you don't own)</h3><p class="note">Source: FPL season xG/xA. Clean sheets that may not last; not a transfer order.</p><table class="table-compact"><thead><tr><th style="width:44%">Player</th><th style="width:12%">Pos</th><th style="width:22%">GC/xGC</th><th style="width:22%">Luck</th></tr></thead><tbody>${xgDefRows}</tbody></table>${imCard}<ul class="legend-list"><li>Track-record weeks before the starter/position filters were added still include some defenders; read the rate from the newer weeks</li><li>G+A/xGI = actual goal involvements vs FPL's own expected number</li><li>Diff = G+A minus xGI — red means overperforming, green means underperforming</li><li>Tag: Overperforming/Underperforming describe goals + assists vs FPL's xGI. They are not transfer orders - check the fixture, ownership and minutes first</li><li>Defence lucky/unlucky are separate: Defence lucky/unlucky (DEF/GKP only) flags goals conceded vs expected</li></ul></div>`;
+  return `<div class="card"><h2>XGA · underlying numbers</h2><ul class="note-list"><li>Squad players with ${XG.min_minutes??"?"}+ mins: actual goals + assists vs FPL's expected numbers (defenders and keepers: goals conceded vs expected)</li><li>A gap of ${XG.threshold??2}+ is tagged Overperforming / Underperforming</li></ul><h3>Your squad</h3><p class="note">Source: FPL season xG/xA</p><table class="table-compact">${xgHead}<tbody>${xgRows}</tbody></table><h3>Top ${XG.top_n??"?"} xGI/90 · players you don't own</h3><p class="note">Source: FPL season xG/xA</p><table class="table-compact">${xgTopHead}<tbody>${xgTopRows}</tbody></table><h3>Returns vs xGI · players you don't own</h3><p class="note">Source: FPL season xG/xA. Red = above xGI, green = below; two seasons of history say these gaps mostly persist, so check the Regression tab to see who is really cooling (gap ${XG.under_soft??1.5}+)</p><table class="table-compact">${xgRegHead}<tbody>${xgOverRows}${xgUnderRows}</tbody></table>${earlyNote}<h3>Defence running lucky — goals conceded below xGC (defenders and keepers you don't own)</h3><p class="note">Source: FPL season xG/xA. Clean sheets that may not last; not a transfer order.</p><table class="table-compact"><thead><tr><th style="width:44%">Player</th><th style="width:12%">Pos</th><th style="width:22%">GC/xGC</th><th style="width:22%">Luck</th></tr></thead><tbody>${xgDefRows}</tbody></table>${imCard}<ul class="legend-list"><li>Track-record weeks before the starter/position filters were added still include some defenders; read the rate from the newer weeks</li><li>G+A/xGI = actual goal involvements vs FPL's own expected number</li><li>Diff = G+A minus xGI — red means overperforming, green means underperforming</li><li>Tag: Overperforming/Underperforming describe goals + assists vs FPL's xGI. They are not transfer orders - check the fixture, ownership and minutes first</li><li>Defence lucky/unlucky are separate: Defence lucky/unlucky (DEF/GKP only) flags goals conceded vs expected</li></ul></div>`;});
+  const dcCard=labSafe("DEFCON",()=>{
   const DC=D.defcon||{};
   const dcTagLabel=r=>r.tag==="reliable"?"Yes":r.tag==="borderline"?"Close":"No";
   const dcTagCls=r=>r.tag==="reliable"?"pos":r.tag==="borderline"?"mid":"";
@@ -438,10 +430,11 @@ function renderStrategy(){
   const dcRow=r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>${r.per90}/${r.threshold}</td><td class="${dcTagCls(r)}">${dcTagLabel(r)}</td></tr>`;
   const dcRows=(DC.rows||[]).map(dcRow).join("")||`<tr><td colspan="4"><span class="note">No qualifying squad players yet.</span></td></tr>`;
   const dcTopHead=`<thead><tr><th style="width:34%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:22%">P90/Thr</th><th style="width:20%">Hits it</th></tr></thead>`;
-  const dcTopRow=r=>`<tr><td>${nameCell(r.name,r.club)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td>${r.per90}/${r.threshold}</td><td class="${dcTagCls(r)}">${dcTagLabel(r)}</td></tr>`;
+  const dcTopRow=r=>`<tr><td>${nameCell(r.name,r.club)}${sigNote(r)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td>${r.per90}/${r.threshold}</td><td class="${dcTagCls(r)}">${dcTagLabel(r)}</td></tr>`;
   const dcTopRows=(DC.top||[]).map(dcTopRow).join("")||`<tr><td colspan="5"><span class="note">No qualifying players yet.</span></td></tr>`;
-  const dcCards=(DC.top||[]).map(r=>`<div class="tgt-card"><div class="tgt-main"><b>${esc(r.name)}</b><div class="tgt-meta"><span class="club">${esc(r.club)}</span> · ${esc(r.pos)}</div></div><div class="tgt-price">£${r.cost.toFixed(1)}</div><div class="tgt-stat"><span>p90</span><b>${r.per90}</b></div><div class="tgt-stat"><span>hit</span><b class="${dcTagCls(r)}">${dcTagLabel(r)}</b></div></div>`).join("")||`<div class="note">No qualifying players yet.</div>`;
-  const dcCard=`<div class="card"><h2>Defensive Contribution (DEFCON)</h2><ul class="note-list"><li>Squad outfield players (${DC.min_minutes??"?"}+ mins) vs the 2-pt defensive-actions threshold</li><li>"Hits it" = Yes/Close/No — green reliably clears it most matches</li><li>A real differentiator most casual managers ignore</li></ul><h3>Your squad</h3><table class="table-compact">${dcHead}<tbody>${dcRows}</tbody></table><h3>Top ${DC.top_n??"?"} · players you don't own</h3><div class="tgt-cards">${dcCards}</div><table class="table-compact tgt-table">${dcTopHead}<tbody>${dcTopRows}</tbody></table><ul class="legend-list"><li>P90/Thr = combined defensive actions per 90 min vs the threshold needed (10 for DEF, 12 for MID/FWD — clearances+blocks+interceptions+tackles, plus recoveries for MID/FWD)</li></ul></div>`;
+  const dcCards=(DC.top||[]).map(r=>`<div class="tgt-card"><div class="tgt-main"><b>${esc(r.name)}</b><div class="tgt-meta"><span class="club">${esc(r.club)}</span> · ${esc(r.pos)}</div></div><div class="tgt-price">${money(r.cost)}</div><div class="tgt-stat"><span>p90</span><b>${r.per90}</b></div><div class="tgt-stat"><span>hit</span><b class="${dcTagCls(r)}">${dcTagLabel(r)}</b></div></div>`).join("")||`<div class="note">No qualifying players yet.</div>`;
+  return `<div class="card"><h2>Defensive Contribution (DEFCON)</h2><ul class="note-list"><li>Squad outfield players (${DC.min_minutes??"?"}+ mins) vs the 2-pt defensive-actions threshold</li><li>"Hits it" = Yes/Close/No — green reliably clears it most matches</li><li>A real differentiator most casual managers ignore</li></ul><h3>Your squad</h3><table class="table-compact">${dcHead}<tbody>${dcRows}</tbody></table><h3>Top ${DC.top_n??"?"} · players you don't own</h3><div class="tgt-cards">${dcCards}</div><table class="table-compact tgt-table">${dcTopHead}<tbody>${dcTopRows}</tbody></table><ul class="legend-list"><li>P90/Thr = combined defensive actions per 90 min vs the threshold needed (10 for DEF, 12 for MID/FWD — clearances+blocks+interceptions+tackles, plus recoveries for MID/FWD)</li></ul></div>`;});
+  const rrCard=labSafe("Rotation",()=>{
   const RR=D.rotation_risk||{};
   const rrGws=RR.gws||[];
   const rrTagLabel={falling:"Falling",declining:"Fading",rising:"Rising",starter:"Starter",fringe:"Fringe",mixed:"Mixed"};
@@ -459,16 +452,18 @@ function renderStrategy(){
   const rrRest=r=>r.rest_days!=null?`<span class="pill ${rrRestCls(r.rest_days)}" title="${esc((r.rest_days>=7?r.rest_days+" days since last match · ":"")+((r.between_labels&&r.between_labels.length)?"after "+r.between_labels.join(" + ")+" · ":"")+(r.next_match_label||"")+(r.following_label?" · then "+r.following_label:""))}">${r.rest_days>=7?"7d+":r.rest_days+"d"}</span>`:"–";
   const rrRows=(RR.rows||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>${r.minutes.join(" → ")}</td><td class="${rrKls[r.trend]||""}">${rrTagLabel[r.trend]||esc(r.trend)}</td><td>${rrRest(r)}</td><td>${rrWhy(r)}</td></tr>`).join("")||`<tr><td colspan="6"><span class="note">Not enough finished GWs yet for a trend.</span></td></tr>`;
   const rrExtra=(RR.rows||[]).filter(r=>r.news||r.rotation_note).map(r=>`<li><span class="who">${esc(r.name)}</span><div class="detail">${esc(r.rotation_note||r.news)}</div></li>`).join("");
-  const rrCard=`<div class="card"><h2>Rotation &amp; injury risk${RR.target_gw?` · looking ahead to GW${RR.target_gw}`:""}</h2><ul class="note-list"><li>Real-world minutes over the last ${rrGws.length||"?"} finished GWs${rrGws.length?` (GW${rrGws[0]}-GW${rrGws[rrGws.length-1]})`:""}</li><li>Cross-checked against FPL's own injury/suspension status</li><li>Once a gameweek's deadline has passed its squad is locked, so Rest and the Why flags look only at what you can still act on: the club's first match of the NEXT gameweek, and any midweek European/cup tie before it. Rest = days between the club's last match before then and that match, counting ALL competitions (Champions League/Europa/Conference League/FA Cup/EFL Cup), not just Premier League — FPL's own data only covers Premier League fixtures, so this comes from fixturedownload.com feeds (Premier League, Champions/Europa/Conference League) plus Wikipedia for the EFL/FA Cup, refreshed at most every 30 minutes</li><li>Catches someone sliding out of the XI before it shows up as a bench-audit miss</li></ul><table class="table-compact"><thead><tr><th style="width:23%">Player</th><th style="width:9%">Pos</th><th style="width:23%">Mins</th><th style="width:12%">Trend</th><th style="width:14%">Rest</th><th style="width:19%">Why</th></tr></thead><tbody>${rrRows}</tbody></table><ul class="legend-list"><li>Mins = minutes in each of the last ${rrGws.length||"?"} finished GWs, oldest → newest</li><li>Falling = was starting (${RR.start_mins??46}+ mins), now fringe/bench</li><li>Declining = still starting but starts getting shorter</li><li>Rising = breaking into the side</li><li>Rest = days' rest before the club's first match of the upcoming gameweek (any competition, including a midweek tie in between); red ≤2 days, amber 3, green 4+; anything a week or longer just shows 7d+ (a long gap such as an international break says nothing about rotation); hover for the exact figure and the match after</li><li>Why:<ul class="why"><li>INJ / DOUBT / SUS: an FPL status flag explains the drop</li><li>Rotation: fit per FPL, but a Champions League/Europa/domestic-cup tie or general rotation is already reported elsewhere</li><li>Congestion: real fixture data shows ≤3 days' rest before the next match, regardless of minutes trend</li><li>Squeeze: the club plays again within 3 days after its next match, so that next game is the likelier one to be rotated; not shown for a player whose last three games were all 70+ minutes, nor after a break of a week or more</li><li>Unused: fit, but under 20 minutes in every gameweek of the window</li><li>Rested: fit, dropped, and no other-competition explanation found — worth watching</li></ul></li></ul>${rrExtra?`<ul class="chiplist">${rrExtra}</ul>`:""}</div>`;
+  return `<div class="card"><h2>Rotation &amp; injury risk${RR.target_gw?` · looking ahead to GW${RR.target_gw}`:""}</h2><ul class="note-list"><li>Real-world minutes over the last ${rrGws.length||"?"} finished GWs${rrGws.length?` (GW${rrGws[0]}-GW${rrGws[rrGws.length-1]})`:""}</li><li>Cross-checked against FPL's own injury/suspension status</li><li>Once a gameweek's deadline has passed its squad is locked, so Rest and the Why flags look only at what you can still act on: the club's first match of the NEXT gameweek, and any midweek European/cup tie before it. Rest = days between the club's last match before then and that match, counting ALL competitions (Champions League/Europa/Conference League/FA Cup/EFL Cup), not just Premier League — FPL's own data only covers Premier League fixtures, so this comes from fixturedownload.com feeds (Premier League, Champions/Europa/Conference League) plus Wikipedia for the EFL/FA Cup, refreshed at most every 30 minutes</li><li>Catches someone sliding out of the XI before it shows up as a bench-audit miss</li></ul><table class="table-compact"><thead><tr><th style="width:23%">Player</th><th style="width:9%">Pos</th><th style="width:23%">Mins</th><th style="width:12%">Trend</th><th style="width:14%">Rest</th><th style="width:19%">Why</th></tr></thead><tbody>${rrRows}</tbody></table><ul class="legend-list"><li>Mins = minutes in each of the last ${rrGws.length||"?"} finished GWs, oldest → newest</li><li>Falling = was starting (${RR.start_mins??46}+ mins), now fringe/bench</li><li>Declining = still starting but starts getting shorter</li><li>Rising = breaking into the side</li><li>Rest = days' rest before the club's first match of the upcoming gameweek (any competition, including a midweek tie in between); red ≤2 days, amber 3, green 4+; anything a week or longer just shows 7d+ (a long gap such as an international break says nothing about rotation); hover for the exact figure and the match after</li><li>Why:<ul class="why"><li>INJ / DOUBT / SUS: an FPL status flag explains the drop</li><li>Rotation: fit per FPL, but a Champions League/Europa/domestic-cup tie or general rotation is already reported elsewhere</li><li>Congestion: real fixture data shows ≤3 days' rest before the next match, regardless of minutes trend</li><li>Squeeze: the club plays again within 3 days after its next match, so that next game is the likelier one to be rotated; not shown for a player whose last three games were all 70+ minutes, nor after a break of a week or more</li><li>Unused: fit, but under 20 minutes in every gameweek of the window</li><li>Rested: fit, dropped, and no other-competition explanation found — worth watching</li></ul></li></ul>${rrExtra?`<ul class="chiplist">${rrExtra}</ul>`:""}</div>`;});
+  const ffCard=labSafe("Form / FDR",()=>{
   const FF=D.form_fdr||{};
   const ffRatioCls=v=>v==null?"":v>=2.5?"pos":v<=0.8?"neg":"";
   const ffHead=`<thead><tr><th style="width:28%">Player</th><th style="width:12%">Cost</th><th style="width:12%">Form</th><th style="width:28%">Fixture</th><th style="width:20%">Ratio</th></tr></thead>`;
-  const ffRow=r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>£${r.cost.toFixed(1)}</td><td>${r.form}</td><td>${esc(r.fixture)}${r.fdr!=null?" FDR"+r.fdr:""}</td><td class="${ffRatioCls(r.ratio)}">${r.ratio??"–"}</td></tr>`;
+  const ffRow=r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>${money(r.cost)}</td><td>${r.form}</td><td>${esc(r.fixture)}${r.fdr!=null?" FDR"+r.fdr:""}</td><td class="${ffRatioCls(r.ratio)}">${r.ratio??"–"}</td></tr>`;
   const ffTables=["GKP","DEF","MID","FWD"].map(pos=>{
     const posRows=((FF.by_pos||{})[pos]||[]).map(ffRow).join("")||`<tr><td colspan="5"><span class="note">No qualifying players yet.</span></td></tr>`;
     return `<h3>${pos}</h3><table class="table-compact">${ffHead}<tbody>${posRows}</tbody></table>`;
   }).join("");
-  const ffCard=`<div class="card"><h2>Form / FDR ratio</h2><ul class="note-list"><li>Top ${FF.top_n??"?"} per position, players you don't own (${FF.min_minutes??"?"}+ mins)</li><li>Recent form ÷ next fixture's difficulty (1 easiest – 5 hardest)</li><li>A hot player facing a hard game and a cold player with a soft one won't read the same as two separate numbers</li></ul>${ffTables}<ul class="legend-list"><li>Form = FPL's own average points over the last 30 days</li><li>Ratio = Form ÷ next fixture's FDR — green ≥2.5 (in form, easy game), red ≤0.8 (cold and/or tough)</li><li>Blank fixture = no ratio</li></ul></div>`;
+  return `<div class="card"><h2>Form / FDR ratio</h2><ul class="note-list"><li>Top ${FF.top_n??"?"} per position, players you don't own (${FF.min_minutes??"?"}+ mins)</li><li>Recent form ÷ next fixture's difficulty (1 easiest – 5 hardest)</li><li>A hot player facing a hard game and a cold player with a soft one won't read the same as two separate numbers</li></ul>${ffTables}<ul class="legend-list"><li>Form = FPL's own average points over the last 30 days</li><li>Ratio = Form ÷ next fixture's FDR — green ≥2.5 (in form, easy game), red ≤0.8 (cold and/or tough)</li><li>Blank fixture = no ratio</li></ul></div>`;});
+  const priceCard=labSafe("Price radar",()=>{
   const PR=D.price_radar||{};
   const PT=D.price_trend||{};
   // ETA follows FPL's own projection (signals.price_eta: 90%+ = Tonight, 60-90% = Close); our own momentum streak is the fallback.
@@ -493,20 +488,21 @@ function renderStrategy(){
   const priceRow=r=>{
     const todayMark=r.changed_today?`<span class="${cls(r.cost_change_today)}">${r.cost_change_today>0?"▲":"▼"}</span>`:"";
     const deltaCell=(r.expected_season_change==null||r.expected_season_change===r.season_change)?`<span class="${cls(r.season_change)}">${sign(r.season_change)}</span>`:`<span class="${cls(r.season_change)}">${sign(r.season_change)}</span>→<span class="${cls(r.expected_season_change)}">${sign(r.expected_season_change)}</span>`;
-    return `<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}${todayMark}</td><td class="${cls(r.momentum)}">${sign(r.momentum)}%</td><td>${deltaCell}</td><td class="${etaCls(r)}">${etaLabel(r)}</td></tr>`;
+    return `<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}${todayMark}</td><td class="${cls(r.momentum)}">${sign(r.momentum)}%</td><td>${deltaCell}</td><td class="${etaCls(r)}">${etaLabel(r)}</td></tr>`;
   };
   const priceHead=`<thead><tr><th style="width:24%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:16%">NetTr</th><th style="width:20%">Price Δ</th><th style="width:16%">ETA</th></tr></thead>`;
   const squadRows=(PR.squad||[]).map(priceRow).join("")||`<tr><td colspan="6"><span class="note">No squad price data yet.</span></td></tr>`;
   const watchRows=(PR.watch||[]).map(priceRow).join("")||`<tr><td colspan="6"><span class="note">No wildcard-watch or Target-6 names outside your squad right now.</span></td></tr>`;
-  const priceCard=`<div class="deadline-bar" id="priceCountdown"></div><div class="card"><h2>Price-change radar</h2><ul class="note-list"><li>FPL's own price-change progress (percent of the way to tonight's rise or fall; ±90% or more projects a move), with net transfers scaled by ownership alongside</li><li>FPL has never published its exact price-change algorithm</li><li>Scoped to the decision set — your squad, wildcard-watch names, and the WC shortlist — not the whole market</li></ul><h3>Your squad</h3><table class="table-compact">${priceHead}<tbody>${squadRows}</tbody></table><h3>Wildcard watch &amp; WC shortlist</h3><table class="table-compact">${priceHead}<tbody>${watchRows}</tbody></table><ul class="legend-list"><li>NetTr = this gameweek's net transfers (in minus out) as a % of the player's own current owners — comparable across low- and high-ownership players</li><li>Price Δ = total change since the start of the season → projected total if the current swing turns into a change</li><li>▲/▼ = already moved today</li><li>ETA = how many consecutive days this player's momentum has leaned the same way, tracked ourselves refresh over refresh (FPL never published its real threshold, so this can't be exact) — "Soon" after 3+ same-direction days, "Trend Nd" earlier in a trend, "Flat" if it's noise-level or just flipped direction. Gets more reliable as more days of history build up</li><li>FPL only ever moves a price by £0.1m at a time — the projection is a direction call, not a probability</li></ul></div>`;
+  return `<div class="deadline-bar" id="priceCountdown"></div><div class="card"><h2>Price-change radar</h2><ul class="note-list"><li>FPL's own price-change progress (percent of the way to tonight's rise or fall; ±90% or more projects a move), with net transfers scaled by ownership alongside</li><li>FPL has never published its exact price-change algorithm</li><li>Scoped to the decision set — your squad, wildcard-watch names, and the WC shortlist — not the whole market</li></ul><h3>Your squad</h3><table class="table-compact">${priceHead}<tbody>${squadRows}</tbody></table><h3>Wildcard watch &amp; WC shortlist</h3><table class="table-compact">${priceHead}<tbody>${watchRows}</tbody></table><ul class="legend-list"><li>NetTr = this gameweek's net transfers (in minus out) as a % of the player's own current owners — comparable across low- and high-ownership players</li><li>Price Δ = total change since the start of the season → projected total if the current swing turns into a change</li><li>▲/▼ = already moved today</li><li>ETA = how many consecutive days this player's momentum has leaned the same way, tracked ourselves refresh over refresh (FPL never published its real threshold, so this can't be exact) — "Soon" after 3+ same-direction days, "Trend Nd" earlier in a trend, "Flat" if it's noise-level or just flipped direction. Gets more reliable as more days of history build up</li><li>FPL only ever moves a price by £0.1m at a time — the projection is a direction call, not a probability</li></ul></div>`;});
+  const valueCard=labSafe("Value",()=>{
   const VB=D.value_board||{};
   const valueHead=`<thead><tr><th style="width:44%">Player</th><th style="width:18%">Cost</th><th style="width:16%">Pts</th><th style="width:22%">Pts/£1m</th></tr></thead>`;
-  const valueRow=r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>£${r.cost.toFixed(1)}</td><td>${r.points}</td><td><b>${r.value_per_1m}</b></td></tr>`;
+  const valueRow=r=>`<tr><td>${nameCell(r.name,r.club)}</td><td>${money(r.cost)}</td><td>${r.points}</td><td><b>${r.value_per_1m}</b></td></tr>`;
   const valueTables=["GKP","DEF","MID","FWD"].map(pos=>{
     const posRows=((VB.by_pos||{})[pos]||[]).map(valueRow).join("")||`<tr><td colspan="4"><span class="note">No qualifying players yet.</span></td></tr>`;
     return `<h3>${pos}</h3><table class="table-compact">${valueHead}<tbody>${posRows}</tbody></table>`;
   }).join("");
-  const valueCard=`<div class="card"><h2>Best points per £1m</h2><ul class="note-list"><li>Top ${VB.top_n??"?"} value picks per position among players you don't own (${VB.min_minutes??"?"}+ mins to filter out small-sample flukes)</li><li>Recomputed every refresh from current points and price</li><li>Moves as returns and prices change — not a fixed list</li></ul>${valueTables}</div>`;
+  return `<div class="card"><h2>Best points per £1m</h2><ul class="note-list"><li>Top ${VB.top_n??"?"} value picks per position among players you don't own (${VB.min_minutes??"?"}+ mins to filter out small-sample flukes)</li><li>Recomputed every refresh from current points and price</li><li>Moves as returns and prices change — not a fixed list</li></ul>${valueTables}</div>`;});
   // "This week at a glance": everything below already covers the full season/
   // horizon in depth, but that means scanning ~10 cards to find what's
   // actually actionable right now. This pulls only the imminent bits (a
@@ -515,12 +511,13 @@ function renderStrategy(){
   // being current, same rule chipIsOpen/NO_LIVE_CHIP already enforces below,
   // so this never shows stale advice the full cards wouldn't also show.
   const nextGw=(D.deadline&&D.deadline.next_gw)||null;
+  const digestCard=labSafe("This week at a glance",()=>{
   const digest=[`<b>${S.free_transfers??"?"}</b> free transfer${S.free_transfers===1?"":"s"} banked for GW${nextGw??"?"}.`];
   (S.chips||[]).forEach(c=>{
     (c.windows||[]).forEach(w=>{
       if(w.status==="open" && nextGw!=null && (w.stop-nextGw)<=2){
         const left=w.stop-nextGw+1;      // GW next..stop are all still playable
-        digest.push(`<b>${esc(c.label)}</b> window closes after GW${w.stop} — ${left<=1?"last chance this half.":`${left} GW${left===1?"":"s"} left this half.`}`);
+        digest.push(`<b>${esc(c.label)}</b> window closes after GW${esc(w.stop)} — ${left<=1?"last chance this half.":`${left} GW${left===1?"":"s"} left this half.`}`);
       }
     });
   });
@@ -533,15 +530,15 @@ function renderStrategy(){
   if(F.first_double && nextGw!=null && F.first_double.gw<=nextGw+1){
     digest.push(`Double gameweek incoming: <b>GW${F.first_double.gw}</b> — ${esc(F.first_double.doubles.join(", "))}${(bbOpen||tcOpen)?" — chip window is live.":""}`);
   }
-  const movedToday=[...(PR.squad||[]),...(PR.watch||[])].filter(r=>r.changed_today);
+  const movedToday=[...(((D.price_radar||{}).squad)||[]),...(((D.price_radar||{}).watch)||[])].filter(r=>r.changed_today);
   if(movedToday.length){
     digest.push(`${movedToday.length} price move${movedToday.length===1?"":"s"} already locked in this gameweek: ${movedToday.map(r=>esc(r.name)+(r.cost_change_today>0?" ▲":" ▼")).join(", ")}.`);
   }
-  const digestCard=`<div class="card"><h2>This week at a glance</h2><ul class="note-list">${digest.map(d=>`<li>${d}</li>`).join("")}</ul></div>`;
-  document.getElementById("strategy").innerHTML=`${digestCard}${chips}${chipWindowsCard(D,true)}${p2p3Card}<div class="card"><h2>Hits this season</h2>${hitsBlock}</div>`;
-  document.getElementById("stratFixtures").innerHTML=`<div id="swingHost"></div><div id="windowsHost"></div>`+fixtureTickerCard(F,"you")+`<div class="card"><h2>Blank and double gameweeks</h2>${blankNote}${doubleNote}</div>`;
-  {const host=document.getElementById("swingHost"); host.innerHTML=fixtureSwingCard(D); initFixtureSwing(host,D);}
-  {const host=document.getElementById("windowsHost"); if(host&&typeof buySellCard==="function") host.innerHTML=buySellCard(D)+restDaysCard(D);}
+  return `<div class="card"><h2>This week at a glance</h2><ul class="note-list">${digest.map(d=>`<li>${d}</li>`).join("")}</ul></div>`;});
+  document.getElementById("strategy").innerHTML=`${digestCard}${chips}${labSafe("Chip windows",()=>chipWindowsCard(D,true))}${p2p3Card}<div class="card"><h2>Hits this season</h2>${hitsBlock}</div>`;
+  document.getElementById("stratFixtures").innerHTML=`<div id="swingHost"></div><div id="windowsHost"></div>`+labSafe("Fixture ticker",()=>fixtureTickerCard(F,"you"))+`<div class="card"><h2>Blank and double gameweeks</h2>${blankNote}${doubleNote}</div>`;
+  {const host=document.getElementById("swingHost"); host.innerHTML=labSafe("Fixture swing",()=>fixtureSwingCard(D)); labTry("Fixture swing",()=>initFixtureSwing(host,D));}
+  {const host=document.getElementById("windowsHost"); if(host&&typeof buySellCard==="function") host.innerHTML=labSafe("Buy / Sell windows",()=>buySellCard(D))+labSafe("Rest days",()=>restDaysCard(D));}
   document.getElementById("stratPlayers").innerHTML=xgCard;
   document.getElementById("stratDefcon").innerHTML=dcCard;
   document.getElementById("stratRotation").innerHTML=rrCard;
@@ -549,18 +546,19 @@ function renderStrategy(){
   document.getElementById("stratValue").innerHTML=valueCard;
   document.getElementById("stratPrice").innerHTML=priceCard;
   startPriceCountdown("priceCountdown");
+  const injuryCard=labSafe("Injury watch",()=>{
   const IW=D.injury_watch||{};
   const injStatusCls=r=>r.status==="out"?"neg":"mid";
   const yoursTag=r=>r.yours?` <span class="pill free">Yours</span>`:"";
   const globalRows=(IW.rows||[]).slice(0, IW.top_n??15);
-  const injRows=globalRows.map(r=>`<tr><td>${nameCell(r.name,r.club)}${yoursTag(r)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td>${r.owned_pct}%</td><td class="${injStatusCls(r)}">${esc(r.label||r.status)}</td></tr>`).join("")||`<tr><td colspan="5"><span class="note">No high-ownership injury/doubt flags right now.</span></td></tr>`;
+  const injRows=globalRows.map(r=>`<tr><td>${nameCell(r.name,r.club)}${yoursTag(r)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td>${r.owned_pct}%</td><td class="${injStatusCls(r)}">${esc(r.label||r.status)}</td></tr>`).join("")||`<tr><td colspan="5"><span class="note">No high-ownership injury/doubt flags right now.</span></td></tr>`;
   const LW=IW.league||null;
-  const leagueRows=((LW&&LW.rows)||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}${yoursTag(r)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td title="${r.league_own}/${LW.n??"?"} rivals own">${r.league_eo!=null?r.league_eo+"%":"–"}</td><td class="${injStatusCls(r)}">${esc(r.label||r.status)}</td></tr>`).join("")||`<tr><td colspan="5"><span class="note">No out/doubtful players currently owned in ${esc((LW&&LW.name)||"your league")}.</span></td></tr>`;
-  const injuryCard=`<div class="card"><h2>Injury watch</h2><h3>Highest ownership · league-wide</h3><ul class="note-list"><li>Top ${IW.top_n??"?"} most-owned players league-wide currently flagged out or doubtful by FPL</li><li>Ownership % — not true Effective Ownership, FPL doesn't publish global captaincy rates to weight it by</li><li>A widely-owned player's injury swings a lot of teams' gameweeks, possibly yours too</li></ul><table class="table-compact"><thead><tr><th style="width:32%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:18%">Owned%</th><th style="width:26%">Status</th></tr></thead><tbody>${injRows}</tbody></table><h3>${esc((LW&&LW.name)||"Your mini-league")}</h3><ul class="note-list"><li>Out/doubtful players at least one rival in ${esc((LW&&LW.name)||"your league")} owns, ranked by Effective Ownership (EO) among your ${LW&&LW.n?LW.n+" ":""}rivals — your own team is left out</li><li>EO = how many of their points the average rival squad collects, from rivals' squads at the last deadline: benched 0, starting 1×, captain 2×, triple captain 3×</li><li>Hover a percentage for the number of rival teams that own him</li></ul><table class="table-compact"><thead><tr><th style="width:32%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:18%">EO%</th><th style="width:26%">Status</th></tr></thead><tbody>${leagueRows}</tbody></table></div>`;
+  const leagueRows=((LW&&LW.rows)||[]).map(r=>`<tr><td>${nameCell(r.name,r.club)}${yoursTag(r)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td title="${r.league_own}/${LW.n??"?"} rivals own">${r.league_eo!=null?r.league_eo+"%":"–"}</td><td class="${injStatusCls(r)}">${esc(r.label||r.status)}</td></tr>`).join("")||`<tr><td colspan="5"><span class="note">No out/doubtful players currently owned in ${esc((LW&&LW.name)||"your league")}.</span></td></tr>`;
+  return `<div class="card"><h2>Injury watch</h2><h3>Highest ownership · league-wide</h3><ul class="note-list"><li>Top ${IW.top_n??"?"} most-owned players league-wide currently flagged out or doubtful by FPL</li><li>Ownership % — not true Effective Ownership, FPL doesn't publish global captaincy rates to weight it by</li><li>A widely-owned player's injury swings a lot of teams' gameweeks, possibly yours too</li></ul><table class="table-compact"><thead><tr><th style="width:32%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:18%">Owned%</th><th style="width:26%">Status</th></tr></thead><tbody>${injRows}</tbody></table><h3>${esc((LW&&LW.name)||"Your mini-league")}</h3><ul class="note-list"><li>Out/doubtful players at least one rival in ${esc((LW&&LW.name)||"your league")} owns, ranked by Effective Ownership (EO) among your ${LW&&LW.n?LW.n+" ":""}rivals — your own team is left out</li><li>EO = how many of their points the average rival squad collects, from rivals' squads at the last deadline: benched 0, starting 1×, captain 2×, triple captain 3×</li><li>Hover a percentage for the number of rival teams that own him</li></ul><table class="table-compact"><thead><tr><th style="width:32%">Player</th><th style="width:10%">Pos</th><th style="width:14%">Cost</th><th style="width:18%">EO%</th><th style="width:26%">Status</th></tr></thead><tbody>${leagueRows}</tbody></table></div>`;});
   document.getElementById("stratInjury").innerHTML=injuryCard;
 }
-renderStrategy();
-renderTargets();
+labTry("Strategy",()=>renderStrategy(),"strategy");
+labTry("Target",()=>renderTargets(),"target1");
 document.getElementById("foot").innerHTML=`<a href="bacalhau.html">Bacalhau</a> · Leagues: Overall + ESL + Decision.`;
 
 // New app shell (PLAN / TARGET / MORE) around everything rendered above.

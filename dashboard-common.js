@@ -15,6 +15,13 @@ function toToronto(s){
 const fmt=n=>n==null?"-":Number(n).toLocaleString();
 const sign=n=>n==null?"-":(n>0?"+"+n:String(n));
 const cls=n=>n==null?"":n>0?"pos":n<0?"neg":"";
+// A price that is missing or not a number shows as a dash instead of throwing (one null cost used to stop the whole page).
+const money=(x,d=1)=>x==null||x===""||!isFinite(Number(x))?"–":"£"+Number(x).toFixed(d);
+// Every section is built through one of these, so one that fails shows a short note in its own place and the rest of the page still works.
+const labNote=(name,what)=>`<div class="card"><h2>${esc(name)}</h2><p class="note" data-keep>${what||"This section could not be shown: its data is incomplete. It should return with the next refresh."}</p></div>`;
+function labSafe(name,fn){ try{ const h=fn(); return h==null?"":h; }catch(e){ console.warn("section failed: "+name,e); return labNote(name); } }
+function labInto(id,name,fn){ const el=document.getElementById(id); if(el) el.innerHTML=labSafe(name,fn); }
+function labTry(name,fn,...ids){ try{ return fn(); }catch(e){ console.warn("section failed: "+name,e); ids.forEach(id=>{ const el=document.getElementById(id); if(el&&!el.innerHTML.trim()) el.innerHTML=labNote(name); }); } }
 // Escape untrusted text (scraped article titles, X posts, other managers' FPL
 // team/league names) before it goes into innerHTML — none of it is ours to trust.
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -148,17 +155,6 @@ function chipAlertBanner(D){
   const lines=hits.map(h=>`${team} played <b>${esc(h.label)}</b> in GW${h.gw}.`).join(" ");
   return `<div class="chip-alert">${lines}</div>`;
 }
-// One account's own post history over time, not cross-account consensus
-// like News — so unlike those tabs this has no pronoun/team framing and
-// renders identically on both dashboards.
-// Freshness line + stale-data banner for the News tab (shared by both pages).
-function freshnessMeta(obj, kind){
-  const gen=obj.generated_at?esc(toToronto(obj.generated_at)):esc(obj.generated_at_et||"—");
-  const cut=obj.cutoff?esc(toToronto(obj.cutoff)):"—";
-  const bits=[`Scraped ${gen}`, `cutoff ${cut}`];
-  if(obj.mode) bits.push("mode "+esc(obj.mode));
-  return `<p class="note">${bits.join(" · ")}</p>`;
-}
 function newsVsSquad(squadNames, startedNames, clubsByName){
   const have=new Set((squadNames||[]).map(n=>n)); const start=new Set(startedNames||[]); const owned=[], missing=[], fade=[], caps=[];
   for(const it of agreedPool()){
@@ -188,10 +184,10 @@ function newsVsSquad(squadNames, startedNames, clubsByName){
 // overlap with. Built from D.leagues.mini[].member_squads (already in the data
 // file), excluding the page owner's own row so the room is "the other N".
 const ESL_ID=125784;
-function eslWildcardCard(W,D,who){
+function eslWildcardCard(WC,D,who){
   const lg=((D&&D.leagues&&D.leagues.mini)||[]).find(l=>l.id===ESL_ID);
   const rivals=((lg&&lg.member_squads)||[]).filter(m=>!m.me);
-  const mine=((W&&W.xi)||[]).concat((W&&W.bench)||[]);
+  const mine=((W&&WC.xi)||[]).concat((W&&WC.bench)||[]);
   if(!rivals.length||!mine.length) return "";
   const n=rivals.length, key=p=>p.name+"|"+p.club;
   const own={}, cap={}, info={};
@@ -223,7 +219,7 @@ function eslWildcardCard(W,D,who){
   const capTally={};rivals.forEach(m=>{if(m.captain)capTally[m.captain]=(capTally[m.captain]||0)+1;});
   const top=Object.entries(capTally).sort((a,b)=>b[1]-a[1])[0];
   const capLine=wc?`<li>Wildcard captain <b>${esc(wc.name)}</b>: ${cap[wcKey]||0} of ${n} rivals captain him${top?` · the room's most-captained is <b>${esc(top[0])}</b> (${top[1]})`:""}</li>`:"";
-  return `<div class="card"><h2>${esc(who||"Wildcard")} vs ${esc((lg&&lg.name)||"the European Super League")}</h2><ul class="note-list"><li>Compares the wildcard squad above with the other ${n} managers' <b>current</b> squads (their wildcards, if any, aren't visible until they confirm)</li><li><b>${nTemplate}</b> of ${mine.length} picks are template (owned by half the room or more) · <b>${nDiff}</b> are differentials (owned by ${diffMax} or fewer) · average overlap with a rival: <b>${avgOverlap}</b> of ${mine.length}</li>${capLine}</ul><table class="table-compact"><thead><tr><th style="width:36%">Player</th><th style="width:26%">Room owns</th><th style="width:14%">Cap</th><th style="width:24%">Type</th></tr></thead><tbody>${rows}</tbody></table>${missing?`<h3>Room template you're not playing</h3><ul class="chiplist">${missing}</ul>`:""}<h3>Overlap with each rival</h3><table class="table-compact"><thead><tr><th style="width:50%">Manager</th><th style="width:20%">Shared</th><th style="width:30%">Captain</th></tr></thead><tbody>${ovRows}</tbody></table></div>`;
+  return `<div class="card"><h2>${esc(who||"Wildcard")} vs ${esc((lg&&lg.name)||"the European Super League")}</h2><ul class="note-list"><li>Compares the wildcard squad above with the other ${n} managers' <b>current</b> squads (their wildcards, if any, aren't visible until they confirm)</li><li><b>${nTemplate}</b> of ${mine.length} picks are template (owned by half the room or more) · <b>${nDiff}</b> are differentials (owned by ${diffMax} or fewer) · average overlap with a rival: <b>${avgOverlap}</b> of ${mine.length}</li>${capLine}</ul><table class="table-compact"><thead><tr><th style="width:36%">Player</th><th style="width:26%">Room owns</th><th style="width:14%">Cap</th><th style="width:24%">Type</th></tr></thead><tbody>${rows}</tbody></table>${missing?`<h3>Room template ${W.notplaying}</h3><ul class="chiplist">${missing}</ul>`:""}<h3>Overlap with each rival</h3><table class="table-compact"><thead><tr><th style="width:50%">Manager</th><th style="width:20%">Shared</th><th style="width:30%">Captain</th></tr></thead><tbody>${ovRows}</tbody></table></div>`;
 }
 
 // Remember the open tab across a browser refresh. The URL fragment (#tab=<id>)
@@ -280,7 +276,7 @@ function fixtureTickerCard(F,who){
   const head=`<thead><tr><th style="width:20%">Club</th>${T.gws.map(g=>`<th style="width:${Math.floor(80/T.gws.length)}%">GW${g}</th>`).join("")}</tr></thead>`;
   const row=r=>`<tr class="${r.squad.length?"mine":""}"><td><b>${esc(r.club)}</b>${r.squad.length?`<span class="who">${esc(r.squad.join(", "))}</span>`:""}</td>${T.gws.map(g=>cell(r.cells.find(c=>c.gw===g)||{fx:[]})).join("")}</tr>`;
   const mine=T.rows.filter(r=>r.squad.length), rest=T.rows.filter(r=>!r.squad.length);
-  return `<div class="card"><h2>Fixture ticker · next ${T.gws.length} GWs</h2><ul class="note-list"><li>Every club's opponents for the gameweeks you can still change, coloured by difficulty</li><li>Gold-edged rows are ${who==="you"?"your":esc(who)+"'s"} clubs, with the players ${who==="you"?"you":"they"} own there; the rest are ordered kindest run first — the place to look for targets</li></ul><table class="table-compact ticker">${head}<tbody>${mine.map(row).join("")}${rest.length?`<tr><td colspan="${T.gws.length+1}" style="color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-top:10px">Other clubs · easiest run first</td></tr>`:""}${rest.map(row).join("")}</tbody></table><ul class="legend-list"><li>CAPITALS = home, lower case = away · a dash is a blank gameweek, two names stacked is a double</li><li>Colour: green = easy (FDR 1–2), grey = 3, amber = 4, red = hard (5)</li></ul></div>`;
+  return `<div class="card"><h2>Fixture ticker · next ${T.gws.length} GWs</h2><ul class="note-list"><li>Every club's opponents for the gameweeks ${who==="you"?"you can still change":"that can still be changed"}, coloured by difficulty</li><li>Gold-edged rows are ${who==="you"?"your":esc(who)+"'s"} clubs, with the players ${who==="you"?"you":"they"} own there; the rest are ordered kindest run first — the place to look for targets</li></ul><table class="table-compact ticker">${head}<tbody>${mine.map(row).join("")}${rest.length?`<tr><td colspan="${T.gws.length+1}" style="color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-top:10px">Other clubs · easiest run first</td></tr>`:""}${rest.map(row).join("")}</tbody></table><ul class="legend-list"><li>CAPITALS = home, lower case = away · a dash is a blank gameweek, two names stacked is a double</li><li>Colour: green = easy (FDR 1–2), grey = 3, amber = 4, red = hard (5)</li></ul></div>`;
 }
 
 // Captain tab (Review): one row per gameweek for your captain and the AI team's, built by capRows(D).
@@ -376,7 +372,7 @@ function capWeekCard(r,open){
   if(a) add(a.name,"AI",aPts,a.tag||ot(a.name));
   if(pr&&pr.name) add(pr.name,"P",pPts,ot(pr.name));
   (r.options||[]).forEach(o=>add(o[0],null,R(o[1]*m),ot(o[0])));
-  const chipHtml=order.slice(0,8).map(n=>{ const c=chips[n]; const cls=c.tag?"chip "+c.tag:(c.labels.length?"chip":"chip sit"); return `<div class="${cls}"${xpOf(n)}>${c.labels.length?`<b>${c.labels.join("/")}</b> `:""}${esc(n)}${c.pts!=null?" · "+c.pts:""}</div>`; }).join("");
+  const chipHtml=order.slice(0,8).map(n=>{ const c=chips[n]; const cls=c.tag?"chip "+esc(c.tag):(c.labels.length?"chip":"chip sit"); return `<div class="${cls}"${xpOf(n)}>${c.labels.length?`<b>${c.labels.join("/")}</b> `:""}${esc(n)}${c.pts!=null?" · "+c.pts:""}</div>`; }).join("");
   // verdict
   const pn=pr&&pr.name, cn=y&&(y.named||y.name), xpt=v=>v!=null?Number(v).toFixed(1):"?";
   let verdict="";
@@ -387,15 +383,15 @@ function capWeekCard(r,open){
   const notes=[];
   if(y) notes.push(r.basis==="xp"?`Judged on the model's expected points before the deadline (minutes, fitness, fixtures, odds), not on points scored`:`Judged on points per appearance over the previous 3 gameweeks; no saved expected points for this gameweek`);
   if(y&&y.took) notes.push(`${esc(y.named||"The captain")} did not play, so the vice (${esc(y.name)}) took the armband`);
-  if(y&&r.chip==="3xc") notes.push(`Triple Captain: ${y.raw!=null?y.raw+" × 3 = ":""}${yp}`);
+  if(y&&r.chip==="3xc") notes.push(`Triple Captain: ${y.raw!=null?esc(y.raw)+" × 3 = ":""}${yp}`);
   if(a){
-    const i=r.aiInfo||{}, ai=[`AI team: ${esc(a.name)} ${a.raw} × ${a.mult} = ${aPts}`];
+    const i=r.aiInfo||{}, ai=[`AI team: ${esc(a.name)} ${esc(a.raw)} × ${esc(a.mult)} = ${aPts}`];
     if(a.mult===3) ai.push("Triple Captain"); if(a.took) ai.push("the vice took the armband"); if(r.aiAgrees===true) ai.push("the model's pick agrees"); else if(r.aiAgrees===false) ai.push("not the model's pick");
     if(aLive) ai.push("live, not settled, left out of the season totals");
-    if(i.best) ai.push(`regret ${i.regret!=null?i.regret:"–"} points, best in its XI ${esc(i.best)}${i.best_pts!=null?" "+i.best_pts:""}${i.rank!=null?`, ranked ${i.rank} by the model`:""}`);
+    if(i.best) ai.push(`regret ${i.regret!=null?esc(i.regret):"–"} points, best in its XI ${esc(i.best)}${i.best_pts!=null?" "+esc(i.best_pts):""}${i.rank!=null?`, ranked ${esc(i.rank)} by the model`:""}`);
     notes.push(ai.join(" · "));
   }
-  const el=r.elite; if(el&&el.captain) notes.push(`Top 50 captained ${esc(el.captain)} (${Math.round(100*(el.captain_share||0))}%)${el.captain_pts!=null?" · "+el.captain_pts+" pts":""}${el.agrees===true?" · same as the AI":el.agrees===false?" · not the AI's pick":""}`);
+  const el=r.elite; if(el&&el.captain) notes.push(`Top 50 captained ${esc(el.captain)} (${Math.round(100*(el.captain_share||0))}%)${el.captain_pts!=null?" · "+esc(el.captain_pts)+" pts":""}${el.agrees===true?" · same as the AI":el.agrees===false?" · not the AI's pick":""}`);
   const sum=`<b class="${youCls}">${W.You} ${yp==null?"–":yp}</b>${a?` · AI team ${aPts}${aLive?" <span class=\"pill mid\">live</span>":""}`:""} · Process ${pPts==null?"–":pPts} · Hindsight ${hPts==null?"–":hPts}`;
   return `<details class="card fold"${open?" open":""}><summary><h2>GW${r.gw}</h2><span class="foldsum">${sum}</span></summary>${y?bar(W.You,yp,max,"you"):""}${aFin?bar("AI team",aPts,max,"ai"):""}${pPts!=null?bar("Process",pPts,max,"proc"):""}${hPts!=null?bar("Hindsight",hPts,max,"hind"):""}${verdict?`<p class="note ${vCls}" data-keep><b>${verdict}</b></p>`:""}<div class="xi">${chipHtml}</div>${notes.map(t=>`<p class="note">${t}</p>`).join("")}</details>`;
 }
@@ -473,18 +469,6 @@ function transferReasons(t){
   const all=(inn.length>3||out.length)?`<details class="fold"><summary>All signals${t.adj?` (${t.adj>0?"+":""}${t.adj} pts)`:""}</summary><div class="note">In: ${esc(inn.map(shortReason).join(" · ")||"–")}<br>Out: ${esc(out.map(shortReason).join(" · ")||"–")}</div></details>`:"";
   return `${hit}${top?`<div class="detail note">Why: ${esc(top)}</div>`:""}${all}`;
 }
-function plannerCard(D){
-  const P=D.planner||{}; if(!(P.steps||[]).length) return "";
-  const rows=P.steps.map(s=>{
-    const mv=(s.moves||[]).map(m=>`${esc(m.out)} → <b>${esc(m.in)}</b> <span class="note">${esc(m.pos)} · £${m.sell.toFixed(1)}→£${m.cost.toFixed(1)} · xP ${(m.xp_out||[])[0]??"–"}→${(m.xp_in||[])[0]??"–"}</span>${transferReasons({reasons_in:m.reasons_in,reasons_out:m.reasons_out,adj:m.adj,hit_why:m.hit_why})}`).join("<br>")||`<span class="note">Roll${s.ft_after!=null?" · "+s.ft_after+" FT banked":""}</span>`;
-    return `<tr><td>GW${s.gw}</td><td style="white-space:normal">${mv}${s.hits?` <b class="neg">-${s.hits*4}</b>`:""}</td><td>${s.xp}</td><td>${esc(s.captain)}</td></tr>`;
-  }).join("");
-  const head=P.recommend==="follow"
-    ?`Plan beats rolling by <b class="pos">+${P.gain}</b> expected points (model ${P.gain_model>=0?"+":""}${P.gain_model}, other signals ${P.gain_extra>=0?"+":""}${P.gain_extra})`
-    :`Rolling is as good as any plan (best found ${sign(P.gain)}) - nothing is worth a move yet`;
-  const first=(P.steps[0].moves||[]).length?`This week: ${P.steps[0].moves.map(m=>esc(m.out)+" → "+esc(m.in)).join(", ")}${P.steps[0].hits?` (−${4*P.steps[0].hits} hit)`:""}.`:"This week: roll.";
-  return `<div class="card"><h2>Transfer planner · GW${P.gws[0]}-${P.gws[P.gws.length-1]}</h2><ul class="note-list"><li>${head}</li><li>${first} ${P.ft} FT, bank £${Number(P.bank).toFixed(1)}</li></ul><table class="table-compact"><thead><tr><th style="width:12%">GW</th><th style="width:46%">Move</th><th style="width:16%">xP</th><th style="width:26%">Captain</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
 // Plan tab (both pages): one compact line per gameweek (moves + captain); prices, xP, reasons and team xP behind a per-row tap.
 function plannerCardCompact(D){
   const P=D.planner||{}; if(!(P.steps||[]).length) return "";
@@ -493,13 +477,13 @@ function plannerCardCompact(D){
     const line=mv.length?mv.map(m=>`${esc(m.out)} → <b>${esc(m.in)}</b>`).join(", "):`<span class="note">Roll${s.ft_after!=null?" · "+s.ft_after+" FT banked":""}</span>`;
     const hit=s.hits?` <b class="neg">−${s.hits*4}</b>`:"";
     const det=mv.map(m=>`<div class="plmove"><b>${esc(m.out)} → ${esc(m.in)}</b> <span class="note">${esc(m.pos)} · £${Number(m.sell).toFixed(1)}→£${Number(m.cost).toFixed(1)} · xP ${(m.xp_out||[])[0]??"–"}→${(m.xp_in||[])[0]??"–"}</span>${transferReasons({reasons_in:m.reasons_in,reasons_out:m.reasons_out,adj:m.adj,hit_why:m.hit_why})}</div>`).join("");
-    return `<details class="plrow"><summary><span class="plgw">GW${s.gw}</span><span class="plline">${line}${hit} <span class="plcap">· C ${esc(s.captain)}</span></span></summary><div class="plbody">${det}<div class="note">Team xP ${s.xp}${s.ft_after!=null?" · "+s.ft_after+" FT after":""}${s.bank!=null?" · bank £"+Number(s.bank).toFixed(1):""}</div></div></details>`;
+    return `<details class="plrow"><summary><span class="plgw">GW${s.gw}</span><span class="plline">${line}${hit} <span class="plcap">· C ${esc(s.captain)}</span></span></summary><div class="plbody">${det}<div class="note">Team xP ${s.xp??"–"}${s.ft_after!=null?" · "+s.ft_after+" FT after":""}${s.bank!=null?" · bank £"+Number(s.bank).toFixed(1):""}</div></div></details>`;
   }).join("");
   const head=P.recommend==="follow"
-    ?`Plan beats rolling by <b class="pos">+${P.gain}</b> expected points (model ${P.gain_model>=0?"+":""}${P.gain_model}, other signals ${P.gain_extra>=0?"+":""}${P.gain_extra})`
+    ?`Plan beats rolling by <b class="pos">${sign(P.gain)}</b> expected points (model ${sign(P.gain_model)}, other signals ${sign(P.gain_extra)})`
     :`Rolling is as good as any plan (best found ${sign(P.gain)}) - nothing is worth a move yet`;
   const first=(P.steps[0].moves||[]).length?`This week: ${P.steps[0].moves.map(m=>esc(m.out)+" → "+esc(m.in)).join(", ")}${P.steps[0].hits?` (−${4*P.steps[0].hits} hit)`:""}.`:"This week: roll.";
-  return `<div class="card"><h2>Transfer planner · GW${P.gws[0]}-${P.gws[P.gws.length-1]}</h2><ul class="note-list"><li>${head}</li><li>${first} ${P.ft} FT, bank £${Number(P.bank).toFixed(1)}</li><li>Tap a gameweek for positions, prices, xP and the reasons behind each move.</li></ul><div class="plrows">${rows}</div></div>`;
+  return `<div class="card"><h2>Transfer planner · GW${P.gws[0]}-${P.gws[P.gws.length-1]}</h2><ul class="note-list"><li>${head}</li><li>${first} ${P.ft??"–"} FT, bank ${money(P.bank)}</li><li>Tap a gameweek for positions, prices, xP and the reasons behind each move.</li></ul><div class="plrows">${rows}</div></div>`;
 }
 // Matchday snapshot (live_update.py -> live-data.js, written every ~10 min while matches are in play). The browser
 // cannot call FPL's API itself (no CORS), so the page reads that snapshot and refreshes it while it is open.
@@ -537,11 +521,10 @@ function labLiveMain(L,team){
       const rows=lg.rows.map(r=>{ const mv=r.rank_before-r.rank; return `<tr class="${r.me?"me":""}"><td>${r.rank}</td><td class="nm">${esc(r.team)}</td><td class="mv ${mv>0?"up":mv<0?"dn":""}">${mv>0?"▲"+mv:mv<0?"▼"+(-mv):"–"}</td><td>${r.pts}</td><td>${r.total}</td><td>${r.yet}</td></tr>`; }).join("");
       h+=`<div class="card"><h2>${esc(lg.name)} · live</h2><table class="lab-lt"><thead><tr><th>#</th><th class="nm">Team</th><th></th><th>GW</th><th>Total</th><th>To play</th></tr></thead><tbody>${rows}</tbody></table>
         <p class="note lab-legend" data-keep>Season points before the gameweek plus each manager's provisional points. "To play" counts starters yet to kick off. Arrows show the move since the gameweek began.${lg.missing?` Partial: ${lg.missing} manager${lg.missing>1?"s":""} could not be loaded.`:""}</p></div>`;
-    }catch(e){} });
-    const pr=labPredLiveHtml();
-    h+=`<div data-predlive>${pr||""}</div>`;
+    }catch(e){ console.warn("live league",e); h+=`<div class="card"><p class="note" data-keep>${esc((lg&&lg.name)||"A league")}: the live table could not be shown from this snapshot.</p></div>`; } });
+    h+=`<div data-predlive>${labSafe("Live predictions",labPredLiveHtml)}</div>`;
     return h;
-  }catch(e){ return ""; }
+  }catch(e){ console.warn("live",e); return `<div class="card"><h2>Live</h2><p class="note" data-keep>The live snapshot could not be read. It is retried every 5 minutes.</p></div>`; }
 }
 function liveBar(L,team){
   try{
@@ -555,7 +538,7 @@ function liveBar(L,team){
       const c=!isBench&&p.mult>1, v=!isBench&&p.vice&&!c, pts=p.played?p.pts*(p.mult||1):null;
       const cls=!p.played?" yet":(p.pts>=6?" hot":p.pts<=1?" cold":"");
       return `<div class="lab-pk lab-rk${cls}" title="${esc(p.name)}: ${p.played?p.pts+" pts"+(p.mult>1?" ×"+p.mult:"")+(p.bonus?" (+"+p.bonus+" bonus so far)":""):"yet to play"}"><span class="lab-bl">${c?'<i class="b c">C</i>':v?'<i class="b v">V</i>':""}</span>${labShirt(D,{club:clubOf(p),pos:p.pos})}<span class="lab-pn${p.name.length>10?" long":""}">${esc(p.name)}</span><span class="lab-pf lab-pts">${pts==null?"–":pts}${p.played&&p.bonus?` <small>+${p.bonus}b</small>`:""}</span></div>`;};
-    const pitch=["GKP","DEF","MID","FWD"].map(pos=>`<div class="lab-prow">${T.xi.filter(p=>p.pos===pos).map(p=>card(p,false)).join("")}</div>`).join("");
+    const pitch=["GKP","DEF","MID","FWD"].map(pos=>`<div class="lab-prow">${(T.xi||[]).filter(p=>p.pos===pos).map(p=>card(p,false)).join("")}</div>`).join("");
     const bench=(T.bench||[]).map(b=>card(b,true)).join("");
     const games=(L.games||[]).filter(g=>g.started).map(g=>`<span class="lab-gm${g.finished?"":" on"}">${esc(g.home)} ${g.hs??"-"}-${g.as??"-"} ${esc(g.away)}${g.finished?"":" "+(g.minutes||"")+"'"}</span>`).join("");
     return `<div class="card lab-livecard"><div class="lab-ph"><h2>Live · GW${L.gw}</h2><span class="pill free">${L.in_play||0} in play</span></div>
@@ -564,12 +547,23 @@ function liveBar(L,team){
       <div class="lab-pitch"><div class="lab-lines"><i class="box"></i><i class="six"></i><i class="half"></i><i class="circ"></i></div>${pitch}</div>
       <div class="lab-bench">${bench}</div>
       <p class="note lab-legend">Provisional: FPL's live points with bonus so far. Auto-subs and a vice-captain taking over are only applied once the gameweek is settled.</p></div>`;
-  }catch(e){ return ""; }
+  }catch(e){ console.warn("live squad",e); return `<div class="card"><p class="note" data-keep>The live squad could not be shown from this snapshot.</p></div>`; }
 }
 function loadLive(team){
   window.LAB_TEAM=team;
-  const load=()=>{const s=document.createElement("script"); s.src="live-data.js?t="+Date.now(); s.onload=()=>{const el=document.getElementById("liveBar"); if(el) el.innerHTML=liveBar(window.FPL_LIVE,team); document.querySelectorAll("#labPredLive,[data-predlive]").forEach(pl=>{pl.innerHTML=labPredLiveHtml();}); const lm=document.getElementById("labLiveMain"); if(lm) lm.innerHTML=labLiveMain(window.FPL_LIVE,team); try{ if(window.labRepaintAi) window.labRepaintAi(); }catch(_){} s.remove();}; s.onerror=()=>{ s.remove(); const lm=document.getElementById("labLiveMain"); if(lm&&!window.FPL_LIVE) lm.innerHTML=`<div class="card"><h2>Live</h2><p class="note" data-keep>Live data could not be loaded. It is retried every 5 minutes.</p></div>`; }; document.head.appendChild(s);};
-  load(); setInterval(load,5*60*1000);
+  const $=id=>document.getElementById(id); let last="", at=0;
+  // Repaint only when the snapshot (or whether it counts as live) changed: a repaint closes anything opened on the page.
+  const paint=()=>{ const L=window.FPL_LIVE, age=(Date.now()-new Date(String((L||{}).generated_at).replace(" UTC","Z").replace(" ","T")).getTime())/60000;
+    const lm=$("labLiveMain"), key=[(L||{}).generated_at,labLiveOn(L),age<360,!!lm].join("|"); if(key===last) return; last=key;
+    const el=$("liveBar"); if(el) el.innerHTML=liveBar(L,team);
+    document.querySelectorAll("#labPredLive,[data-predlive]").forEach(pl=>{pl.innerHTML=labSafe("Live predictions",labPredLiveHtml);});
+    if(lm) lm.innerHTML=labLiveMain(L,team);
+    try{ if(window.labRepaintAi) window.labRepaintAi(); }catch(e){ console.warn("AI results",e); } };
+  const load=()=>{ at=Date.now(); const s=document.createElement("script"); s.src="live-data.js?t="+at; s.onload=()=>{ s.remove(); paint(); };
+    s.onerror=()=>{ s.remove(); const lm=$("labLiveMain"); if(lm&&!window.FPL_LIVE) lm.innerHTML=`<div class="card"><h2>Live</h2><p class="note" data-keep>Live data could not be loaded. It is retried every 5 minutes.</p></div>`; }; document.head.appendChild(s); };
+  const EVERY=5*60*1000;
+  load(); setInterval(()=>{ if(!document.hidden) load(); },EVERY);      // a hidden tab downloads nothing; it catches up when it is shown again
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&Date.now()-at>=EVERY) load(); });
 }
 // Backtest of the expected-points model (calibrate.py): fitted on last season, graded on a later one it never saw.
 function modelAccuracyCard(D){
@@ -600,30 +594,26 @@ function aiPlanCard(D,who){
   const A=D.ai_team, P=A&&A.plan;
   if(!P) return `<div class="card"><h2>AI team</h2><p class="note">Starts with GW7. Its first plan appears on the next refresh.</p></div>`;
   const sq=Object.fromEntries(P.squad.map(p=>[p.id,p]));
-  const tag=id=>id===P.captain?` <span class="pill free">C</span>`:id===P.vice?` <span class="pill used">VC</span>`:"";
   const pill=P.locked?`<span class="pill used">Locked ${esc(aiWhen(P.locked_at))}</span>`:`<span class="pill free">Planned · locks in ${esc(aiCountdown(P.lock_at))}</span>`;
-  const xiRows=AI_POS_ORDER.map(pos=>P.xi.filter(i=>sq[i].pos===pos).map(i=>{const p=sq[i];return `<tr><td>${nameCell(p.name,p.club)}${tag(i)}</td><td>${esc(p.pos)}</td><td>£${p.cost.toFixed(1)}</td><td>${esc(p.fixture)}</td><td><b>${p.xp.toFixed(1)}</b></td></tr>`;}).join("")).join("");
-  const benchRows=P.bench.map((i,n)=>{const p=sq[i];return `<tr><td>${n+1}. ${nameCell(p.name,p.club)}</td><td>${esc(p.pos)}</td><td>£${p.cost.toFixed(1)}</td><td>${esc(p.fixture)}</td><td>${p.xp.toFixed(1)}</td></tr>`;}).join("");
-  const head=`<thead><tr><th style="width:36%">Player</th><th style="width:9%">Pos</th><th style="width:13%">Cost</th><th style="width:30%">Next</th><th style="width:12%">xP</th></tr></thead>`;
   const moves=P.initial
-    ?`<div class="note">Starting squad built from scratch (free): £${P.squad_cost.toFixed(1)}m spent, £${P.bank.toFixed(1)}m in the bank</div>`
+    ?`<div class="note">Starting squad built from scratch (free): ${money(P.squad_cost)}m spent, ${money(P.bank)}m in the bank</div>`
     :(P.transfers.length?P.transfers.map(t=>{
         const why=(t.reasons_in||[]).slice(0,4).map(r=>`<span class="pill free">${esc(shortReason(r))}</span>`).join(" ");
         const outWhy=(t.reasons_out||[]).length?`<div class="note">Selling: ${esc((t.reasons_out).map(shortReason).join(" · "))}</div>`:"";
-        return `<div class="tmove"><div class="tm-top"><b>${esc(t.out)} → ${esc(t.in)}</b><span class="pos">+${t.gain} pts${t.hit?` <span class="neg">· −4 hit</span>`:""}</span></div><div class="note">£${(t.sell??0).toFixed(1)}m → £${(t.cost_in??0).toFixed(1)}m</div>${t.hit_why?`<div class="note" data-keep><b class="neg">${esc(t.hit_why)}</b></div>`:""}${why?`<div class="tm-why">${why}</div>`:""}${outWhy}</div>`;}).join(""):`<div class="note">No transfers: rolls ${P.ft_before??0} free transfer${P.ft_before===1?"":"s"}</div>`);
+        return `<div class="tmove"><div class="tm-top"><b>${esc(t.out)} → ${esc(t.in)}</b><span class="pos">${sign(t.gain)} pts${t.hit?` <span class="neg">· −4 hit</span>`:""}</span></div><div class="note">${money(t.sell)}m → ${money(t.cost_in)}m</div>${t.hit_why?`<div class="note" data-keep><b class="neg">${esc(t.hit_why)}</b></div>`:""}${why?`<div class="tm-why">${why}</div>`:""}${outWhy}</div>`;}).join(""):`<div class="note">No transfers: rolls ${P.ft_before??0} free transfer${P.ft_before===1?"":"s"}</div>`);
   const CN={wildcard:"Wildcard",freehit:"Free Hit",bboost:"Bench Boost","3xc":"Triple Captain"};
   const CW=(P.chip_watch||{}), wl=Object.keys(CW).map(c=>`${CN[c]||c}: +${CW[c].now} this GW (needs ${CW[c].min}+${CW[c].best_later!=null?`; best ahead GW${CW[c].best_gw} +${CW[c].best_later}`:""})`);
-  const chips=P.chip&&P.chip_info?`Playing ${P.chip_info.name} · ${P.chip_info.reason}`:(A.chips_available||[]).length?`${(A.chips_available).map(c=>CN[c]||c).join(", ")} available (same as ${who||"you"}) — held${wl.length?": "+wl.map(esc).join(" · "):""}`:`No chips left (same as ${who||"you"}); they reset at GW20`;
-  const insP=new Set((P.transfers||[]).map(t=>t.in));
-  const mkP=id=>{const p=sq[id]; return {name:p.name,pos:p.pos,club:p.club,fix:labFix(p.fixture),xp:Number(p.xp||0),inn:insP.has(p.name)};};
-  const pitch=labPitchHtml(D,{xi:P.xi.map(mkP),bench:P.bench.map(mkP),cap:(sq[P.captain]||{}).name,vc:(sq[P.vice]||{}).name,hits:P.hits||0},false);
+  const chips=P.chip&&P.chip_info?`Playing ${P.chip_info.name} · ${P.chip_info.reason}`:(A.chips_available||[]).length?`${(A.chips_available).map(c=>CN[c]||c).join(", ")} available (same as ${who||"you"}) — held${wl.length?": "+wl.join(" · "):""}`:`No chips left (same as ${who||"you"}); they reset at GW20`;
+  const insP=new Set((P.transfers||[]).map(t=>t.in_id??t.in));
+  const mkP=id=>{const p=sq[id]; return {id:p.id,name:p.name,pos:p.pos,club:p.club,fix:labFix(p.fixture),xp:Number(p.xp||0),inn:insP.has(p.id)||insP.has(p.name)};};
+  const pitch=labPitchHtml(D,{xi:P.xi.map(mkP),bench:P.bench.map(mkP),cap:sq[P.captain],vc:sq[P.vice],hits:P.hits||0},false);
   const why=P.squad.map(p=>`<li><span class="who">${esc(p.name)}</span><div class="detail">${esc(p.why||"")}</div></li>`).join("");
-  return `<div class="card"><h2>AI team · GW${P.gw} plan ${pill}</h2><div class="aistats"><div><span>Locks</span><b>${esc(aiWhen(P.lock_at))}</b><small>deadline ${esc(aiWhen(P.deadline))}</small></div><div><span>Formation</span><b>${esc(P.formation)}</b><small>expected ${P.xp_xi} pts</small></div><div><span>Money</span><b>£${((P.sell_value??0)+(P.bank??0)).toFixed(1)}m</b><small>bank £${(P.bank??0).toFixed(1)}m</small></div></div>${(A.chips_available||[]).length?`<p class="note" data-keep>Chips: ${esc(chips)}</p>`:""}<h3>${P.chip==="freehit"?"Free Hit squad · this gameweek only, the old squad comes back":P.chip==="wildcard"?"Wildcard · squad changes (no hit)":`Planned transfers · ${P.ft_before??0} free`}</h3>${moves}</div><div class="card"><h2>GW${P.gw} squad · captain C, vice V</h2>${pitch}<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out · bench in auto-sub order</p><details class="fold"><summary>How this works</summary><ul class="legend-list"><li>Started as a copy of ${who==="you"?"your":esc(who||"your")+"'s"} GW${A.cloned_from_gw??"?"} team (same players at the prices paid, bank, free transfers, chips and points) and plays independently from GW${A.start_gw??"?"} on</li><li>It makes its moves 12h before the deadline and shows them here before then</li><li>xP = expected points for GW${P.gw}: FPL's form/expected points, our xG/xA model, minutes security, the fixture and availability, plus Understat chance volume</li><li>Money follows FPL's rules: players are sold at their purchase price plus half of any profit (rounded down to 0.1m) and bought at today's price; prices are re-read every refresh and the buys lock in at the lock-time price</li><li>Squad score also weights the next gameweek's fixture so it avoids short-lived picks; transfers must beat a threshold (free moves +0.6, a −4 hit needs +5.5)</li></ul></details><details class="fold"><summary><h3>Why each pick</h3></summary><ul class="chiplist">${why}</ul></details></div>`;
+  return `<div class="card"><h2>AI team · GW${P.gw} plan ${pill}</h2><div class="aistats"><div><span>Locks</span><b>${esc(aiWhen(P.lock_at))}</b><small>deadline ${esc(aiWhen(P.deadline))}</small></div><div><span>Formation</span><b>${esc(P.formation)}</b><small>expected ${P.xp_xi??"–"} pts</small></div><div><span>Money</span><b>£${((P.sell_value??0)+(P.bank??0)).toFixed(1)}m</b><small>bank £${(P.bank??0).toFixed(1)}m</small></div></div>${(A.chips_available||[]).length?`<p class="note" data-keep>Chips: ${esc(chips)}</p>`:""}<h3>${P.chip==="freehit"?"Free Hit squad · this gameweek only, the old squad comes back":P.chip==="wildcard"?"Wildcard · squad changes (no hit)":`Planned transfers · ${P.ft_before??0} free`}</h3>${moves}</div><div class="card"><h2>GW${P.gw} squad · captain C, vice V</h2>${pitch}<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out · bench in auto-sub order</p><details class="fold"><summary>How this works</summary><ul class="legend-list"><li>Started as a copy of ${who==="you"?"your":esc(who||"your")+"'s"} GW${A.cloned_from_gw??"?"} team (same players at the prices paid, bank, free transfers, chips and points) and plays independently from GW${A.start_gw??"?"} on</li><li>It makes its moves 12h before the deadline and shows them here before then</li><li>xP = expected points for GW${P.gw}: FPL's form/expected points, our xG/xA model, minutes security, the fixture and availability, plus Understat chance volume</li><li>Money follows FPL's rules: players are sold at their purchase price plus half of any profit (rounded down to 0.1m) and bought at today's price; prices are re-read every refresh and the buys lock in at the lock-time price</li><li>Squad score also weights the next gameweek's fixture so it avoids short-lived picks; transfers must beat a threshold (free moves +0.6, a −4 hit needs +5.5)</li></ul></details><details class="fold"><summary><h3>Why each pick</h3></summary><ul class="chiplist">${why}</ul></details></div>`;
 }
 function aiResultsCard(D,who){
   const A=D.ai_team; if(!A) return `<div class="card"><h2>AI team results</h2><p class="note">Nothing yet.</p></div>`;
   const H=Object.values(A.history||{}).sort((a,b)=>b.gw-a.gw);
-  if(!H.length) return `<div class="card"><h2>AI team results</h2><p class="note" data-keep>It starts with the ${A.baseline_points??0} points you had at GW${A.cloned_from_gw??"?"}. GW${A.plan?A.plan.gw:7} is the first gameweek it plays on its own; points appear once that deadline passes.</p></div>`;
+  if(!H.length) return `<div class="card"><h2>AI team results</h2><p class="note" data-keep>It starts with the ${A.baseline_points??0} points ${/^you$/i.test(who||"you")?"you":esc(who)} had at GW${A.cloned_from_gw??"?"}. GW${A.plan?A.plan.gw:7} is the first gameweek it plays on its own; points appear once that deadline passes.</p></div>`;
   const tot=A.season_points??A.total_points??0, W2=who||"You";
   // FPL's entry history only gets the open gameweek once it is over, so "You" for a gameweek in play is your live provisional score (same scoring as the AI's)
   const LV=window.FPL_LIVE, LT=LV&&LV.teams&&LV.teams[window.LAB_TEAM||""], liveOk=!!(LT&&typeof labLiveOn==="function"&&labLiveOn(LV));
@@ -634,7 +624,7 @@ function aiResultsCard(D,who){
   const sq=Object.fromEntries((p.squad||[]).map(x=>[x.id,x]));
   const diff=(r.points??0)-(uOf(p)??0);
   const when=A.generated_at?new Date(A.generated_at).toLocaleString("en-CA",{timeZone:"America/Toronto",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" ET":"";
-  const pills=H.map(h=>`<button type="button" data-aigw="${h.gw}" class="${h.gw===p.gw?"on":""}">GW${h.gw}${(h.result||{}).final?"":" ●"}</button>`).join("");
+  const pills=H.map(h=>`<button type="button" data-aigw="${h.gw}" aria-pressed="${h.gw===p.gw}" class="${h.gw===p.gw?"on":""}">GW${h.gw}${(h.result||{}).final?"":" ●"}</button>`).join("");
   const card=(l,isBench)=>{const x=sq[l.id]||{name:l.name,pos:l.pos,club:""};
     const isC=!isBench&&l.mult>1, isV=!isBench&&p.vice===l.id&&!isC&&r.captain&&r.captain!==l.name&&false;
     const pts=l.played?String(l.pts*(l.mult||1)):"–";
@@ -652,11 +642,11 @@ function aiResultsCard(D,who){
     return `<tr class="${h.gw===p.gw?"on":""}"><td>GW${h.gw}${fin?"":" ●"}</td><td>${a}</td><td>${u}${prov(h)?"*":""}</td><td class="${df>0?"pos":df<0?"neg":""}">${df>0?"+":""}${df}</td><td>${fin?who:"live"}</td></tr>`;};
   const crows=asc.map(crow).join("");
   const sdiff=tot-you;
-  const cmp=crows?`<h3 class="lab-ph3">Week by week · AI vs ${W2c}</h3><table class="lab-tbl lab-cmp"><thead><tr><th>GW</th><th>AI</th><th>${W2c}</th><th>Diff</th><th>Better</th></tr></thead><tbody>${crows}<tr class="tot"><td>Season</td><td>${tot}</td><td>${you}</td><td class="${sdiff>0?"pos":sdiff<0?"neg":""}">${sdiff>0?"+":""}${sdiff}</td><td>${sdiff>0?"AI":sdiff<0?W2c:"Level"}</td></tr></tbody></table><p class="note" data-keep>Settled gameweeks: AI ${aiW} · ${W2c} ${youW}${lvl?` · level ${lvl}`:""}. Both net of transfer hits; season includes the ${A.baseline_points??0} points you had when the AI copied your team at GW${A.cloned_from_gw??"?"}. ● = still being played; * = live score.</p>`:"";
+  const cmp=crows?`<h3 class="lab-ph3">Week by week · AI vs ${W2c}</h3><table class="lab-tbl lab-cmp"><thead><tr><th>GW</th><th>AI</th><th>${W2c}</th><th>Diff</th><th>Better</th></tr></thead><tbody>${crows}<tr class="tot"><td>Season</td><td>${tot}</td><td>${you}</td><td class="${sdiff>0?"pos":sdiff<0?"neg":""}">${sdiff>0?"+":""}${sdiff}</td><td>${sdiff>0?"AI":sdiff<0?W2c:"Level"}</td></tr></tbody></table><p class="note" data-keep>Settled gameweeks: AI ${aiW} · ${W2c} ${youW}${lvl?` · level ${lvl}`:""}. Both net of transfer hits; season includes the ${A.baseline_points??0} points ${/^you$/i.test(who||"you")?"you":esc(who)} had when the AI copied ${/^you$/i.test(who||"you")?"your":"their"} team at GW${A.cloned_from_gw??"?"}. ● = still being played; * = live score.</p>`:"";
   const state=r.final?`<span class="pill used">Final</span>`:`<span class="pill free">Live · updating</span>`;
   return `<div class="card lab-aires"><h2>AI team results</h2>
     <div class="lab-rsum"><div><span>Season</span><b>AI ${tot}</b><small>${esc(W2)} ${you}</small></div><div><span>GW${p.gw}</span><b>${r.points??"–"}</b><small>${(r.final||prov(p))&&uOf(p)!=null?`${esc(W2)} ${uOf(p)}${prov(p)?" (live)":""} · <i class="${diff>0?"pos":diff<0?"neg":""}">${(diff>0?"+":"")+diff}</i>`:`${esc(W2)} compared once settled`}</small></div><div><span>Bench</span><b>${r.bench_pts??0}</b><small>${r.hits?`−${r.hits} hit`:"no hit"}</small></div></div>
-    <p class="note" data-keep>The AI started with the ${A.baseline_points??0} points you had at GW${A.cloned_from_gw??"?"}. ${state} ${when?`Data as of ${when}.`:""}${r.final?"":" Points show as each match is played; auto-subs and a vice-captain swap are only applied once the gameweek is settled."}</p>
+    <p class="note" data-keep>The AI started with the ${A.baseline_points??0} points ${/^you$/i.test(who||"you")?"you":esc(who)} had at GW${A.cloned_from_gw??"?"}. ${state} ${when?`Data as of ${when}.`:""}${r.final?"":" Points show as each match is played; auto-subs and a vice-captain swap are only applied once the gameweek is settled."}</p>
     <div class="lab-stabs" id="labAiGw">${pills}</div>
     <div class="lab-pitch"><div class="lab-lines"><i class="box"></i><i class="six"></i><i class="half"></i><i class="circ"></i></div>${rows}</div>
     <div class="lab-bench">${bench}</div>${subs}${cmp}${aiGapHtml(A,W2,p.gw)}</div>`;
@@ -690,7 +680,7 @@ function aiDecisionCard(D,who){
   let sel=list.length?list[0].gw:null; try{const k=Number(sessionStorage.getItem("lab:aidgw")); if(list.some(h=>h.gw===k)) sel=k;}catch(e){}
   const p=list.find(h=>h.gw===sel); if(!p) return `<div class="card"><h2>AI decisions</h2><p class="note" data-keep>Nothing yet.</p></div>`;
   const R=((A.reviews||{})[String(p.gw)])||null, open=p===A.plan&&!(p.locked);
-  const pills=list.map(h=>`<button type="button" data-aidgw="${h.gw}" class="${h.gw===p.gw?"on":""}">GW${h.gw}${h===A.plan?(h.locked?" 🔒":" ●"):""}</button>`).join("");
+  const pills=list.map(h=>`<button type="button" data-aidgw="${h.gw}" aria-pressed="${h.gw===p.gw}" class="${h.gw===p.gw?"on":""}">GW${h.gw}${h===A.plan?(h.locked?" 🔒":" ●"):""}</button>`).join("");
   const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
   const sg=n=>(n>0?"+":"")+n;
   const outcome=d=>{ if(!R) return "";
@@ -743,7 +733,7 @@ function imminentCards(D){
   };
   const table=(kind,title,head,rule)=>{
     const rows=(IM[kind]||[]).map(row(kind)).join("");
-    return `<h3 class="lab-ph3">${title}</h3><p class="note" data-keep>${esc(rule)}. Players you own are in the squad table above.</p>${rows?`<table class="lab-atk"><thead><tr><th>Player</th>${head}</tr></thead><tbody>${rows}</tbody></table>`:`<p class="note" data-keep>None meet the rule right now.</p>`}`;
+    return `<h3 class="lab-ph3">${title}</h3><p class="note" data-keep>${esc(rule)}. Players ${W.ownp} are in the squad table above.</p>${rows?`<table class="lab-atk"><thead><tr><th>Player</th>${head}</tr></thead><tbody>${rows}</tbody></table>`:`<p class="note" data-keep>None meet the rule right now.</p>`}`;
   };
   return `${table("goal","Goals · chance volume, no goal yet","<th>xG Δ</th><th>Shots·box·SoT</th><th>Big (missed)</th>",IM.goal_rule||"")}
     ${table("assist","Assists · chance volume, no assist yet","<th>xA Δ</th><th>Chances</th><th>Big</th>",IM.assist_rule||"")}
@@ -759,8 +749,8 @@ function regSpark(v){
 }
 function regressionCard(D,mine){
   const R=D.regression||{}, rows=(R.rows||[]).filter(r=>!!r.yours===!!mine);
-  const ttl=mine?"Regression · your players":"Regression tracker · players you do not own";
-  if(!rows.length) return `<div class="card"><h2>${ttl}</h2><p class="note" data-keep>${mine?"None of your players is flagged as over- or underperforming right now.":"Appears once players you do not own are flagged on the XGA tab and the next refresh has read their gameweek history."}</p></div>`;
+  const ttl=mine?"Regression · "+W.players:"Regression tracker · players "+W.notown;
+  if(!rows.length) return `<div class="card"><h2>${ttl}</h2><p class="note" data-keep>${mine?"None of "+W.players+" is flagged as over- or underperforming right now.":"Appears once players "+W.notown+" are flagged on the XGA tab and the next refresh has read their gameweek history."}</p></div>`;
   const B=R.baseline||{}, bo=(B.over||B.both&&B.both.over)||{}, bu=(B.under||B.both&&B.both.under)||{};
   const o4=(bo.next4||{}), o8=(bo.next8||{}), u4=(bu.next4||{}), u8=(bu.next8||{});
   const sg=n=>(n>0?"+":"")+labNum(n,2);
@@ -771,7 +761,7 @@ function regressionCard(D,mine){
     const card=r=>{
       const unit=r.kind==="luck"?"goals conceded vs xGC":"G+A vs xGI";
       const since=r.status==="back"?`back to the mean since GW${r.back_gw}`:(r.peak_gw&&Math.abs(r.gap)<Math.abs(r.peak)-0.3?`down ${labNum(Math.abs(r.peak)-Math.abs(r.gap),1)} from its GW${r.peak_gw} peak`:`flagged GW${r.flag_gw||"?"}`);
-      return `<div class="lab-reg ${r.status}"><div class="top"><span class="n">${esc(r.name)} <em>${esc(r.club||"")} ${esc(r.pos)}</em>${r.yours?` <i class="b you">yours</i>`:""}</span><span class="pill st-${r.status}">${esc(r.label)}</span></div>
+      return `<div class="lab-reg ${r.status}"><div class="top"><span class="n">${esc(r.name)} <em>${esc(r.club||"")} ${esc(r.pos)}</em>${r.yours?` <i class="b you">${W.yours}</i>`:""}</span><span class="pill st-${r.status}">${esc(r.label)}</span></div>
         <div class="mid"><div class="g"><b>${sg(r.gap)}</b><small>${unit}</small></div><div class="l4"><b>${sg(r.last4)}</b><small>last 4 GWs</small></div>${regSpark(r.series)}</div>
         <p class="note" data-keep>${esc(since)}${r.owned_pct?` · ${labNum(r.owned_pct,1)}% owned`:""}</p></div>`;};
     const shown=list.filter((r,i)=>r.yours||i<8), rest=list.filter(r=>!shown.includes(r));
@@ -781,11 +771,12 @@ function regressionCard(D,mine){
     ${base}${group("over","Running ahead of expectation")}${group("under","Running behind expectation")}
     <ul class="legend-list" data-keep><li>Cooling / Warming up: the gap has fallen back by 0.5+ from its recent high (last five gameweeks) or over the last four</li><li>Still running hot / Still cold: the gap widened by 0.5+ in the last four</li><li>Back to the mean: the gap is under 1.0 after having been flagged; it stays listed for 3 gameweeks</li></ul></div>`;
 }
-function renderRegression(D){ const el=document.getElementById("stratRegress"); if(el) el.innerHTML=regressionCard(D,false); const m=document.getElementById("revRegress"); if(m) m.innerHTML=regressionCard(D,true); }
+function renderRegression(D){ labInto("stratRegress","Regression",()=>regressionCard(D,false)); labInto("revRegress","Regression",()=>regressionCard(D,true)); }
 function renderAiTeam(D,who){
   const a=document.getElementById("aiPlan"), r=document.getElementById("aiResults"), dc=document.getElementById("aiDecision");
-  const paint=()=>{ if(a) a.innerHTML=aiPlanCard(D,who)+aiChangesCard(D.ai_team); if(r) r.innerHTML=aiResultsCard(D,who); if(dc) dc.innerHTML=aiDecisionCard(D,who); };
-  paint(); window.labRepaintAi=()=>{ if(r) r.innerHTML=aiResultsCard(D,who); };      // loadLive repaints the results when a live snapshot lands
+  const res=()=>{ if(r) r.innerHTML=labSafe("AI team results",()=>aiResultsCard(D,who)); };
+  const paint=()=>{ if(a) a.innerHTML=labSafe("AI team plan",()=>aiPlanCard(D,who))+labSafe("AI team changes",()=>aiChangesCard(D.ai_team)); res(); if(dc) dc.innerHTML=labSafe("AI decisions",()=>aiDecisionCard(D,who)); };
+  paint(); window.labRepaintAi=res;      // loadLive repaints the results when a live snapshot lands
   if(dc&&!dc.dataset.wired){ dc.dataset.wired="1"; dc.addEventListener("click",e=>{const b=e.target.closest("[data-aidgw]"); if(!b) return; try{sessionStorage.setItem("lab:aidgw",b.dataset.aidgw);}catch(_){} paint();}); }
   if(r&&!r.dataset.wired){
     r.dataset.wired="1";
@@ -793,8 +784,8 @@ function renderAiTeam(D,who){
     // keep the results current while the page is open: re-read the data file every 5 minutes and repaint when the AI team moved
     const src=([...document.scripts].find(s=>/(^|\/)(bacalhau-)?data\.js(\?|$)/.test(s.getAttribute("src")||""))||{}).src;
     if(src){ const url=src.split("?")[0]; let last=(D.ai_team||{}).generated_at;
-      setInterval(async()=>{ try{ const t=await (await fetch(url+"?t="+Date.now(),{cache:"no-store"})).text(); const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
-        if(j.ai_team&&j.ai_team.generated_at!==last){ last=j.ai_team.generated_at; D.ai_team=j.ai_team; if(j.generated_at) D.generated_at=j.generated_at; paint(); } }catch(_){} },5*60*1000); }
+      setInterval(async()=>{ if(document.hidden) return; try{ const t=await (await fetch(url+"?t="+Date.now(),{cache:"no-store"})).text(); const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+        if(j.ai_team&&j.ai_team.generated_at!==last){ last=j.ai_team.generated_at; D.ai_team=j.ai_team; if(j.generated_at) D.generated_at=j.generated_at; paint(); } }catch(e){ console.warn("data re-read",e); } },5*60*1000); }
   }
 }
 
@@ -804,10 +795,10 @@ function dailyCheckCard(D){
   const C=D.daily_check; if(!C) return "";
   const ET=iso=>aiWhen(iso);
   const icon={availability:"🩹",news:"📰",price:"£",rotation:"🔄"};
-  const li=c=>`<li><span class="who">${esc(c.who)}</span> <span class="note">${esc(ET(c.at))}</span><div class="detail">${icon[c.kind]||""} ${esc(c.text)}</div></li>`;
+  const li=c=>`<li><span class="who">${esc(String(c.who||"").replace("your squad",W.squad))}</span> <span class="note">${esc(ET(c.at))}</span><div class="detail">${icon[c.kind]||""} ${esc(c.text)}</div></li>`;
   const now=(C.changes||[]).map(li).join("");
   const earlier=(C.history||[]).filter(c=>c.at!==C.checked_at).slice().reverse().slice(0,25).map(li).join("");
-  return `<div class="card"><h2>Daily check</h2><ul class="note-list"><li>Last ran ${esc(ET(C.checked_at))} · watching ${C.watching} players (your squad and the AI team) for injuries, news, price moves and rotation risk</li><li>The program refreshes at least twice a day, more on match days</li></ul>${now?`<ul class="chiplist">${now}</ul>`:`<p class="note">Nothing new since the last check${C.previous_check?` (${esc(ET(C.previous_check))})`:""}.</p>`}${earlier?`<details class="fold"><summary><h3>Earlier changes</h3></summary><ul class="chiplist">${earlier}</ul></details>`:""}</div>`;
+  return `<div class="card"><h2>Daily check</h2><ul class="note-list"><li>Last ran ${esc(ET(C.checked_at))} · watching ${C.watching??"–"} players (${W.squad} and the AI team) for injuries, news, price moves and rotation risk</li><li>The program refreshes at least twice a day, more on match days</li></ul>${now?`<ul class="chiplist">${now}</ul>`:`<p class="note">Nothing new since the last check${C.previous_check?` (${esc(ET(C.previous_check))})`:""}.</p>`}${earlier?`<details class="fold"><summary><h3>Earlier changes</h3></summary><ul class="chiplist">${earlier}</ul></details>`:""}</div>`;
 }
 function aiChangesCard(A){
   if(!A) return "";
@@ -862,14 +853,14 @@ function paintTabs(){
   saveTab(TAB_KEY,activeTab);
 }
 function gwTable(){const rows=(D.gameweeks||[]).map(g=>{const chip=g.chip?` <span class="pill used">${esc(g.chip)}</span>`:"";return `<tr><td>GW${g.gw}${chip}</td><td><b>${g.points}</b></td><td>${g.field_avg??"-"}</td><td class="${cls(g.delta)}">${sign(g.delta)}</td><td>${g.bench}</td><td>${g.transfers}</td><td>${fmt(g.rank)}</td></tr>`;}).join("");return `<div class="card"><h2>Gameweek log</h2><div class="table-scroll"><table><thead><tr><th>GW</th><th>Pts</th><th>Field</th><th>d</th><th>Bench</th><th>Tr</th><th>OR</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;}
-function chipClass(gw,name){const t=((D.bench_audit&&D.bench_audit[gw]&&D.bench_audit[gw].bench_tags)||{})[name];return t?"chip "+t:"chip sit";}
-function bar(label,val,max,klass){const pct=Math.max(4,Math.round(100*val/Math.max(max,1)));return `<div class="barrow"><span>${label}</span><div class="track"><i class="${klass||""}" style="width:${pct}%"></i></div><b>${val}</b></div>`;}
+function chipClass(gw,name){const t=((D.bench_audit&&D.bench_audit[gw]&&D.bench_audit[gw].bench_tags)||{})[name];return t?"chip "+esc(t):"chip sit";}
+function bar(label,val,max,klass){const pct=Math.max(4,Math.round(100*val/Math.max(max,1)));return `<div class="barrow"><span>${label}</span><div class="track"><i class="${klass||""}" style="width:${pct}%"></i></div><b>${esc(val)}</b></div>`;}
 // A Wildcard is permanent: the squad you kept after it against the one you held before it, gameweek by gameweek
 // (chips.wildcard_running). Raw points of all 15 players, bench included, no captain multiplier.
 function chipRunning(R){
   if(!R||!(R.rows||[]).length) return "";
   const rows=R.rows.map(r=>`<tr><td>GW${r.gw}</td><td>${r.old}</td><td>${r.new}</td><td class="${cls(r.diff)}">${sign(r.diff)}</td></tr>`).join("");
-  return `<details class="fold"><summary>Since the Wildcard · <b class="${cls(R.diff)}">${sign(R.diff)}</b> over ${R.rows.length} GW${R.rows.length===1?"":"s"}</summary><p class="note">The 15 you held in GW${R.kept_gw} (kept unchanged) against the 15 you actually held each week, raw points, bench included, no captain multiplier.${R.hits?` Hits taken since: -${R.hits}.`:""}</p><table class="table-compact"><thead><tr><th>GW</th><th>Kept</th><th>Actual</th><th>Diff</th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td><b>${R.old_total}</b></td><td><b>${R.new_total}</b></td><td class="${cls(R.diff)}"><b>${sign(R.diff)}</b></td></tr></tbody></table></details>`;
+  return `<details class="fold"><summary>Since the Wildcard · <b class="${cls(R.diff)}">${sign(R.diff)}</b> over ${R.rows.length} GW${R.rows.length===1?"":"s"}</summary><p class="note">The 15 ${W.you} held in GW${R.kept_gw} (kept unchanged) against the 15 ${W.you} actually held each week, raw points, bench included, no captain multiplier.${R.hits?` Hits taken since: -${R.hits}.`:""}</p><table class="table-compact"><thead><tr><th>GW</th><th>Kept</th><th>Actual</th><th>Diff</th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td><b>${R.old_total}</b></td><td><b>${R.new_total}</b></td><td class="${cls(R.diff)}"><b>${sign(R.diff)}</b></td></tr></tbody></table></details>`;
 }
 function chipRow(label,key){const gw=co[key];const used=gw!=null;const net=used&&CHIP_NET[key]?CHIP_NET[key].net:null;const note=used&&CHIP_NET[key]?CHIP_NET[key].note:"";return `<li><span class="who">${esc(label)}</span><span>${used?`<span class="pill used">Used GW${gw}</span>`:`<span class="pill free">Not used</span>`} ${used&&net!=null?`<b class="${net>=0?"pos":"neg"}">${sign(net)}</b> <span class="note">${esc((CHIP_NET[key]||{}).label||"")}</span>`:`<span class="note">—</span>`}</span><div class="detail">${used&&CHIP_NET[key]&&CHIP_NET[key].compare?chipCompareFold(CHIP_NET[key].compare):esc(used?(note||"Result not available yet."):"Still available.")}${used&&CHIP_NET[key]&&CHIP_NET[key].running?chipRunning(CHIP_NET[key].running):""}</div></li>`;}
 function srcChips(list){return (list||[]).map(s=>`<span class="pill free">${esc(s)}</span>`).join(" ");}
@@ -883,15 +874,15 @@ function benchBlock(key,title,open){
   const b=D.bench_audit&&D.bench_audit[key]; if(!b)return"";
   const max=Math.max(b.you,b.process,b.hindsight,1);
   const xpOf=n=>(b.xp&&b.xp[n]!=null)?` title="${esc(n)}: ${Number(b.xp[n]).toFixed(1)} expected points before the deadline"`:"";
-  const yours=(b.your_bench||[]).map(x=>`<div class="${chipClass(key,x[0])}"${xpOf(x[0])}>${esc(x[0])} · ${x[1]}</div>`).join("");
-  const should=(b.better_bench||[]).map(x=>`<div class="chip ok">${esc(x[0])} · ${x[1]}</div>`).join("");
+  const yours=(b.your_bench||[]).map(x=>`<div class="${chipClass(key,x[0])}"${xpOf(x[0])}>${esc(x[0])} · ${esc(x[1])}</div>`).join("");
+  const should=(b.better_bench||[]).map(x=>`<div class="chip ok">${esc(x[0])} · ${esc(x[1])}</div>`).join("");
   // The first bar is the only judgment: green if the team matched/beat the
   // process benchmark (the best XI knowable pre-deadline), red if it fell
   // short of it. Process/Hindsight are reference lines, not verdicts — in
   // particular Hindsight is pure outcome (unknowable in advance), so coloring
   // it "bad" would imply it should have hit an unhittable target.
-  const youKls=b.you>=b.process?"good":"bad";
-  return `<details class="card fold"${open?" open":""}><summary><h2>${title}</h2><span class="foldsum"><b class="${youKls==="good"?"pos":"neg"}">${W.You} ${b.you}</b> · Process ${b.process} · Hindsight ${b.hindsight}</span></summary>${bar(W.You,b.you,max,"you")}${bar("Process",b.process,max,"proc")}${bar("Hindsight",b.hindsight,max,"hind")}<p class="note">${W.Your} bench</p><div class="xi">${yours}</div><p class="note">Started, but the process XI would have left them out ${b.basis==="xp"?"(judged on the model's expected points before the deadline: minutes, fitness, fixtures, odds; not on points scored)":"(judged on minutes before the deadline, not on points; no saved expected points for this gameweek)"}</p><div class="xi">${should}</div></details>`;
+  const youKls=b.you>=b.process?"good":"bad", E=esc;
+  return `<details class="card fold"${open?" open":""}><summary><h2>${title}</h2><span class="foldsum"><b class="${youKls==="good"?"pos":"neg"}">${W.You} ${E(b.you)}</b> · Process ${E(b.process)} · Hindsight ${E(b.hindsight)}</span></summary>${bar(W.You,b.you,max,"you")}${bar("Process",b.process,max,"proc")}${bar("Hindsight",b.hindsight,max,"hind")}<p class="note">${W.Your} bench</p><div class="xi">${yours}</div><p class="note">Started, but the process XI would have left them out ${b.basis==="xp"?"(judged on the model's expected points before the deadline: minutes, fitness, fixtures, odds; not on points scored)":"(judged on minutes before the deadline, not on points; no saved expected points for this gameweek)"}</p><div class="xi">${should}</div></details>`;
 }
 function newsCard(title, vs){
   // Own/missing used to be one <li> per player with a full repeated sentence
@@ -919,13 +910,13 @@ function renderTargets(){
     const whyPick=w=>{const arr=w||[], pref=["Reliable DEFCON","Due a return","Kind run"];const top=pref.filter(p=>arr.includes(p));const rest=arr.filter(x=>!top.includes(x)&&x!=="Sell-high risk"&&x!=="Great value"&&x!=="In form"&&x!=="Strong xGI");return (top.length?top:arr.filter(x=>x!=="Sell-high risk")).slice(0,2);};
     const sigPick=s=>{const arr=(s||[]).filter(x=>!/^Top-\d+ own/.test(x)&&!/rivals own/.test(x)&&!/^Price/.test(x));const news=arr.find(x=>/^News/.test(x));const set=arr.find(x=>/penalt|free kick|corner/i.test(x));return [news||set].filter(Boolean).slice(0,1);};
     const list=(h.top||[]).slice().sort((a,b)=>(b.score-a.score)||((b.xp??0)-(a.xp??0))).filter(r=>r.xp==null||r.xp/Math.max(1,n)>=2.5);
-    const rows=list.map(r=>{const why=whyPick(r.why), sig=sigPick(r.sig);return `<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>£${r.cost.toFixed(1)}</td><td class="${scoreCls(r.score)}"><b>${r.score}</b></td><td>${r.xp!=null?r.xp:"–"}</td><td>${r.elite_pct!=null?r.elite_pct+"%":"–"}</td><td style="white-space:normal">${esc(why.join(" · ")||"–")}${sig.length?`<div class="note">${esc(sig.join(" · "))}</div>`:""}</td></tr>`;}).join("")||`<tr><td colspan="7"><span class="note">No qualifying players yet.</span></td></tr>`;
-    const cards=list.map(r=>{const why=whyPick(r.why), sig=sigPick(r.sig);const sub=[...why,...sig].slice(0,2).join(" · ");return `<div class="tgt-card"><div class="tgt-main"><b>${esc(r.name)}</b><div class="tgt-meta"><span class="club">${esc(r.club)}</span> · ${esc(r.pos)}</div>${sub?`<div class="tgt-why">${esc(sub)}</div>`:""}</div><div class="tgt-price">£${r.cost.toFixed(1)}</div><div class="tgt-stat"><span>score</span><b class="${scoreCls(r.score)}">${r.score}</b></div><div class="tgt-stat"><span>xP</span><b>${r.xp!=null?r.xp:"–"}</b></div></div>`;}).join("")||`<div class="note">No qualifying players yet.</div>`;
+    const rows=list.map(r=>{const why=whyPick(r.why), sig=sigPick(r.sig);return `<tr><td>${nameCell(r.name,r.club)}</td><td>${esc(r.pos)}</td><td>${money(r.cost)}</td><td class="${scoreCls(r.score)}"><b>${r.score}</b></td><td>${r.xp!=null?r.xp:"–"}</td><td>${r.elite_pct!=null?r.elite_pct+"%":"–"}</td><td style="white-space:normal">${esc(why.join(" · ")||"–")}${sig.length?`<div class="note">${esc(sig.join(" · "))}</div>`:""}</td></tr>`;}).join("")||`<tr><td colspan="7"><span class="note">No qualifying players yet.</span></td></tr>`;
+    const cards=list.map(r=>{const why=whyPick(r.why), sig=sigPick(r.sig);const sub=[...why,...sig].slice(0,2).join(" · ");return `<div class="tgt-card"><div class="tgt-main"><b>${esc(r.name)}</b><div class="tgt-meta"><span class="club">${esc(r.club)}</span> · ${esc(r.pos)}</div>${sub?`<div class="tgt-why">${esc(sub)}</div>`:""}</div><div class="tgt-price">${money(r.cost)}</div><div class="tgt-stat"><span>score</span><b class="${scoreCls(r.score)}">${r.score}</b></div><div class="tgt-stat"><span>xP</span><b>${r.xp!=null?r.xp:"–"}</b></div></div>`;}).join("")||`<div class="note">No qualifying players yet.</div>`;
     return `<div class="card"><h2>Target · next ${n} GW${n===1?"":"s"}</h2><div class="tgt-cards">${cards}</div><ul class="note-list"><li>League-wide shortlist combining Strategy tab signals (form, xGI/90, DEFCON, value, xG/xA regression) with Intel tab's News consensus</li><li>Score is a plain point count, not a hidden formula — see the Why column and legend below. xP is the program's expected points over the horizon (it already includes xG/xA, minutes, fixtures, rotation and fitness); the small grey line is news, top-50 ownership, price and rivals</li><li>Only players ${W.own} — everyone in the current squad is left out</li><li>Excludes anyone FPL itself flags as unavailable (${T.min_minutes??"?"}+ mins played to qualify)</li></ul><table class="table-compact tgt-table">${tgtHead}<tbody>${rows}</tbody></table><ul class="legend-list"><li>In form = FPL form ≥6.0 (+2)</li><li>Strong xGI = xG+xA per 90 ≥0.5, non-GKP (+2)</li><li>Reliable DEFCON = clears the defensive-actions threshold for their position (+1)</li><li>Great value = top 25% points-per-£1m for their position (+1)</li><li>Due a return = underperforming their xGI by 2+ (buy-low signal) (+1) · Sell-high risk = overperforming their xGI by 2+ (-1)</li><li>Kind run = average fixture difficulty ≤2.6 over this horizon (+1)</li><li>News backed = tagged a transfer target in Intel coverage (+1) · Fade signal = tagged fade/sell or injury/doubt (-1)</li><li>Doubt = FPL flags a fitness doubt — shown, never scored</li></ul></div>`;
   };
-  document.getElementById("target1").innerHTML=buildCard("1");
-  document.getElementById("target3").innerHTML=buildCard("3");
-  document.getElementById("target6").innerHTML=buildCard("6");
+  labInto("target1","Target",()=>buildCard("1"));
+  labInto("target3","Target",()=>buildCard("3"));
+  labInto("target6","Target",()=>buildCard("6"));
 }
 
 // ---- Intel > News (v1.6.0). One digest per team (data.news_digest, news_digest.py): My squad and Transfer targets, each with confirmed
@@ -950,7 +941,7 @@ function ndRow(r){
   const names=(r.agree&&r.agree.label&&r.agree.names)||[], fpl=r.source&&!/FPL Lab model/.test(r.source);
   const press=r.press?`<p class="nd-p">${esc(r.press.text)} <a href="${safeHref(r.press.url)}" target="_blank" rel="noopener">${esc(r.press.source)}</a>${r.press.published?" · "+esc(r.press.published):r.press.at_et?" · checked "+esc(r.press.at_et):""}</p>`:"";
   const more=press+(names.length?`<p class="nd-p">Sites: ${esc(names.join(", "))}</p>`:"");
-  const main=`<div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}</span></span><span class="nd-k">${esc(r.key)}</span></div>${ndTags(r)}<div class="nd-w">${esc(ndWhy(r.reason))}${more?' <span class="nd-more"></span>':""}</div>${fpl?`<div class="nd-s">${esc(r.source)} · ${esc(r.at_et||ndEt(r.at))}</div>`:""}`;
+  const main=`<div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}</span></span><span class="nd-k">${esc(r.key)}</span></div>${ndTags(r)}<div class="nd-w">${esc(ndWhy(r.reason))}${more?' <span class="nd-more"></span>':""}</div>${fpl?`<div class="nd-s">${r.url?`<a href="${safeHref(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a>`:esc(r.source)}${r.at_et||!r.url?" · "+esc(r.at_et||ndEt(r.at)):""}</div>`:""}`;
   return more?`<li class="nd-row"><details class="nd-d"><summary>${main}</summary>${more}</details></li>`:`<li class="nd-row">${main}</li>`;
 }
 function ndList(rows,none){return rows&&rows.length?`<ul class="nd-list">${rows.map(ndRow).join("")}</ul>`:`<p class="nd-none" data-keep>${esc(none)}</p>`;}
@@ -969,6 +960,10 @@ function ndBars(rows){
     const tg=(r.tags||[]).map(t=>/penalt/i.test(t)?"pens":t.toLowerCase());
     return `<div class="nd-bar"><div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}${tg.length?" · "+esc(tg.join(" · ")):""}</span></span><span class="nd-k">${p}%</span></div><i><u style="width:${p}%"></u></i></div>`;}).join("");
 }
+function ndTeamNews(T){   // one site is enough here, so the source is always on the row; hidden when there is nothing to say
+  if(!T||!((T.rows||[]).length||T.note)) return "";
+  return ndSec("Team news",((T.rows||[]).length?ndList(T.rows,""):"")+(T.note?`<p class="nd-none" data-keep>${esc(T.note)}</p>`:""));
+}
 function ndGroup(G,isSquad){
   const inj=G.injuries||{}, out=inj.out||[], dbt=inj.doubt||[], nOut=inj.n_out||0, nD=inj.n_doubt||0;
   const own=typeof W!=="undefined"&&W.Your?W.Your.toLowerCase():"your";
@@ -977,7 +972,7 @@ function ndGroup(G,isSquad){
   const cnt=[nOut?nOut+" out":"",nD?nD+" doubt"+(nD>1?"s":""):""].filter(Boolean).join(", ");
   const good=ndSec(isSquad?"Keep and start":"Buy",ndList(G.good,"No one stands out."),"g"), bad=ndSec(isSquad?"Sell or bench":"Avoid",ndList(G.bad,"No one."),"b");
   return `<div class="card nd-grp">`+
-    ndSec("Injuries"+(cnt?" · "+cnt:""),injB,nOut?"b":"")+
+    ndSec("Injuries"+(cnt?" · "+cnt:""),injB,nOut?"b":"")+ndTeamNews(G.team_news)+
     (isSquad?bad+ndSec("Captain",ndCaps(G.captains||[])):good+ndSec("Captain options",ndCaps(G.captains||[])))+
     ndSec("Most likely to score",ndBars(G.scorers||[]))+(isSquad?good:bad)+`</div>`;
 }
@@ -1001,7 +996,7 @@ function renderNews(){
   const exaLine=xs?`<li>Exa team news is paused (${xs==="capped"?"monthly search limit reached":"Exa is not accepting searches"})${X.reset_at?", resumes "+esc(exaEt(X.reset_at)):""}.</li>`:"";
   const old=stale?`<p class="warn" data-keep>The site scrape is ${newsAgeDays(N)==null?"undated":Math.round(newsAgeHours(N))+" hours old"}, so no press is shown until the next one.</p>`:"";
   const head=`<div class="nd-head"><h2>News · GW${ND.gw||N.gw||""}</h2><span>Updated ${esc(ND.generated_et||"-")}</span></div>${old}`;
-  const foot=`<details class="card nd-how" data-keep><summary>How this works</summary><ul><li>Injuries are FPL's own flags. Everything else is the program's expected points (xP) and the Plan.</li>${ND.goal_note?`<li>${esc(ND.goal_note)}</li>`:""}<li>"3 sites lean buy" means that many news sites share that view. "But" means they disagree with the section. Tap the row for names and quotes.</li><li>Press is under ${ND.fresh_hours||72} hours old and from after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}. ${stale?"":esc(sites)}</li>${exaLine}</ul>${links?`<p>Sources: ${links}</p>`:""}</details>`;
+  const foot=`<details class="card nd-how" data-keep><summary>How this works</summary><ul><li>Injuries are FPL's own flags. Team news comes from one site at a time and changes no numbers: Scout's predicted line-ups (only when they are about this gameweek) and injury lines FPL has not flagged. Everything else is the program's expected points (xP) and the Plan.</li>${ND.goal_note?`<li>${esc(ND.goal_note)}</li>`:""}<li>"3 sites lean buy" means that many news sites share that view. "But" means they disagree with the section. Tap the row for names and quotes.</li><li>Press is under ${ND.fresh_hours||72} hours old and from after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}. ${stale?"":esc(sites)}</li>${exaLine}</ul>${links?`<p>Sources: ${links}</p>`:""}</details>`;
   document.getElementById("news").innerHTML=head+newsDigestHtml(D)+foot;
   const box=document.getElementById("news");
   box.querySelectorAll("[data-ndtab]").forEach(b=>b.addEventListener("click",()=>{
@@ -1057,7 +1052,6 @@ function sigNote(r){ return r&&r.xp!=null?`<div class="note">xP ${r.xp}${(r.sig|
 // The existing renderers still fill their <section>s exactly as before; the shell builds the two new
 // views from the same data and moves every old section, untouched, into MORE so no feature is lost.
 // ============================================================================================
-const LAB_CLUB={ARS:"Arsenal",AVL:"Aston Villa",BHA:"Brighton",BOU:"Bournemouth",BRE:"Brentford",BUR:"Burnley",CHE:"Chelsea",COV:"Coventry",CRY:"Crystal Palace",EVE:"Everton",FUL:"Fulham",HUL:"Hull",IPS:"Ipswich",LEE:"Leeds",LEI:"Leicester",LIV:"Liverpool",MCI:"Man City",MUN:"Man Utd",NEW:"Newcastle",NFO:"Nott'm Forest",SOU:"Southampton",SUN:"Sunderland",TOT:"Spurs",WHU:"West Ham",WOL:"Wolves"};
 const LAB_SVG={
   flask:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>',
   info:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>',
@@ -1093,7 +1087,11 @@ function labWhen(s){
   if(day(d)===day(y)) return "Yesterday, "+t;
   return new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short",month:"short",day:"numeric"}).format(d)+", "+t;
 }
-function labMyNames(D){return new Set(((D.plan||{}).rows||[]).map(r=>r[1]));}
+// Is this player in the squad? By FPL id where the row has one, else by name and club (two players can share a web name).
+function labMine(D){ const P=D.plan||{}, ids=new Set(P.squad_ids||[]), nc=new Set((P.rows||[]).map(r=>r[1]+"|"+r[2]));
+  return r=>r.id!=null&&ids.size?ids.has(r.id):nc.has(r.name+"|"+(r.club||"")); }
+// Same player? `c` is a player object, or only a name where the data has nothing more.
+const labSame=(p,c)=>!!p&&!!c&&(typeof c==="string"?p.name===c:p.id!=null&&c.id!=null?p.id===c.id:p.name===c.name&&(!p.club||!c.club||p.club===c.club));
 // ---------------------------------------------------------------- PLAN view
 function labCaptainPanel(D,they){
   const xi=((D.plan||{}).xis||{})["gw"+((D.deadline||{}).next_gw)]||{};
@@ -1103,7 +1101,7 @@ function labCaptainPanel(D,they){
   const fx={}; ((D.plan||{}).rows||[]).forEach(r=>{fx[r[1]]=r[3];});
   const xp0=(D.planner||{}).xp0||{};
   const starters=new Set((xi.xi||[]).map(strip));
-  const ranked=Object.keys(xp0).filter(n=>!starters.size||starters.has(n)).sort((a,b)=>xp0[b]-xp0[a]).slice(0,5);
+  const ranked=Object.keys(xp0||{}).filter(n=>!starters.size||starters.has(n)).sort((a,b)=>xp0[b]-xp0[a]).slice(0,5);
   const rows=ranked.map((n,i)=>`<tr><td>${i+1}. ${esc(n)}${n===cap?' <span class="lab-pill c">C</span>':n===vc?' <span class="lab-pill vc">VC</span>':""}</td><td class="note">${esc(fx[n]||"")}</td><td><b>${labNum(xp0[n],1)}</b></td></tr>`).join("");
   const ai=(D.ai_team||{}).plan||{}; const aiName=id=>((ai.squad||[]).find(p=>p.id===id)||{}).name;
   return {cap,vc,html:`<p class="note">Captain = the highest expected points (xP) in ${they?"their":"your"} starting XI this gameweek; the vice is the next best from a different club.</p><table class="lab-tbl"><thead><tr><th>Player</th><th>Next</th><th>xP</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="note">No expected points yet.</td></tr>'}</tbody></table>${ai.captain?`<p class="note">AI team (plays on its own): C ${esc(aiName(ai.captain)||"?")} · VC ${esc(aiName(ai.vice)||"?")}</p>`:""}`};
@@ -1123,7 +1121,7 @@ function chipWindowsCard(D,asCard){
   const any=C.chips.some(c=>(c.candidates||[]).length);
   const held=C.chips.map(c=>`${esc(c.label)} (${(c.window||{}).status==="upcoming"?"opens GW"+c.window.start:"open to GW"+c.window.stop})`).join(" · ");
   if(!any){
-    const quiet=`<h3 data-keep>Blank / double windows <span class="lab-pill">advisory</span></h3><p class="note" data-keep>No blank or double gameweeks in the fixtures known so far (GW${C.from_gw}-${C.to_gw}), so nothing to highlight yet. Held: ${held}.</p>`;
+    const quiet=`<h3 data-keep>Blank / double windows <span class="lab-pill">advisory</span></h3><p class="note" data-keep>No blank or double gameweeks in the fixtures known so far (GW${C.from_gw??"–"}-${C.to_gw??"–"}), so nothing to highlight yet. Held: ${held}.</p>`;
     return asCard?`<div class="card"><h2>Chip windows</h2>${quiet}</div>`:quiet;
   }
   const rows=C.chips.map(c=>{
@@ -1139,7 +1137,7 @@ function chipWindowsCard(D,asCard){
     }).join("");
     return `<li class="lab-cwh">${head}</li>${cs||`<li class="lab-cw"><span class="note" data-keep>No blank or double ${own} in the gameweeks known so far</span></li>`}`;
   }).join("");
-  const body=`<h3 data-keep>Blank / double windows <span class="lab-pill">advisory</span></h3><ul class="lab-list col lab-cwl" data-keep>${rows}</ul><p class="note" data-keep>Counts from the fixtures known for GW${C.from_gw}-${C.to_gw} against ${wy.toLowerCase()} current squad. It does not change the weekly transfer plan or the AI team's chip decisions.</p>`;
+  const body=`<h3 data-keep>Blank / double windows <span class="lab-pill">advisory</span></h3><ul class="lab-list col lab-cwl" data-keep>${rows}</ul><p class="note" data-keep>Counts from the fixtures known for GW${C.from_gw??"–"}-${C.to_gw??"–"} against ${wy.toLowerCase()} current squad. It does not change the weekly transfer plan or the AI team's chip decisions.</p>`;
   return asCard?`<div class="card"><h2>Chip windows</h2>${body}</div>`:body;
 }
 function labChips(D,they){
@@ -1147,8 +1145,8 @@ function labChips(D,they){
   const rows=S.map(c=>{
     const w=(c.windows||[]); const cur=w.find(x=>nxt>=x.start&&nxt<=x.stop)||w[0]||{}; const later=w.find(x=>x.start>nxt);
     let st;
-    if(cur.used_gw) st=`<span class="lab-pill used">Used GW${cur.used_gw}</span>${later?` <span class="note">next from GW${later.start}</span>`:""}`;
-    else st=`<span class="lab-pill ok">Available</span> <span class="note">until GW${cur.stop}</span>`;
+    if(cur.used_gw) st=`<span class="lab-pill used">Used GW${esc(cur.used_gw)}</span>${later?` <span class="note">next from GW${esc(later.start)}</span>`:""}`;
+    else st=`<span class="lab-pill ok">Available</span> <span class="note">until GW${esc(cur.stop)}</span>`;
     return `<li><b>${esc(c.label||c.chip)}</b><span>${st}</span></li>`;
   }).join("");
   return `<ul class="lab-list">${rows||'<li class="note">No chip data.</li>'}</ul>${chipWindowsCard(D,false)}<p class="note">Full chip history and strategy: More › Review › Chips and More › Strategy › Chips &amp; Hits.</p>`;
@@ -1229,7 +1227,7 @@ function labTemplateBody(D,they,sel){
     const lg=leagues.find(l=>"l"+l.id===sel)||{};
     view=(lg.picks_unlocked===false?`<p class="note" data-keep>Rivals' picks unlock after the deadline, so these use the picks from the last locked gameweek.</p>`:"")+labTemplateTable(lg,they,D);
   }
-  const pills=keys.map(k=>{const lg=leagues.find(l=>"l"+l.id===k); return `<button type="button" data-tpl="${k}" class="${k===sel?"on":""}">${k==="all"?"Overall":esc((lg&&lg.name)||k)}</button>`;}).join("");
+  const pills=keys.map(k=>{const lg=leagues.find(l=>"l"+l.id===k); return `<button type="button" data-tpl="${k}" aria-pressed="${k===sel}" class="${k===sel?"on":""}">${k==="all"?"Overall":esc((lg&&lg.name)||k)}</button>`;}).join("");
   return `<div class="lab-stabs" data-keep>${pills}</div><div data-keep>${view}</div>`;
 }
 function labTemplateAcc(D,they){
@@ -1262,16 +1260,6 @@ function labLearning(D){
     :`<p class="note" data-keep>Not applied yet: each position needs 150 player-gameweeks. Graded so far: ${(L.gws||[]).length?"GW"+(L.gws||[]).join(", GW"):"none"}. "Average error" is how many points the model is off per player on average; the bracket on "Model → actual" is how much too low (+) or too high (−) it is on average.</p>`);
   return head+intro+`<table class="lab-rtab"><thead><tr><th>Position</th><th>Model → actual (avg pts)</th><th>Avg error</th><th>Correction</th></tr></thead><tbody>${rows}</tbody></table>${foot}${gws?`<h4 class="lab-ph4">By gameweek</h4><table class="lab-rtab"><thead><tr><th>GW</th><th>Players</th><th>Model → actual</th><th>Avg error</th></tr></thead><tbody>${gws}</tbody></table>`:""}${miss}`;
 }
-function labStartModel(L){
-  const C=(L||{}).start_cal||{}, S=(L||{}).start||{}, pc=x=>x==null?"–":Math.round(100*x)+"%";
-  const head=`<h3 class="lab-ph3">Start model</h3>`;
-  const intro=`<p class="note" data-keep>Chance a player starts: fitted on two seasons of starts and minutes (error 0.1445 against 0.158 for the old formulas). Rest days and home/away added nothing. Doubts are cut harder than FPL's percentage (50% fit ≈ 35% of the normal start chance) until this season's results say otherwise.</p>`;
-  if(!C.n) return head+intro+`<p class="note" data-keep>Predicted against actual start rates appear once a gameweek with logged start chances has settled.</p>`;
-  const bands=(C.bands||[]).map(b=>`<tr><td>${Math.round(100*b.lo)}–${Math.round(100*b.hi)}%</td><td>${pc(b.pred)}</td><td>${pc(b.actual)}</td><td>${b.n}</td></tr>`).join("");
-  const dl={"25":"25% doubt","50":"50% doubt","75":"75% doubt"};
-  const doubts=["25","50","75"].map(k=>{const r=S[k]||{}; return `<tr><td>${dl[k]}</td><td>${pc(r.pred)}</td><td>${pc(r.actual)}</td><td>${r.n||0}${r.applied?` · ×${labNum(r.mult,2)}`:" · collecting"}</td></tr>`;}).join("");
-  return head+intro+`<table class="lab-rtab"><thead><tr><th>Predicted</th><th>Said</th><th>Actual</th><th>Players</th></tr></thead><tbody>${bands}</tbody></table><table class="lab-rtab"><thead><tr><th>Fitness</th><th>Said</th><th>Actual</th><th>Players</th></tr></thead><tbody>${doubts}</tbody></table>`;
-}
 function labPickWhat(r){   // what a graded pick did, from the saved reason ("1 goal, 0 assists" / "90 min, no goal or assist" / "did not play")
   const w=r.why||"", g=r.goal===true?1:Number((w.match(/(\d+) goals?/)||[])[1]||0), a=r.assist===true?1:Number((w.match(/(\d+) assists?/)||[])[1]||0);
   if(g||a) return [g?(g>1?g+" goals":"goal"):"",a?(a>1?a+" assists":"assist"):""].filter(Boolean).join(" + ");
@@ -1298,7 +1286,7 @@ function labChangelogWire(body){
 }
 function labScoring(D){
   const S=D.model_scoring; if(!S) return "";
-  const head=`<summary><h3 class="lab-ph3">Probability scores</h3><span class="foldsum">${S.empty?"not enough graded gameweeks yet":`GW${S.gws[0]}-${S.gws[1]} · ${S.rows.toLocaleString()} player-gameweeks`}</span></summary>`;
+  const head=`<summary><h3 class="lab-ph3">Probability scores</h3><span class="foldsum">${S.empty?"not enough graded gameweeks yet":`${(S.gws||[]).length?`GW${S.gws[0]}-${S.gws[S.gws.length-1]} · `:""}${S.rows!=null?Number(S.rows).toLocaleString()+" player-gameweeks":""}`}</span></summary>`;
   if(S.empty) return `<details class="card fold lab-sco">${head}<p class="note" data-keep>${esc(S.reason||"Not enough graded gameweeks yet")}. Once two gameweeks have settled this scores every chance the model logged (goal, assist, DEFCON, start, haul) against what happened.</p></details>`;
   const pct=(x,d=1)=>x==null?"–":(100*x).toFixed(d)+"%", sk=x=>x==null?"–":(x>0?"+":"")+(100*x).toFixed(1)+"%";
   const LB={goal:"Goal",assist:"Assist",gi:"Goal or assist",dc:"DEFCON",start:"Starts",haul:"Haul (10+ pts)",p_goals:"Top 10 goals",p_assists:"Top 10 assists",p_gi:"Top 10 goal/assist",p_defcon:"Top 10 DEFCON",p_clean_sheets:"Top 10 clean sheets"};
@@ -1306,7 +1294,7 @@ function labScoring(D){
   const read=m=>{ if(m.small) return `<span class="lab-sc-s">n too small</span>`; if(m.diff==null||m.se==null||m.skill==null) return `<span class="lab-sc-s">no base rate</span>`;
     const t=m.diff/m.se, tip=`Brier ${m.diff>0?"+":""}${m.diff} ±${m.se} against the base rate (clustered by gameweek)`;
     if(t<-2) return `<b class="pos" title="${tip}">better</b>`; if(t>2) return `<b class="neg" title="${tip}">worse</b>`; return `<span title="${tip}">same (noise)</span>`; };
-  const row=k=>{ const m=(S.players||{})[k]||(S.picks||{})[k]; if(!m) return ""; return `<tr><td>${LB[k]}${m.thin&&!m.small?` <small title="${m.events} events">(few)</small>`:""}</td><td>${m.n.toLocaleString()}</td><td>${m.brier!=null?labNum(m.brier,3):"–"}</td><td class="${m.skill>0.005?"lab-win":m.skill<-0.005?"neg":""}">${m.small?"–":sk(m.skill)}</td><td>${read(m)}</td></tr>`; };
+  const row=k=>{ const m=(S.players||{})[k]||(S.picks||{})[k]; if(!m) return ""; return `<tr><td>${LB[k]}${m.thin&&!m.small?` <small title="${m.events} events">(few)</small>`:""}</td><td>${m.n!=null?m.n.toLocaleString():"–"}</td><td>${m.brier!=null?labNum(m.brier,3):"–"}</td><td class="${m.skill>0.005?"lab-win":m.skill<-0.005?"neg":""}">${m.small?"–":sk(m.skill)}</td><td>${read(m)}</td></tr>`; };
   const pk=["p_goals","p_assists","p_gi","p_defcon","p_clean_sheets"].filter(k=>(S.picks||{})[k]);
   const main=`<table class="lab-rtab"><thead><tr><th>Forecast</th><th>n</th><th>Brier</th><th>Skill</th><th>Reading</th></tr></thead><tbody>${["goal","assist","gi","dc","start","haul"].map(row).join("")}${pk.length?`<tr><td colspan="5" class="lab-sc-h">Top-10 lists (vs everyone logged)</td></tr>${pk.map(row).join("")}`:""}</tbody></table>`;
   const cal=["goal","assist","gi","dc","start","haul"].filter(k=>(S.players||{})[k]&&S.players[k].bins).map(k=>{const m=S.players[k];
@@ -1329,13 +1317,13 @@ function labScoring(D){
 function labScorecard(D){
   const P=D.predictions||{}, R=P.record||{}, T=R.target||{}, M=R.model_same_weeks||{};
   const snap=P.snapshot?`<p class="note">Player snapshots: ${P.snapshot.players} players saved for GW${P.snapshot.gw} (${P.snapshot.saved_gws} gameweek${P.snapshot.saved_gws===1?"":"s"} so far). Each holds the inputs, the model's chances and Target's rank at the deadline, and what the player then did, so the model can be tuned on this season's own data.</p>`:"";
-  if(!T.n) return `<p class="note" data-keep>Starts once GW${esc(String((R.pending||[P.gw])[0]||P.gw||""))} is settled. At every deadline the model's top 10 (goals, assists, goal or assist) and the Target tab's top 10 are saved, then both are marked against what players actually did: scored, assisted, or either. After a few gameweeks this shows which one finds scorers better, and whether the two should be blended.</p>${snap}${labScoring(D)}${labLearning(D)}`;
+  if(!T.n) return `<p class="note" data-keep>Starts once GW${esc(String((R.pending||[P.gw])[0]||P.gw||""))} is settled. At every deadline the model's top 10 (goals, assists, goal or assist) and the Target tab's top 10 are saved, then both are marked against what players actually did: scored, assisted, or either. After a few gameweeks this shows which one finds scorers better, and whether the two should be blended.</p>${snap}${labSafe("Probability scores",()=>labScoring(D))}${labSafe("Model learning",()=>labLearning(D))}`;
   const pc=(h,n)=>n?Math.round(100*h/n):null, fmt=(h,n)=>n?`${h}/${n} · ${pc(h,n)}%`:"–";
   const rows=[["Goal or assist",M.gi,[T.gi,T.n]],["Scores a goal",M.goals,[T.goal,T.n]],["Makes an assist",M.assists,[T.assist,T.n]]];
-  const PT=R.points||{}, ptsRow=(PT.target&&PT.target[1])?`<tr><td>Attacking pts per pick</td><td class="${((PT.ap||[])[0]??0)>(PT.target[0]??0)?"lab-win":""}">${(PT.ap||[])[0]!=null?labNum((PT.ap||[])[0],2):"–"}${PT.ap[1]?" (points list)":""}</td><td class="${(PT.target[0]??0)>((PT.ap||[])[0]??0)?"lab-win":""}">${labNum(PT.target[0],2)}</td></tr>`:"";
+  const PT=R.points||{}, ptsRow=(PT.target&&PT.target[1])?`<tr><td>Attacking pts per pick</td><td class="${((PT.ap||[])[0]??0)>(PT.target[0]??0)?"lab-win":""}">${(PT.ap||[])[0]!=null?labNum((PT.ap||[])[0],2):"–"}${(PT.ap||[])[1]?" (points list)":""}</td><td class="${(PT.target[0]??0)>((PT.ap||[])[0]??0)?"lab-win":""}">${labNum(PT.target[0],2)}</td></tr>`:"";
   const body=rows.map(([l,m,t])=>{const mp=m&&m[1]?pc(m[0],m[1]):null, tp=pc(t[0],t[1]); const win=mp!=null&&tp!=null&&mp!==tp?(mp>tp?"m":"t"):""; return `<tr><td>${l}</td><td class="${win==="m"?"lab-win":""}">${m?fmt(m[0],m[1]):"–"}</td><td class="${win==="t"?"lab-win":""}">${fmt(t[0],t[1])}</td></tr>`;}).join("");
   const mg=Object.fromEntries((R.per_gw||[]).map(r=>[r.gw,r]));
-  const gws=(T.per_gw||[]).slice().reverse().map(t=>{const m=mg[t.gw]||{}; const c=v=>v&&v[1]!=null?`${v[0]}`:"–"; return `<tr><td>GW${t.gw}</td><td>${c(m.goals)} / ${c(m.assists)} / ${c(m.gi)}</td><td>${t.goal} / ${t.assist} / ${t.gi}</td></tr>`;}).join("");
+  const gws=(T.per_gw||[]).slice().reverse().map(t=>{const m=mg[t.gw]||{}; const c=v=>v&&v[1]!=null?`${v[0]}`:"–"; return `<tr><td>GW${t.gw}</td><td>${c(m.goals)} / ${c(m.assists)} / ${c(m.gi)}</td><td>${t.goal??"–"} / ${t.assist??"–"} / ${t.gi??"–"}</td></tr>`;}).join("");
   const pk=r=>`<div class="lab-pr"><span class="n"><i class="lab-ok ${r.hit?"y":"n"}">${r.hit?"✓":"✗"}</i> ${esc(r.name||"")}${r.club?` <em>${esc(r.club)}</em>`:""}</span><span class="v ${r.hit?"y":""}">${labPickWhat(r)}</span></div>`;
   const plist=(t,a)=>`<h4 class="lab-ph4">${t} · ${(a||[]).filter(r=>r.hit).length} of ${(a||[]).length}</h4><div class="lab-prs">${(a||[]).map(pk).join("")||'<p class="note">Not saved.</p>'}</div>`;
   const byGw=(R.by_gw||[]).slice().reverse().map((g,i)=>`<details class="fold"${i===0?" open":""}><summary><h4 class="lab-ph4">GW${g.gw} players: who was picked and what they did</h4></summary>${plist("Model top 10 (goal or assist)",g.model)}${plist("Target top 10",g.target)}</details>`).join("");
@@ -1344,7 +1332,7 @@ function labScorecard(D){
   return `<p class="note" data-keep>Same gameweeks, same marking, top 10 each. ${verdict}</p>
     <table class="lab-rtab"><thead><tr><th>Top 10 that…</th><th>Model</th><th>Target</th></tr></thead><tbody>${body}${ptsRow}${T.started!=null?`<tr><td>Target picks who started</td><td>–</td><td>${fmt(T.started,T.n)}</td></tr>`:""}</tbody></table>
     <h4 class="lab-ph4">By gameweek (goal / assist / either)</h4>
-    <table class="lab-rtab"><thead><tr><th>GW</th><th>Model</th><th>Target</th></tr></thead><tbody>${gws}</tbody></table>${byGw}${snap}${labScoring(D)}${labLearning(D)}`;
+    <table class="lab-rtab"><thead><tr><th>GW</th><th>Model</th><th>Target</th></tr></thead><tbody>${gws}</tbody></table>${byGw}${snap}${labSafe("Probability scores",()=>labScoring(D))}${labSafe("Model learning",()=>labLearning(D))}`;
 }
 // ---------------------------------------------------------------- PREDICTIONS: the live gameweek (live-data.js .pred, live_update.pred_live)
 function labPredLiveHtml(){
@@ -1376,7 +1364,7 @@ function labPred(D){
     const [h,n]=R.overall||[0,0];
     const cal=R.calibration||{};
     const cats=CAT.map(([k,l])=>{const t=(R.total||{})[k]||[0,0]; return `<div class="lab-rc"><span>${l}</span><b>${pc(t[0],t[1])??"–"}%</b><em>${t[0]}/${t[1]}</em></div>`;}).join("");
-    const gwRows=(R.per_gw||[]).slice().reverse().map(r=>`<tr><td>GW${r.gw}</td>${CAT.map(([k])=>`<td>${r[k][0]}/${r[k][1]}</td>`).join("")}</tr>`).join("");
+    const gwRows=(R.per_gw||[]).slice().reverse().map(r=>`<tr><td>GW${r.gw}</td>${CAT.map(([k])=>`<td>${r[k]?`${r[k][0]??"–"}/${r[k][1]??"–"}`:"–"}</td>`).join("")}</tr>`).join("");
     const calLines=CAT.map(([k,l])=>{const c=cal[k]||{}; if(!c.n) return ""; const s=c.scale; return `<li><b>${l}</b>: predicted ${c.mean_p}% on average, came in at ${c.hit_rate}% (${c.n} picks) · ${c.n>=30?(s===1?"no correction needed":`probabilities now ×${s}`):"collecting data before correcting"}</li>`;}).join("");
     const whyLines=CAT.map(([k,l])=>{const w=(R.why||{})[k]||[]; if(!w.length) return ""; return `<li><b>${l}</b> misses: ${w.slice(0,3).map(([t,c])=>`${esc(t)} (${c})`).join(" · ")}</li>`;}).join("");
     rec=`<div class="lab-rec"><h3 class="lab-ph3">Track record · ${R.graded} gameweek${R.graded===1?"":"s"} graded</h3>
@@ -1430,12 +1418,12 @@ function labPred(D){
 // and the multiplier cuts behind any player's expected points (so a cut you disagree with can be overruled).
 function labVsAi(D,they){
   const V=D.vs_ai; if(!V||!V.you) return "";
-  const Y=they?"Bacalhau":"You", y=they?"Bacalhau":"you", yr=they?"Bacalhau's":"your";
+  const Y=they?"Bacalhau":"You", y=they?"Bacalhau":"you", yr=they?"Bacalhau's":"your", who=p=>p&&p.name?`<b>${esc(p.name)}</b> (${labNum(p.xp,1)} xP)`:"<b>–</b>";
   const nm=r=>`${esc(r.name)} <span class="note">${esc(r.club)} · ${esc(r.fixture||"")}</span>`;
   const callPill=c=>c==="same pick"?'<span class="lab-pill ok">same pick</span>':c==="clear"?'<span class="lab-pill bad">clear call</span>':c==="lean"?'<span class="lab-pill warn">lean</span>':'<span class="lab-pill used">coin flip</span>';
   const A=V.ai||{}, C=V.captain;
-  let cap=`<p class="note" data-keep>Captain: ${Y} <b>${esc(V.you.captain.name)}</b> (${labNum(V.you.captain.xp,1)} xP)`;
-  if(A.captain&&C) cap+=` · AI <b>${esc(A.captain.name)}</b> (${labNum(A.captain.xp,1)} xP) ${callPill(C.call)}${C.same?"":` <span class="note">gap ${labNum(Math.abs(C.gap),1)}</span>`}`;
+  let cap=`<p class="note" data-keep>Captain: ${Y} ${who(V.you.captain)}`;
+  if(A.captain&&C) cap+=` · AI ${who(A.captain)} ${callPill(C.call)}${C.same?"":` <span class="note">gap ${labNum(Math.abs(C.gap),1)}</span>`}`;
   cap+=`</p>`;
   if(C&&!C.same) cap+=`<p class="note" data-keep>${C.call==="clear"?"A clear difference: go with the higher one unless you know something the model does not.":C.call==="lean"?"A lean, not a certainty: either is defensible.":"A coin flip on expected points: either is fine. Haul chance below shows who is likelier to reach 10+, but picking on it did not score more over two seasons."}</p>`;
   const pc=x=>x==null?"–":Math.round(100*x)+"%";
@@ -1451,7 +1439,7 @@ function labVsAi(D,they){
   const cuts=(V.cuts||[]).length?`<table class="lab-tbl"><thead><tr><th>Player</th><th>xP</th></tr></thead><tbody>${V.cuts.map(c=>`<tr><td>${esc(c.name)}${c.mine?"":' <span class="lab-pill vc">AI C</span>'}<div class="note">${c.factors.map(f=>f.label==="cap"?`capped: total ×${labNum(c.mult,2)}`:`${esc(lbl[f.label]||f.label)} ×${labNum(f.factor,2)}${f.why?" ("+esc(f.why)+")":""}`).join(" · ")}</div></td><td>${labNum(c.before,1)} → <b>${labNum(c.after,1)}</b></td></tr>`).join("")}</tbody></table><p class="note" data-keep>The cuts together never go below ×0.85. If you know a cut is wrong (the player is nailed on), add the difference back in your head.</p>`
     :`<p class="note" data-keep>No player in ${yr} squad has his expected points cut by rest, minutes or rotation news this gameweek.</p>`;
   const when=A.lock_at?` · AI ${A.locked?"locked":"locks "+esc(aiWhen(A.lock_at))}`:"";
-  return labAcc("labVsAi","YOU VS AI",`GW${V.gw}: where ${y} and the AI team differ${when}`,
+  return labAcc("labVsAi",they?"BACALHAU VS AI":"YOU VS AI",`GW${V.gw}: where ${y} and the AI team differ${when}`,
     `${cap}${squads}<h3 class="lab-vh">Close bench calls</h3>${close}<h3 class="lab-vh">Why expected points were cut</h3>${cuts}`);
 }
 function labMovers(D,they){
@@ -1476,11 +1464,11 @@ function labAcc(id,title,sub,body){
 }
 // ---------------------------------------------------------------- TARGET view
 function labPool(D,h){
-  const mine=labMyNames(D), out=new Set();
+  const mine=labMine(D), out=new Set();
   ((D.injury_watch||{}).rows||[]).forEach(r=>{if(/INJ|SUS|OUT|LEFT/.test(r.label||"")) out.add(r.name+"|"+r.club);});
   Object.values(D.news_players||{}).forEach(r=>{if(["i","s","u"].includes(r.status)) out.add(r.name+"|"+r.club);});
   const M=new Map();
-  const add=(r,f)=>{ if(!r||!r.name) return; const k=r.name+"|"+(r.club||""); if(mine.has(r.name)||out.has(k)) return;
+  const add=(r,f)=>{ if(!r||!r.name) return; const k=r.name+"|"+(r.club||""); if(mine(r)||out.has(k)) return;
     const p=M.get(k)||{name:r.name,club:r.club,pos:r.pos||(D.pos_by_name||{})[r.name]};
     f(p,r); if(r.cost!=null) p.cost=r.cost; if(r.owned_pct!=null) p.owned=r.owned_pct; if(!p.pos&&r.pos) p.pos=r.pos; M.set(k,p); };
   const H=(D.targets||{}).horizons||{};
@@ -1488,7 +1476,7 @@ function labPool(D,h){
   const T=(H[String(h)]||{}).top||[];
   (((D.targets||{}).pool||{})[String(h)]||[]).forEach((r,i)=>add(r,(p,r)=>{p.pool=true; p.pord=i; p.xp=r.xp; p.fdr=r.fdr; p.why=r.why; p.form=r.form; p.xgi90=r.xgi90; p.cs=r.cs; p.dc=r.dc; p.big=r.big; p.vpm=r.vpm; p.pts=r.pts; p.start=r.start; p.trend=r.trend||p.trend;}));
   const X=D.xg_signal||{};
-  ["top","top_over","top_under","notable"].forEach(k=>(X[k]||[]).forEach(r=>add(r,(p,r)=>{p.xg=r.xg; p.xgi=r.xgi; p.xgi90=r.xgi_p90; p.goals=r.goals; p.assists=r.assists; p.next=r.next; if(p.fdr==null&&h===1) p.fdr=r.fdr;})));
+  ["top","top_over","top_under","notable"].forEach(k=>(X[k]||[]).forEach(r=>add(r,(p,r)=>{p.xg=r.xg; p.xgi=r.xgi; if(!p.pool) p.xgi90=r.xgi_p90; p.goals=r.goals; p.assists=r.assists; p.next=r.next; if(p.fdr==null&&h===1) p.fdr=r.fdr;})));
   (X.top_def_lucky||[]).forEach(r=>add(r,(p,r)=>{p.xgc=r.xgc; p.gc=r.goals_conceded; p.next=r.next; p.mins=r.minutes;}));
   ((D.defcon||{}).top||[]).forEach(r=>add(r,(p,r)=>{p.dc90=r.per90; p.dcthr=r.threshold;}));
   const byPos=(o,f)=>Object.values((o||{}).by_pos||{}).forEach(list=>(list||[]).forEach(r=>add(r,f)));
@@ -1517,7 +1505,7 @@ function labCard(p,f,n,i){
   const [ic,txt]=f.head(p,n); const pc=LAB_POSC[p.pos]||"#8b95a1";
   const big=p.pool&&p.big?[p.big[0],labNum(p.big[1],/^xGI/.test(p.big[0])?2:1)]:p.pos==="FWD"&&p.xg!=null?["xG",labNum(p.xg,1)]:["xGI per 90",labNum(p.xgi90,2)];
   const more=[...(p.why||[]),...(p.sig||[]).map(s=>typeof shortReason==="function"?shortReason(s):s)];
-  return `<div class="lab-pc"><div class="lab-pc-h"><i class="dot" style="background:${pc}"></i><b>${esc(p.name)}</b><button class="lab-dots" aria-label="More about ${esc(p.name)}" data-i="${i}">${LAB_SVG.dots}</button></div><div class="lab-pc-c">${esc(p.club||"")} • <span style="color:${pc};font-weight:700">${esc(p.pos||"")}</span></div><div class="lab-pc-t">${(()=>{const t=p.trend&&p.trend.dir; const c=t==="up"||t==="down"?t:"flat"; return `<span class="lab-trend ${c}" title="${esc(((p.trend||{}).why||[]).join(" · ")||"No clear change in the last gameweek")}">${c==="up"?"▲ Trending":c==="down"?"▼ Falling":"● Neutral"}</span>`;})()}</div><div class="lab-pc-s">${txt?`<span style="color:${pc}">${ic}</span>${esc(txt)}`:""}</div><div class="lab-pc-g"><div><span>Form</span><b>${labNum(p.form,1)}</b></div><div><span>xP${n>1?" · "+n+" GW":""}</span><b>${labNum(p.xp,1)}</b></div><div><span>${big[0]}</span><b>${big[1]}</b></div><div><span>Price</span><b class="lab-green">£${labNum(p.cost,1)}m</b></div></div><div class="lab-pc-x" hidden>${p.trend&&(p.trend.why||[]).length?`<div>${p.trend.dir==="up"?"Trending":p.trend.dir==="down"?"Falling":"Neutral"}: ${esc(p.trend.why.join(" · "))}</div>`:""}${p.next?`<div>Next: ${esc(p.next)}</div>`:""}${p.owned!=null?`<div>Owned ${p.owned}% overall</div>`:""}${more.length?`<div>${esc(more.join(" · "))}</div>`:""}</div></div>`;
+  return `<div class="lab-pc"><div class="lab-pc-h"><i class="dot" style="background:${pc}"></i><b>${esc(p.name)}</b><button class="lab-dots" aria-expanded="false" aria-label="More about ${esc(p.name)}" data-i="${i}">${LAB_SVG.dots}</button></div><div class="lab-pc-c">${esc(p.club||"")} • <span style="color:${pc};font-weight:700">${esc(p.pos||"")}</span></div><div class="lab-pc-t">${(()=>{const t=p.trend&&p.trend.dir; const c=t==="up"||t==="down"?t:"flat"; return `<span class="lab-trend ${c}" title="${esc(((p.trend||{}).why||[]).join(" · ")||"No clear change in the last gameweek")}">${c==="up"?"▲ Trending":c==="down"?"▼ Falling":"● Neutral"}</span>`;})()}</div><div class="lab-pc-s">${txt?`<span style="color:${pc}">${ic}</span>${esc(txt)}`:""}</div><div class="lab-pc-g"><div><span>Form</span><b>${labNum(p.form,1)}</b></div><div><span>xP${n>1?" · "+n+" GW":""}</span><b>${labNum(p.xp,1)}</b></div><div><span>${esc(big[0])}</span><b>${esc(big[1])}</b></div><div><span>Price</span><b class="lab-green">£${labNum(p.cost,1)}m</b></div></div><div class="lab-pc-x" hidden>${p.trend&&(p.trend.why||[]).length?`<div>${p.trend.dir==="up"?"Trending":p.trend.dir==="down"?"Falling":"Neutral"}: ${esc(p.trend.why.join(" · "))}</div>`:""}${p.next?`<div>Next: ${esc(p.next)}</div>`:""}${p.owned!=null?`<div>Owned ${esc(p.owned)}% overall</div>`:""}${more.length?`<div>${esc(more.join(" · "))}</div>`:""}</div></div>`;
 }
 function labTargetView(D,el,they){
   const H=Object.keys((D.targets||{}).horizons||{}).map(Number).sort((a,b)=>a-b); if(!H.length){el.innerHTML='<div class="card"><p class="note">No target data yet.</p></div>';return;}
@@ -1527,13 +1515,13 @@ function labTargetView(D,el,they){
     const n=H[hi], f=LAB_FILTERS.find(x=>x.id===fid);
     const pool=labPool(D,n).filter(f.pick).sort(f.sort).slice(0,20);
     const label=n===1?`GW ${g0}`:`GW ${g0}–${g0+n-1}`;
-    el.innerHTML=`<div class="lab-gw"><button data-d="-1" ${hi===0?"disabled":""} aria-label="Shorter horizon">${LAB_SVG.left}</button><div><b><span class="lab-blue">${LAB_SVG.cal}</span>${label}</b><span>Next ${n} gameweek${n>1?"s":""} · 2026/27 season</span></div><button data-d="1" ${hi===H.length-1?"disabled":""} aria-label="Longer horizon">${LAB_SVG.right}</button></div><div class="lab-filters">${LAB_FILTERS.map(x=>`<button class="${x.id===fid?"on":""}" data-f="${x.id}">${x.label}</button>`).join("")}</div><p class="note lab-fnote">${esc(f.note)} Players ${they?"Bacalhau owns":"you own"} and injured players are left out.</p><div class="lab-grid${pool.some(p=>f.head(p,n)[1])?"":" nohead"}">${pool.map((p,i)=>labCard(p,f,n,i)).join("")||'<p class="note">No players for this filter.</p>'}</div><div class="lab-end"><span>–</span> End of targets</div>`;
+    el.innerHTML=`<div class="lab-gw"><button data-d="-1" ${hi===0?"disabled":""} aria-label="Shorter horizon">${LAB_SVG.left}</button><div><b><span class="lab-blue">${LAB_SVG.cal}</span>${label}</b><span>Next ${n} gameweek${n>1?"s":""} · 2026/27 season</span></div><button data-d="1" ${hi===H.length-1?"disabled":""} aria-label="Longer horizon">${LAB_SVG.right}</button></div><div class="lab-filters">${LAB_FILTERS.map(x=>`<button aria-pressed="${x.id===fid}" class="${x.id===fid?"on":""}" data-f="${x.id}">${x.label}</button>`).join("")}</div><p class="note lab-fnote">${esc(f.note)} Players ${they?"Bacalhau owns":"you own"} and injured players are left out.</p><div class="lab-grid${pool.some(p=>f.head(p,n)[1])?"":" nohead"}">${pool.map((p,i)=>labCard(p,f,n,i)).join("")||'<p class="note">No players for this filter.</p>'}</div><div class="lab-end"><span>–</span> End of targets</div>`;
   };
   el.addEventListener("click",e=>{
     const b=e.target.closest("button"); if(!b) return;
     if(b.dataset.d){hi=Math.max(0,Math.min(H.length-1,hi+Number(b.dataset.d))); paint();}
     else if(b.dataset.f){fid=b.dataset.f; paint();}
-    else if(b.classList.contains("lab-dots")){const x=b.closest(".lab-pc").querySelector(".lab-pc-x"); x.hidden=!x.hidden; b.classList.toggle("on",!x.hidden);}
+    else if(b.classList.contains("lab-dots")){const x=b.closest(".lab-pc").querySelector(".lab-pc-x"); x.hidden=!x.hidden; b.classList.toggle("on",!x.hidden); b.setAttribute("aria-expanded",String(!x.hidden));}
   });
   paint();
 }
@@ -1545,9 +1533,9 @@ function labFix(s){ // "A NFO" -> "NFO (A)"; "H EVE, A ARS" -> "EVE (H), ARS (A)
   s=String(s||"").trim(); if(!s) return "–";
   return s.split(/\s*[,+&]\s*/).map(x=>{const m=x.match(/^([HA])\s+(\w+)$/); return m?`${m[2]} (${m[1]})`:x;}).join(", ");
 }
-function labAvail(D,name){
-  const a=((D.plan||{}).availability||{})[name]; if(a) return a;
-  const w=(((D.injury_watch||{}).rows)||[]).find(r=>r.name===name); if(w) return {status:w.status,chance:w.chance,news:w.label};
+function labAvail(D,p){
+  const name=p.name, a=((D.plan||{}).availability||{})[name]; if(a&&!(a.id!=null&&p.id!=null&&a.id!==p.id)) return a;
+  const w=(((D.injury_watch||{}).rows)||[]).find(r=>labSame(r,p)); if(w) return {status:w.status,chance:w.chance,news:w.label};
   return null;
 }
 // best legal XI (same rule as ai_team.pick_xi): 1 GK, 3 DEF / 2 MID / 1 FWD minimum, then best xP up to 5/5/3
@@ -1564,33 +1552,34 @@ function labSquads(D){
   const P=D.plan||{}, PL=D.planner||{}, xp0=PL.xp0||{}, s0=(PL.steps||[])[0]||{};
   const gw=(D.deadline||{}).next_gw||P.next_gw;
   const strip=n=>String(n||"").replace(/\s*\((?:C|VC)\)$/,"");
-  const cur=(P.rows||[]).map(r=>({name:r[1],pos:r[0],club:r[2],fix:labFix(r[3]),xp:Number(xp0[r[1]]??0)}));
+  const ids=P.squad_ids||[], idOk=ids.length===(P.rows||[]).length;
+  const cur=(P.rows||[]).map((r,i)=>({id:idOk?ids[i]:undefined,name:r[1],pos:r[0],club:r[2],fix:labFix(r[3]),xp:Number(xp0[r[1]]??0)}));
   const lx=(P.xis||{})["gw"+gw]||{};
   // CURRENT: the squad as it stands, lineup and armband as the Plan tab shows them
-  const byN=n=>cur.find(p=>p.name===n);
+  const used=new Set(), take=n=>{ const p=cur.find(x=>x.name===n&&!used.has(x)); if(p) used.add(p); return p; };
   let current=null;
   if((lx.xi||[]).length===11){
-    current={xi:lx.xi.map(strip).map(byN).filter(Boolean),bench:(lx.bench||[]).map(byN).filter(Boolean),
-      cap:strip(lx.xi.find(n=>/\(C\)$/.test(n))),vc:strip(lx.xi.find(n=>/\(VC\)$/.test(n)))};
-  } else { const k=labPickXI(cur); const r=k.xi.slice().sort((a,b)=>b.xp-a.xp); current={...k,cap:(r[0]||{}).name,vc:(r[1]||{}).name}; }
+    const got=lx.xi.map(n=>take(strip(n))), at=re=>got[lx.xi.findIndex(n=>re.test(n))];
+    current={xi:got.filter(Boolean),bench:(lx.bench||[]).map(take).filter(Boolean),cap:at(/\(C\)$/),vc:at(/\(VC\)$/)};
+  } else { const k=labPickXI(cur); const r=k.xi.slice().sort((a,b)=>b.xp-a.xp); current={...k,cap:r[0],vc:r[1]}; }
   // RECOMMENDED: the planner's moves for this GW applied, XI and bench re-picked on expected points
-  const moves=s0.moves||[], outs=new Set(moves.map(m=>m.out));
-  const rec=cur.filter(p=>!outs.has(p.name)).concat(moves.map(m=>({name:m.in,pos:m.pos||(D.pos_by_name||{})[m.in],club:m.in_club,fix:m.fix_in||"–",xp:Number((m.xp_in||[])[0]??0),inn:true})));
+  const moves=s0.moves||[], isOut=p=>moves.some(m=>labSame(p,{name:m.out,club:m.out_club,id:m.out_id}));
+  const rec=cur.filter(p=>!isOut(p)).concat(moves.map(m=>({id:m.in_id,name:m.in,pos:m.pos||(D.pos_by_name||{})[m.in],club:m.in_club,fix:m.fix_in||"–",xp:Number((m.xp_in||[])[0]??0),inn:true})));
   let recommended=null;
   if(rec.length===15){
     const k=labPickXI(rec); const r=k.xi.slice().sort((a,b)=>b.xp-a.xp);
-    const cap=(s0.captain&&k.xi.some(p=>p.name===s0.captain))?s0.captain:(r[0]||{}).name;
-    const vc=(current.vc&&current.vc!==cap&&k.xi.some(p=>p.name===current.vc))?current.vc:(r.find(p=>p.name!==cap)||{}).name;
+    const cap=(s0.captain&&k.xi.find(p=>p.name===s0.captain))||r[0];
+    const vc=(current.vc&&k.xi.find(p=>p!==cap&&labSame(p,current.vc)))||r.find(p=>p!==cap);
     recommended={...k,cap,vc,moves,hits:s0.hits||0};
   }
   // AI: the AI team's own plan for the same gameweek (ai_team.plan), shown the same way
   let ai=null; const AP=(D.ai_team||{}).plan;
   if(AP&&AP.gw===gw&&(AP.xi||[]).length===11){
     const sq={}; (AP.squad||[]).forEach(p=>{sq[p.id]=p;});
-    const ins=new Set((AP.transfers||[]).map(t=>t.in));
-    const mk=id=>{const p=sq[id]; return p?{name:p.name,pos:p.pos,club:p.club,fix:labFix(p.fixture),xp:Number(p.xp||0),inn:ins.has(p.name)}:null;};
+    const ins=new Set((AP.transfers||[]).map(t=>t.in_id??t.in));
+    const mk=id=>{const p=sq[id]; return p?{id:p.id,name:p.name,pos:p.pos,club:p.club,fix:labFix(p.fixture),xp:Number(p.xp||0),inn:ins.has(p.id)||ins.has(p.name)}:null;};
     const xi=AP.xi.map(mk).filter(Boolean), bench=(AP.bench||[]).map(mk).filter(Boolean);
-    if(xi.length===11) ai={xi,bench,cap:(sq[AP.captain]||{}).name,vc:(sq[AP.vice]||{}).name,moves:(AP.transfers||[]).map(t=>({out:t.out,in:t.in})),hits:AP.hits||0,locked:!!AP.locked};
+    if(xi.length===11) ai={xi,bench,cap:sq[AP.captain],vc:sq[AP.vice],moves:(AP.transfers||[]).map(t=>({out:t.out,in:t.in})),hits:AP.hits||0,locked:!!AP.locked};
   }
   return {gw,current,recommended,ai};
 }
@@ -1620,20 +1609,20 @@ function labRestBadge(D,p){
   return `<i class="lab-sr" title="${esc(`Short rest: ${r.d} days after ${r.prev||"his last match"}`)}">≤${LAB_SHORT_REST}d</i>`;
 }
 function labPCard(D,p,team,star,label){
-  const a=labAvail(D,p.name);
+  const a=labAvail(D,p);
   const ch=a&&a.chance!=null?Number(a.chance):null;
   const out=a&&(ch===0||/^[isun]$/.test(a.status||"")||/^(out|inj|sus|left)/i.test(a.status||""));
   const doubt=a&&!out&&(a.status==="d"||/doubt/i.test(a.status||"")||(ch!=null&&ch<100));
   const cls=out?" out":doubt?" doubt":"";
   const tip=[p.name,p.club,p.fix,"xP "+labNum(p.xp,1),a&&a.news?a.news:(a&&ch!=null?ch+"% chance":"")].filter(Boolean).join(" · ");
-  const bl=[p.name===team.cap?'<i class="b c">C</i>':p.name===team.vc?'<i class="b v">V</i>':"",p.inn?'<i class="b in">IN</i>':""].join("");
+  const bl=[labSame(p,team.cap)?'<i class="b c">C</i>':labSame(p,team.vc)?'<i class="b v">V</i>':"",p.inn?'<i class="b in">IN</i>':""].join("");
   const br=[out?`<i class="b warn out" title="${esc(a.news||"Out")}">✕</i>`:doubt?`<i class="b warn" title="${esc(a.news||"Doubtful")}">⚠</i>`:"",star?'<i class="b star" title="Top-3 expected points in the XI">★</i>':""].join("");
   return `<div class="lab-pk${cls}" title="${esc(tip)}">${label?`<span class="lab-pl">${esc(label)}</span>`:""}<span class="lab-bl">${bl}</span><span class="lab-br">${br}</span>${labShirt(D,p)}${labRestBadge(D,p)}<span class="lab-pn${p.name.length>10?" long":""}">${esc(p.name)}</span><span class="lab-pf">${esc(p.fix||"–")}${ch!=null&&ch<100?` · ${ch}%`:""}</span></div>`;
 }
 function labPitchHtml(D,team,they){
   if(!team) return `<p class="note">No lineup yet.</p>`;
-  const top3=new Set(team.xi.slice().sort((a,b)=>b.xp-a.xp).slice(0,3).map(p=>p.name));
-  const rows=["GKP","DEF","MID","FWD"].map(pos=>`<div class="lab-prow">${team.xi.filter(p=>p.pos===pos).sort((a,b)=>b.xp-a.xp).map(p=>labPCard(D,p,team,top3.has(p.name))).join("")}</div>`).join("");
+  const top3=new Set(team.xi.slice().sort((a,b)=>b.xp-a.xp).slice(0,3));
+  const rows=["GKP","DEF","MID","FWD"].map(pos=>`<div class="lab-prow">${team.xi.filter(p=>p.pos===pos).sort((a,b)=>b.xp-a.xp).map(p=>labPCard(D,p,team,top3.has(p))).join("")}</div>`).join("");
   const bench=team.bench.map(p=>labPCard(D,p,team,false,p.pos)).join("");
   return `<div class="lab-pitch"><div class="lab-lines"><i class="box"></i><i class="six"></i><i class="half"></i><i class="circ"></i></div>${rows}</div><div class="lab-bench">${bench}</div>${team.hits?`<p class="note lab-pnote">These moves cost a <span class="neg">−${4*team.hits}</span> hit.</p>`:""}`;
 }
@@ -1648,11 +1637,11 @@ function labPitch(D,they,KEY){
     :`${they?"Their":"Your"} squad as it stands now, with the Plan lineup and armband.`;
   const teamOf=m=>m==="rec"?S.recommended:m==="ai"?S.ai:S.current;
   const legend=`<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out <i class="lab-sr">≤3d</i> short rest</p>`;
-  const html=`<div class="lab-pitchcard card" id="labPitch"><div class="lab-ph"><h2>GW${S.gw} TEAM</h2>${MODES.length>1?`<div class="lab-seg" role="tablist">${MODES.map(m=>`<button data-pm="${m[0]}">${m[1]}</button>`).join("")}</div>`:""}</div><p class="note lab-psub"></p><div class="lab-pbody"></div>${legend}</div>`;
+  const html=`<div class="lab-pitchcard card" id="labPitch"><div class="lab-ph"><h2>GW${S.gw} TEAM</h2>${MODES.length>1?`<div class="lab-seg" role="group" aria-label="Team view">${MODES.map(m=>`<button data-pm="${m[0]}">${m[1]}</button>`).join("")}</div>`:""}</div><p class="note lab-psub"></p><div class="lab-pbody"></div>${legend}</div>`;
   setTimeout(()=>{
     const el=document.getElementById("labPitch"); if(!el) return;
-    const paint=()=>{ el.querySelector(".lab-psub").innerHTML=sub(mode); el.querySelector(".lab-pbody").innerHTML=labPitchHtml(D,teamOf(mode),they);
-      el.querySelectorAll("[data-pm]").forEach(b=>{b.classList.toggle("on",b.dataset.pm===mode);b.setAttribute("aria-selected",b.dataset.pm===mode);}); };
+    const paint=()=>{ el.querySelector(".lab-psub").innerHTML=sub(mode); el.querySelector(".lab-pbody").innerHTML=labSafe("Team",()=>labPitchHtml(D,teamOf(mode),they));
+      el.querySelectorAll("[data-pm]").forEach(b=>{b.classList.toggle("on",b.dataset.pm===mode);b.setAttribute("aria-pressed",b.dataset.pm===mode);}); };
     el.addEventListener("click",e=>{const b=e.target.closest("[data-pm]"); if(!b) return; mode=b.dataset.pm; try{localStorage.setItem(k,mode)}catch(_){} paint();});
     paint();
   },0);
@@ -1689,7 +1678,7 @@ function labLoggedLineups(r,they){
   const mx=new Set((V.lineup.xi||[]).map(p=>p.name)), mb=new Set((V.lineup.bench||[]).map(p=>p.name));
   const tag=p=>({...p,you:mx.has(p.name)?"xi":mb.has(p.name)?"bench":"no"});
   const rec=L?labLineup({...r,lineup:{...L,xi:(L.xi||[]).map(tag),bench:(L.bench||[]).map(tag)}},they):"";
-  const Y=they?"Their":"Your", cmp=(V.model_xp!=null)?`<p class="note" data-keep>${Y} logged squad ${Number(V.xp).toFixed(1)} xP · model ${Number(V.model_xp).toFixed(1)} xP (${V.diff_vs_model>=0?"+":""}${V.diff_vs_model})${V.hit_cost?`, after a −${V.hit_cost} hit`:""}.</p>`:"";
+  const Y=they?"Their":"Your", cmp=(V.model_xp!=null)?`<p class="note" data-keep>${Y} logged squad ${Number(V.xp).toFixed(1)} xP · model ${Number(V.model_xp).toFixed(1)} xP (${sign(V.diff_vs_model)})${V.hit_cost?`, after a −${V.hit_cost} hit`:""}.</p>`:"";
   return rec+labLineup({lineup:V.lineup},they,`${Y} lineup after ${they?"their":"your"} logged moves`)+cmp;
 }
 function labYouLogged(r,they){
@@ -1802,12 +1791,12 @@ function labDecPage(D,they,sel){
   if(!tabs.some(t=>t[0]===sel)) sel="weeks";
   const guard=fn=>{ try{ return fn(); }catch(e){ return `<p class="note" data-keep>Could not render this tab.</p>`; } };
   const panes={weeks:guard(()=>labDecLog(D,they)),form:guard(()=>labRulePane(D,they,"form")),fixtures:guard(()=>labRulePane(D,they,"fixtures"))};
-  return `<div class="lab-stabs" data-keep>${tabs.map(([k,l])=>`<button type="button" data-dltab="${k}" class="${k===sel?"on":""}">${l}</button>`).join("")}</div>`+tabs.map(([k])=>`<div class="lab-spane" data-dlpane="${k}"${k===sel?"":" hidden"}>${panes[k]}</div>`).join("");
+  return `<div class="lab-stabs" data-keep>${tabs.map(([k,l])=>`<button type="button" data-dltab="${k}" aria-pressed="${k===sel}" class="${k===sel?"on":""}">${l}</button>`).join("")}</div>`+tabs.map(([k])=>`<div class="lab-spane" data-dlpane="${k}"${k===sel?"":" hidden"}>${panes[k]}</div>`).join("");
 }
 function labDecWire(body){
   body.addEventListener("click",e=>{ const b=e.target.closest("button[data-dltab]"); if(!b) return; e.stopPropagation();
     const k=b.dataset.dltab; try{sessionStorage.setItem("lab:declog",k);}catch(_){}
-    body.querySelectorAll("button[data-dltab]").forEach(x=>x.classList.toggle("on",x===b));
+    body.querySelectorAll("button[data-dltab]").forEach(x=>{x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",String(x===b));});
     body.querySelectorAll("[data-dlpane]").forEach(p=>{p.hidden=p.dataset.dlpane!==k;}); });
 }
 // ---- Log my transfers (Plan tab): FPL hides next gameweek's squad until the deadline, so you tell the program what you did.
@@ -1815,7 +1804,7 @@ function labDecWire(body){
 const LAB_REPO="s-chuch/fpl-lab";
 function labLoggedCard(D,they){
   const V=D.logged_transfers; if(!V||!V.moves||!V.moves.length) return "";
-  const Y=they?"Their":"Your", sg=n=>(n>0?"+":"")+n;
+  const Y=they?"Their":"Your", sg=sign;
   const mv=V.moves.map(m=>`<li><span>${esc(m.out)} <small>${Number(m.out_xp).toFixed(1)}</small> → ${esc(m.in)} <em>${esc(m.in_club)}</em> <small>${Number(m.in_xp).toFixed(1)} xP · £${Number(m.in_cost).toFixed(1)}m</small></span><b class="${m.in_xp-m.out_xp>=0?"pos":"neg"}">${sg(+(m.in_xp-m.out_xp).toFixed(1))}</b></li>`).join("");
   const cmp=V.model_xp!=null?`<p class="note" data-keep>Model recommended: ${esc((V.model_moves||[]).join(", ")||"roll")} · ${Number(V.model_xp).toFixed(1)} xP. ${Y} logged squad: ${Number(V.xp).toFixed(1)} xP (<b class="${V.diff_vs_model>=0?"pos":"neg"}">${sg(V.diff_vs_model)}</b>)${V.hit_cost?`, after a −${V.hit_cost} hit`:""}. Without the moves: ${Number(V.xp_if_no_moves).toFixed(1)}.</p>`:`<p class="note" data-keep>${Y} logged squad: ${Number(V.xp).toFixed(1)} xP${V.hit_cost?` after a −${V.hit_cost} hit`:""}; without the moves ${Number(V.xp_if_no_moves).toFixed(1)}.</p>`;
   const fl=(V.flags||[]).length?`<p class="note" data-keep>⚠ ${V.flags.map(esc).join(" · ")}</p>`:"";
@@ -1827,22 +1816,27 @@ function labLogForm(D,they,team){
   const ft=Number((D.planner||{}).ft??((D.plan||{}).transfer||{}).ft_available??1);
   const pool=(((D.targets||{}).pool||{})["1"])||[];
   const mine=new Set(rows.map(r=>r[1]));
-  return `<div id="labLogForm" data-gw="${gw}" data-team="${esc(team)}" data-ft="${ft}"><p class="note" data-keep>Made transfers in FPL? Tap who you sold, then who you bought. ${they?"They have":"You have"} ${ft} free transfer${ft===1?"":"s"}.</p>
-    <h4 class="lab-ph4">Sold</h4><div class="lab-lrow lab-lsel">${rows.map((r,i)=>`<button type="button" class="lab-lp" data-sell="${i}">${esc(r[1])}<small>${esc(r[0])}</small></button>`).join("")}</div>
+  return `<div id="labLogForm" data-gw="${gw}" data-team="${esc(team)}" data-ft="${ft}"><p class="note" data-keep>Made transfers in FPL? Tap who ${they?"they":"you"} sold, then who ${they?"they":"you"} bought. ${they?"They have":"You have"} ${ft} free transfer${ft===1?"":"s"}.</p>
+    <h4 class="lab-ph4">Sold</h4><div class="lab-lrow lab-lsel">${rows.map((r,i)=>`<button type="button" class="lab-lp" aria-pressed="false" data-sell="${i}">${esc(r[1])}<small>${esc(r[0])}</small></button>`).join("")}</div>
     <div id="labLogBuys"></div><div id="labLogOut"></div></div>`;
 }
 function labLogWire(root,D,they,team){
   const f=root.querySelector("#labLogForm"); if(!f) return;
-  const rows=D.plan.rows, ids=D.plan.squad_ids, gw=Number(f.dataset.gw), ft=Number(f.dataset.ft);
-  const pool=((((D.targets||{}).pool||{})["1"])||[]).filter(p=>!rows.some(r=>r[1]===p.name));
+  const mineP=labMine(D), rows=D.plan.rows, ids=D.plan.squad_ids, gw=Number(f.dataset.gw), ft=Number(f.dataset.ft);
+  const pool=((((D.targets||{}).pool||{})["1"])||[]).filter(p=>!mineP(p));
   const sell=new Map();            // squad index -> {id,name} or {name,club} of the replacement
+  // Kept in this tab until the moves are logged or the deadline passes, so a trip to the FPL app (or a reload) does not empty the form.
+  const SK=`lab:log:${team}:${gw}`, sameLog=()=>{ const V=D.logged_transfers; if(!V||V.gw!==gw||!(V.moves||[]).length||V.moves.length!==sell.size) return false; const key=(o,n)=>o+">"+n, have=new Set(V.moves.map(m=>key(m.out,m.in)));
+    return [...sell].every(([i,b])=>b&&have.has(key(rows[i][1],b.name))); };
+  const keep=()=>{ try{ if(!sell.size) sessionStorage.removeItem(SK); else sessionStorage.setItem(SK,JSON.stringify([...sell].map(([i,b])=>({out:ids[i],in:b,q:f.dataset["q"+i]||"",club:f.dataset["c"+i]||""})))); }catch(_){} };
   const buys=f.querySelector("#labLogBuys"), out=f.querySelector("#labLogOut");
   const paint=()=>{
+    keep();
     const idxs=[...sell.keys()].sort((a,b)=>a-b);
     buys.innerHTML=idxs.map(i=>{const r=rows[i], cur=sell.get(i), cands=pool.filter(p=>p.pos===r[0]).slice(0,60);
       const q=(f.dataset["q"+i]||"").toLowerCase(), shown=(q?cands.filter(p=>(p.name+" "+p.club).toLowerCase().includes(q)):cands).slice(0,8);
-      return `<div class="lab-lbuy" data-i="${i}"><h4 class="lab-ph4">Replaced ${esc(r[1])} (${esc(r[0])}) with</h4><div class="lab-lrow lab-lsel">${shown.map(p=>`<button type="button" class="lab-lp${cur&&cur.id===p.id?" on":""}" data-buy="${i}" data-id="${p.id}" data-name="${esc(p.name)}">${esc(p.name)}<small>${esc(p.club)} · £${Number(p.cost).toFixed(1)}m · ${Number(p.xp).toFixed(1)} xP</small></button>`).join("")||`<span class="note">No match in the target list.</span>`}</div>
-        <div class="lab-lin"><input type="search" placeholder="Search the list, or type another player" data-q="${i}" value="${esc(f.dataset["q"+i]||"")}" autocomplete="off"><input type="text" placeholder="Club (if the name is shared), e.g. TOT" data-club="${i}" value="${esc(cur&&!cur.id?cur.club||"":"")}" autocomplete="off"><button type="button" class="lab-lp" data-use="${i}">Use the typed name</button></div></div>`;}).join("");
+      return `<div class="lab-lbuy" data-i="${i}"><h4 class="lab-ph4">Replaced ${esc(r[1])} (${esc(r[0])}) with</h4><div class="lab-lrow lab-lsel">${shown.map(p=>`<button type="button" class="lab-lp${cur&&cur.id===p.id?" on":""}" aria-pressed="${!!(cur&&cur.id===p.id)}" data-buy="${i}" data-id="${p.id}" data-name="${esc(p.name)}">${esc(p.name)}<small>${esc(p.club)} · ${money(p.cost)}m · ${labNum(p.xp,1)} xP</small></button>`).join("")||`<span class="note">No match in the target list.</span>`}</div>
+        <div class="lab-lin"><input type="search" placeholder="Search the list, or type another player" data-q="${i}" value="${esc(f.dataset["q"+i]||"")}" autocomplete="off"><input type="text" placeholder="Club (if the name is shared), e.g. TOT" data-club="${i}" value="${esc(cur&&!cur.id?cur.club||"":f.dataset["c"+i]||"")}" autocomplete="off"><button type="button" class="lab-lp" data-use="${i}">Use the typed name</button></div></div>`;}).join("");
     const done=idxs.length&&idxs.every(i=>sell.get(i));
     const moves=idxs.filter(i=>sell.get(i)).map(i=>({out:{id:ids[i]},in:sell.get(i).id?{id:sell.get(i).id}:{name:sell.get(i).name,club:sell.get(i).club||undefined}}));
     const hits=Math.max(0,idxs.length-ft);
@@ -1850,15 +1844,20 @@ function labLogWire(root,D,they,team){
     const body="```json\n"+JSON.stringify({team,gw,moves})+"\n```";
     const url=`https://github.com/${LAB_REPO}/issues/new?title=${encodeURIComponent(`Transfers GW${gw} ${team}`)}&body=${encodeURIComponent(body)}`;
     const names=idxs.map(i=>`${esc(rows[i][1])} → ${sell.get(i)?esc(sell.get(i).name):"…"}`).join(", ");
-    out.innerHTML=`<p class="note" data-keep><b>${names}</b>${hits?` · <span class="neg">−${hits*4} hit</span>`:" · no hit"}</p>${done?`<a class="lab-save" href="${url}" target="_blank" rel="noopener">Save to the program (opens GitHub, tap Submit)</a><p class="note" data-keep>Log the full list of this gameweek's moves each time: a new save replaces the last one.</p>`:`<p class="note" data-keep>Choose a replacement for each player you sold.</p>`}`;
+    out.innerHTML=`<p class="note" data-keep><b>${names}</b>${hits?` · <span class="neg">−${hits*4} hit</span>`:" · no hit"}</p>${done?`<a class="lab-save" href="${url}" target="_blank" rel="noopener">Save to the program (opens GitHub, tap Submit)</a><p class="note" data-keep>Log the full list of this gameweek's moves each time: a new save replaces the last one.</p>`:`<p class="note" data-keep>Choose a replacement for each player ${W.you} sold.</p>`}`;
   };
   f.addEventListener("click",e=>{
     const sb=e.target.closest("[data-sell]"), bb=e.target.closest("[data-buy]"), ub=e.target.closest("[data-use]");
-    if(sb){ const i=Number(sb.dataset.sell); if(sell.has(i)){ sell.delete(i); sb.classList.remove("on"); } else if(sell.size<5){ sell.set(i,null); sb.classList.add("on"); } paint(); }
+    if(sb){ const i=Number(sb.dataset.sell); if(sell.has(i)){ sell.delete(i); delete f.dataset["q"+i]; delete f.dataset["c"+i]; sb.classList.remove("on"); } else if(sell.size<5){ sell.set(i,null); sb.classList.add("on"); } sb.setAttribute("aria-pressed",String(sell.has(i))); paint(); }
     else if(bb){ sell.set(Number(bb.dataset.buy),{id:Number(bb.dataset.id),name:bb.dataset.name}); paint(); }
     else if(ub){ const i=Number(ub.dataset.use), q=(f.dataset["q"+i]||"").trim(), club=(f.querySelector(`[data-club="${i}"]`)||{}).value||""; if(q){ sell.set(i,{name:q,club:club.trim()}); paint(); } }
   });
-  f.addEventListener("input",e=>{ const q=e.target.closest("[data-q]"); if(!q) return; const i=q.dataset.q; f.dataset["q"+i]=q.value; const pos=q.selectionStart; paint(); const n=f.querySelector(`[data-q="${i}"]`); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(_){} } });
+  try{ (JSON.parse(sessionStorage.getItem(SK)||"[]")||[]).forEach(x=>{ const i=ids.indexOf(x.out); if(i<0) return; sell.set(i,x.in||null); if(x.q) f.dataset["q"+i]=x.q; if(x.club) f.dataset["c"+i]=x.club; });
+    if(sameLog()) sell.clear();
+    if(sell.size){ sell.forEach((_,i)=>{ const b=f.querySelector(`[data-sell="${i}"]`); if(b){ b.classList.add("on"); b.setAttribute("aria-pressed","true"); } }); const acc=f.closest("details"); if(acc) acc.open=true; }
+    paint(); }catch(e){ console.warn("log form restore",e); }
+  f.addEventListener("input",e=>{ const cl=e.target.closest("[data-club]"); if(cl){ f.dataset["c"+cl.dataset.club]=cl.value; keep(); return; }
+    const q=e.target.closest("[data-q]"); if(!q) return; const i=q.dataset.q; f.dataset["q"+i]=q.value; const pos=q.selectionStart; paint(); const n=f.querySelector(`[data-q="${i}"]`); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(_){} } });
 }
 // ---------------------------------------------------------------- shell
 function labShell(D,opt){
@@ -1867,25 +1866,26 @@ function labShell(D,opt){
   document.body.classList.add("lab"); document.documentElement.classList.add("lab-html");
   const root=document.createElement("div"); root.id="lab";
   const tabs=[["live","Live",LAB_SVG.live],["plan","Plan",LAB_SVG.plan],["target","Target",LAB_SVG.target],["more","More",LAB_SVG.more]];
-  const C=labCaptainPanel(D,they), Tr=labTransfer(D);
+  const C=labTry("Captain",()=>labCaptainPanel(D,they))||{cap:"–",vc:"–",html:labNote("Captain")}, Tr=labTry("Transfer",()=>labTransfer(D))||{ft:"?",names:"–"};
+  const part=(name,fn)=>labSafe(name,fn), team=opt.team||(D.team||{}).name||"";
   const gw=(D.deadline||{}).next_gw;
   root.innerHTML=`<header class="lab-head"><div class="lab-brand"><span>FPL Lab</span>${LAB_SVG.flask}</div><div class="lab-team">${esc((D.team||{}).name||opt.team||"")}</div><button class="lab-ibtn" aria-label="About this page" aria-expanded="false">${LAB_SVG.info}</button></header>
 <div class="lab-info" hidden></div>
 <main class="lab-main">
-<div class="lab-view" id="labLive"><div id="labLiveMain">${labLiveMain(window.FPL_LIVE,opt.team||(D.team||{}).name||"")}</div></div>
+<div class="lab-view" id="labLive"><div id="labLiveMain">${part("Live",()=>labLiveMain(window.FPL_LIVE,team))}</div></div>
 <div class="lab-view" id="labPlan"><div class="lab-top"></div>
 <div class="lab-do card"><h2>DO THIS${gw?` <span class="note">· GW${gw}</span>`:""}</h2><div class="lab-tiles">
 <button class="lab-tile cap" data-p="labCap" aria-expanded="false"><span class="lab-ic">${LAB_SVG.shield}</span><span class="lab-tx"><b class="lab-tt">CAPTAIN</b><em>C <strong>${esc(C.cap)}</strong><br>VC ${esc(C.vc)}</em></span></button>
 <button class="lab-tile tr" data-p="labTr" aria-expanded="false"><span class="lab-ic">${LAB_SVG.swap}</span><span class="lab-tx"><b class="lab-tt">TRANSFER</b><em>Make up to ${esc(String(Tr.ft))} free transfer${Tr.ft===1?"":"s"}:<br>${Tr.names}</em></span></button></div>
-<div class="lab-panel" id="labCap" hidden>${C.html}</div><div class="lab-panel" id="labTr" hidden>${((D.plan||{}).transfer||{}).reason?`<p class="note">${esc(D.plan.transfer.reason)}</p>`:""}${typeof plannerCardCompact==="function"?plannerCardCompact(D):""}</div>${labDecLast(D,they)}</div>
-${labLoggedCard(D,they)}${labAcc("labLog","LOG MY TRANSFERS","Tell the program what you changed",labLogForm(D,they,opt.team||(D.team||{}).name||""))}
-${labPitch(D,they,KEY)}
-${labVsAi(D,they)}
-${labMovers(D,they)}
-${labAcc("labChips","CHIPS","View chip status and strategy",labChips(D,they))}
-${labAcc("labLeague","LEAGUE","Current standings and rivals",labLeague(D,they))}
-${labAcc("labNews","FPL NEWS","Injuries, suspensions &amp; key updates",labNews(D,they))}
-${labTemplateAcc(D,they)}
+<div class="lab-panel" id="labCap" hidden>${C.html}</div><div class="lab-panel" id="labTr" hidden>${((D.plan||{}).transfer||{}).reason?`<p class="note">${esc(D.plan.transfer.reason)}</p>`:""}${part("Transfer plan",()=>plannerCardCompact(D))}</div>${part("Last gameweek",()=>labDecLast(D,they))}</div>
+${part("Logged moves",()=>labLoggedCard(D,they))}${labAcc("labLog","LOG MY TRANSFERS",`Tell the program what ${they?"Bacalhau":"you"} changed`,part("Log my transfers",()=>labLogForm(D,they,team)))}
+${part("Team",()=>labPitch(D,they,KEY))}
+${part(they?"Bacalhau vs AI":"You vs AI",()=>labVsAi(D,they))}
+${part("Early movers",()=>labMovers(D,they))}
+${labAcc("labChips","CHIPS","View chip status and strategy",part("Chips",()=>labChips(D,they)))}
+${labAcc("labLeague","LEAGUE","Current standings and rivals",part("League",()=>labLeague(D,they)))}
+${labAcc("labNews","FPL NEWS","Injuries, suspensions &amp; key updates",part("FPL news",()=>labNews(D,they)))}
+${part("Template & differentials",()=>labTemplateAcc(D,they))}
 </div>
 <div class="lab-view" id="labTarget"></div>
 <div class="lab-view" id="labMore"></div>
@@ -1894,7 +1894,7 @@ ${labTemplateAcc(D,they)}
 <nav class="lab-bottom">${tabs.map(([id,l,ic])=>`<button data-v="${id}">${ic}<span>${l.toUpperCase()}</span></button>`).join("")}</nav>`;
   document.body.insertBefore(root,document.body.firstChild);
   try{ labTemplateWire(root,D,they); }catch(e){}
-  try{ labLogWire(root,D,they,opt.team||(D.team||{}).name||""); }catch(e){ console.warn("labLogWire",e); }
+  try{ labLogWire(root,D,they,team); }catch(e){ console.warn("labLogWire",e); }
   // PLAN: live/deadline/chip banners stay at the top
   const top=root.querySelector(".lab-top");
   ["deadlineBanner","chipAlert"].forEach(id=>{const e=document.getElementById(id); if(e) top.appendChild(e);});
@@ -1905,7 +1905,7 @@ ${labTemplateAcc(D,they)}
   const foot=document.getElementById("foot"); if(foot) info.appendChild(foot);
   info.insertAdjacentHTML("afterbegin",`<p class="note">FPL Lab for ${esc((D.team||{}).name||"")}: Plan = what to do before the next deadline, Target = players worth buying, More = every other tool (review, AI team, strategy, intel, leagues). Data refreshes automatically from FPL's public API.</p>`);
   // TARGET
-  labTargetView(D,root.querySelector("#labTarget"),they);
+  try{ labTargetView(D,root.querySelector("#labTarget"),they); }catch(e){ console.warn("section failed: Target",e); root.querySelector("#labTarget").innerHTML=labNote("Target"); }
   // MORE: every old section, grouped like the old tabs
   const more=root.querySelector("#labMore");
   const groups=(typeof TAB_GROUPS!=="undefined"?TAB_GROUPS:[]);
@@ -1921,19 +1921,19 @@ ${labTemplateAcc(D,they)}
   };
   addPage("more-pred","Predictions",`Goals, assists, clean sheets &amp; rotation for GW${esc(String((D.predictions||{}).gw||""))}`,body=>{ body.innerHTML=labPred(D); });
   if(window.FPL_CHANGELOG) addPage("more-changes","Change log",`v${esc(window.FPL_CHANGELOG.version)} · what changed and how to test it`,body=>{ body.innerHTML=labChangelog(); labChangelogWire(body); });
-  addPage("more-score","Scorecard","Model vs Target: who finds scorers better",body=>{ body.innerHTML=labScorecard(D); });
+  addPage("more-score","Scorecard","Model vs Target: who finds scorers better",body=>{ body.innerHTML=part("Scorecard",()=>labScorecard(D)); });
   if(D.decision_log||D.rule_tests) addPage("more-declog","Decision log",`${they?"Their":"Your"} moves vs the model's, scored each GW · Form · Fixtures`,body=>{ let sel="weeks"; try{sel=sessionStorage.getItem("lab:declog")||"weeks";}catch(_){} body.innerHTML=labDecPage(D,they,sel); labDecWire(body); });
   { const pg=groups.find(x=>x.id==="plan");      // a Log tab on the Plan page: recommended transfers against what was done
-    if(pg&&D.decision_log&&!pg.tabs.some(t=>t[0]==="planLog")){ const s=document.createElement("section"); s.id="planLog"; s.innerHTML=labTransferLog(D,they); document.body.appendChild(s); pg.tabs=[...pg.tabs,["planLog","Log"]]; } }
+    if(pg&&D.decision_log&&!pg.tabs.some(t=>t[0]==="planLog")){ const s=document.createElement("section"); s.id="planLog"; s.innerHTML=part("Transfer log",()=>labTransferLog(D,they)); document.body.appendChild(s); pg.tabs=[...pg.tabs,["planLog","Log"]]; } }
   groups.forEach(g=>{
     addPage("more-"+g.id,g.label,esc(g.tabs.map(t=>t[1]).join(" · ")),body=>{
       const subs=g.tabs.map(([id,label])=>[label,document.getElementById(id)]).filter(x=>x[1]);
       if(subs.length===1){ body.appendChild(subs[0][1]); return; }
       const bar=document.createElement("div"); bar.className="lab-stabs";
       const panes=subs.map(([label,s],i)=>{ const pane=document.createElement("div"); pane.className="lab-spane"; pane.hidden=i>0; pane.appendChild(s);
-        const bt=document.createElement("button"); bt.type="button"; bt.textContent=label; bt.dataset.sub=String(i); if(i===0) bt.className="on"; bar.appendChild(bt); return pane; });
+        const bt=document.createElement("button"); bt.type="button"; bt.textContent=label; bt.dataset.sub=String(i); if(i===0) bt.className="on"; bt.setAttribute("aria-pressed",String(i===0)); bar.appendChild(bt); return pane; });
       bar.addEventListener("click",e=>{ const bt=e.target.closest("button[data-sub]"); if(!bt) return; e.stopPropagation();
-        bar.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===bt)); panes.forEach((p,i)=>{p.hidden=String(i)!==bt.dataset.sub;}); });
+        bar.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===bt); x.setAttribute("aria-pressed",String(x===bt));}); panes.forEach((p,i)=>{p.hidden=String(i)!==bt.dataset.sub;}); });
       body.appendChild(bar); panes.forEach(p=>body.appendChild(p));
     });
   });
