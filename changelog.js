@@ -4,8 +4,22 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.6.3",
+  "version": "1.7.0",
   "releases": [
+    { "version": "1.7.0", "date": "2026-12-31", "title": "News page rebuilt for the phone",
+      "changes": [
+        {"area": "More > Intel > News (both dashboards)", "text": "The answers now show without tapping: injuries, who to sell or bench, captain, most likely to score, who to keep. The squad and the transfer targets are two buttons, and the long notes moved into How this works at the bottom.", "test": "Open More > Intel > News: the first screen shows injuries and the sell list. Tap Transfer targets and back; the choice is remembered."},
+        {"area": "More > Intel > News", "text": "Rows with a quote or named sites open on tap (More), because iPhones cannot hover. A yellow pill starting with But means news sites disagree with the program.", "test": "Tap a row that says More: the quote, its source and the site names appear."},
+        {"area": "More > Intel > News", "text": "Quotes no longer start with dates and comment counts, and photo captions are dropped. The goal-chance note uses the corrected record.", "test": "Open How this works: it says picks rated 35%+ averaged about 45% and scored about 35% of the time."}
+      ] },
+    { "version": "1.6.4", "date": "2026-12-31", "title": "Reliability and privacy fixes",
+      "changes": [
+        {"area": "Both dashboards (data files)", "text": "League members' real names are no longer published; only team names are used.", "test": "Open Leagues: every rival shows a team name. Bacalhau's page header starts with ID."},
+        {"area": "More > Scorecard > Probability scores", "text": "Goal, assist and goal-or-assist forecasts are scored as chances. They were expected counts, which made the model look more overconfident than it is.", "test": "Open Probability scores: goal-or-assist reads better than the base rate."},
+        {"area": "Live tab", "text": "The live updater stops after three errors in a row instead of restarting itself forever.", "test": "On a match day the Live tab updates as before."},
+        {"area": "Plan > Log my transfers", "text": "Uses the squad from the last deadline, even while that gameweek is still being played.", "test": "Log a move during a gameweek for a player you just bought: it is accepted."},
+        {"area": "Automation", "text": "AI team failures, damaged logs, missing league tables and predictions for the wrong gameweek now turn the run red. A brief Exa rate limit no longer blocks the whole month.", "test": "Actions > Refresh FPL data ends with data checks: OK."}
+      ] },
     { "version": "1.6.3", "date": "2026-12-31", "title": "News scraper: no longer loses a day of articles",
       "changes": [
         {"area": "Intel > News (both dashboards)", "text": "The news scraper read only the newest 12 Scout articles from its feed, so everything Scout published earlier in the window (for example the 30 Dec injury notes on Kudus and Hull) dropped out of the themes after about a day. It now reads older feed pages while the oldest article is still after the last deadline (at most 4 extra pages per site). Scout posts under the deadline day's date (team news at 19:15 UTC after an 18:00 deadline) were also thrown away by their URL date and are kept now. Old feed posts no longer use a full-page fetch slot.", "test": "Intel > News: the 'N sites with fresh articles' count and the sources behind a Scout theme include articles from 30 Dec, not only the last 24 hours. Actions log: '[scout] feed paging added N older item(s)' and the per-site line shows Scout 15+ read."}

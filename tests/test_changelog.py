@@ -45,9 +45,11 @@ if __name__ == "__main__":
 
 
 class NewsExaLine(unittest.TestCase):
-    def test_exa_paused_line_is_a_note_not_a_bare_list_item(self):
+    def test_exa_paused_line_sits_inside_the_how_this_works_list(self):
         s = (ROOT / "dashboard-common.js").read_text()
         i = s.index("const exaLine=")
         line = s[i:s.index("\n", i)]
-        self.assertIn('<p class="note" data-keep>Exa team news is paused', line)
-        self.assertNotIn("<li>", line)
+        self.assertIn("<li>Exa team news is paused", line)
+        foot = s[s.index("const foot="):]
+        foot = foot[:foot.index("\n")]
+        self.assertRegex(foot, r"<ul>.*\$\{exaLine\}</ul>")      # a bare <li> outside a list draws a big bullet on iPhone

@@ -936,31 +936,50 @@ function ndEt(iso){ // "Dec 29, 11:20 AM ET" from "2026-12-29T16:20Z" (DST handl
   const d=new Date(iso); if(isNaN(+d)) return "";
   return new Intl.DateTimeFormat("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).format(d)+" ET";
 }
-function ndRow(r){
-  const tags=(r.tags||[]).map(t=>`<span class="pill ${/^(Sell|Out|Avoid|Press says sell|Flagged|Bench|Sell later)$/.test(t)||/press says sell/i.test(t)?"used":/penalt|Plan|Keep|Trending/i.test(t)?"free":"mid"}">${esc(t)}</span>`).join(" ");
-  const ag=r.agree&&r.agree.label?`<span class="pill ${r.agree.fit==="differs"?"mid":r.agree.fit==="agrees"?"free":"info"} nd-ag" title="${esc((r.agree.names||[]).join(", "))}">${esc(r.agree.label)}${r.agree.fit==="agrees"?" · agrees":r.agree.fit==="differs"?" · differs":""}</span>`:"";
-  const press=r.press?`<div class="nd-p note">${esc(r.press.text)} <a href="${safeHref(r.press.url)}" target="_blank" rel="noopener">${esc(r.press.source)}</a>${r.press.published?" · "+esc(r.press.published):r.press.at_et?" · checked "+esc(r.press.at_et):""}</div>`:"";
-  const fx=r.fixture&&r.fixture!=="-"?`${esc(r.fixture)}${r.fdr!=null?" · FDR "+esc(r.fdr):""}`:"";
-  return `<li class="nd-row"><div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="note">${esc(r.club)}${r.pos?" · "+esc(r.pos):""}${fx?" · "+fx:""}</span></span><span class="nd-k">${esc(r.key)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span></div>${tags||ag?`<div class="nd-t">${tags}${ag?" "+ag:""}</div>`:""}<div class="nd-w">${esc(r.reason)}</div>${press}<div class="nd-s note">${esc(r.source)} · ${esc(r.at_et||ndEt(r.at))}</div></li>`;
+// Rows are short on purpose: name, opponent, one figure, one reason. A row with a press line or named sites opens on tap (iOS has no
+// hover). Model rows do not repeat "FPL Lab model + time"; the header gives it once. FPL's own flags keep their source and time.
+function ndWhy(t){t=String(t||"").replace(/(\(form [^)]*\))\. form [\d.]+/,"$1").replace(/\. form /g," · form ").trim(); return t.charAt(0).toUpperCase()+t.slice(1);}
+function ndFx(r){return `${esc(r.club)}${r.fixture&&r.fixture!=="-"?" · "+esc(r.fixture).replace(/ (\([HA]\))/g,"&nbsp;$1"):""}`;}
+function ndTags(r,skip){
+  const ag=r.agree&&r.agree.label?r.agree:null;
+  const tags=(r.tags||[]).filter(t=>!(ag&&/press says/i.test(t))&&!(skip||/^(Keep & start|Avoid)$/).test(t)).map(t=>`<span class="pill ${/^(Sell|Out|Avoid|Flagged|Bench|Sell later)$/.test(t)||/press says sell/i.test(t)?"used":/penalt|Plan|Keep|Trending/i.test(t)?"free":"mid"}">${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>`);
+  if(ag) tags.push(`<span class="pill nd-ag ${ag.fit==="differs"?"mid":ag.fit==="agrees"?"free":"info"}">${ag.fit==="differs"?"But ":""}${esc(ag.label)}</span>`);
+  return tags.length?`<div class="nd-t">${tags.join("")}</div>`:"";
 }
-function ndList(rows,none){return rows&&rows.length?`<ul class="nd-list">${rows.map(ndRow).join("")}</ul>`:`<p class="note nd-none" data-keep>${esc(none)}</p>`;}
-function ndSec(title,sum,body,open){return `<details class="nd-sec"${open?" open":""}><summary><span class="nd-st">${esc(title)}</span><span class="nd-sum note">${esc(sum)}</span></summary>${body}</details>`;}
-function ndGroup(label,G,isSquad){
-  const inj=G.injuries||{out:[],doubt:[]}, nOut=inj.n_out||0, nD=inj.n_doubt||0;
-  const injBody=(nOut||nD)?
-    (inj.out.length?`<h4 class="nd-sub">Confirmed out · ${nOut}</h4>${ndList(inj.out,"")}`:"")+
-    (inj.doubt.length?`<h4 class="nd-sub">Doubts · ${nD}</h4>${ndList(inj.doubt,"")}`:"")+
-    ((nOut>inj.out.length||nD>inj.doubt.length)?`<p class="note" data-keep>Showing the first ${INJ_SHOW} of each; the full list is under Injury.</p>`:"")
-    :`<p class="note nd-none" data-keep>None: no ${isSquad?"squad":"target"} player is flagged by FPL.</p>`;
-  const injSum=(nOut||nD)?[nOut?nOut+" out":"",nD?nD+" doubt"+(nD>1?"s":""):""].filter(Boolean).join(" · "):"None";
-  const cap=G.captains||[], sc=G.scorers||[], gd=G.good||[], bd=G.bad||[];
-  const goodT=isSquad?"Good · keep and start":"Good · buy", badT=isSquad?"Bad · bench or sell":"Bad · avoid";
-  return `<div class="card nd-grp"><h2>${esc(label)}</h2>`+
-    ndSec("Confirmed injuries",injSum,injBody,nOut>0)+
-    ndSec("Best captain picks",cap.length?cap.map(r=>r.name).join(", "):"None",ndList(cap,"None: no fit player with a fixture."),false)+
-    ndSec("Most likely to score",sc.length?sc.map(r=>r.name+" "+r.key).join(", "):"None",ndList(sc,"None: no player has a goal chance worth showing.")+`<p class="note" data-keep>Chance of a goal, to the nearest 5%. Penalty takers come first inside the same band.</p>`,false)+
-    ndSec("Good and bad players",gd.length+" good · "+bd.length+" bad",`<h4 class="nd-sub">${goodT}</h4>${ndList(gd,"None.")}<h4 class="nd-sub">${badT}</h4>${ndList(bd,"None.")}`,false)+
-    `</div>`;
+function ndRow(r){
+  const names=(r.agree&&r.agree.label&&r.agree.names)||[], fpl=r.source&&!/FPL Lab model/.test(r.source);
+  const press=r.press?`<p class="nd-p">${esc(r.press.text)} <a href="${safeHref(r.press.url)}" target="_blank" rel="noopener">${esc(r.press.source)}</a>${r.press.published?" · "+esc(r.press.published):r.press.at_et?" · checked "+esc(r.press.at_et):""}</p>`:"";
+  const more=press+(names.length?`<p class="nd-p">Sites: ${esc(names.join(", "))}</p>`:"");
+  const main=`<div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}</span></span><span class="nd-k">${esc(r.key)}</span></div>${ndTags(r)}<div class="nd-w">${esc(ndWhy(r.reason))}${more?' <span class="nd-more"></span>':""}</div>${fpl?`<div class="nd-s">${esc(r.source)} · ${esc(r.at_et||ndEt(r.at))}</div>`:""}`;
+  return more?`<li class="nd-row"><details class="nd-d"><summary>${main}</summary>${more}</details></li>`:`<li class="nd-row">${main}</li>`;
+}
+function ndList(rows,none){return rows&&rows.length?`<ul class="nd-list">${rows.map(ndRow).join("")}</ul>`:`<p class="nd-none" data-keep>${esc(none)}</p>`;}
+function ndSec(title,body,tone){return `<div class="nd-sec"><h3 class="nd-st${tone?" "+tone:""}">${esc(title)}</h3>${body}</div>`;}
+function ndCaps(rows){
+  if(!rows.length) return `<p class="nd-none" data-keep>No fit player with a fixture.</p>`;
+  const xp=r=>parseFloat(String(r.key||"").replace(/[^\d.]/g,"")), t=rows[0], gap=rows[1]?xp(t)-xp(rows[1]):NaN;
+  const fit=r=>(r.tags||[]).filter(x=>/fit/.test(x)).map(x=>` <span class="pill mid">${esc(x)}</span>`).join("");
+  const role=r=>(r.tags||[]).includes("Plan captain")?'<span class="nd-arm">C</span>':(r.tags||[]).includes("Plan vice")?'<span class="nd-arm v">V</span>':"";
+  return `<div class="nd-cap"><div class="nd-h"><span class="nd-n">${role(t)}<b>${esc(t.name)}</b> <span class="nd-fx">${ndFx(t)}</span>${fit(t)}</span><span class="nd-k">${esc(t.key)}</span></div><div class="nd-w">${esc(ndWhy(t.reason))}${isFinite(gap)&&gap>=.05?` · ${gap.toFixed(1)} ahead of ${esc(rows[1].name)}`:""}</div>${ndTags(t,/./)}</div>`+
+    rows.slice(1).map(r=>`<div class="nd-h nd-alt"><span class="nd-n">${role(r)}<b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}</span>${fit(r)}</span><span class="nd-k">${esc(r.key)}</span></div>`).join("");
+}
+function ndBars(rows){
+  if(!rows.length) return `<p class="nd-none" data-keep>No goal chance worth showing.</p>`;
+  return rows.map(r=>{const p=Math.max(0,Math.min(100,parseInt(String(r.key||"").replace(/\D/g,""),10)||0));
+    const tg=(r.tags||[]).map(t=>/penalt/i.test(t)?"pens":t.toLowerCase());
+    return `<div class="nd-bar"><div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}${tg.length?" · "+esc(tg.join(" · ")):""}</span></span><span class="nd-k">${p}%</span></div><i><u style="width:${p}%"></u></i></div>`;}).join("");
+}
+function ndGroup(G,isSquad){
+  const inj=G.injuries||{}, out=inj.out||[], dbt=inj.doubt||[], nOut=inj.n_out||0, nD=inj.n_doubt||0;
+  const own=typeof W!=="undefined"&&W.Your?W.Your.toLowerCase():"your";
+  const injB=(nOut||nD)?ndList(out.concat(dbt),"")+((nOut>out.length||nD>dbt.length)?`<p class="nd-none" data-keep>First ${INJ_SHOW} of each; the full list is under Injury.</p>`:"")
+    :`<p class="nd-ok" data-keep><b>✓</b> FPL flags no one ${isSquad?"in "+esc(own)+" squad":"on the target list"}</p>`;
+  const cnt=[nOut?nOut+" out":"",nD?nD+" doubt"+(nD>1?"s":""):""].filter(Boolean).join(", ");
+  const good=ndSec(isSquad?"Keep and start":"Buy",ndList(G.good,"No one stands out."),"g"), bad=ndSec(isSquad?"Sell or bench":"Avoid",ndList(G.bad,"No one."),"b");
+  return `<div class="card nd-grp">`+
+    ndSec("Injuries"+(cnt?" · "+cnt:""),injB,nOut?"b":"")+
+    (isSquad?bad+ndSec("Captain",ndCaps(G.captains||[])):good+ndSec("Captain options",ndCaps(G.captains||[])))+
+    ndSec("Most likely to score",ndBars(G.scorers||[]))+(isSquad?good:bad)+`</div>`;
 }
 const INJ_SHOW=6;
 function newsDigestHtml(D){
@@ -968,7 +987,10 @@ function newsDigestHtml(D){
   if(!ND||ND.error||!ND.groups) return `<div class="card"><h2>News</h2><p class="note" data-keep>The news digest is not available yet${ND&&ND.error?" ("+esc(ND.error)+")":""}. The next data refresh builds it.</p></div>`;
   const t=Date.parse(ND.generated_at||""), ageH=isNaN(t)?null:(Date.now()-t)/3600000;
   const warn=ageH!=null&&ageH>24?`<div class="warn">This digest was built ${Math.round(ageH)}h ago, so injuries may have changed.</div>`:"";
-  return warn+ndGroup(ndTeamLabel(),ND.groups.squad||{},true)+ndGroup("Transfer targets",ND.groups.targets||{},false);
+  let sel="squad"; try{if(sessionStorage.getItem("lab:news")==="targets") sel="targets";}catch(e){}
+  const tabs=[["squad",ndTeamLabel(),true],["targets","Transfer targets",false]];
+  return warn+`<div class="lab-stabs nd-tabs" data-keep>${tabs.map(([k,l])=>`<button type="button" data-ndtab="${k}" class="${k===sel?"on":""}" aria-pressed="${k===sel}">${esc(l)}</button>`).join("")}</div>`+
+    tabs.map(([k,,sq])=>`<div class="lab-spane" data-ndpane="${k}"${k===sel?"":" hidden"}>${ndGroup(ND.groups[k]||{},sq)}</div>`).join("");
 }
 function renderNews(){
   const N=window.FPL_NEWS||D.news||{}, ND=D.news_digest||{};
@@ -976,9 +998,17 @@ function renderNews(){
   const links=(N.links||[]).map(x=>`<a href="${safeHref(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ");
   const sites=N.sites_checked?`${N.sites_with_articles??"?"} of ${N.sites_checked} sites had fresh articles${N.sites_muted?` · ${N.sites_muted} muted`:""}`:"";
   const X=window.EXA_NEWS||{}, xs=X.status==="capped"||X.status==="paused"?X.status:"";
-  const exaLine=xs?`<p class="note" data-keep>Exa team news is paused (${xs==="capped"?"monthly search limit reached":"Exa is not accepting searches"})${X.reset_at?", resumes "+esc(exaEt(X.reset_at)):""}; no Exa lines are shown.</p>`:"";
-  const head=`<div class="card"><h2>News · GW${ND.gw||N.gw||""}</h2><div class="nd-meta"><p class="note" data-keep>Built ${esc(ND.generated_et||"-")}. Injuries are FPL's own status, chance and news line; captains, goal chances and good / bad come from the program's expected points and the Plan. Nothing here is a new model.</p><p class="note" data-keep>The pill on a row shows how many sites back a view (2+ only); hover or tap it for the site names. "agrees" or "differs" says whether that view matches the section the row is in.</p><p class="note" data-keep>Press lines (FPL sites, Exa) show only when under ${ND.fresh_hours||72} hours old and after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}; each sits under the player it names.</p><p class="note" data-keep>${stale?`The site scrape is ${newsAgeDays(N)==null?"undated":Math.round(newsAgeHours(N))+" hours old"}, so no site press is used until the next scrape.`:esc(sites||"Site scrape fresh.")}</p>${exaLine}${ND.goal_note?`<p class="note" data-keep>${esc(ND.goal_note)}</p>`:""}</div>${links?`<p class="note" data-keep>Sources: ${links}</p>`:""}</div>`;
-  document.getElementById("news").innerHTML=head+newsDigestHtml(D);
+  const exaLine=xs?`<li>Exa team news is paused (${xs==="capped"?"monthly search limit reached":"Exa is not accepting searches"})${X.reset_at?", resumes "+esc(exaEt(X.reset_at)):""}.</li>`:"";
+  const old=stale?`<p class="warn" data-keep>The site scrape is ${newsAgeDays(N)==null?"undated":Math.round(newsAgeHours(N))+" hours old"}, so no press is shown until the next one.</p>`:"";
+  const head=`<div class="nd-head"><h2>News · GW${ND.gw||N.gw||""}</h2><span>Updated ${esc(ND.generated_et||"-")}</span></div>${old}`;
+  const foot=`<details class="card nd-how" data-keep><summary>How this works</summary><ul><li>Injuries are FPL's own flags. Everything else is the program's expected points (xP) and the Plan.</li>${ND.goal_note?`<li>${esc(ND.goal_note)}</li>`:""}<li>"3 sites lean buy" means that many news sites share that view. "But" means they disagree with the section. Tap the row for names and quotes.</li><li>Press is under ${ND.fresh_hours||72} hours old and from after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}. ${stale?"":esc(sites)}</li>${exaLine}</ul>${links?`<p>Sources: ${links}</p>`:""}</details>`;
+  document.getElementById("news").innerHTML=head+newsDigestHtml(D)+foot;
+  const box=document.getElementById("news");
+  box.querySelectorAll("[data-ndtab]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.ndtab; try{sessionStorage.setItem("lab:news",k);}catch(e){}
+    box.querySelectorAll("[data-ndtab]").forEach(x=>{const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on);});
+    box.querySelectorAll("[data-ndpane]").forEach(x=>{x.hidden=x.dataset.ndpane!==k;});
+  }));
 }
 function exaEt(s){   // "Dec 31, 7:00 PM ET" from a UTC ISO string, DST handled by Intl (never a fixed offset)
   const d=new Date(s); if(isNaN(+d)) return "";
