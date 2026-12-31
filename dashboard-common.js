@@ -941,7 +941,7 @@ function ndRow(r){
   const names=(r.agree&&r.agree.label&&r.agree.names)||[], fpl=r.source&&!/FPL Lab model/.test(r.source);
   const press=r.press?`<p class="nd-p">${esc(r.press.text)} <a href="${safeHref(r.press.url)}" target="_blank" rel="noopener">${esc(r.press.source)}</a>${r.press.published?" · "+esc(r.press.published):r.press.at_et?" · checked "+esc(r.press.at_et):""}</p>`:"";
   const more=press+(names.length?`<p class="nd-p">Sites: ${esc(names.join(", "))}</p>`:"");
-  const main=`<div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}</span></span><span class="nd-k">${esc(r.key)}</span></div>${ndTags(r)}<div class="nd-w">${esc(ndWhy(r.reason))}${more?' <span class="nd-more"></span>':""}</div>${fpl?`<div class="nd-s">${esc(r.source)} · ${esc(r.at_et||ndEt(r.at))}</div>`:""}`;
+  const main=`<div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}</span></span><span class="nd-k">${esc(r.key)}</span></div>${ndTags(r)}<div class="nd-w">${esc(ndWhy(r.reason))}${more?' <span class="nd-more"></span>':""}</div>${fpl?`<div class="nd-s">${r.url?`<a href="${safeHref(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a>`:esc(r.source)}${r.at_et||!r.url?" · "+esc(r.at_et||ndEt(r.at)):""}</div>`:""}`;
   return more?`<li class="nd-row"><details class="nd-d"><summary>${main}</summary>${more}</details></li>`:`<li class="nd-row">${main}</li>`;
 }
 function ndList(rows,none){return rows&&rows.length?`<ul class="nd-list">${rows.map(ndRow).join("")}</ul>`:`<p class="nd-none" data-keep>${esc(none)}</p>`;}
@@ -960,6 +960,10 @@ function ndBars(rows){
     const tg=(r.tags||[]).map(t=>/penalt/i.test(t)?"pens":t.toLowerCase());
     return `<div class="nd-bar"><div class="nd-h"><span class="nd-n"><b>${esc(r.name)}</b> <span class="nd-fx">${ndFx(r)}${tg.length?" · "+esc(tg.join(" · ")):""}</span></span><span class="nd-k">${p}%</span></div><i><u style="width:${p}%"></u></i></div>`;}).join("");
 }
+function ndTeamNews(T){   // one site is enough here, so the source is always on the row; hidden when there is nothing to say
+  if(!T||!((T.rows||[]).length||T.note)) return "";
+  return ndSec("Team news",((T.rows||[]).length?ndList(T.rows,""):"")+(T.note?`<p class="nd-none" data-keep>${esc(T.note)}</p>`:""));
+}
 function ndGroup(G,isSquad){
   const inj=G.injuries||{}, out=inj.out||[], dbt=inj.doubt||[], nOut=inj.n_out||0, nD=inj.n_doubt||0;
   const own=typeof W!=="undefined"&&W.Your?W.Your.toLowerCase():"your";
@@ -968,7 +972,7 @@ function ndGroup(G,isSquad){
   const cnt=[nOut?nOut+" out":"",nD?nD+" doubt"+(nD>1?"s":""):""].filter(Boolean).join(", ");
   const good=ndSec(isSquad?"Keep and start":"Buy",ndList(G.good,"No one stands out."),"g"), bad=ndSec(isSquad?"Sell or bench":"Avoid",ndList(G.bad,"No one."),"b");
   return `<div class="card nd-grp">`+
-    ndSec("Injuries"+(cnt?" · "+cnt:""),injB,nOut?"b":"")+
+    ndSec("Injuries"+(cnt?" · "+cnt:""),injB,nOut?"b":"")+ndTeamNews(G.team_news)+
     (isSquad?bad+ndSec("Captain",ndCaps(G.captains||[])):good+ndSec("Captain options",ndCaps(G.captains||[])))+
     ndSec("Most likely to score",ndBars(G.scorers||[]))+(isSquad?good:bad)+`</div>`;
 }
@@ -992,7 +996,7 @@ function renderNews(){
   const exaLine=xs?`<li>Exa team news is paused (${xs==="capped"?"monthly search limit reached":"Exa is not accepting searches"})${X.reset_at?", resumes "+esc(exaEt(X.reset_at)):""}.</li>`:"";
   const old=stale?`<p class="warn" data-keep>The site scrape is ${newsAgeDays(N)==null?"undated":Math.round(newsAgeHours(N))+" hours old"}, so no press is shown until the next one.</p>`:"";
   const head=`<div class="nd-head"><h2>News · GW${ND.gw||N.gw||""}</h2><span>Updated ${esc(ND.generated_et||"-")}</span></div>${old}`;
-  const foot=`<details class="card nd-how" data-keep><summary>How this works</summary><ul><li>Injuries are FPL's own flags. Everything else is the program's expected points (xP) and the Plan.</li>${ND.goal_note?`<li>${esc(ND.goal_note)}</li>`:""}<li>"3 sites lean buy" means that many news sites share that view. "But" means they disagree with the section. Tap the row for names and quotes.</li><li>Press is under ${ND.fresh_hours||72} hours old and from after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}. ${stale?"":esc(sites)}</li>${exaLine}</ul>${links?`<p>Sources: ${links}</p>`:""}</details>`;
+  const foot=`<details class="card nd-how" data-keep><summary>How this works</summary><ul><li>Injuries are FPL's own flags. Team news comes from one site at a time and changes no numbers: Scout's predicted line-ups (only when they are about this gameweek) and injury lines FPL has not flagged. Everything else is the program's expected points (xP) and the Plan.</li>${ND.goal_note?`<li>${esc(ND.goal_note)}</li>`:""}<li>"3 sites lean buy" means that many news sites share that view. "But" means they disagree with the section. Tap the row for names and quotes.</li><li>Press is under ${ND.fresh_hours||72} hours old and from after the last deadline${ND.last_deadline_et?" ("+esc(ND.last_deadline_et)+")":""}. ${stale?"":esc(sites)}</li>${exaLine}</ul>${links?`<p>Sources: ${links}</p>`:""}</details>`;
   document.getElementById("news").innerHTML=head+newsDigestHtml(D)+foot;
   const box=document.getElementById("news");
   box.querySelectorAll("[data-ndtab]").forEach(b=>b.addEventListener("click",()=>{

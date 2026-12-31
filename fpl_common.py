@@ -466,7 +466,7 @@ _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
 _BOILERPLATE = re.compile(r"coming soon|player profile|mini-league code|ultimate guide|sign up|subscribe|newsletter|cookie|free trial|related topics|unlock all|% off|start your|membership|discount|click on the image|promo", re.I)
 
 
-def sentence_stance(sentence, key, names=None):
+def sentence_stance(sentence, key, names=None, patterns=None):
     """Stance tags for one sentence that contains the player: buy / sell / hold / captain / risk. 'not buy' flips to sell and
     'not sell' to hold; a negated captain or risk word is dropped. A cue counts only for the player it stands next to
     (`names` = names_regex of every player), so one player's news cannot leak to a neighbour in the same sentence."""
@@ -474,7 +474,7 @@ def sentence_stance(sentence, key, names=None):
     low = plain.lower()
     groups = _groups(plain, key, names)
     hits = {}
-    for tag, pat in STANCE_PATTERNS.items():
+    for tag, pat in (patterns or STANCE_PATTERNS).items():
         for m in re.finditer(pat, low):
             before = low[max(0, m.start() - 60):m.start()]
             t = tag

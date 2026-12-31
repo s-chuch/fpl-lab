@@ -49,6 +49,7 @@ on:
       - "index.html"
       - "bacalhau.html"
       - "news_scrape.py"
+      - "team_news.py"
       - "exa_news.py"
       - "check_data.py"
       - "tests/**"
@@ -179,7 +180,7 @@ jobs:
       - name: Syntax check
         if: steps.gate.outputs.run != 'false'
         run: |
-          python -m py_compile learn.py rule_tests.py review_overview.py model_scoring.py start_model.py minutes_model.py ai_chips.py news_digest.py chip_windows.py fitness.py vs_ai.py movers.py my_transfers.py log_transfers.py exa_news.py regression.py ai_review.py ai_decisions.py ai_changes.py news_llm.py news_scrape.py refresh.py fpl_common.py lab_audit.py league_tactics.py wildcard_recommend.py rec_log.py pred_track.py fixtures_external.py understat.py pl_stats.py espn_stats.py ai_team.py stamp_versions.py check_data.py fplbase.py chips.py signals.py ai_run.py planner.py live_update.py fixture_swing.py elo.py odds.py fixture_windows.py freehit_planner.py
+          python -m py_compile team_news.py learn.py rule_tests.py review_overview.py model_scoring.py start_model.py minutes_model.py ai_chips.py news_digest.py chip_windows.py fitness.py vs_ai.py movers.py my_transfers.py log_transfers.py exa_news.py regression.py ai_review.py ai_decisions.py ai_changes.py news_llm.py news_scrape.py refresh.py fpl_common.py lab_audit.py league_tactics.py wildcard_recommend.py rec_log.py pred_track.py fixtures_external.py understat.py pl_stats.py espn_stats.py ai_team.py stamp_versions.py check_data.py fplbase.py chips.py signals.py ai_run.py planner.py live_update.py fixture_swing.py elo.py odds.py fixture_windows.py freehit_planner.py
 
       - name: Pull live FPL data
         id: pull

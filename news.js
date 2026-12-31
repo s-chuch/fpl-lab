@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 19:37 UTC",
+  "generated_at": "2026-12-31 20:01 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -20,6 +20,22 @@ window.FPL_NEWS = {
       "stance": {},
       "quotes": [],
       "facts": [
+        {
+          "topic": "role",
+          "tone": "good",
+          "text": "Bruno Fernandes (\u00a311.8m) was also on target, but missed a first-half penalty.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night",
+          "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night"
+        },
+        {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "When heading Fernandes\u2019 corner onto the post, Maguire took his shot tally for the season to 25.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night",
+          "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night"
+        },
         {
           "topic": "form",
           "tone": "good",
@@ -186,10 +202,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "Owners of Maxim De Cuyper (\u00a35.9m) can also consider themselves unfortunate.",
+          "text": "Maxim De Cuyper (\u00a35.9m) is the sole defender with more.",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
-          "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night",
+          "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night"
         }
       ],
       "tone": "good"
@@ -283,7 +299,8 @@ window.FPL_NEWS = {
       "club": "MCI",
       "tags": [
         "captain talk",
-        "fade/sell"
+        "fade/sell",
+        "rotation risk"
       ],
       "id": 411,
       "verdict": "Captain candidate",
@@ -318,12 +335,28 @@ window.FPL_NEWS = {
       ],
       "facts": [
         {
+          "topic": "role",
+          "tone": "neutral",
+          "text": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
+        },
+        {
           "topic": "fixture",
           "tone": "neutral",
           "text": "Haaland failed to get on the scoresheet against Everton but the Norwegian international is still joint-top amongst all players for goals (six) over the last six Gameweeks.",
           "source": "Fix",
           "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
           "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+        },
+        {
+          "topic": "form",
+          "tone": "bad",
+          "text": "Above: Erling Haaland\u2019s xGI tally of 0.18 was also his lowest of 2026/27 so far",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-more-haaland-rest-talk-why-moyes-benched-barry",
+          "title": "FPL notes: More Haaland \u2018rest\u2019 talk + why Moyes benched Barry"
         },
         {
           "topic": "form",
@@ -336,10 +369,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "Erling Haaland (TOT) \u2014 The High-Ownership Alternative",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+          "text": "Indeed, only Erling Haaland (\u00a315.9m) beats him over the whole season (63).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night",
+          "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night"
         },
         {
           "topic": "captain",
@@ -358,7 +391,7 @@ window.FPL_NEWS = {
           "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
         }
       ],
-      "tone": "good"
+      "tone": "mixed"
     },
     {
       "text": "Havertz (ARS) \u2014 Leaning buy (1 buy mentions) \u00b7 1 of 3 sites say so \u00b7 3/3 sites with fresh articles (5 checked)",
@@ -827,10 +860,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "FPL Price Changes: Jo\u00e3o Pedro and Barnes Rise, Calafiori Falls",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+          "text": "No player, not even Harvey Barnes (\u00a36.8m), can beat that.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night",
+          "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night"
         }
       ],
       "tone": "mixed"
@@ -1067,6 +1100,459 @@ window.FPL_NEWS = {
       "tone": "bad"
     }
   ],
+  "lineups": {
+    "gw": 19,
+    "url": "https://www.fantasyfootballscout.co.uk/team-news",
+    "source": "Scout",
+    "clubs": {},
+    "read": 20
+  },
+  "fitness": [
+    {
+      "id": 77,
+      "player": "Adli",
+      "club": "BOU",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Elsewhere on the fitness front, Amine Adli (\u00a34.8m) missed out due to illness.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+      "title": "FPL notes: Hill injury boost, Tavernier a sub + Kluivert still on pens"
+    },
+    {
+      "id": 633,
+      "player": "Ahanor",
+      "club": "CRY",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Ben Chilwell (calf) remains unavailable, however, along with Jean-Philippe Mateta (hamstring), Chadi Riad (knee) and Honest Ahanor (hamstring).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 426,
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Fernandes has also created more chances than anyone else (58), and missed out on defensive contributions (DefCon) by one action.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night",
+      "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night"
+    },
+    {
+      "id": 627,
+      "player": "Barcola",
+      "club": "LIV",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Barcola limped off injured, meanwhile \u2013 more on which below.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence",
+      "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?"
+    },
+    {
+      "id": 114,
+      "player": "Boscagli",
+      "club": "BHA",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Jaouen Hadjam (\u00a34.5m) came in for Olivier Boscagli (\u00a34.5m), who missed out with a minor injury.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+      "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
+    },
+    {
+      "id": 206,
+      "player": "Chadi Riad",
+      "club": "CRY",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Ben Chilwell (calf) remains unavailable, however, along with Jean-Philippe Mateta (hamstring), Chadi Riad (knee) and Honest Ahanor (hamstring).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 280,
+      "player": "Coyle",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Among those missing through injury were Nobel Mendy (\u00a34.1m), Oliver McBurnie (\u00a35.5m), Lewie Coyle (\u00a34.0m), Matt Targett (\u00a33.8m) and Elliot Stroud (\u00a34.8m).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 543,
+      "player": "Diarra",
+      "club": "SUN",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Jocelin Ta Bi and Wilson Isidor come in for Sunderland, with Habib Diarra out injured and Nilson Angulo suspended.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
+      "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
+    },
+    {
+      "id": 581,
+      "player": "Diomande",
+      "club": "NFO",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Glasner hinted at other issues from the match, while Ousmane Diomande and Daniel Munoz missed out through illness and injury, respectively.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 116,
+      "player": "Dunk",
+      "club": "BHA",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Lewis Dunk (muscle) also remains sidelined.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 589,
+      "player": "Gourna-Douath",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Both Brooke Norton-Cuffy (\u00a33.9m) and Lucas Gourna-Douath (\u00a34.9m) also missed out after accumulating five yellow cards.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 331,
+      "player": "Gudmundsson",
+      "club": "LEE",
+      "sites": [
+        "Scout"
+      ],
+      "text": "With Gabriel Gudmundsson (\u00a34.5m) returning from injury, of course, Justin will expect to revert to centre-half duty on Friday.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 60,
+      "player": "Hill",
+      "club": "BOU",
+      "sites": [
+        "Scout"
+      ],
+      "text": "The Cherries will assess James Hill after the centre-half suffered a facial injury in the match against Crystal Palace.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 240,
+      "player": "Iroegbunam",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Based on previous updates, Oli McBurnie (thigh), Hidemasa Morita (groin), Matt Targett (ankle), Tim Iroegbunam (hamstring), Nobel Mendy (hamstring) and Elliot Matazo (knee) will remain out, while the Sunderland game may come too soon for Elliot Stroud (calf).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 214,
+      "player": "Kamada",
+      "club": "CRY",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Away from injuries, Daichi Kamada serves a one-match ban for yellow card accumulation.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 512,
+      "player": "Kudus",
+      "club": "TOT",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Among those to miss out were Mohammed Kudus (\u00a36.4m) and Sandro Tonali (\u00a35.1m).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+      "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
+    },
+    {
+      "id": 267,
+      "player": "Luki\u0107",
+      "club": "IPS",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Ipswich Town : Lukic a major doubt with a hamstring injury",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 291,
+      "player": "Matazo",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Based on previous updates, Oli McBurnie (thigh), Hidemasa Morita (groin), Matt Targett (ankle), Tim Iroegbunam (hamstring), Nobel Mendy (hamstring) and Elliot Matazo (knee) will remain out, while the Sunderland game may come too soon for Elliot Stroud (calf).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 223,
+      "player": "Mateta",
+      "club": "CRY",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Ben Chilwell (calf) remains unavailable, however, along with Jean-Philippe Mateta (hamstring), Chadi Riad (knee) and Honest Ahanor (hamstring).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 295,
+      "player": "McBurnie",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Among those missing through injury were Nobel Mendy (\u00a34.1m), Oliver McBurnie (\u00a35.5m), Lewie Coyle (\u00a34.0m), Matt Targett (\u00a33.8m) and Elliot Stroud (\u00a34.8m).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 586,
+      "player": "Mendy",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "However, Jakirovi\u0107 confirmed that Mendy faces around four weeks out with a hamstring injury.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 121,
+      "player": "Mitoma",
+      "club": "BHA",
+      "sites": [
+        "Scout"
+      ],
+      "text": "The Seagulls\u2019 head coach gave us a fresh (but familiar-sounding) update on Kaoru Mitoma (hamstring), who, although he is back in training, remains some time away from a playing comeback.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 563,
+      "player": "Morita",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Based on previous updates, Oli McBurnie (thigh), Hidemasa Morita (groin), Matt Targett (ankle), Tim Iroegbunam (hamstring), Nobel Mendy (hamstring) and Elliot Matazo (knee) will remain out, while the Sunderland game may come too soon for Elliot Stroud (calf).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 430,
+      "player": "Mount",
+      "club": "MUN",
+      "sites": [
+        "Scout"
+      ],
+      "text": "At Old Trafford, Andrey Santos replaces the sidelined Mason Mount in the only change for Manchester United.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
+      "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
+    },
+    {
+      "id": 377,
+      "player": "Munoz",
+      "club": "LIV",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Victor Munoz (\u00a36.4m) was the latest casualty of the illness sweeping the Liverpool camp, meanwhile.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-barcola-injury-wirtz-haul-szoboszlai-prospers-in-defence",
+      "title": "FPL notes: Barcola injury, Wirtz haul + Szoboszlai better in defence?"
+    },
+    {
+      "id": 201,
+      "player": "Mu\u00f1oz",
+      "club": "NFO",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Dani Munoz, which is a knock on his knee, swollen.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 483,
+      "player": "Ndoye",
+      "club": "NFO",
+      "sites": [
+        "Scout"
+      ],
+      "text": "He\u2019d already rendered Dan Ndoye (hip) a major doubt, saying that it \u201clooks like he will miss a couple of games\u201d.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 638,
+      "player": "Norton-Cuffy",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Both Brooke Norton-Cuffy (\u00a33.9m) and Lucas Gourna-Douath (\u00a34.9m) also missed out after accumulating five yellow cards.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 336,
+      "player": "Okafor",
+      "club": "LEE",
+      "sites": [
+        "Scout"
+      ],
+      "text": "\u201cOf course, there are a few question marks for Noah [Okafor] after his first start after his injury.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 573,
+      "player": "Sanchez",
+      "club": "BOU",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Alex Toth (hamstring) and Juanlu Sanchez (ankle) remain out, while Ben Gannon-Doak is still unavailable as he observes the concussion protocol.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 576,
+      "player": "Stroud",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Among those missing through injury were Nobel Mendy (\u00a34.1m), Oliver McBurnie (\u00a35.5m), Lewie Coyle (\u00a34.0m), Matt Targett (\u00a33.8m) and Elliot Stroud (\u00a34.8m).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 140,
+      "player": "S\u00e1nchez",
+      "club": "CHE",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Alex Toth (hamstring) and Juanlu Sanchez (ankle) remain out, while Ben Gannon-Doak is still unavailable as he observes the concussion protocol.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 556,
+      "player": "Targett",
+      "club": "HUL",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Among those missing through injury were Nobel Mendy (\u00a34.1m), Oliver McBurnie (\u00a35.5m), Lewie Coyle (\u00a34.0m), Matt Targett (\u00a33.8m) and Elliot Stroud (\u00a34.8m).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-hull-injury-latest-elvedis-appeal-calvert-lewins-away-form",
+      "title": "FPL notes: Hull injury latest, Elvedi\u2019s appeal + Calvert-Lewin\u2019s away form"
+    },
+    {
+      "id": 68,
+      "player": "Tavernier",
+      "club": "BOU",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Not all of their players prospered, however, with James Hill (\u00a36.0m) failing to bank clean sheet points due to injury and Marcus Tavernier (\u00a36.6m) benched.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+      "title": "FPL notes: Hill injury boost, Tavernier a sub + Kluivert still on pens"
+    },
+    {
+      "id": 455,
+      "player": "Tonali",
+      "club": "TOT",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Among those to miss out were Mohammed Kudus (\u00a36.4m) and Sandro Tonali (\u00a35.1m).",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fpl-notes-kudus-boscagli-injury-update-grosss-strong-numbers",
+      "title": "FPL notes: Kudus + Boscagli injury update, Gross\u2019s strong numbers"
+    },
+    {
+      "id": 76,
+      "player": "T\u00f3th.A",
+      "club": "BOU",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Alex Toth (hamstring) and Juanlu Sanchez (ankle) remain out, while Ben Gannon-Doak is still unavailable as he observes the concussion protocol.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-gameweek-19-team-news-thursdays-live-injury-updates",
+      "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
+    },
+    {
+      "id": 136,
+      "player": "Welbeck",
+      "club": "CHE",
+      "sites": [
+        "Scout"
+      ],
+      "text": "Danny Welbeck (\u00a35.7m) missed out with a minor issue, so up stepped teenager Chizaram Ezenwata (\u00a34.5m) for his senior debut.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-alonso-on-pedros-fitness-rogers-haul",
+      "title": "FPL notes: Alonso on Pedro\u2019s fitness, Rogers haul + set-piece joy"
+    }
+  ],
   "links": [
     {
       "name": "Fix",
@@ -1092,8 +1578,13 @@ window.FPL_NEWS = {
   "new_articles": [
     {
       "source": "Scout",
-      "title": "The \u2018mini\u2019 Scout Squad + early FPL Gameweek 19 picks",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/the-mini-scout-squad-early-fpl-gameweek-19-picks"
+      "title": "FPL notes: Rashford + Thiago haul, Rudoni fit, a mixed Bruno night",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-rashford-thiago-haul-rudoni-fit-a-mixed-bruno-night"
+    },
+    {
+      "source": "Scout",
+      "title": "Fantasy EFL Gameweek 21: Scout Picks",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/fantasy-efl-gameweek-21-scout-picks-2"
     }
   ],
   "no_new": false,
