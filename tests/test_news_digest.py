@@ -330,10 +330,20 @@ class Agreement(unittest.TestCase):
 
     def test_page_shows_the_pill_and_the_note(self):
         js = (ROOT / "dashboard-common.js").read_text()
-        row = js[js.index("function ndRow"):js.index("function ndList")]
+        row = js[js.index("function ndTags"):js.index("function ndList")]
         self.assertIn("r.agree", row)
-        self.assertIn("title=", row)
-        self.assertIn("(2+ only)", js)
+        self.assertIn("Sites: ", row)          # names open on tap: iOS has no hover
+        self.assertIn("sites lean buy", js)
+
+
+class CleanFacts(unittest.TestCase):
+    def test_comment_counter_prefix_is_removed(self):
+        t = "December 31 187 comments 31 December 2026 187 comments Harvey Barnes surged to the top."
+        self.assertEqual(nd._clean_fact(t), "Harvey Barnes surged to the top.")
+
+    def test_a_real_sentence_with_a_date_is_kept(self):
+        t = "December 31 is the date Barnes returns to training."
+        self.assertEqual(nd._clean_fact(t), t)
 
 
 def s_rows(g):

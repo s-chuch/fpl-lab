@@ -1316,7 +1316,6 @@ def analyze_leagues(boot, entry, team_id, picks_gw, deadline_passed=False, my_la
                     squad.update({
                         "entry": eid,
                         "team": r.get("entry_name"),
-                        "manager": r.get("player_name"),
                         "rank": r.get("rank"),
                         "pts": r.get("total"),
                         "me": eid == team_id,
@@ -1393,6 +1392,49 @@ def analyze_leagues(boot, entry, team_id, picks_gw, deadline_passed=False, my_la
     return out
 
 
+def load_team_recovery(boot, path):
+    """Club rest days through the shared cache file. When the fetch fails the last good result is used and the file is left alone, so a bad
+    run cannot replace it with an empty one (check_data still fails once `fetched_at` is over 8 hours old)."""
+    try:
+        cache = json.loads(path.read_text())
+        if not isinstance(cache, dict):
+            cache = {}
+    except (OSError, ValueError):
+        cache = {}
+    valid = lambda r: isinstance(r, dict) and isinstance(r.get("teams"), dict)
+    try:
+        rec = fixtures_external.get_team_recovery(boot, cache)
+        if not valid(rec):
+            raise ValueError(f"malformed recovery result: {type(rec).__name__}")
+    except Exception as e:
+        prev = cache.get("team_recovery")
+        _warn(f"main: team recovery unavailable, {'using the last good one' if valid(prev) else 'continuing without it'}: {e}")
+        return prev if valid(prev) else {"fetched_at": None, "teams": {}}
+    if rec.get("fetched_at") and rec != cache.get("team_recovery"):
+        cache["team_recovery"] = rec
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(cache, indent=2))
+        os.replace(tmp, path)
+    return rec
+
+
+PRIVATE_KEYS = {"manager", "player_name", "player_first_name", "player_last_name"}
+
+
+def strip_member_names(obj):
+    """Remove the real names of league members from a leagues structure in place (the page shows team names). Runs on what is about to be
+    written, so a section carried forward from an older data file cannot keep them either."""
+    if isinstance(obj, dict):
+        for k in PRIVATE_KEYS & obj.keys():
+            del obj[k]
+        for v in obj.values():
+            strip_member_names(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            strip_member_names(v)
+    return obj
+
+
 def main(team_id=TEAM_ID, out_path=None):
     data_file = Path(out_path) if out_path else ROOT / "data.js"
     existing = {}
@@ -1446,19 +1488,7 @@ def main(team_id=TEAM_ID, out_path=None):
         _fixtures_for(1)                      # fills fplbase's whole-season fixtures cache
         return _fixtures_cache.get("all") or []
     recovery_cache_path = ROOT / "team_recovery_cache.json"
-    try:
-        recovery_cache = json.loads(recovery_cache_path.read_text())
-    except Exception:
-        recovery_cache = {}
-    try:
-        team_recovery = fixtures_external.get_team_recovery(boot, recovery_cache)
-        if not isinstance(team_recovery, dict) or not isinstance(team_recovery.get("teams"), dict):
-            raise ValueError(f"malformed recovery result: {type(team_recovery).__name__}")
-    except Exception as e:
-        _warn(f"main: team recovery unavailable, continuing without it: {e}")
-        team_recovery = {"fetched_at": None, "teams": {}}
-    recovery_cache["team_recovery"] = team_recovery
-    recovery_cache_path.write_text(json.dumps(recovery_cache, indent=2))
+    team_recovery = load_team_recovery(boot, recovery_cache_path)
     chips_used = chips_by_half(hist)
     gws = []
     for row in hist.get("current", []):
@@ -1473,17 +1503,24 @@ def main(team_id=TEAM_ID, out_path=None):
     inputs = model_inputs(boot, (team_recovery or {}).get("teams"))
     plan = build_plan(boot, team_id, hist, chips_used, inputs)
     ds = deadline_state(boot)
-    live = build_live_value(boot, team_id, plan.get("squad_from_gw"), hist, entry, ds.get("locked_gw"))
+    # model_inputs and build_plan above stay outside section() on purpose: everything below is computed from them, so a failure stops the run
+    # (red, previous data file untouched) rather than mixing last run's squad with today's numbers.
+    live = section("live_value", build_live_value, boot, team_id, plan.get("squad_from_gw"), hist, entry, ds.get("locked_gw"))      # None = FPL's last-deadline values
     last_fin = max((e["id"] for e in boot["events"] if e.get("finished")), default=None)
     # After deadline: league picks for the locked GW. Before: ownership from provisional/latest squad GW.
     league_picks_gw = ds["locked_gw"] if ds["deadline_passed"] and ds["locked_gw"] else (plan.get("squad_from_gw") or last_fin)
     my_last_gw_pts = next((r["points"] for r in hist.get("current", []) if r.get("event") == last_fin), None)
     teams_by_id = {t["id"]: t for t in boot["teams"]}
     next_fixture_map = fixture_map(ds["next_gw"], teams_by_id) if ds["next_gw"] else None
-    leagues = analyze_leagues(boot, entry, team_id, league_picks_gw, deadline_passed=bool(ds["deadline_passed"]),
-                               my_last_gw_pts=my_last_gw_pts, last_fin_gw=last_fin, next_fixture_map=next_fixture_map)
+    def _leagues():
+        out = analyze_leagues(boot, entry, team_id, league_picks_gw, deadline_passed=bool(ds["deadline_passed"]),
+                              my_last_gw_pts=my_last_gw_pts, last_fin_gw=last_fin, next_fixture_map=next_fixture_map)
+        if not out["mini"] and (existing.get("leagues") or {}).get("mini"):
+            raise RuntimeError("no mini-league standings could be loaded")      # keeps the previous tables
+        return out
+    leagues = section("leagues", _leagues, fallback={"mini": [], "public": []})
     counts_by_league = leagues.pop("_counts_by_league", {})  # transient, not serialized into data.js
-    caps = captain_audit(boot, team_id)
+    caps = section("captain_audit", captain_audit, boot, team_id, fallback=[])
     data = existing or {}
     data["odds"] = data_odds
     if not (data_odds or {}).get("matches") and health.get("odds", {}).get("ok"):
@@ -1591,14 +1628,14 @@ def main(team_id=TEAM_ID, out_path=None):
     _by_key = {(e["web_name"], teams_by_id[e["team"]]["short_name"]): e["id"] for e in boot["elements"]}
     my_ids = {_by_key[(row[1], row[2])] for row in (plan.get("rows") or []) if (row[1], row[2]) in _by_key}
     data["set_pieces"] = section("set_pieces", build_set_pieces, boot, my_ids, fallback={"rows": []})
-    data["news_players"] = section("news_players", build_news_players, boot, ds, teams_by_id, inputs, load_fresh_themes(ROOT),
-                                   [x["name"] for x in (tac.get("they_share") or [])], my_ids, fallback={})
+    data["news_players"] = section("news_players", lambda: build_news_players(boot, ds, teams_by_id, inputs, load_fresh_themes(ROOT),
+                                   [x["name"] for x in (tac.get("they_share") or [])], my_ids), fallback={})
     # Injury list: drop players who left and the near-zero-ownership rows, except anyone yours, held by a rival in any of the
     # leagues, or in the news (the league table above was built from the full list first).
     _keep = {int(k) for k in (data.get("news_players") or {}) if str(k).isdigit()}
     for _c in counts_by_league.values():
         _keep |= {int(k) for k in ((_c or {}).get("rival_owners") or {})}
-    data["injury_watch"] = trim_injury_watch(data["injury_watch"], _keep)
+    data["injury_watch"] = section("injury_trim", trim_injury_watch, data["injury_watch"], _keep, key="injury_watch", fallback={"rows": []})
     data["elite"] = section("elite", build_elite_ownership, boot, ds.get("locked_gw"), fallback={})
     _elite = data["elite"] or {}
     for _h in ((data["targets"].get("horizons") or {}).values()):
@@ -1608,12 +1645,12 @@ def main(team_id=TEAM_ID, out_path=None):
                 _r["elite_pct"] = round(100 * (_elite["own"].get(str(_eid)) or _elite["own"].get(_eid) or 0) / _elite["n"])
 
     watch_filename = "bacalhau-wildcard.js" if "bacalhau" in data_file.name else "shaaland-wildcard.js"
-    watch = fpl_common.load_js_object(ROOT / watch_filename)
+    watch = section("wildcard_watch", fpl_common.load_js_object, ROOT / watch_filename, fallback={}) or {}
     watch_names = {p.get("name") for p in (watch.get("xi") or []) + (watch.get("bench") or []) if p.get("name")}
     watch_names |= {f'{r["name"]}|{r["club"]}' if r.get("club") else r["name"] for r in wc_top3}
     data["price_radar"] = section("price_radar", build_price_radar, boot, team_id, plan.get("squad_from_gw"), extra_names=watch_names, exclude=owned, fallback={"squad": [], "watch": []})
     trend_rows = (data["price_radar"].get("squad") or []) + (data["price_radar"].get("watch") or [])
-    data["price_trend"] = build_price_trend(prev_price_trend, trend_rows, today_et, event=current_event(boot))
+    data["price_trend"] = section("price_trend", lambda: build_price_trend(prev_price_trend, trend_rows, today_et, event=current_event(boot)), fallback={})
     # --- everything below needs every signal above: news, elite ownership, price momentum, set pieces, rivals ---
     _mode = "chase"
     _rank = tac.get("you_rank")
@@ -1622,8 +1659,9 @@ def main(team_id=TEAM_ID, out_path=None):
     elif _rank is not None and _rank > 3:
         _mode = "climb"
     _lc = counts_by_league.get(125784) or {}
-    signals = section("transfer_signals", build_transfer_signals, boot, load_fresh_themes(ROOT), data.get("elite"),
-                      {"counts": _lc.get("counts") or {}, "n": _lc.get("n"), "mode": _mode}, data.get("set_pieces"), fallback={}) or {}
+    # key="_none": data["transfer_signals"] only holds a summary, so on failure the signals are empty, not that summary
+    signals = section("transfer_signals", lambda: build_transfer_signals(boot, load_fresh_themes(ROOT), data.get("elite"),
+                      {"counts": _lc.get("counts") or {}, "n": _lc.get("n"), "mode": _mode}, data.get("set_pieces")), key="_none", fallback={}) or {}
     _elo = {}
     def _elo_ratings():
         _elo.update(__import__("elo").fetch_ratings(boot, cache_path=str(ROOT / "elo_cache.json")))
@@ -1638,7 +1676,7 @@ def main(team_id=TEAM_ID, out_path=None):
     # Buy/Sell fixture windows and rest-days rotation flags (fixture_windows.py), same on both dashboards.
     import fixture_windows
     data["fixture_windows"] = section("fixture_windows", fixture_windows.build_fixture_windows, data.get("swing"), fallback={})
-    data["rest_days"] = section("rest_days", fixture_windows.build_rest_days, boot, _all_fixtures(), data.get("swing"), fallback={})
+    data["rest_days"] = section("rest_days", lambda: fixture_windows.build_rest_days(boot, _all_fixtures(), data.get("swing")), fallback={})
     # Second-half chip windows (chip_windows.py): advisory only, read by the Chips cards and by nothing that decides.
     import chip_windows
     data["chip_windows"] = section("chip_windows", chip_windows.build_chip_windows, (data.get("strategy") or {}).get("chips"), data.get("swing"), ds["next_gw"], fallback={})
@@ -1723,7 +1761,7 @@ def main(team_id=TEAM_ID, out_path=None):
         import model_scoring, pred_track           # Brier / log loss / calibration on the saved logs (pure; never raises)
         return model_scoring.build(pred_track.load(pred_track.PLAYER_FILE), pred_track.load(pred_track.log_path(data_file)))
     data["model_scoring"] = section("model_scoring", _model_scoring, fallback={})
-    data["ai_team"] = run_ai_team(data, boot, team_id, ds, chips_used, gws, teams_by_id, team_recovery.get("teams"), hist, inputs, signals)
+    data["ai_team"] = section("ai_team", run_ai_team, data, boot, team_id, ds, chips_used, gws, teams_by_id, team_recovery.get("teams"), hist, inputs, signals)
     data["pred_log"] = section("pred_log", update_pred_log, data.get("pred_log"), ds, boot, plan, data.get("ai_team"), fallback={})
     data["planner"] = section("planner", run_planner, boot, team_id, ds, hist, chips_used, data.get("team") or {}, teams_by_id, inputs, signals, fallback={})
     _pl = data.get("planner") or {}
@@ -1758,7 +1796,10 @@ def main(team_id=TEAM_ID, out_path=None):
             "current_gw": ds["current_gw"],
             "picks_unlocked": ds["picks_unlocked"],
         },
-        "team": {**(existing.get("team") or {}), "id": entry["id"], "name": entry["name"], "manager": f"{entry.get('player_first_name','')} {entry.get('player_last_name','')}".strip(), "overall_points": entry.get("summary_overall_points"), "overall_rank": entry.get("summary_overall_rank"), "bank": (live["bank"] if live else entry.get("last_deadline_bank", 0) / 10), "value": entry.get("last_deadline_value", 0) / 10, "live_value": (live["squad_value"] if live else entry.get("last_deadline_value", 0) / 10)},
+        "team": {**{k: v for k, v in (existing.get("team") or {}).items() if k not in PRIVATE_KEYS}, "id": entry["id"], "name": entry["name"],
+                 # only the owner's own dashboard carries a person's name; the other team is somebody else's
+                 **({"manager": f"{entry.get('player_first_name','')} {entry.get('player_last_name','')}".strip()} if team_id == TEAM_ID else {}),
+                 "overall_points": entry.get("summary_overall_points"), "overall_rank": entry.get("summary_overall_rank"), "bank": (live["bank"] if live else entry.get("last_deadline_bank", 0) / 10), "value": entry.get("last_deadline_value", 0) / 10, "live_value": (live["squad_value"] if live else entry.get("last_deadline_value", 0) / 10)},
         "history": hist.get("past", []),
         "chips_official": {k: chips_used.get(k) for k in CHIP_KEYS} | {k + "_h2": chips_used[k + "_h2"] for k in CHIP_KEYS if chips_used.get(k + "_h2")},
         "gameweeks": gws,
@@ -1796,6 +1837,8 @@ def main(team_id=TEAM_ID, out_path=None):
         view = MT.build_view({**entry, "gw": gw}, ids, vals, (_rl or {}).get(f"gw{gw}"), ft, ai_team.pick_xi)
         return view
     data["logged_transfers"] = section("logged_transfers", _logged_transfers, fallback=None)
+    if (data["logged_transfers"] or {}).get("gw") != ds["next_gw"]:
+        data["logged_transfers"] = None        # a failed section keeps its previous value: never one from an earlier gameweek
     def _vs_ai():
         """Plan tab "You vs AI": captain gap, players only one side holds, close bench calls, multiplier cuts (vs_ai.py)."""
         import ai_team, vs_ai
@@ -1855,6 +1898,7 @@ def main(team_id=TEAM_ID, out_path=None):
         return review_overview.build(data)
     data["captain_board"] = section("captain_ai", lambda: add_ai_to_captain_board(data.get("captain_board") or {}, data.get("ai_team")), key="captain_board", fallback=data.get("captain_board") or {})
     data["review_overview"] = section("review_overview", _review_overview, fallback=None)
+    strip_member_names(data["leagues"])
     data["_health"] = health
     tmp = data_file.with_name(data_file.name + ".tmp")
     tmp.write_text("window.FPL_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")

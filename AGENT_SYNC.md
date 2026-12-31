@@ -18,6 +18,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
+- **v1.7.0 News layout + v1.6.5 reliability.** Claude QA: Chromium and Playwright WebKit at 390 / 320 px on both pages. Not covered: Safari on a real iPhone (tap a More row, switch My squad / Transfer targets), and the live workflow on a real match day (it should stop after the last match).
 - **v1.6.4 review fixes (PR open, needs Shawn's go-ahead).** Not covered by Claude's QA (no WebKit): iPhone WebKit 390×844 on both pages: Shaaland Plan > Next 2 GWs 'Do this' card (league rank, chips line) and the 'WC names' counts. After merge: refresh green, no failed `_health`; Bacalhau AI GW20 plan starts with the same free transfers as GW19. The other review findings are not fixed yet.
 - **v1.6.3 news scraper (same PR as v1.6.2).** After the first refresh on `main`: the "Pull news" log should show more Scout articles inside the window than the 12-item feed holds, and no site error. Nothing visual to check.
 - **v1.6.2 News agreement pill (PR from `claude/v1.6.2-news-agreement`).** Chromium QA done at 390 / 320 px on both pages; NOT covered: real iPhone WebKit 390x844. Please check on both pages: (1) pills under player names in Intel > News (e.g. `3 sites lean buy · agrees`), yellow `differs` never on a Good row backed by buy; (2) the pill wraps and does not overflow at 320 px; (3) the note at the top mentions the pill (2+ only); (4) More > Change log shows 1.6.2.
@@ -28,6 +29,8 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
+- Dec 31, 2026 · Claude · v1.7.0 + v1.6.5 (PR #21): News page shows answers first; reliability fixes; real names removed from the data files.
+- Dec 31, 2026 · Claude · v1.6.1-1.6.3 (PR #19, merged): Exa paused line styled as a note, agreement pill on News rows, Scout feed paging so deadline-day and older posts are not missed.
 - Dec 31, 2026 · Claude · v1.6.4 (PR open): 'Do this' card built from data, owners counted from league squads (no news-driven Wildcard), AI no extra free transfer after FH/WC, wildcard recompute failure no longer drops a refresh, Triple Captain line while in play.
 - Dec 31, 2026 · Claude · v1.6.1-1.6.3 (one PR, open): Exa paused line styled as a note, agreement pill on News rows, Scout feed paging so deadline-day and older posts are not missed.
 - Dec 31, 2026 · Claude · v1.6.0 (PR #15, merged): Intel > News rebuilt as My squad / Transfer targets (`news_digest.py`: injuries, captains, goal chances, good / bad), Plan FPL NEWS shows My squad highlights, freshness 72h and last deadline, same-surname split, Bacalhau wording via the `W` table.

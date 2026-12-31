@@ -48,6 +48,7 @@ MONTH_CAP = 600            # hard cap per month (free credit is ~$10, a search c
 SAFETY_MARGIN = 5          # never plan to use the last few searches of the month
 DEADLINE_MAX_SEARCHES = 8  # per run when the next gameweek deadline is within DEADLINE_HOURS (still bounded by the month guard)
 DEADLINE_HOURS = 24
+RATE_BLOCK_HOURS = 3       # a plain 429 (too many requests) pauses searching this long; only 402 / a quota or credit message blocks the month
 CACHE_HOURS = 11           # twice-daily crons (12h apart) both search; push / dispatched runs inside the window do not
 RECENT_DAYS = 3
 MAX_SNIPPET = 220
@@ -136,12 +137,19 @@ def plan_run(prev: dict, now: datetime, force: bool = False, deadline: datetime 
     `deadline` = next gameweek deadline (UTC) if known; within 24h the per-run cap is DEADLINE_MAX_SEARCHES."""
     usage = carry_counter(prev, now)
     left = MONTH_CAP - SAFETY_MARGIN - usage["searches"]
+    rate_until = rate_block_until(usage)
     if usage.get("blocked"):
         return {"action": "paused", "usage": usage, "budget": 0,
                 "reason": "Exa refused searches (limit or credit reached) earlier this month"}
     if left <= 0:
         return {"action": "capped", "usage": usage, "budget": 0,
                 "reason": f"monthly search limit reached ({usage['searches']} of {MONTH_CAP})"}
+    if rate_until and now < rate_until:
+        return {"action": "paused", "usage": usage, "budget": 0, "resumes": rate_until.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "reason": "Exa asked for fewer requests (rate limit)"}
+    if rate_until:                      # the block has run out: the run it cut short may search again without waiting for the cache window
+        usage.pop("blocked_at", None)
+        force = True
     gen = max([d for d in (parse_date(prev.get("generated_at")), parse_date(prev.get("last_attempt"))) if d] or [None],
               key=lambda d: d or datetime.min.replace(tzinfo=timezone.utc))
     if not force and gen and now - gen < timedelta(hours=CACHE_HOURS):
@@ -149,8 +157,14 @@ def plan_run(prev: dict, now: datetime, force: bool = False, deadline: datetime 
     return {"action": "search", "usage": usage, "budget": min(run_cap(deadline, now), left), "reason": ""}
 
 
-def stamp(obj: dict, status: str, reason: str, now: datetime) -> dict:
-    return {**obj, "status": status, "status_reason": reason, "reset_at": next_reset(now)}
+def rate_block_until(usage: dict) -> datetime | None:
+    """End of a rate-limit pause stored as month_usage.blocked_at, or None when there is none."""
+    at = parse_date(usage.get("blocked_at"))
+    return at + timedelta(hours=RATE_BLOCK_HOURS) if at else None
+
+
+def stamp(obj: dict, status: str, reason: str, now: datetime, resumes: str | None = None) -> dict:
+    return {**obj, "status": status, "status_reason": reason, "reset_at": resumes or next_reset(now)}
 
 
 def carry_counter(prev: dict, now: datetime) -> dict:
@@ -159,7 +173,9 @@ def carry_counter(prev: dict, now: datetime) -> dict:
     if c.get("month") == month_key(now):
         out = {"month": c["month"], "searches": int(c.get("searches") or 0), "cost_usd": float(c.get("cost_usd") or 0)}
         if c.get("blocked"):
-            out["blocked"] = True       # Exa itself said no (429 / 402) this month
+            out["blocked"] = True       # Exa itself said the quota / credit is used up this month
+        if c.get("blocked_at"):
+            out["blocked_at"] = c["blocked_at"]      # a rate limit: over after RATE_BLOCK_HOURS
         return out
     return {"month": month_key(now), "searches": 0, "cost_usd": 0.0}
 
@@ -221,13 +237,25 @@ def current_gw(boot: dict) -> int:
 
 # ---------------------------------------------------------------- Exa
 class ExaError(Exception):
-    def __init__(self, msg: str, code: int | None = None):
+    def __init__(self, msg: str, code: int | None = None, quota: bool = False):
         super().__init__(msg)
         self.code = code
+        self.quota = quota or code == 402        # the month's quota / credit is used up (not just too many requests at once)
 
     @property
     def limit(self) -> bool:
+        """Stop this run."""
         return self.code in (402, 429)
+
+
+_QUOTA = re.compile(r"\bquota\b|\bcredits?\b|\bbilling\b|\bmonthly\b", re.I)
+_RATE = re.compile(r"rate[ _-]?limit|too many requests|per (?:second|minute)|\bqps\b", re.I)
+
+
+def says_quota(body: str) -> bool:
+    """A 429 body that clearly speaks of quota or credits, and not of a request rate. Only this yes / no leaves the function: the body itself
+    is never logged or stored."""
+    return bool(_QUOTA.search(body or "")) and not _RATE.search(body or "")
 
 
 def exa_search(key: str, query: str, start: datetime, domains: list[str] | None = None, num: int = 8) -> dict:
@@ -242,7 +270,13 @@ def exa_search(key: str, query: str, start: datetime, domains: list[str] | None 
         with urllib.request.urlopen(req, timeout=40) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        raise ExaError(f"HTTP {e.code} {e.reason}", e.code) from None      # never include headers/body: nothing secret can leak
+        quota = False
+        if e.code == 429:
+            try:
+                quota = says_quota(e.read(4000).decode("utf-8", "replace"))
+            except Exception:
+                pass                    # no readable body: a plain rate limit
+        raise ExaError(f"HTTP {e.code}", e.code, quota) from None      # never include headers/body/reason text: nothing secret can leak
     except Exception as e:
         raise ExaError(type(e).__name__) from None
 
@@ -407,9 +441,9 @@ def main() -> int:
         print(f"exa_news.py: cache hit ({plan['reason']}) - no searches")
         return 0
     if plan["action"] in ("capped", "paused"):
-        print(f"exa_news.py: {plan['action']} - {plan['reason']}; resumes {next_reset(now)}; keeping previous items")
+        print(f"exa_news.py: {plan['action']} - {plan['reason']}; resumes {plan.get('resumes') or next_reset(now)}; keeping previous items")
         keep = {**prev, "month_usage": usage}
-        want = stamp(keep, plan["action"], plan["reason"], now)
+        want = stamp(keep, plan["action"], plan["reason"], now, plan.get("resumes"))
         if any(prev.get(k) != want[k] for k in ("status", "status_reason", "reset_at")):
             write_output(want)          # only when something changed: no commit churn
         return 0
@@ -424,38 +458,53 @@ def main() -> int:
         played = {}
     start = now - timedelta(days=RECENT_DAYS)
     found: dict[int, dict] = {}
-    used, cost, failed_ids = 0, 0.0, set()
-    limit_hit = None
+    used, failed_ids = 0, set()
+    limit_hit, resumes = None, None
+
+    def persist():
+        """Write the spend and the attempt straight after each search (the previous items stay), so a crash while reading a result cannot lose the count."""
+        write_output({**stamp(prev, "ok", "", now), "month_usage": usage, "last_attempt": now.strftime("%Y-%m-%dT%H:%M:%SZ")})
     # 1 general search
     queries = [(f"Premier League injury news gameweek {gw} FPL", None)]
     queries += [(f"{c['full']} {c['club']} injury fitness news", c) for c in cands[:max(budget - 1, 0)]]
     for q, c in queries[:budget]:
         used += 1
+        usage["searches"] += 1
         try:
             resp = exa_search(key, q, start, DOMAINS_TIER0)
-            cost += float((resp.get("costDollars") or {}).get("total") or 0)
+            persist()
         except ExaError as e:
+            if e.quota:
+                usage["blocked"] = True
+            elif e.limit:
+                usage["blocked_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                resumes = rate_block_until(usage).strftime("%Y-%m-%dT%H:%M:%SZ")
+            persist()
             log.warning(f"search failed ({e}): {'general' if c is None else c['name']}")
             if e.limit:                          # Exa says the plan limit is reached: stop spending, keep what we have
-                limit_hit = str(e)
-                usage["blocked"] = True
+                limit_hit = f"{e}, " + ("quota or credit used up" if e.quota else "rate limit")
                 break
             if c is not None:
                 failed_ids.add(c["id"])
             continue
+        try:
+            spent = float((resp.get("costDollars") or {}).get("total") or 0)
+        except (AttributeError, TypeError, ValueError):
+            spent = 0.0                          # the price is informational: an odd shape must not stop the run
+        if spent:
+            usage["cost_usd"] = round(usage["cost_usd"] + spent, 4)
+            persist()
         for cid, it in items_from_results(resp.get("results"), cands, now, only=c, played=played).items():
             cur = found.get(cid)
             if cur is None or it["_rank"] < cur["_rank"]:
                 found[cid] = it
-    usage["searches"] += used
-    usage["cost_usd"] = round(usage["cost_usd"] + cost, 4)
     if limit_hit and not found:
-        reason = f"Exa refused the search ({limit_hit}); the plan limit is probably reached"
-        write_output(stamp({**prev, "month_usage": usage}, "paused", reason, now))
+        reason = f"Exa refused the search ({limit_hit})"
+        write_output(stamp({**prev, "month_usage": usage, "last_attempt": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, "paused", reason, now, resumes))
         print(f"exa_news.py: paused - {reason}; previous items kept")
         return 0
     if used and len(failed_ids) >= used:
-        print("exa_news.py: every search failed - previous exa-news.js kept")
+        print("exa_news.py: every search failed - previous items kept, spend recorded")
         return 0
     # carry over a recent item for a player whose own search failed
     for it in prev.get("items") or []:
@@ -471,10 +520,10 @@ def main() -> int:
     out = {"generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "gw": gw, "searches_used": used, "last_attempt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "month_usage": usage, "note": "Display only (Exa web search); not used by the model. FPL flag shown beside each item.",
            "items": items}
-    out = stamp(out, "paused" if limit_hit else "ok", f"Exa refused a search ({limit_hit}) part-way through this run" if limit_hit else "", now)
+    out = stamp(out, "paused" if limit_hit else "ok", f"Exa refused a search ({limit_hit}) part-way through this run" if limit_hit else "", now, resumes)
     if not items and (prev.get("items")):
         # keep the old items and their generated_at (so the page can age them out), but record the spend and the attempt
-        write_output({**stamp(prev, "ok", "", now), "month_usage": usage, "last_attempt": out["generated_at"]})
+        write_output({**stamp(prev, out["status"], out["status_reason"], now, resumes), "month_usage": usage, "last_attempt": out["generated_at"]})
         print("exa_news.py: no usable results - previous items kept")
         return 0
     write_output(out)

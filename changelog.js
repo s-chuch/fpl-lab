@@ -4,8 +4,22 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.6.4",
+  "version": "1.7.0",
   "releases": [
+    { "version": "1.7.0", "date": "2026-12-31", "title": "News page rebuilt for the phone",
+      "changes": [
+        {"area": "More > Intel > News (both dashboards)", "text": "The answers now show without tapping: injuries, who to sell or bench, captain, most likely to score, who to keep. The squad and the transfer targets are two buttons, and the long notes moved into How this works at the bottom.", "test": "Open More > Intel > News: the first screen shows injuries and the sell list. Tap Transfer targets and back; the choice is remembered."},
+        {"area": "More > Intel > News", "text": "Rows with a quote or named sites open on tap (More), because iPhones cannot hover. A yellow pill starting with But means news sites disagree with the program.", "test": "Tap a row that says More: the quote, its source and the site names appear."},
+        {"area": "More > Intel > News", "text": "Quotes no longer start with dates and comment counts, and photo captions are dropped. The goal-chance note uses the corrected record.", "test": "Open How this works: it says picks rated 35%+ averaged about 45% and scored about 35% of the time."}
+      ] },
+    { "version": "1.6.5", "date": "2026-12-31", "title": "Reliability and privacy fixes",
+      "changes": [
+        {"area": "Both dashboards (data files)", "text": "League members' real names are no longer published; only team names are used.", "test": "Open Leagues: every rival shows a team name. Bacalhau's page header starts with ID."},
+        {"area": "More > Scorecard > Probability scores", "text": "Goal, assist and goal-or-assist forecasts are scored as chances. They were expected counts, which made the model look more overconfident than it is.", "test": "Open Probability scores: goal-or-assist reads better than the base rate."},
+        {"area": "Live tab", "text": "The live updater stops after three errors in a row instead of restarting itself forever.", "test": "On a match day the Live tab updates as before."},
+        {"area": "Plan > Log my transfers", "text": "Uses the squad from the last deadline, even while that gameweek is still being played.", "test": "Log a move during a gameweek for a player you just bought: it is accepted."},
+        {"area": "Automation", "text": "AI team failures, damaged logs, missing league tables and predictions for the wrong gameweek now turn the run red. A brief Exa rate limit no longer blocks the whole month.", "test": "Actions > Refresh FPL data ends with data checks: OK."}
+      ] },
     { "version": "1.6.4", "date": "2026-12-31", "title": "Fixes from the code review",
       "changes": [
         {"area": "Plan > Next 2 GWs, 'Do this' card", "text": "The league and chip lines were fixed text ('2nd, 2 behind 1st', 'All four already used') and were wrong. They now come from your league standing and the chips left in the current half, and the captain and vice match the Plan XI.", "test": "Plan > Next 2 GWs: the top card's league rank matches the League page, and from GW20 it lists all four chips as left."},

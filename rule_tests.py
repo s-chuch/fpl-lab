@@ -14,6 +14,7 @@ is gross of hits, so you = points - transfer cost). Bench Boost weeks have no be
 Fixtures of a gameweek are the matches in each player's own history for that round (so a club change or a rescheduled match cannot mislead);
 difficulty ratings are today's (FPL may have revised them during the season). This is a hindsight check on your own squads, not advice."""
 from __future__ import annotations
+import re
 import statistics
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -29,6 +30,15 @@ VARIANTS = ("both", "bench", "captain")
 RULES = ("form", "fixtures")
 CHIPS = {"bboost": "bboost", "3xc": "3xc", "freehit": "freehit", "wildcard": "wildcard"}
 API = "https://fantasy.premierleague.com/api"
+
+
+# FPL answers 400 / 403 when it is refusing or rebuilding, not because the squad does not exist: only a 404 says that. Skips stored as
+# permanent before this was fixed carry the code in their reason, so they are recognised and tried again.
+_REFUSED = re.compile(r"HTTP (?:400|403)\b")
+
+
+def _final_skip(s):
+    return not s.get("retry") and not _REFUSED.search(str(s.get("why") or ""))
 
 
 def _when(s):
@@ -155,7 +165,7 @@ def build(boot, team_id, existing=None, fetch=None):
     prev = existing if isinstance(existing, dict) and existing.get("v") == RULE_TESTS_VERSION else {}
     carried = {k: {w["gw"]: w for w in (prev.get(k) or {}).get("weeks", [])} for k in RULES}
     final = sorted(e["id"] for e in boot["events"] if e.get("finished") and e.get("data_checked"))
-    skipped = {s["gw"]: s for s in prev.get("skipped", []) if s["gw"] in final and not s.get("retry")}
+    skipped = {s["gw"]: s for s in prev.get("skipped", []) if s["gw"] in final and _final_skip(s)}
     todo = [g for g in final if not all(g in carried[k] for k in RULES) and g not in skipped]
     out_w = {k: {g: w for g, w in carried[k].items() if g in final and g not in skipped} for k in RULES}
     if todo:
@@ -182,7 +192,9 @@ def _compute(boot, team_id, todo, fetch, out_w, skipped):
             live = _live_of(fetch(f"{API}/event/{g}/live/"))
         except Exception as e:
             code = getattr(e, "code", None)
-            if code in (400, 403, 404):
+            if code in (400, 403):
+                return g, None, f"FPL refused the request (HTTP {code})", True
+            if code == 404:
                 return g, None, f"FPL has no squad for this gameweek (HTTP {code})", False
             return g, None, f"picks or live data unavailable ({type(e).__name__})", True
         picks = sorted(pk.get("picks") or [], key=lambda p: p["position"])

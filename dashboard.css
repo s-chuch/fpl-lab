@@ -655,32 +655,31 @@ li.lab-cl input{margin-top:3px;width:20px;height:20px;flex:none}
 li.lab-cl em{color:var(--muted);font-style:normal;font-size:12px}
 
 /* Intel > News digest (v1.6.0): two groups, four fold sections each; rows are name + key figure, one reason, source and ET time */
-.nd-grp{padding:12px 12px 6px}
-.nd-grp>h2{margin:0 0 6px}
-details.nd-sec{border-top:1px solid var(--line);padding:0}
-details.nd-sec>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;position:relative;padding:10px 24px 10px 0;min-height:24px}
-details.nd-sec>summary::-webkit-details-marker{display:none}
-details.nd-sec>summary::after{content:"+";position:absolute;right:2px;top:8px;color:var(--muted);font-size:18px;line-height:1}
-details.nd-sec[open]>summary::after{content:"\2212"}
-.nd-st{font-weight:700;font-size:14px}
-.nd-sum{min-width:0;overflow-wrap:anywhere}
-.nd-list{list-style:none;margin:0 0 8px;padding:0}
-.nd-row{padding:8px 0;border-top:1px dashed var(--line);min-width:0}
-.nd-row:first-child{border-top:0}
-.nd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.nd-n{min-width:0;overflow-wrap:anywhere}
-.nd-k{flex:none;font-weight:700;font-size:14px;text-align:right}
-.nd-k small{display:block;font-size:10px;font-weight:400;color:var(--muted)}
-.nd-t{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:4px}
-.nd-t .pill{font-size:10px;padding:1px 7px}
 .pill.info{background:#1d2a3a;color:#b9d2f0}
+.nd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:0 2px 10px}
+.nd-head h2{margin:0}.nd-head span{font-size:12px;color:var(--muted)}
+.nd-tabs{flex-wrap:nowrap}.nd-tabs button{flex:1;min-height:40px;font-weight:600}
+.nd-grp{padding:4px 14px 8px}
+.nd-sec{padding:12px 0 10px;border-top:1px solid var(--line)}.nd-sec:first-child{border-top:0}
+h3.nd-st{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted)}h3.nd-st.g{color:var(--green)}h3.nd-st.b{color:#FF8A7A}
+.nd-list{list-style:none;margin:0;padding:0}
+.nd-row{padding:8px 0;border-top:1px solid var(--line);min-width:0}.nd-row:first-child{border-top:0;padding-top:2px}
+.nd-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.nd-n{min-width:0;overflow-wrap:anywhere;font-size:15px}.nd-fx{font-size:12px;color:var(--muted)}
+.nd-k{flex:none;font-weight:700;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.nd-t{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px}.nd-t .pill{font-size:11px;padding:1px 8px}
 .nd-t .pill.nd-ag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
-.nd-w{font-size:13px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
-.nd-p{margin-top:3px;font-size:12px;border-left:2px solid var(--line);padding-left:8px;overflow-wrap:anywhere}
-.nd-s{margin-top:2px;font-size:11px}
-.nd-sub{margin:8px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.nd-none{margin:0 0 10px}
-.nd-meta p{margin:0 0 6px}
+.nd-w{font-size:13px;line-height:1.4;margin-top:3px;color:#B9C3D4;overflow-wrap:anywhere}
+details.nd-d>summary{list-style:none;cursor:pointer}details.nd-d>summary::-webkit-details-marker{display:none}
+.nd-more{color:var(--blue,#4C8DFF);white-space:nowrap}.nd-more::before{content:"More"}details.nd-d[open] .nd-more::before{content:"Less"}
+.nd-p{margin:6px 0 0;font-size:13px;line-height:1.4;border-left:2px solid var(--line);padding-left:8px;overflow-wrap:anywhere}
+.nd-s{margin-top:2px;font-size:12px;color:var(--muted)}
+.nd-none,.nd-ok{margin:0;font-size:13px;color:var(--muted)}.nd-ok b{color:var(--green)}
+.nd-cap{background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:4px}.nd-cap .nd-n{font-size:17px}.nd-cap .nd-k{font-size:17px}
+.nd-alt{padding:6px 12px}
+.nd-arm{display:inline-block;width:20px;height:20px;line-height:20px;margin-right:7px;border-radius:50%;background:var(--yellow);color:var(--bg);font-size:12px;font-weight:800;text-align:center}.nd-arm.v{background:var(--line);color:var(--ink)}
+.nd-bar{padding:5px 0}.nd-bar i{display:block;height:6px;margin-top:5px;border-radius:3px;background:var(--line);overflow:hidden}.nd-bar u{display:block;height:100%;border-radius:3px;background:var(--blue,#4C8DFF)}
+.nd-how{padding:12px 14px;font-size:13px;line-height:1.45;color:var(--muted)}.nd-how summary{cursor:pointer;color:var(--ink);font-weight:600}.nd-how ul{margin:8px 0;padding-left:18px}.nd-how li{margin:0 0 6px}.nd-how p{margin:0}
 #news a{color:#7db8ff}
 /* "Why the gap" has seven columns: tighten it on the narrowest phones. */
 @media (max-width:340px){.lab-gap th,.lab-gap td{padding-left:2px;padding-right:2px;font-size:.68rem;letter-spacing:0}}
