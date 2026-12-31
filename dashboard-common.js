@@ -86,6 +86,17 @@ function nextDeadline(D){
   if(isNaN(ts)) return null;
   return {gw:next.gw, ts, label:next.deadline||""};
 }
+// The one answer to "which transfers this gameweek", used by every card that states a move: the model plan's moves (planner.py), and the
+// moves you logged yourself for the same gameweek (log-transfers), which win where they exist.
+function planMoves(D){
+  const PL=D.planner||{}, s0=(PL.steps||[])[0]||{}, tr=(D.plan||{}).transfer||{};
+  const follow=(PL.steps||[]).length?(PL.recommend==="follow"&&(s0.moves||[]).length>0):!!tr.move;
+  const moves=!follow?[]:(PL.steps||[]).length?s0.moves.map(m=>({out:m.out,in:m.in})):[{out:tr.move.out,in:tr.move.inn}];
+  const V=D.logged_transfers, next=(D.deadline||{}).next_gw;
+  const mine=V&&next!=null&&V.gw===next&&(V.moves||[]).length?V:null;
+  return {follow, moves, hits:s0.hits||0, logged:mine?mine.moves.map(m=>({out:m.out,in:m.in})):null, lineup:mine?mine.lineup:null};
+}
+const movesLine=ms=>(ms||[]).map(m=>esc(m.out)+" → "+esc(m.in)).join(", ");
 function startDeadlineBanner(D, elId){
   const el=document.getElementById(elId); if(!el) return;
   const nd=nextDeadline(D);
@@ -93,9 +104,7 @@ function startDeadlineBanner(D, elId){
   let timer=null;
   const tick=()=>{
     const ms=nd.ts-Date.now();
-    const p=D.plan||{};
-    const tr=p.transfer&&p.transfer.move;
-    const move=tr?esc(tr.out)+" → "+esc(tr.inn):"";
+    const pm=planMoves(D), move=movesLine(pm.logged||pm.moves);
     const step=((D.planner||{}).steps||[])[0]||{};
     const capName=step.captain?esc(step.captain):"";
     const bits=["GW"+nd.gw];
@@ -424,10 +433,10 @@ function thisGwCard(D){
     const P=D.plan||{}, up=(P.upcoming||[]).filter(u=>!u.deadline_passed);
     const u=up[0]; if(!u) return "";
     const key="gw"+u.gw, xi=(((P.xis||{})[key]||{}).xi)||[];
-    const bare=n=>String(n).split(" (")[0];
+    const bare=n=>String(n).split(" (")[0], pm=planMoves(D);
     const cap=xi.find(n=>/ \(C\)$/.test(n)), vice=xi.find(n=>/ \(VC\)$/.test(n));
     const I=(window.planIntel&&window.planIntel(D))||{};
-    const transfer=(I.action&&!I.cleared)?`${esc(I.moveLine||"")} <span class="note">(${esc(I.ft!=null?I.ft+" FT":"")}${D.team&&D.team.bank!=null?" · bank £"+Number(D.team.bank).toFixed(1):""})</span>`:esc(((P.transfer||{}).action==="TRANSFER"&&(P.transfer||{}).move)?`${P.transfer.move.out} → ${P.transfer.move.inn}`:"Roll the free transfer");
+    const transfer=(I.action&&!I.cleared)?`${esc(I.moveLine||"")} <span class="note">(${esc(I.ft!=null?I.ft+" FT":"")}${D.team&&D.team.bank!=null?" · bank £"+Number(D.team.bank).toFixed(1):""})</span>`:(pm.logged?`Logged: ${movesLine(pm.logged)}`:movesLine(pm.moves)||"Roll the free transfer");
     const av=P.availability||{};
     const flags=xi.map(bare).filter(n=>av[n]&&(av[n].kind==="out"||av[n].kind==="doubt")).map(n=>`<span class="pill used">${esc(n)} ${esc(av[n].label||av[n].kind)}</span>`).join(" ");
     const chipRecs=(I.chipRows||[]).filter(c=>c.rec==="CONSIDER").map(c=>esc(c.label)+" (GW"+c.gw+")");
@@ -558,7 +567,8 @@ function loadLive(team){
     const el=$("liveBar"); if(el) el.innerHTML=liveBar(L,team);
     document.querySelectorAll("#labPredLive,[data-predlive]").forEach(pl=>{pl.innerHTML=labSafe("Live predictions",labPredLiveHtml);});
     if(lm) lm.innerHTML=labLiveMain(L,team);
-    try{ if(window.labRepaintAi) window.labRepaintAi(); }catch(e){ console.warn("AI results",e); } };
+    try{ if(window.labRepaintAi) window.labRepaintAi(); }catch(e){ console.warn("AI results",e); }
+    if(window.labLiveReady&&labLiveOn(L)) window.labLiveReady(); };
   const load=()=>{ at=Date.now(); const s=document.createElement("script"); s.src="live-data.js?t="+at; s.onload=()=>{ s.remove(); paint(); };
     s.onerror=()=>{ s.remove(); const lm=$("labLiveMain"); if(lm&&!window.FPL_LIVE) lm.innerHTML=`<div class="card"><h2>Live</h2><p class="note" data-keep>Live data could not be loaded. It is retried every 5 minutes.</p></div>`; }; document.head.appendChild(s); };
   const EVERY=5*60*1000;
@@ -608,7 +618,7 @@ function aiPlanCard(D,who){
   const mkP=id=>{const p=sq[id]; return {id:p.id,name:p.name,pos:p.pos,club:p.club,fix:labFix(p.fixture),xp:Number(p.xp||0),inn:insP.has(p.id)||insP.has(p.name)};};
   const pitch=labPitchHtml(D,{xi:P.xi.map(mkP),bench:P.bench.map(mkP),cap:sq[P.captain],vc:sq[P.vice],hits:P.hits||0},false);
   const why=P.squad.map(p=>`<li><span class="who">${esc(p.name)}</span><div class="detail">${esc(p.why||"")}</div></li>`).join("");
-  return `<div class="card"><h2>AI team · GW${P.gw} plan ${pill}</h2><div class="aistats"><div><span>Locks</span><b>${esc(aiWhen(P.lock_at))}</b><small>deadline ${esc(aiWhen(P.deadline))}</small></div><div><span>Formation</span><b>${esc(P.formation)}</b><small>expected ${P.xp_xi??"–"} pts</small></div><div><span>Money</span><b>£${((P.sell_value??0)+(P.bank??0)).toFixed(1)}m</b><small>bank £${(P.bank??0).toFixed(1)}m</small></div></div>${(A.chips_available||[]).length?`<p class="note" data-keep>Chips: ${esc(chips)}</p>`:""}<h3>${P.chip==="freehit"?"Free Hit squad · this gameweek only, the old squad comes back":P.chip==="wildcard"?"Wildcard · squad changes (no hit)":`Planned transfers · ${P.ft_before??0} free`}</h3>${moves}</div><div class="card"><h2>GW${P.gw} squad · captain C, vice V</h2>${pitch}<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out · bench in auto-sub order</p><details class="fold"><summary>How this works</summary><ul class="legend-list"><li>Started as a copy of ${who==="you"?"your":esc(who||"your")+"'s"} GW${A.cloned_from_gw??"?"} team (same players at the prices paid, bank, free transfers, chips and points) and plays independently from GW${A.start_gw??"?"} on</li><li>It makes its moves 12h before the deadline and shows them here before then</li><li>xP = expected points for GW${P.gw}: FPL's form/expected points, our xG/xA model, minutes security, the fixture and availability, plus Understat chance volume</li><li>Money follows FPL's rules: players are sold at their purchase price plus half of any profit (rounded down to 0.1m) and bought at today's price; prices are re-read every refresh and the buys lock in at the lock-time price</li><li>Squad score also weights the next gameweek's fixture so it avoids short-lived picks; transfers must beat a threshold (free moves +0.6, a −4 hit needs +5.5)</li></ul></details><details class="fold"><summary><h3>Why each pick</h3></summary><ul class="chiplist">${why}</ul></details></div>`;
+  return `<div class="card"><h2>AI team · GW${P.gw} plan ${pill}</h2><div class="aistats"><div><span>Locks</span><b>${esc(aiWhen(P.lock_at))}</b><small>deadline ${esc(aiWhen(P.deadline))}</small></div><div><span>Formation</span><b>${esc(P.formation)}</b><small>expected ${P.xp_xi??"–"} pts</small></div><div><span>Money</span><b>£${((P.sell_value??0)+(P.bank??0)).toFixed(1)}m</b><small>bank £${(P.bank??0).toFixed(1)}m</small></div></div>${(A.chips_available||[]).length?`<p class="note" data-keep>Chips: ${esc(chips)}</p>`:""}<h3>${P.chip==="freehit"?"Free Hit squad · this gameweek only, the old squad comes back":P.chip==="wildcard"?"Wildcard · squad changes (no hit)":`Planned transfers · ${P.ft_before??0} free`}</h3>${moves}</div><div class="card"><h2>GW${P.gw} squad · captain C, vice V</h2>${pitch}<p class="note lab-legend"><i class="b c">C</i> captain <i class="b v">V</i> vice <i class="b in">IN</i> planned transfer in <i class="b star">★</i> top-3 xP <i class="b warn">⚠</i> doubtful <i class="b warn out">✕</i> out · bench in auto-sub order</p><details class="fold"><summary>How this works</summary><ul class="legend-list"><li>Started as a copy of ${who==="you"?"your":esc(who||"your")+"'s"} GW${A.cloned_from_gw??"?"} team (same players at the prices paid, bank, free transfers, chips and points) and plays independently from GW${A.start_gw??"?"} on</li><li>It makes its moves 12h before the deadline and shows them here before then</li><li>xP = expected points for GW${P.gw}: FPL's form/expected points, our xG/xA model, minutes security, the fixture and availability, plus Understat chance volume</li><li>Money follows FPL's rules: players are sold at their purchase price plus half of any profit (rounded down to 0.1m) and bought at today's price; prices are re-read every refresh and the buys lock in at the lock-time price</li><li>Squad score also weights the next gameweek's fixture so it avoids short-lived picks; a free move must add 1.5 expected points; a −4 hit must still be 4 points ahead over three gameweeks after paying for itself (2.5 when it replaces an injured or banned starter)</li></ul></details><details class="fold"><summary><h3>Why each pick</h3></summary><ul class="chiplist">${why}</ul></details></div>`;
 }
 function aiResultsCard(D,who){
   const A=D.ai_team; if(!A) return `<div class="card"><h2>AI team results</h2><p class="note">Nothing yet.</p></div>`;
@@ -1096,8 +1106,9 @@ const labSame=(p,c)=>!!p&&!!c&&(typeof c==="string"?p.name===c:p.id!=null&&c.id!
 function labCaptainPanel(D,they){
   const xi=((D.plan||{}).xis||{})["gw"+((D.deadline||{}).next_gw)]||{};
   const strip=n=>String(n||"").replace(/\s*\((?:C|VC)\)$/,"");
-  const cap=strip((xi.xi||[]).find(n=>/\(C\)$/.test(n)))||((D.planner||{}).steps||[{}])[0].captain||"–";
-  const vc=strip((xi.xi||[]).find(n=>/\(VC\)$/.test(n)))||"–";
+  const LG=planMoves(D).lineup||{};                                   // the squad after your logged moves decides the armband when there is one
+  const cap=LG.captain||strip((xi.xi||[]).find(n=>/\(C\)$/.test(n)))||((D.planner||{}).steps||[{}])[0].captain||"–";
+  const vc=LG.vice||strip((xi.xi||[]).find(n=>/\(VC\)$/.test(n)))||"–";
   const fx={}; ((D.plan||{}).rows||[]).forEach(r=>{fx[r[1]]=r[3];});
   const xp0=(D.planner||{}).xp0||{};
   const starters=new Set((xi.xi||[]).map(strip));
@@ -1110,7 +1121,8 @@ function labTransfer(D){
   const P=D.planner||{}, s0=(P.steps||[])[0]||{}, mv=s0.moves||[];
   const ft=P.ft??(D.strategy||{}).free_transfers??"?";
   const names=mv.length?mv.map(m=>`${esc(m.out)} → <strong>${esc(m.in)}</strong>`).join("<br>")+(s0.hits?` <span class="neg">−${4*s0.hits}</span>`:""):"Roll: bank the transfer";
-  return {ft,names};
+  const pm=planMoves(D);
+  return {ft,names,logged:pm.logged?movesLine(pm.logged):""};
 }
 // Advisory only (data.chip_windows, chip_windows.py): where blank / double gameweeks fall for each chip still held this half.
 // Nothing here feeds the transfer plan or the AI team's chip choice. W (per page) words You/Your.
@@ -1876,7 +1888,7 @@ function labShell(D,opt){
 <div class="lab-view" id="labPlan"><div class="lab-top"></div>
 <div class="lab-do card"><h2>DO THIS${gw?` <span class="note">· GW${gw}</span>`:""}</h2><div class="lab-tiles">
 <button class="lab-tile cap" data-p="labCap" aria-expanded="false"><span class="lab-ic">${LAB_SVG.shield}</span><span class="lab-tx"><b class="lab-tt">CAPTAIN</b><em>C <strong>${esc(C.cap)}</strong><br>VC ${esc(C.vc)}</em></span></button>
-<button class="lab-tile tr" data-p="labTr" aria-expanded="false"><span class="lab-ic">${LAB_SVG.swap}</span><span class="lab-tx"><b class="lab-tt">TRANSFER</b><em>Make up to ${esc(String(Tr.ft))} free transfer${Tr.ft===1?"":"s"}:<br>${Tr.names}</em></span></button></div>
+<button class="lab-tile tr" data-p="labTr" aria-expanded="false"><span class="lab-ic">${LAB_SVG.swap}</span><span class="lab-tx"><b class="lab-tt">TRANSFER</b><em>Make up to ${esc(String(Tr.ft))} free transfer${Tr.ft===1?"":"s"}:<br>${Tr.names}</em>${Tr.logged?`<em>${they?"They":"You"} logged:<br>${Tr.logged}</em>`:""}</span></button></div>
 <div class="lab-panel" id="labCap" hidden>${C.html}</div><div class="lab-panel" id="labTr" hidden>${((D.plan||{}).transfer||{}).reason?`<p class="note">${esc(D.plan.transfer.reason)}</p>`:""}${part("Transfer plan",()=>plannerCardCompact(D))}</div>${part("Last gameweek",()=>labDecLast(D,they))}</div>
 ${part("Logged moves",()=>labLoggedCard(D,they))}${labAcc("labLog","LOG MY TRANSFERS",`Tell the program what ${they?"Bacalhau":"you"} changed`,part("Log my transfers",()=>labLogForm(D,they,team)))}
 ${part("Team",()=>labPitch(D,they,KEY))}
@@ -1942,12 +1954,13 @@ ${part("Template & differentials",()=>labTemplateAcc(D,they))}
   const openPage=id=>{ const pg=document.getElementById(id); if(!pg) return; menu.hidden=true; pages.querySelectorAll(".lab-mpage").forEach(x=>x.hidden=x!==pg); window.scrollTo(0,0); };
   const closePage=()=>{ pages.querySelectorAll(".lab-mpage").forEach(x=>x.hidden=true); menu.hidden=false; window.scrollTo(0,0); };
   // view switching (top tabs and bottom nav)
-  const show=v=>{ if(!["live","plan","target","more"].includes(v)) v="plan";
+  const show=(v,keep)=>{ if(!["live","plan","target","more"].includes(v)) v="plan";
     root.querySelectorAll(".lab-view").forEach(x=>x.classList.toggle("on",x.id==="lab"+v[0].toUpperCase()+v.slice(1)));
     root.querySelectorAll("[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v); b.setAttribute("aria-current",b.dataset.v===v?"page":"false");});
-    try{localStorage.setItem(KEY,v);}catch(e){} };
+    if(!keep) try{localStorage.setItem(KEY,v);}catch(e){} };
   root.addEventListener("click",e=>{
     const b=e.target.closest("button"); if(!b||!root.contains(b)) return;
+    window.labLiveReady=null;                                         // you have moved on: do not jump back to Live
     if(b.dataset.page){ openPage(b.dataset.page); }
     else if(b.dataset.back){ closePage(); }
     else if(b.dataset.v){ if(b.dataset.v==="more"&&more.classList.contains("on")) closePage(); show(b.dataset.v); window.scrollTo(0,0); }
@@ -1956,13 +1969,17 @@ ${part("Template & differentials",()=>labTemplateAcc(D,they))}
     else if(b.classList.contains("lab-ibtn")){ info.hidden=!info.hidden; b.setAttribute("aria-expanded",String(!info.hidden)); }
   });
   let v="plan"; try{v=localStorage.getItem(KEY)||"plan";}catch(e){}
-  if(v==="live"&&!labLiveOn(window.FPL_LIVE)) v="plan";          // an empty Live tab is not where to land; the stored choice is kept for the next match day
-  show(v);
+  // An empty Live tab is not where to land. The snapshot loads after this runs, so Plan shows first, the stored choice is kept, and
+  // loadLive moves to Live once it knows a match is on (unless a button was tapped meanwhile).
+  let liveY=0;
+  const waitLive=v==="live"&&!labLiveOn(window.FPL_LIVE);
+  if(waitLive) window.labLiveReady=()=>{ window.labLiveReady=null; show("live"); setTimeout(()=>window.scrollTo(0,liveY),60); };
+  show(waitLive?"plan":v,waitLive);
   // a phone browser can keep a backgrounded tab (with its old code and data) for hours: when it comes back after 10+ minutes, reload and
   // return to the same More page and scroll position
   const loadedAt=Date.now();
   try{ const r=JSON.parse(sessionStorage.getItem("lab:resume")||"null"); sessionStorage.removeItem("lab:resume");
-    if(r&&r.page) openPage(r.page); if(r&&r.y) setTimeout(()=>window.scrollTo(0,r.y),60); }catch(_){}
+    if(r&&r.page) openPage(r.page); if(r&&r.y){ if(waitLive) liveY=r.y; else setTimeout(()=>window.scrollTo(0,r.y),60); } }catch(_){}
   document.addEventListener("visibilitychange",()=>{
     if(document.visibilityState!=="visible"||Date.now()-loadedAt<10*60*1000) return;
     if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")) return;

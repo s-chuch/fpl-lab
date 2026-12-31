@@ -10,15 +10,15 @@
 <section id="season" class="on"></section><section id="bench"></section><section id="captain"></section><section id="aiPlan"></section><section id="aiResults"></section><section id="aiDecision"></section><section id="transfers"></section>
 <section id="plan"></section><section id="wildcard"></section><section id="strategy"></section><section id="stratFixtures"></section><section id="stratPlayers"></section><section id="stratRegress"></section><section id="revRegress"></section><section id="stratDefcon"></section><section id="stratRotation"></section><section id="stratFormFdr"></section><section id="stratValue"></section><section id="stratPrice"></section><section id="stratInjury"></section><section id="target1"></section><section id="target3"></section><section id="target6"></section><section id="leagues"></section><section id="news"></section><section id="setPieces"></section><section id="fh"></section><section id="chips"></section>
 <footer id="foot"></footer>
-<script src="dashboard-common.js?v=ed6ae64c"></script>
-<script src="changelog.js?v=e0040115"></script>
+<script src="dashboard-common.js?v=38f80c7a"></script>
+<script src="changelog.js?v=3b4a96b6"></script>
 <script src="swing.js?v=d8a0883f"></script>
 <script src="windows.js?v=86ab3d94"></script>
 <script src="data.js?v=382e5d2a"></script>
 <script src="news.js?v=d0f1d518"></script>
 <script src="exa-news.js?v=dc661a6c"></script>
 <script src="freehit-view.js?v=544c4ba4"></script>
-<script src="plan-intel.js?v=fb990bc1"></script>
+<script src="plan-intel.js?v=6a6bb512"></script>
 <script src="shaaland-wildcard.js?v=a4cd7874"></script>
 <script>
 const W={"Squad":"My squad","You":"You","you":"you","Your":"Your","own":"you don't own","notown":"you do not own","ownp":"you own","players":"your players","yours":"yours","squad":"your squad","notplaying":"you're not playing","YourP":"Your"}; // wording for the shared renderers in dashboard-common.js
@@ -128,7 +128,7 @@ function renderPlan(){
     const heading=HEADING_BY_MODE[Ltac.mode]||"Vs 1st & 2nd";
     let threatBlock="";
     if(Ltac.mode==="defend"&&(Ltac.threat||[]).length){
-      threatBlock=`<ul class="note-list">${Ltac.threat.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="note">They can still use their remaining chips — you can't match a Free Hit, Bench Boost, or Triple Captain again this half.</p>`;
+      threatBlock=`<ul class="note-list">${Ltac.threat.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${(()=>{const u=(I.chipRows||[]).filter(r=>r.used).map(r=>r.label).filter((l,i,a)=>a.indexOf(l)===i); return u.length?`<p class="note">They may still hold chips you have already used this half: ${esc(u.join(", "))}.</p>`:"";})()}`;
     } else if(Ltac.mode==="climb"&&(Ltac.threat||[]).length){
       threatBlock=`<ul class="note-list">${Ltac.threat.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="note">1st and 2nd aren't this week's problem — closing the gap to the team right above you is.</p>`;
     }
@@ -144,13 +144,15 @@ function renderPlan(){
   const wildcardNote=(W&&W.chips&&W.chips.wildcard==="active")?`<div class="warn">You have Wildcard <b>active</b> for GW${W.gw} (${esc(W.status)} — captured ${esc(W.captured_at)}). See the Wildcard tab for the squad and captain call.</div>`:"";
   function doThisCard(D){
   const P=D.plan||{};
-  const tr=(P.transfer&&P.transfer.move)||null;
+  const pm=planMoves(D);
   const ft=(P.transfer&&P.transfer.ft_available)||0;
-  const move=tr?esc(tr.out)+" → "+esc(tr.inn):"No transfer";
+  const move=movesLine(pm.logged||pm.moves)||"No transfer";
+  const moveSub=pm.logged?"logged · model: "+(movesLine(pm.moves)||"roll"):ft+" free transfer"+(ft===1?"":"s");
   // Captain and vice come from the Plan's own XI for the next gameweek (the shared armband rule).
   const xi=((((P.xis||{})["gw"+P.next_gw])||{}).xi)||[];
   const marked=m=>String(xi.find(n=>String(n).endsWith(m))||"").replace(m,"");
-  const cap=marked(" (C)")||"—", vice=marked(" (VC)");
+  const LG=planMoves(D).lineup||{};                    // after your logged moves, that squad decides the armband
+  const cap=LG.captain||marked(" (C)")||"—", vice=LG.vice||marked(" (VC)");
   // Chips still held in the half the next gameweek belongs to.
   const used=D.chips_official||{}, half=(P.next_gw||0)>=20?"_h2":"";
   const left=[["wildcard","Wildcard"],["freehit","Free Hit"],["bboost","Bench Boost"],["3xc","Triple Captain"]].filter(c=>used[c[0]+half]==null).map(c=>c[1]);
@@ -163,7 +165,7 @@ function renderPlan(){
   const gap=g==null?"":g>0?" · "+g+" behind 1st":g<0?" · "+(-g)+" ahead":" · level on points";
   const league=T.you_rank==null?"":`<div class="do-row"><b>LEAGUE</b><span>${nth(T.you_rank)}${gap}</span></div>`;
   const news='<div class="do-row"><b>FPL NEWS</b><span>Open Intel for injuries and flags</span></div>';
-  return `<div class="card do-this"><h2>Do this</h2><div class="do-grid"><div class="do-tile"><span class="do-k">Captain</span><b>${esc(cap)}</b><span>${vice?"vice "+esc(vice):"this gameweek"}</span></div><div class="do-tile"><span class="do-k">Transfer</span><b>${move}</b><span>${ft} free transfer${ft===1?"":"s"}</span></div></div>${chips}${league}${news}</div>`;
+  return `<div class="card do-this"><h2>Do this</h2><div class="do-grid"><div class="do-tile"><span class="do-k">Captain</span><b>${esc(cap)}</b><span>${vice?"vice "+esc(vice):"this gameweek"}</span></div><div class="do-tile"><span class="do-k">Transfer</span><b>${move}</b><span>${moveSub}</span></div></div>${chips}${league}${news}</div>`;
 }
 document.getElementById("plan").innerHTML=`${labSafe("Do this",()=>doThisCard(D))}${labSafe("This gameweek",()=>thisGwCard(D))}${labSafe("Transfer plan",()=>plannerCardCompact(D))}${wildcardNote}${intel}${vsLead}${newsBlock}${benches}<div class="card"><h2>Fixtures</h2><p class="note">${dlHeads}</p>${injuryNote}<table><thead><tr><th>Player</th><th>Pos</th>${heads}</tr></thead><tbody>${rows}</tbody></table></div>${targetsCard}`;
 }
@@ -271,7 +273,7 @@ function renderLeagues(){
     const startDiffs=(T.you_unique||[]).map(x=>`<div class="chip ok">${esc(x.name)} · ${x.own}% owned${x.vs_a?" vs "+(T.first&&T.first.rank?"P"+T.first.rank:"1st"):""}${x.vs_b?" vs "+(T.second&&T.second.rank?"P"+T.second.rank:"2nd"):""}</div>`).join("")||`<p class="note">Nothing rare enough to call a real diff vs 1st/2nd right now.</p>`;
     const copy=(T.they_share||[]).map(x=>`<div class="chip sit">${esc(x.name)} · ${x.count}/${x.n}</div>`).join("")||`<p class="note">1st and 2nd do not share a name you lack.</p>`;
     const caps=esc((T.cap_last||[]).map(x=>x.name+" "+x.count).join(" · ")||"—");
-    const gap=T.gap_to_first==null?"":` · ${T.gap_to_first>0?"-"+T.gap_to_first:"+"+(-T.gap_to_first)} vs 1st`;
+    const gap=T.gap_to_first==null?"":T.gap_to_first>0?` · ${T.gap_to_first} behind 1st`:T.gap_to_first<0?` · ${-T.gap_to_first} ahead`:" · level on points";
     const tacHeading=T.you_rank===1?"Defend the lead":(T.you_rank!=null&&T.you_rank>3?"Climb the table":"Vs 1st & 2nd");
     mini+=`<div class="card"><h2>${esc(tacHeading)}${gap}</h2><p class="note">${T.first&&T.first.rank?"P"+T.first.rank:"1st"}: <b>${esc((T.first&&T.first.name)||"?")}</b> ${(T.first&&T.first.pts)??""}${rivalExtra(T.first)}</p><p class="note">${T.second&&T.second.rank?"P"+T.second.rank:"2nd"}: <b>${esc((T.second&&T.second.name)||"?")}</b> ${(T.second&&T.second.pts)??""}${rivalExtra(T.second)}</p><p class="note">Green = your rare picks that 1st or 2nd don't own — real differentials, low league ownership</p><div class="xi">${startDiffs}</div><p class="note">Do not copy — both ahead own these</p><div class="xi">${copy}</div><p class="note">Last captains: ${caps}</p></div>`;
     if(T.neighbors){

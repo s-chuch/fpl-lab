@@ -120,7 +120,8 @@ def build_snapshot(data, boot, now, sha=None):
         return None
     xi, bench = pick_xi(squad)
     xi_names = [p["name"] for p in xi]
-    ranked = sorted(xi, key=lambda p: -p["xp"])
+    _xv = {p["name"]: p for p in xi}
+    ranked = [_xv[n] for n in ai_team.captain_order(xi_names, _xv, "xp")]
     cap = s0.get("captain") if s0.get("captain") in xi_names else ranked[0]["name"]
     lx = (plan.get("xis") or {}).get(f"gw{gw}") or {}
     vc_plan = next((_bare(n) for n in (lx.get("xi") or []) if str(n).endswith(" (VC)")), None)

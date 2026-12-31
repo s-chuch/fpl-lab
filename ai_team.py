@@ -129,8 +129,17 @@ def captain_elite_weight():
     return e.get("cap_weight", 0.0) if e.get("cap_applied") else 0.0
 
 
+TEAM = None         # entry id of the dashboard being refreshed (set_team): each AI team is held to its own transfer record
+
+
+def set_team(team_id):
+    global TEAM
+    TEAM = None if team_id is None else str(team_id)
+
+
 def hurdle_mult():
-    t = LEARNED_DOC.get("transfers") or {}
+    # the old single `transfers` block belonged to whichever team ran last, so it is never applied
+    t = (LEARNED_DOC.get("transfers_by_team") or {}).get(TEAM) or {}
     return t.get("mult", 1.0) if t.get("applied") else 1.0
 
 

@@ -60,8 +60,9 @@ def review(plan, result, live, elite=None):
                  "bench_pts": result.get("bench_pts", 0), "autosubs": result.get("autosubs") or [],
                  "left_out": [{"name": name[i], "pts": pts(i), "xp": xp.get(i)} for i in sorted((i for i in pos if i not in xi), key=lambda i: -pts(i))[:3] if pts(i) > 0]}
     # transfers: realised against the model's expected gap for this gameweek
+    # A Free Hit / Wildcard rebuild is a set of position pairings, not moves that had to clear the transfer hurdle: they would swamp the ledger.
     tr = []
-    for m in plan.get("transfers") or []:
+    for m in ([] if plan.get("chip") in ("freehit", "wildcard") else plan.get("transfers") or []):
         a, b = m.get("in_id"), m.get("out_id")
         if a is None or b is None:
             continue
@@ -69,6 +70,7 @@ def review(plan, result, live, elite=None):
         tr.append({"in": m["in"], "out": m["out"], "pts_in": pts(a), "pts_out": pts(b), "real": pts(a) - pts(b), "pred": None if pred is None else round(pred, 2),
                    "hit": bool(m.get("hit")), "mins_in": mins(a), "mins_out": mins(b)})
     out["transfers"] = tr
+    out["chip"] = plan.get("chip")
     # biggest misses in the XI
     miss = []
     for i in xi:
