@@ -255,8 +255,53 @@ def page_title(html, url):
     return re.sub(r"\s+", " ", unescape(m.group(1))).strip()[:160]
 
 
+MAX_ARTICLE_CHARS = 40000  # safety cap; 12,000 cut the last clubs off Scout's injury round-up and a fifth of AAFPL's transfer tips
+_BLOCK = re.compile(r"(?i)</?(?:p|div|li|ul|ol|h[1-6]|br|hr|tr|td|th|table|thead|tbody|figure|figcaption|blockquote|section|dt|dd)\b[^>]*>")
+# lines that are never about a player: site adverts, comment counts, bare dates, "read more" links
+_JUNK_LINE = re.compile(r"\b(?:festive offer|premium plus|free fix app|fpl tools on the go|get live alerts|find your next gameweek move|days of premium)\b"
+                        r"|^\W*(?:read more|also read|further read|related)\b\W*:?|^\W*\d+ comments?\b"
+                        r"|^\W*(?:\d{1,2} )?(?:january|february|march|april|may|june|july|august|september|october|november|december)(?: \d{1,2})?(?:,? 20\d\d)?\W*$", re.I)
+
+
+def text_lines(html):
+    """Readable text with one line per block element. Without the breaks a heading, an advert and the first sentence of the
+    next paragraph read as one sentence, and their cue words land on whichever player it names."""
+    text = unescape(re.sub(r"<[^>]+>", " ", _BLOCK.sub("\n", re.sub(r"\s+", " ", html or ""))))
+    lines = (re.sub(r"\s+", " ", ln).strip() for ln in text.split("\n"))
+    return "\n".join(ln for ln in lines if ln and not _JUNK_LINE.search(ln))
+
+
+def _words(s):
+    return set(re.findall(r"[a-z]+|\d+", re.sub(r"\bgw\s?(?=\d)", "gameweek ", s.lower())))
+
+
+def without_title(text, title):
+    """`text` minus the lines that only repeat the headline (feed title, <title> and <h1> differ by a comma or a "+", so one
+    headline used to count three times)."""
+    tw = _words(title or "")
+    def repeats(ln):
+        w = _words(ln)
+        return len(w) >= 4 and len(w & tw) >= 0.8 * len(w)
+    return "\n".join(ln for ln in text.split("\n") if not repeats(ln))
+
+
+_GENERAL_TITLE = re.compile(r"\bresolutions?\b|\bwhat (?:it|they) (?:is|are)\b|\bhow (?:to|does|do)\b|\bexplained\b|\bbeginners?\b|\bteam names\b|\brules\b|\bglossary\b", re.I)
+_GW_NO = re.compile(r"\b(?:gw|gameweeks?)[\s-]?(\d{1,2})\b", re.I)
+
+
+def is_general(title, url, text, gw):
+    """An evergreen piece ("What is EO", "New Year's resolutions") names players as examples; it is not coverage of this
+    gameweek and must not count as a site backing a view. A headline or link naming a gameweek always counts as coverage."""
+    if _GW_NO.search(f"{title} {url}"):
+        return False
+    if _GENERAL_TITLE.search(title or ""):
+        return True
+    near = {int(gw or 1) + d for d in (-1, 0, 1)}
+    return not url_date(url) and not any(int(n) in near for n in _GW_NO.findall(text or ""))
+
+
 def article_text(html, lower=True):
-    """Title + main body text only — strip scripts/styles/nav noise for theme match."""
+    """Title + main body text only, one line per block — strip scripts/styles/nav noise for theme match."""
     if not html:
         return ""
     h = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", html)
@@ -275,10 +320,10 @@ def article_text(html, lower=True):
         if m:
             body = m.group(1)
             break
-    text = unescape(re.sub(r"<[^>]+>", " ", body))
-    text = re.sub(r"\s+", " ", text).strip()
-    result = title + " " + text
-    return (result.lower() if lower else result)[:12000]
+    if body is h:
+        body = re.sub(r"(?is)<title[^>]*>.*?</title>", " ", h)      # already in `title`
+    result = (re.sub(r"\s+", " ", title).strip() + "\n" + text_lines(body)).strip()
+    return (result.lower() if lower else result)[:MAX_ARTICLE_CHARS]
 
 
 def is_junk_url(url):
@@ -591,7 +636,6 @@ def main():
     # preserved for player-mention discovery. Articles are joined with ARTICLE_SEP
     # rather than a bare space so qualifier detection can't bleed across articles.
     blobs, links, discovered, used = {}, [], [], set()
-    title_blobs = {}  # titles of new articles weighted heavily
     feed_overrides, no_feed_sources, extra_tokens = load_site_config()
     gw_tokens = (f"gw{gw}", f"gameweek-{gw}", f"gameweek {gw}", f"/gw{gw}")
     by_source = {}
@@ -680,6 +724,7 @@ def main():
     full_texts, excerpt_only, per_source = {}, {}, {}   # per-site accounting for the run log
     new_articles = []
     drop_seen_stale, drop_junk, drop_cutoff = 0, 0, 0
+    general = []
     # Feed entries (dated, and the ones whose excerpt we want to upgrade) get the body-fetch budget before undated listing pages.
     discovered = sorted(discovered, key=lambda a: (not a.get("pub_date"), not a.get("current")))
     for art in discovered:
@@ -719,7 +764,11 @@ def main():
         per_source[art["source"]][1] += 1
         title = art.get("title") or ""
         text_blob = article_text(body_html, lower=False) if body_html else ""
-        match_blob = (title + " " + text_blob).strip()
+        if is_general(title, art["url"], text_blob, gw):
+            general.append(f"{art['source']}: {title[:70]}")
+            seen_set[art["url"]] = None
+            continue
+        match_blob = (title + "\n" + without_title(text_blob, title)).strip()
         if match_blob:
             match_blob = f"\x02{art['url']}\x03{title}\x02" + match_blob      # carries the article's link and headline with its text
         if not match_blob and body_html:
@@ -729,7 +778,6 @@ def main():
             blobs[art["source"]] = blobs.get(art["source"], "") + ARTICLE_SEP + match_blob
         if art["url"] not in seen_set:
             new_articles.append({"source": art["source"], "title": art["title"], "url": art["url"]})
-            title_blobs[art["source"]] = title_blobs.get(art["source"], "") + ARTICLE_SEP + title
         seen_set[art["url"]] = None
     print(f"news_scrape.py: filter funnel — {len(discovered)} candidates, "
           f"{drop_seen_stale} dropped (already seen / before cutoff by URL date), "
@@ -737,10 +785,9 @@ def main():
           f"{len(new_articles)} new")
     print(f"news_scrape.py: per site [read, inside the window]: {per_source}; "
           f"full text fetched {full_texts}; excerpt kept {excerpt_only}")
+    if general:
+        print(f"news_scrape.py: {len(general)} general article(s) not counted as coverage: {general}")
     seen_set = {u: None for u in seen_set if keep_seen(u, gw, cutoff)}
-    # Weight new-article titles heavily by repeating them into the blob
-    for src, tb in title_blobs.items():
-        blobs[src] = blobs.get(src, "") + ARTICLE_SEP + tb + ARTICLE_SEP + tb
     try:
         player_index = load_player_index()
     except Exception as e:

@@ -264,7 +264,7 @@ def theme_press(c, themes):
                 continue
             seen.add(k)
             facts.append({"text": t[:200], "tone": f.get("tone"), "source": f.get("source") or "", "url": f.get("url") or "", "topic": f.get("topic")})
-        names = sorted({str(n) for n in it.get("sources") or [] if n})
+        names = sorted({str(n) for n in it.get("agree_sites", it.get("sources")) or [] if n})      # the sites behind the verdict, not every site naming him
         if i in out and len(out[i]["names"]) >= len(names):
             continue                                    # the same player in both lists: keep the theme more sites back
         out[i] = {"verdict": str(it.get("verdict") or "").split(" (")[0], "sites": len(names), "facts": facts, "at": gen,
@@ -498,7 +498,7 @@ def target_good_bad(c, target_ids, buys, pool, press_t):
         tags = [f"Plan buys in GW{m['gw']}"]
         t = press_t.get(i)
         if t and t["verdict"].startswith("Leaning sell"):
-            tags.append(f"press says sell ({t['sites']} sites)")
+            tags.append(f"press says sell ({t['sites']} site{'' if t['sites'] == 1 else 's'})")
         buy.append(_row(c, i, f"xP {c.vals[i]['xp']:.1f}", f"Replaces {m['out']} in the plan: +{m['gain']} xP over {m['n']} gameweeks. " + _reason(c, i), tags))
     for r in pool:
         i = r.get("id")
