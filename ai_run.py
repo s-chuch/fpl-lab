@@ -274,7 +274,10 @@ def build_transfer_signals(boot, news=None, elite=None, league=None, set_pieces=
         w = NEWS_W.get(verdict)
         if not w:
             continue
-        sites = len(it.get("sources") or [])
+        # sites that back the verdict, not sites that merely mention him; one site alone is shown on the page but moves nothing
+        sites = len(it.get("sources") or []) if llm else len(it.get("agree_sites", it.get("sources") or []))
+        if not llm and sites < 2:
+            continue
         conf = {"high": 1.0, "medium": 0.8, "low": 0.5}.get(llm.get("confidence"), 0.7)
         scale = (1.0 if sites >= 3 else 0.6) * conf
         label = ("Claude: " if llm else "") + verdict
