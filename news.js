@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 00:57 UTC",
+  "generated_at": "2026-12-31 00:59 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -65,7 +65,7 @@ window.FPL_NEWS = {
       "tone": "neutral"
     },
     {
-      "text": "Calafiori (ARS) \u2014 Fitness or rotation doubts (2 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
+      "text": "Calafiori (ARS) \u2014 Mentioned, no clear view (1 fitness/rotation mentions) \u00b7 3/3 sites with fresh articles (5 checked)",
       "sources": [
         "Fix",
         "Ingenuity",
@@ -75,9 +75,9 @@ window.FPL_NEWS = {
       "club": "ARS",
       "tags": [],
       "id": 8,
-      "verdict": "Fitness or rotation doubts",
+      "verdict": "Mentioned, no clear view",
       "stance": {
-        "risk": 2
+        "risk": 1
       },
       "quotes": [
         {
@@ -88,15 +88,6 @@ window.FPL_NEWS = {
           ],
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
           "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
-        },
-        {
-          "source": "Scout",
-          "text": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts",
-          "stance": [
-            "risk"
-          ],
-          "url": "",
-          "title": ""
         }
       ],
       "facts": [
@@ -107,14 +98,6 @@ window.FPL_NEWS = {
           "source": "Scout",
           "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts",
           "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts"
-        },
-        {
-          "topic": "role",
-          "tone": "neutral",
-          "text": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts",
-          "source": "Scout",
-          "url": "",
-          "title": ""
         }
       ],
       "tone": "bad"
@@ -688,24 +671,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "Weds team news: Calafiori, Pedro + Tavernier benched, Wirtz starts",
-      "url": "https://www.fantasyfootballscout.co.uk/2026/12/30/weds-team-news-calafiori-tavernier-benched-wirtz-starts"
-    },
-    {
-      "source": "Ingenuity",
-      "title": "10 FPL New Year\u2019s Resolutions for a Better 2027",
-      "url": "https://ingenuityfantasy.com/game-week-tips/fpl-new-years-resolutions/"
-    },
-    {
-      "source": "Ingenuity",
-      "title": "FPL Effective Ownership (EO): What It Is and How to Use It",
-      "url": "https://ingenuityfantasy.com/game-week-tips/fpl-effective-ownership/"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],
