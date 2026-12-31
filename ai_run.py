@@ -426,7 +426,7 @@ def enrich_with_model(data, boot, ds, teams_by_id, inputs, signals):
     locked = ds.get("locked_gw")
     played = max(1, finished + (1 if locked and not events.get(locked, {}).get("finished") else 0))
     fx_by_gw = [fixture_scan(g, teams_by_id) for g in gws]
-    per_gw = [ai_team.player_values(boot, fx, {}, played, uwins, risk) for fx in fx_by_gw]
+    per_gw = [ai_team.player_values(boot, fx, {}, played, uwins, risk, ahead=k) for k, fx in enumerate(fx_by_gw)]
     by_key = {(e["web_name"], teams_by_id[e["team"]]["short_name"]): e["id"] for e in boot["elements"]}
     def xp_sum(eid, n):
         return round(sum((v.get(eid) or {}).get("xp", 0) for v in per_gw[:n]), 1)

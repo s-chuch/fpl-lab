@@ -121,6 +121,9 @@ def check(name, d):
         problems.append(f"{name}: no _health record - failed sections would go unnoticed")
     if not (d.get("leagues") or {}).get("mini"):
         problems.append(f"{name}: no mini-league tables (leagues.mini is empty)")
+    for l in (d.get("leagues") or {}).get("mini") or []:
+        if l.get("stale_since") and (_age_hours(l["stale_since"]) or 0) > 12:
+            problems.append(f"{name}: standings for {l.get('name')} have not loaded since {l['stale_since']}")
     fin_gw = (d.get("plan") or {}).get("last_finished") or 0
     for r in (d.get("decision_log") or {}).get("rows") or []:
         if r.get("status") == "frozen" and r.get("score_error") and (r.get("gw") or 99) <= fin_gw:
@@ -128,6 +131,8 @@ def check(name, d):
     for sec, h in (d.get("_health") or {}).items():
         if not h.get("ok"):
             problems.append(f"{name}: section '{sec}' failed since {h.get('since')}: {h.get('error')}")
+        elif h.get("stale") and sec != "understat":
+            print(f"::warning::{name}: {sec}: {h.get('note')}")
     problems += check_ai_squad(name, d)
     u = (d.get("_health") or {}).get("understat")
     if u and u.get("stale"):
