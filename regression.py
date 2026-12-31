@@ -85,10 +85,14 @@ def _ids(boot, xg):
 
 
 def load_log(path=LOG):
+    """{} only when the file does not exist yet; a corrupt file raises (the section fails, and the flag history is not saved over)."""
     try:
-        return json.loads(Path(path).read_text())
-    except (OSError, ValueError):
+        d = json.loads(Path(path).read_text())
+    except FileNotFoundError:
         return {}
+    if not isinstance(d, dict):
+        raise ValueError(f"{Path(path).name} does not hold a JSON object")
+    return d
 
 
 def save_log(doc, path=LOG):

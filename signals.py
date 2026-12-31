@@ -713,6 +713,8 @@ def rotation_evidence_ok(item):
     mentions Europe is not a rotation report). This season the flagged players outscored the model (learned.json rotation raw 1.14)."""
     if not str(item.get("verdict", "")).startswith("Fitness or rotation"):
         return False
+    if len(item.get("agree_sites", item.get("sources") or ["", ""])) < 2:
+        return False                # one site's wording is not enough to cut a player's expected points
     st = item.get("stance") or {}
     risk = st.get("risk", 0)
     return risk >= ROTATION_MIN_RISK and risk >= st.get("captain", 0)

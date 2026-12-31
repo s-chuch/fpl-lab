@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Shaaland · FPL Lab</title>
-<link rel="stylesheet" href="dashboard.css?v=06492ec7">
+<link rel="stylesheet" href="dashboard.css?v=84c608be">
 <style>footer a{color:var(--gold)}</style></head><body>
 <header><div class="eyebrow">FPL Performance Lab</div><h1 id="teamName">Shaaland</h1><div class="sub" id="meta"></div></header>
 <div class="kpis" id="kpis"></div>
@@ -10,23 +10,23 @@
 <section id="season" class="on"></section><section id="bench"></section><section id="captain"></section><section id="aiPlan"></section><section id="aiResults"></section><section id="aiDecision"></section><section id="transfers"></section>
 <section id="plan"></section><section id="wildcard"></section><section id="strategy"></section><section id="stratFixtures"></section><section id="stratPlayers"></section><section id="stratRegress"></section><section id="revRegress"></section><section id="stratDefcon"></section><section id="stratRotation"></section><section id="stratFormFdr"></section><section id="stratValue"></section><section id="stratPrice"></section><section id="stratInjury"></section><section id="target1"></section><section id="target3"></section><section id="target6"></section><section id="leagues"></section><section id="news"></section><section id="setPieces"></section><section id="fh"></section><section id="chips"></section>
 <footer id="foot"></footer>
-<script src="dashboard-common.js?v=06318daa"></script>
-<script src="changelog.js"></script>
+<script src="dashboard-common.js?v=ed267dac"></script>
+<script src="changelog.js?v=7a22d167"></script>
 <script src="swing.js?v=a8206ab1"></script>
 <script src="windows.js?v=318f0fa1"></script>
-<script src="data.js?v=bfca2822"></script>
-<script src="news.js?v=cbb56a91"></script>
+<script src="data.js?v=2782f9c9"></script>
+<script src="news.js?v=6797b523"></script>
 <script src="exa-news.js?v=dc661a6c"></script>
 <script src="freehit-view.js?v=e883c9c7"></script>
 <script src="fh.js?v=138865b2"></script>
-<script src="plan-intel.js?v=f3d93a63"></script>
+<script src="plan-intel.js?v=302ae797"></script>
 <script src="shaaland-wildcard.js?v=a4cd7874"></script>
 <script>
 const W={"Squad":"My squad","You":"You","you":"you","Your":"Your","own":"you don't own"}; // wording for the shared renderers in dashboard-common.js
 
 const D=window.FPL_DATA;
 document.getElementById("teamName").textContent=D.team.name;
-document.getElementById("meta").textContent=D.team.manager+" · ID "+D.team.id+" · updated "+(D.generated_at_et||toToronto(D.generated_at));
+document.getElementById("meta").textContent=(D.team.manager?D.team.manager+" · ":"")+"ID "+D.team.id+" · updated "+(D.generated_at_et||toToronto(D.generated_at));
 document.getElementById("kpis").innerHTML=[["Season points",D.team.overall_points],["Overall rank",fmt(D.team.overall_rank)],[(D.team.live_value!=null?"Sell value":"Squad value"),"£"+Number(D.team.live_value??D.team.value).toFixed(1)+"m"],["Bank","£"+Number(D.team.bank).toFixed(1)+"m"]].map(([k,v])=>`<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
 startDeadlineBanner(D,"deadlineBanner");
 document.getElementById("chipAlert").innerHTML=chipAlertBanner(D);
@@ -144,14 +144,25 @@ function renderPlan(){
   const W=window.FPL_WILDCARD_WATCH;
   const wildcardNote=(W&&W.chips&&W.chips.wildcard==="active")?`<div class="warn">You have Wildcard <b>active</b> for GW${W.gw} (${esc(W.status)} — captured ${esc(W.captured_at)}). See the Wildcard tab for the squad and captain call.</div>`:"";
   function doThisCard(D){
-  const step=((D.planner||{}).steps||[])[0]||{};
-  const tr=(D.plan&&D.plan.transfer&&D.plan.transfer.move)||null;
-  const cap=step.captain||"—";
-  const vice=step.vice||"";
-  const ft=(D.plan&&D.plan.transfer&&D.plan.transfer.ft_available)||0;
+  const P=D.plan||{};
+  const tr=(P.transfer&&P.transfer.move)||null;
+  const ft=(P.transfer&&P.transfer.ft_available)||0;
   const move=tr?esc(tr.out)+" → "+esc(tr.inn):"No transfer";
-  const chips='<div class="do-row"><b>CHIPS</b><span>All four already used</span></div>';
-  const league='<div class="do-row"><b>LEAGUE</b><span>2nd · −2 vs 1st</span></div>';
+  // Captain and vice come from the Plan's own XI for the next gameweek (the shared armband rule).
+  const xi=((((P.xis||{})["gw"+P.next_gw])||{}).xi)||[];
+  const marked=m=>String(xi.find(n=>String(n).endsWith(m))||"").replace(m,"");
+  const cap=marked(" (C)")||"—", vice=marked(" (VC)");
+  // Chips still held in the half the next gameweek belongs to.
+  const used=D.chips_official||{}, half=(P.next_gw||0)>=20?"_h2":"";
+  const left=[["wildcard","Wildcard"],["freehit","Free Hit"],["bboost","Bench Boost"],["3xc","Triple Captain"]].filter(c=>used[c[0]+half]==null).map(c=>c[1]);
+  const chips=`<div class="do-row"><b>CHIPS</b><span>${left.length?"Left: "+left.join(", "):"All four already used"}</span></div>`;
+  const mini=(D.leagues&&D.leagues.mini)||[];
+  const L=mini.find(x=>x.id===125784)||mini[0];
+  const T=(L&&L.tactics)||{};
+  const nth=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+  const g=T.gap_to_first;
+  const gap=g==null?"":g>0?" · "+g+" behind 1st":g<0?" · "+(-g)+" ahead":" · level on points";
+  const league=T.you_rank==null?"":`<div class="do-row"><b>LEAGUE</b><span>${nth(T.you_rank)}${gap}</span></div>`;
   const news='<div class="do-row"><b>FPL NEWS</b><span>Open Intel for injuries and flags</span></div>';
   return `<div class="card do-this"><h2>Do this</h2><div class="do-grid"><div class="do-tile"><span class="do-k">Captain</span><b>${esc(cap)}</b><span>${vice?"vice "+esc(vice):"this gameweek"}</span></div><div class="do-tile"><span class="do-k">Transfer</span><b>${move}</b><span>${ft} free transfer${ft===1?"":"s"}</span></div></div>${chips}${league}${news}</div>`;
 }

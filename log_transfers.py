@@ -10,9 +10,10 @@ import json
 import os
 import re
 import sys
+from datetime import datetime, timezone
 
 import my_transfers as T
-from fplbase import get
+from fplbase import FETCH_ERRORS, get, parse_deadline
 
 
 def parse_body(text):
@@ -26,11 +27,17 @@ def parse_body(text):
     return req
 
 
-def squad_before(boot, team_id):
+def squad_before(boot, team_id, now=None):
     """Your 15 players at the last deadline (the squad the next gameweek's transfers start from)."""
-    fin = sorted((e["id"] for e in boot["events"] if e.get("finished")), reverse=True)
-    for gw in fin[:3]:
-        pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{gw}/picks/")
+    now = now or datetime.now(timezone.utc)
+    # by deadline, not by `finished`: transfers for the next gameweek open while the current one is still being played
+    deadlines = {e["id"]: parse_deadline(e.get("deadline_time")) for e in boot["events"]}
+    locked = sorted((gw for gw, dl in deadlines.items() if dl and dl <= now), reverse=True)
+    for gw in locked[:3]:
+        try:
+            pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{gw}/picks/")
+        except FETCH_ERRORS:
+            return []                                    # never fall back to an older squad because the latest one could not be read
         if pk.get("active_chip") == "freehit":          # a Free Hit squad reverts: the squad before it is the real starting point
             continue
         ids = [p["element"] for p in pk.get("picks") or []]
@@ -60,7 +67,11 @@ def main():
     if errs:
         return done(False, "Not saved:\n" + "\n".join(f"- {e}" for e in errs))
     name = {e["id"]: e["web_name"] for e in boot["elements"]}
-    doc = T.record(T.load(), team_id, req["gw"], moves, issue=os.environ.get("ISSUE_NUMBER"))
+    try:
+        stored = T.load()
+    except (OSError, ValueError) as e:
+        return done(False, f"Not saved: my_transfers.json is unreadable ({type(e).__name__}) and has to be repaired first, or the moves logged earlier would be lost.")
+    doc = T.record(stored, team_id, req["gw"], moves, issue=os.environ.get("ISSUE_NUMBER"))
     T.save(doc)
     return done(True, f"Saved for {req['team']} GW{req['gw']}: " + ", ".join(f"{name[m['out']]} -> {name[m['in']]}" for m in moves)
                 + ". The Plan tab updates after the next refresh (a couple of minutes).")

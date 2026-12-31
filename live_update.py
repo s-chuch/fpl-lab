@@ -15,6 +15,9 @@ import ai_team
 
 TEAMS = {"Shaaland": 1360999, "Bacalhau": 1360920}
 OUT = ROOT / "live-data.js"
+# One of these is printed as its own line on every run and is what live.yml's loop reads: only STATE_LIVE keeps the loop going (and re-dispatches it).
+# No marker at all (an import error, a killed process) counts as an error there.
+STATE_LIVE, STATE_IDLE, STATE_ERROR = "LIVE_STATE=live", "LIVE_STATE=idle", "LIVE_STATE=error"
 DATA_FILES = {"Shaaland": "data.js", "Bacalhau": "bacalhau-data.js"}
 
 
@@ -227,6 +230,7 @@ def main(argv):
     out = Path(argv[1]) if len(argv) > 1 else OUT
     if gw is None:
         print("no gameweek in play; nothing written")
+        print(STATE_IDLE)
         return 0
     els = {e["id"]: e for e in boot["elements"]}
     live = {el["id"]: el["stats"] for el in get(f"https://fantasy.premierleague.com/api/event/{gw}/live/").get("elements", [])}
@@ -260,6 +264,7 @@ def main(argv):
         strip = lambda t: re.sub(r'"generated_at":"[^"]*"', "", t)
         if out.exists() and strip(out.read_text()) == strip(text):
             print(f"live-data.js unchanged for GW{gw}")
+            print(STATE_LIVE)
             return 0
     except OSError:
         pass
@@ -267,6 +272,7 @@ def main(argv):
     tmp.write_text(text)
     os.replace(tmp, out)
     print(f"live-data.js written for GW{gw}: {snap['in_play']} match(es) in play")
+    print(STATE_LIVE)
     return 0
 
 
@@ -275,4 +281,5 @@ if __name__ == "__main__":
         sys.exit(main(sys.argv[1:]))
     except Exception as ex:      # an FPL outage must not email a red run every 10 minutes: the next tick retries
         _warn(f"live_update: {ex}")
+        print(STATE_ERROR)       # exit 0, but never mistaken for a live gameweek
         sys.exit(0)
