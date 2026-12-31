@@ -4,8 +4,12 @@
 // Each change: area (where it lives), text (what changed), test (what to do to check it).
 // Keep the object below strict JSON (double-quoted keys): tests/test_changelog.py parses it.
 window.FPL_CHANGELOG = {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "releases": [
+    { "version": "1.6.1", "date": "2026-12-31", "title": "News page: Exa paused line styling",
+      "changes": [
+        { "area": "More > Intel > News", "text": "The 'Exa team news is paused' line was drawn as a big bullet item (a list item outside a list) on iPhone; it is now a normal grey note like the lines around it.", "test": "Open More > Intel > News on your phone: the Exa paused line is the same small grey text as the lines above and below it, with no bullet. (Exa resumes at 7:00 PM ET on Dec 31 and then the line disappears.)" }
+      ] },
     {"version": "1.6.0", "date": "2026-12-29", "title": "Intel > News rebuilt: My squad and Transfer targets", "changes": [
         {"area": "More > Intel > News (both dashboards)", "text": "The Agreed / Emerging site themes are gone. News now has two groups, your squad and the transfer targets (the planner's buys plus the Target list), each with four folded sections: Confirmed injuries, Best captain picks, Most likely to score, Good and bad players. Each dashboard uses its own squad and targets. Every row gives the player, fixture, one key number, one plain reason, the source and the time in ET.", "test": "More > Intel > News on index.html and bacalhau.html at 390 px: two cards (My squad / Transfer targets; Bacalhau says Their squad), four sections each, folded with a one-line summary. Open each: rows show fixture, key figure, reason and 'FPL · Dec 29, ... ET' or 'FPL Lab model · ...'. A section with nothing says None."}, 
         {"area": "News > Confirmed injuries", "text": "Read straight from FPL's own status, chance of playing and news line, with the expected return when the text gives one (otherwise 'no return date given'). Confirmed out come first, doubts are listed apart.", "test": "Compare a flagged player with FPL's own news text: the chance, the news line and the ET time FPL added it match; confirmed out are above doubts."}, 
