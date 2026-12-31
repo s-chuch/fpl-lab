@@ -1,7 +1,11 @@
 """Probability scoring for the model's logged forecasts (pure: no network, no file reads, never raises).
 
+Conversion on read: `p_goal`, `p_assist` and `p_gi` in player_log.json are the model's EXPECTED COUNTS (0.51 expected goals; up to 1.4), not
+chances, and learn.py may want them as they are, so the log is unchanged and `chance` turns them into P(at least one) = 1 - exp(-x) here,
+the same Poisson step build_predictions uses for the page. p_dc, p_start and haul are logged as probabilities already.
+
 Inputs are the two saved logs (already loaded dicts):
-  player_log.json      one row per relevant player and gameweek: the model's chances (p_goal, p_assist, p_gi, p_dc,
+  player_log.json      one row per relevant player and gameweek: the model's numbers (p_goal, p_assist, p_gi = expected counts, p_dc,
                        p_start, haul), expected points `xp`, FPL `form`, and once the gameweek settles the outcome
                        (o_goals, o_assists, o_dc, o_start, o_pts, o_min).  This is every player the model rated, so
                        it is the fair population for Brier / log loss / calibration.
@@ -42,6 +46,11 @@ DEFCON_THR = {"DEF": 10, "MID": 12, "FWD": 12}
 
 
 # ---------------------------------------------------------------- scalar scores
+def chance(expected):
+    """P(at least one) for a Poisson count with this mean."""
+    return 1 - math.exp(-max(0.0, expected))
+
+
 def brier(ps, ys):
     return sum((p - y) ** 2 for p, y in zip(ps, ys)) / len(ps) if ps else None
 
@@ -126,11 +135,11 @@ def _outcomes(row):
     pos = row.get("pos")
     og, oa = row.get("o_goals"), row.get("o_assists")
     if row.get("p_goal") is not None and og is not None:
-        res["goal"] = (row["p_goal"], 1 if og >= 1 else 0)
+        res["goal"] = (chance(row["p_goal"]), 1 if og >= 1 else 0)
     if row.get("p_assist") is not None and oa is not None:
-        res["assist"] = (row["p_assist"], 1 if oa >= 1 else 0)
+        res["assist"] = (chance(row["p_assist"]), 1 if oa >= 1 else 0)
     if row.get("p_gi") is not None and og is not None and oa is not None:
-        res["gi"] = (row["p_gi"], 1 if og + oa >= 1 else 0)
+        res["gi"] = (chance(row["p_gi"]), 1 if og + oa >= 1 else 0)
     if row.get("p_dc") is not None and row.get("o_dc") is not None and pos in DEFCON_THR:
         res["dc"] = (row["p_dc"], 1 if row["o_dc"] >= DEFCON_THR[pos] else 0)
     if row.get("p_start") is not None and row.get("o_start") is not None:

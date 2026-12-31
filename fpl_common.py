@@ -7,6 +7,7 @@ hand-maintained watchlist."""
 from __future__ import annotations
 import http.client, json, logging, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
+from functools import lru_cache
 
 def get_logger(tag):
     """One logger per script, printing `[tag] LEVEL: message` to stderr (the format the Actions logs have always had)."""
@@ -181,9 +182,18 @@ def load_js_object(path):
 # (tweet text) so "who's being talked about" is discovered once, the same way,
 # from whatever source text each scraper hands it. ---
 
+_APOSTROPHES = str.maketrans({c: "'" for c in "\u2019\u2018\u02bc\u00b4\uff07"})
+
+
+def straight(s):
+    """Typographic apostrophes -> plain ones. Every site writes "wouldn\u2019t", so a rule looking for "n't" never saw a negation."""
+    return (s or "").translate(_APOSTROPHES)
+
+
+@lru_cache(maxsize=16384)
 def norm_keep_case(s):
-    """Strip accents (Groß->Gross, João->Joao) but keep case, for name matching."""
-    s = (s or "").replace("ß", "ss")
+    """Strip accents (Groß->Gross, João->Joao) and straighten apostrophes but keep case, for name and cue matching."""
+    s = straight(s).replace("ß", "ss")
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
@@ -375,35 +385,114 @@ def sane_tags(tags, p):
 # --- What the articles actually SAY about a player (not just that he is mentioned) ---------------------------
 STANCE_PATTERNS = {
     "buy": r"\b(?:buy|buying|bring(?:ing)? (?:him|her) in|transfer(?:ring)? (?:him|her)? ?in|must[- ]have|essential|get (?:him|her) in|"
-           r"great value|bargain|top pick|best (?:option|pick|buy)|in form|flying|recommend\w*|target(?:s|ing)?|differential|priority)\b",
-    "sell": r"\b(?:sell|selling|fade|fading|avoid|dump|move (?:him|her) on|overpriced|overrated|not worth|stay away|get rid|offload|bin)\b",
-    "hold": r"\b(?:keep|hold|stay put|sit tight|patient|stick with|roll(?:ing)? on)\b",
+           r"great value|bargain|top pick|best (?:option|pick|buy)|in form|flying|recommend\w*|(?<!on )(?<!off )(?<!off-)(?<!the )target(?:s|ing)?|differential|priority)\b",
+    "sell": r"\b(?:sell|selling|fade|fading|avoid(?! (?:a |an |another )?(?:booking|yellow|card|caution|suspension|ban|defeat|injury))|dump|move (?:him|her) on|overpriced|overrated|not worth|stay away|get rid|offload|bin)\b",
+    "hold": r"\b(?:keep(?! (?:(?:a|another|any|more|their|his|\w+) )?clean)(?! (?:starting|playing|scoring|going|an eye|track|tabs))|hold(?! off)|stay put|sit tight|patient|stick with|roll(?:ing)? on)\b",
     "captain": r"\bcaptain(?:s|ed|ing|cy)?\b|\barmband\b",
     "risk": r"\b(?:injur\w*|doubt\w*|knock|fitness|rotat\w*|rested|benched|suspend\w*|illness|ruled out|fitness test)\b",
 }
-_NEGATION = re.compile(r"(?:\bnot|n't|\bnever|\bno)\s+(?:\w+\s+){0,2}$", re.I)
+_NEGATION = re.compile(r"(?:\bnot|n't|\bnever|\bno)\s+(?!(?:only|just)\b)(?:\w+\s+){0,4}$", re.I)
+# "even less chance of Haaland being rested": the risk word is being talked down
+_UNLIKELY = re.compile(r"\b(?:less|little|no|low|minimal|small|slim) (?:chance|risk|danger|likelihood|threat) of\b[^.,;:]{0,40}$", re.I)
+
+# "recovered from a calf injury", "back from injury": good news, unless the sentence says he is not there yet
+_RECOVERED = re.compile(r"\b(?:back|recover\w*|return(?:s|ed|ing)?)\b[^.,;:]{0,45}\b(?:from|following|after)\s+(?:[\w-]+\s+){0,3}$", re.I)
+_STILL_OUT = re.compile(r"\b(?:continues?|could|may|might|will|hopes?|hoping|yet|until|remain\w*|only just|poorly|set to|due to)\b", re.I)
+
+
+# --- whose cue is it? One sentence often covers several players ("Calafiori benched, Wirtz starts") ---
+_VERDICT = re.compile(r"\bverdict\s*[:\u2013\u2014-]\s*(?:strong |must[- ])?$", re.I)      # "BASH verdict: HOLD - ..." is about whoever the line names
+CUE_REACH = 60            # characters (plus CLAUSE_COST per clause break) between a cue and the player it is about
+RISK_REACH = 45           # tighter for fitness / rotation words, which cost points
+CLAUSE_COST = 25
+_CLAUSE = re.compile(r"[,;:\u2013\u2014?!]|\b(?:while|whereas|but|although|though)\b", re.I)
+_PAREN = re.compile(r"\([^()]*\)")
+# only list punctuation, "and" / "or" and other capitalised names ("Calafiori, Pedro + Tavernier": a bare "Pedro" is not a known key)
+_JOINED = re.compile(r"^(?:[\s,+&/]+|and\b|or\b|[A-Z][\w'-]*)*$")
+
+
+def names_regex(player_index):
+    """One pattern for every player's match key (longest first), so a cue can be given to the player it stands next to."""
+    keys = sorted({p["match"] for p in player_index or [] if p.get("match")}, key=len, reverse=True)
+    return re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, keys)) + r")(?![\w-])") if keys else None
+
+
+@lru_cache(maxsize=4096)
+def _name_spans(plain, names):
+    return tuple(m.span() for m in names.finditer(plain))
+
+
+@lru_cache(maxsize=8192)
+def _groups(plain, key, names):
+    """[(start, end, is_key)] of the players named in `plain`; names joined only by commas / + / "and" form one group, since
+    "Calafiori, Pedro + Tavernier benched" is about all three."""
+    own = [m.span() for m in _name_re(key).finditer(plain)]
+    spans = set(_name_spans(plain, names)) if names else set()
+    spans |= {k for k in own if not any(a <= k[0] and k[1] <= b for a, b in spans)}
+    out = []
+    for a, b in sorted(spans):
+        mine = any(a < y and x < b for x, y in own)
+        if out and _JOINED.match(_PAREN.sub("", plain[out[-1][1]:a])):
+            out[-1] = (out[-1][0], b, out[-1][2] or mine)
+        else:
+            out.append((a, b, mine))
+    return out
+
+
+_TEAM_WORD = re.compile(r"rotat|rested", re.I)      # usually about a team ("Hull will rotate their defenders"), so never the longer reach
+
+
+def _is_about(plain, groups, start, end, reach):
+    """True when the cue at plain[start:end] belongs to the key's group: the nearest group wins (a clause break counts as
+    CLAUSE_COST characters, the player before the cue wins a tie) and it must be within `reach`."""
+    best = None
+    for a, b, mine in groups:
+        if a <= start and end <= b:
+            gap, after = "", 0
+        elif b <= start:
+            gap, after = plain[b:start], 0
+        elif a >= end:
+            gap, after = plain[end:a], 1
+        else:
+            gap, after = "", 0
+        gap = _PAREN.sub("", gap)
+        cost = (len(gap) + CLAUSE_COST * len(_CLAUSE.findall(gap)), after)
+        if best is None or cost < best[0]:
+            best = (cost, mine)
+    return bool(best) and best[1] and best[0][0] <= reach * (2 if len(groups) == 1 and not _TEAM_WORD.match(plain[start:end]) else 1)      # nobody else it could be about
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
 
 
 _BOILERPLATE = re.compile(r"coming soon|player profile|mini-league code|ultimate guide|sign up|subscribe|newsletter|cookie|free trial|related topics|unlock all|% off|start your|membership|discount|click on the image|promo", re.I)
 
 
-def sentence_stance(sentence, key):
-    """Stance tags for one sentence that contains the player: buy / sell / captain / risk. 'not buy' flips to sell
-    and 'not sell' to buy; a stance word counts only inside the sentence, so one player's praise cannot leak to a
-    neighbour."""
-    low = sentence.lower()
+def sentence_stance(sentence, key, names=None):
+    """Stance tags for one sentence that contains the player: buy / sell / hold / captain / risk. 'not buy' flips to sell and
+    'not sell' to hold; a negated captain or risk word is dropped. A cue counts only for the player it stands next to
+    (`names` = names_regex of every player), so one player's news cannot leak to a neighbour in the same sentence."""
+    plain = norm_keep_case(sentence)
+    low = plain.lower()
+    groups = _groups(plain, key, names)
     hits = {}
     for tag, pat in STANCE_PATTERNS.items():
         for m in re.finditer(pat, low):
-            before = low[max(0, m.start() - 24):m.start()]
+            before = low[max(0, m.start() - 60):m.start()]
             t = tag
-            if tag in ("buy", "sell") and _MARKET_FACT.search(sentence):
+            if _VERDICT.search(before):
+                if not any(mine for _a, _b, mine in groups[:1]):
+                    continue
+            elif not _is_about(plain, groups, m.start(), m.end(), RISK_REACH if tag == "risk" else CUE_REACH):
+                continue
+            if tag in ("buy", "sell", "captain") and _MARKET_FACT.search(sentence):
                 continue            # "100,000 managers sold him" reports what the market did, not what the writer advises
             if tag == "risk" and not _risk_cue_ok(low, m):
                 continue
-            if tag in ("buy", "sell") and _NEGATION.search(before):
-                t = "sell" if tag == "buy" else "buy"
+            if tag == "risk" and (_UNLIKELY.search(before) or (_RECOVERED.search(before) and not _STILL_OUT.search(low))):
+                continue
+            if _NEGATION.search(before):
+                if tag in ("captain", "risk"):
+                    continue
+                t = {"buy": "sell", "sell": "hold", "hold": "sell"}[tag]
             hits[t] = hits.get(t, 0) + 1
     return hits
 
@@ -420,26 +509,31 @@ def _noisy(sent):
 _FEED_FOOTER = re.compile(r"\s*The post .*$", re.S)                            # WordPress feeds append "The post X appeared first on Y"
 
 
-def stance_quotes(raw_text, key, window=80):
+@lru_cache(maxsize=16)
+def _sentences_of(raw_text):
+    """[(url, title, [(sentence, accent-stripped sentence)])] for a source blob: split once, not once per player."""
+    out = []
+    for url, atitle, item in items_of(raw_text):
+        sents = [_FEED_FOOTER.sub("", s).strip() for s in _SENT_SPLIT.split(item)]
+        out.append((url, atitle, [(s, norm_keep_case(s)) for s in sents if len(s) >= 25]))
+    return out
+
+
+def stance_quotes(raw_text, key, names=None):
     """The sentences of `raw_text` that mention `key` and say something about him (a buy/sell/captain/risk cue
-    within `window` characters of the name).
+    that belongs to him, see sentence_stance).
     Roundup headlines that list several players ('A, B, C, D: buy, keep or sell?') are skipped: one verdict on a
     list is not a verdict on each name."""
     found, seen = [], set()
     pat = _name_re(key)
-    for url, atitle, item in items_of(raw_text):
-        for sent in _SENT_SPLIT.split(item):
-            sent = _FEED_FOOTER.sub("", sent).strip()
-            if (len(sent) < 25 or _LIST_OF_NAMES.search(sent) or re.search(r"keep or sell|buy, hold or sell", sent, re.I)
+    for url, atitle, sents in _sentences_of(raw_text):
+        for sent, plain in sents:
+            if not pat.search(plain):
+                continue
+            if (_LIST_OF_NAMES.search(sent) or re.search(r"keep or sell|buy, hold or sell", sent, re.I)
                     or _BOILERPLATE.search(sent) or sent.count("\u00a3") >= 3 or _TABLE_DUMP.search(sent)):
                 continue
-            plain = norm_keep_case(sent)
-            near = ""
-            for m in pat.finditer(plain):
-                near += " " + plain[max(0, m.start() - window):m.end() + window]
-            if not near:
-                continue
-            hits = sentence_stance(near, key)
+            hits = sentence_stance(sent, key, names)
             if not hits:
                 continue
             k = sent.lower()[:80]
@@ -471,56 +565,61 @@ def names_old_gameweek(sent, gw):
     return bool(nums) and gw is not None and max(nums) < int(gw)
 
 
-def fact_sentences(raw_text, key, window=110, gw=None):
+def fact_sentences(raw_text, key, window=110, gw=None, names=None):
     """Specific claims about a player: sentences that mention him with a concrete cue (fitness, role, fixture, form, price,
     captaincy), tagged by topic, with the article link and headline. Numbers and short sentences rank first."""
     out, seen = [], set()
     pat = _name_re(key)
-    for url, atitle, item in items_of(raw_text):
-        for sent in _SENT_SPLIT.split(item):
-            sent = _FEED_FOOTER.sub("", sent).strip()
+    for url, atitle, sents in _sentences_of(raw_text):
+        for sent, plain in sents:
+            if not pat.search(plain):
+                continue
             if (len(sent) < 30 or len(sent) > 400 or _noisy(sent) or _LIST_OF_NAMES.search(sent) or _BOILERPLATE.search(sent)
                     or re.search(r"keep or sell|buy, hold or sell", sent, re.I) or sent.count("\u00a3") >= 3
                     or _TABLE_DUMP.search(sent) or names_old_gameweek(sent, gw)):
                 continue
-            plain = norm_keep_case(sent)
             near = " ".join(plain[max(0, m.start() - window):m.end() + window] for m in pat.finditer(plain))
-            if not near:
-                continue
             topics = [t for t, p in TOPICS if re.search(p, near, re.I)]
             k = sent.lower()[:80]
             if not topics or k in seen:
                 continue
             seen.add(k)
             score = (2 if re.search(r"\d", sent) else 0) + (1 if len(sent) < 200 else 0) - 0.5 * (len(topics) - 1)
-            out.append({"topic": topics[0], "topics": topics, "tone": tone_of(sent), "text": (sent[:260] + "...") if len(sent) > 260 else sent, "url": url, "title": atitle[:120], "score": score, "key": k})
+            out.append({"topic": topics[0], "topics": topics, "tone": tone_of(sent, key, names), "text": (sent[:260] + "...") if len(sent) > 260 else sent, "url": url, "title": atitle[:120], "score": score, "key": k})
     return out
 
 
 # --- Is a sentence good news, bad news or neutral for someone who owns (or wants) the player? -------------------------
 _GOOD = re.compile(r"\b(?:great|excellent|easy|favourable|favorable|good|strong|superb|brilliant|flying|in form|in-form|must[- ]have|"
                    r"essential|bargain|value|differential|penalty taker|takes? penalties|on penalties|set[- ]pieces?|clean sheet|haul|brace|hat[- ]trick|"
-                   r"scored|assist(?:s|ed)?|returns?|back (?:in|from)|available|fit again|passed (?:a )?fitness|cleared|starts?|nailed|safe|"
+                   r"(?<!have )scored|assist(?:s|ed)?|returns?|back (?:in|from)|available|fit again|passed (?:a )?fitness|cleared|starts?|nailed|safe|"
                    r"most[- ]captained|standout|top pick|best (?:option|pick|buy)|recommend\w*|target|priority|upgrade|bring (?:him )?in)\b", re.I)
 _BAD = re.compile(r"\b(?:injur\w*|knock|doubt\w*|fitness test|ruled out|miss(?:es|ed|ing)?\s+(?:\w+\s+){0,3}(?:match(?:es)?|games?|gameweeks?|gws?|weeks?|training|fixtures?|start)|suspend\w*|ban(?:ned)?|illness|hamstring|ankle|calf|groin|"
                   r"rotat\w*|rested|benched|bench|dropped|out of the (?:team|squad)|sub(?:bed)? off|tough|difficult|hard|poor|struggl\w*|"
                   r"avoid|sell|fade|dump|overpriced|overrated|not worth|stay away|lacklustre|blank(?:ed|s)?|no returns?|dry|slump|price fall|"
-                  r"unwanted|risk(?:y)?|worry|(?:injury|fitness) concerns?)\b", re.I)
+                  r"unwanted|lowest|worst|risk(?:y)?|worry|(?:injury|fitness) concerns?)\b", re.I)
 _FITNESS_WORD = re.compile(r"injur|knock|doubt|fitness|hamstring|ankle|calf|groin|illness", re.I)
-_TONE_NEG = re.compile(r"(?:\bnot|n't|\bnever|\bno|\bwithout)\s+(?:\w+\s+){0,2}$", re.I)
+TONE_REACH = 90
+_TONE_NEG = re.compile(r"(?:\bnot|n't|\bnever|\bno|\bwithout(?! the\b))\s+(?:\w+\s+){0,2}$", re.I)
 
 
-def tone_of(sentence):
+def tone_of(sentence, key=None, names=None):
     """'good' / 'bad' / 'neutral' from the cue words in a sentence. A negation just before a cue flips it ("not worth",
-    "no injury"); mixed or cue-less sentences are neutral. Rule-based: it reads wording, not meaning."""
+    "no injury"); mixed or cue-less sentences are neutral. Rule-based: it reads wording, not meaning.
+    With `key` only the cues that belong to that player count (see _is_about)."""
     good = bad = 0
-    low = sentence
+    low = norm_keep_case(sentence)
+    groups = _groups(low, key, names) if key else None
     proved = _POSITIVE_FITNESS.search(low) is not None
     good += proved
     for pat, is_good in ((_GOOD, True), (_BAD, False)):
         for m in pat.finditer(low):
+            if groups is not None and not _is_about(low, groups, m.start(), m.end(), TONE_REACH):
+                continue
             if not is_good and _FITNESS_WORD.search(m.group(0)) and (proved or _DOUBT_IDIOM.search(low[max(0, m.start() - 22):m.end()])):
                 continue            # "back to full fitness", "if in doubt": the injury word is not bad news here
+            if not is_good and _UNLIKELY.search(low[max(0, m.start() - 60):m.start()]):
+                continue            # "even less chance of Haaland being rested"
             flip = bool(_TONE_NEG.search(low[max(0, m.start() - 26):m.start()]))
             if is_good != flip:
                 good += 1
@@ -539,10 +638,9 @@ def mention_sentences(raw_text, key, limit=6):
     """Sentences that mention `key` (cue or not), for a language-model read: roundup lists and boilerplate dropped."""
     out, seen = [], set()
     pat = _name_re(key)
-    for _u, _t, item in items_of(raw_text):
-        for sent in _SENT_SPLIT.split(item):
-            sent = _FEED_FOOTER.sub("", sent).strip()
-            if (len(sent) < 25 or _BOILERPLATE.search(sent) or sent.count("\u00a3") >= 3 or not pat.search(norm_keep_case(sent))):
+    for _u, _t, sents in _sentences_of(raw_text):
+        for sent, plain in sents:
+            if not pat.search(plain) or _BOILERPLATE.search(sent) or sent.count("\u00a3") >= 3:
                 continue
             k = sent.lower()[:80]
             if k in seen:
@@ -572,6 +670,25 @@ def stance_verdict(counts):
     return "Mentioned, no clear view"
 
 
+VERDICT_TAG = {"Leaning buy": "buy", "Leaning sell / avoid": "sell", "Captain candidate": "captain", "Leaning keep / hold": "hold",
+               "Fitness or rotation doubts": "risk"}
+
+
+def site_verdict(sents):
+    """(verdict, [sites that back it]) from the stance sentences ({"source", "stance"}). Sites vote once each, so one long
+    article cannot outvote the rest; when the votes give no view (one site alone writing about an injury) the sentence
+    counts decide, and the short site list says how thin that is."""
+    votes, counts = {}, {}
+    for q in sents:
+        for t in q["stance"]:
+            votes.setdefault(t, set()).add(q["source"])
+            counts[t] = counts.get(t, 0) + 1
+    verdict = stance_verdict({t: len(s) for t, s in votes.items()})
+    if verdict.startswith("Mentioned"):
+        verdict = stance_verdict(counts)
+    return verdict, sorted(votes.get(VERDICT_TAG.get(verdict), ()))
+
+
 def overall_tone(facts):
     """Overall read of a player's news: good / bad / mixed (both) / neutral, from the toned facts."""
     g = sum(1 for f in facts if f.get("tone") == "good")
@@ -589,21 +706,24 @@ def build_themes(blobs, gw, player_index, unit="sites", checked=None):
     accounts for X)."""
     total = len(blobs)
     mentions = {}
+    everything = "\n".join(norm_keep_case(t) for t in blobs.values())
+    names = names_regex([p for p in player_index if p["match"] in everything])      # only the players written about: ~700 names per sentence is slow
     for source, raw_text in blobs.items():
         text = norm_keep_case(strip_headers(raw_text))  # match accent-stripped key against accent-stripped text
         for p in player_index:
             if not _name_re(p['match']).search(text):
                 continue
-            rec = mentions.setdefault(p["web_name"], {"club": p["club"], "sources": set(), "tags": set(), "p": p, "sent": {}, "ex": {}, "facts": {}})
+            rec = mentions.setdefault(p["id"], {"name": p["web_name"], "club": p["club"], "sources": set(), "tags": set(), "p": p, "sent": {}, "ex": {}, "facts": {}})
             rec["sources"].add(source)
             rec["tags"] |= qualifiers_near(text, p["match"])
             rec["ex"][source] = rec["ex"].get(source, []) + [t for t in mention_sentences(raw_text, p["match"], 4) if t not in rec["ex"].get(source, [])]
-            for q in stance_quotes(raw_text, p["match"]):
+            for q in stance_quotes(raw_text, p["match"], names):
                 rec["sent"].setdefault((source, q["key"]), {"source": source, **q})      # one record per sentence, however many aliases hit it
-            for fct in fact_sentences(raw_text, p["match"], gw=gw):
+            for fct in fact_sentences(raw_text, p["match"], gw=gw, names=names):
                 rec["facts"].setdefault((source, fct["key"]), {"source": source, **fct})
     agreed, split = [], []
-    for name, rec in sorted(mentions.items(), key=lambda kv: (-len(kv[1]["sources"]), kv[0])):
+    for rec in sorted(mentions.values(), key=lambda r: (-len(r["sources"]), r["name"], r["p"]["id"])):
+        name = rec["name"]
         n = len(rec["sources"])
         if n < 2:
             continue  # a single mention is noise, not worth surfacing as an "emerging" theme
@@ -632,13 +752,13 @@ def build_themes(blobs, gw, player_index, unit="sites", checked=None):
         order = lambda k: (TOPIC_ORDER.index(k[0]), {"bad": 0, "good": 1, "neutral": 2}[k[1]])
         facts = [{"topic": k[0], "tone": k[1], "text": best[k]["text"], "source": best[k]["source"], "url": best[k]["url"], "title": best[k]["title"]}
                  for k in sorted(best, key=order)][:8]
-        verdict = stance_verdict(rec["counts"])
+        verdict, agree = site_verdict(sents)
         scope = f"{n}/{total} {unit} with fresh articles" + (f" ({checked} checked)" if checked and checked != total else "")
         cnt = rec["counts"]
         says = ", ".join(f"{cnt[k]} {lbl}" for k, lbl in (("buy", "buy"), ("hold", "keep"), ("sell", "sell/avoid"), ("captain", "captain"), ("risk", "fitness/rotation")) if cnt.get(k))
-        text = f"{name}{club} — {verdict}" + (f" ({says} mentions)" if says else "") + f" · {scope}"
+        text = f"{name}{club} — {verdict}" + (f" ({says} mentions)" if says else "") + (f" · {len(agree)} of {n} {unit} say so" if agree else "") + f" · {scope}"
         item = {"text": text, "sources": sorted(rec["sources"]), "player": name, "club": rec["club"], "tags": sorted(rec["tags"]), "id": rec["p"]["id"],
-                "verdict": verdict, "stance": rec["counts"], "quotes": rec["quotes"], "facts": facts,
+                "verdict": verdict, "agree_sites": agree, "stance": rec["counts"], "quotes": rec["quotes"], "facts": facts,
                 "tone": overall_tone(facts),
                 "excerpts": [{"source": src, "text": t} for src, ts in sorted(rec["ex"].items()) for t in ts[:3]][:12]}
         (agreed if is_agreed else split).append(item)

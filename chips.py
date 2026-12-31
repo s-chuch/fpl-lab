@@ -150,6 +150,20 @@ def build_chip_net(chips_used, caps, bench_audit, boot=None, team_id=None, trans
                 extra = row.get("captain_raw") or 0  # 3xc's only gain over a normal (C) is the 3rd multiple
                 out["3xc" + suffix] = {"net": extra, "label": "extra",
                                        "note": f"{row.get('captain')} {extra} × 3 = {extra * 3}"}
+            elif boot and team_id:
+                # caps only holds finished gameweeks: while this one is in play, read the picks and live points.
+                try:
+                    names = {e["id"]: e["web_name"] for e in boot["elements"]}
+                    pk = get(f"https://fantasy.premierleague.com/api/entry/{team_id}/event/{xc_gw}/picks/")
+                    live = {el["id"]: el["stats"]["total_points"] for el in get(f"https://fantasy.premierleague.com/api/event/{xc_gw}/live/").get("elements", [])}
+                    cap = next((p for p in pk.get("picks", []) if p.get("multiplier") == 3), None) \
+                        or next((p for p in pk.get("picks", []) if p.get("is_captain")), None)
+                    if cap:
+                        raw = live.get(cap["element"], 0)
+                        out["3xc" + suffix] = {"net": raw, "label": "extra so far",
+                                               "note": f"{names.get(cap['element'], '?')} {raw} × 3 = {raw * 3} (gameweek in play)"}
+                except Exception as e:
+                    _warn(f"build_chip_net: could not read the GW{xc_gw} Triple Captain pick: {e}")
         for base, label, prior in (("freehit", "FH", "reverted squad"), ("wildcard", "WC", "previous squad")):
             key = base + suffix
             gw = chips_used.get(key)

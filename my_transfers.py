@@ -23,10 +23,14 @@ MAX_MOVES = 15
 
 
 def load(path=FILE):
+    """{} only when the file does not exist yet; a corrupt file raises, so a new save cannot wipe the moves logged earlier."""
     try:
-        return json.loads(Path(path).read_text())
-    except (OSError, ValueError):
+        d = json.loads(Path(path).read_text())
+    except FileNotFoundError:
         return {}
+    if not isinstance(d, dict):
+        raise ValueError(f"{Path(path).name} does not hold a JSON object")
+    return d
 
 
 def save(doc, path=FILE):

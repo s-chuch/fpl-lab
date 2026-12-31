@@ -1,7 +1,8 @@
 """Offline tests for exa_news.py (no network, no key): matching, snippet picking, cache and the never-break rules."""
-import json, os, sys, tempfile, unittest
+import io, json, os, sys, tempfile, unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import exa_news
@@ -182,6 +183,9 @@ class Pacing(unittest.TestCase):
                     "month_usage": {"month": "2026-12", "searches": 600, "cost_usd": 4.2}}
             p.write_text("window.EXA_NEWS = " + json.dumps(prev) + ";\n")
             old = (exa_news.OUT, exa_news.utcnow, os.environ.get("EXA_API_KEY"))
+            boot = mock.patch.object(exa_news.fpl_common, "get", return_value={"events": []})      # no live call to FPL
+            boot.start()
+            self.addCleanup(boot.stop)
             exa_news.OUT = p
             exa_news.utcnow = lambda: datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
             os.environ["EXA_API_KEY"] = "k"
@@ -200,6 +204,71 @@ class Pacing(unittest.TestCase):
                     os.environ.pop("EXA_API_KEY", None)
                 else:
                     os.environ["EXA_API_KEY"] = old[2]
+
+
+class Http429(unittest.TestCase):
+    """A plain 429 pauses for a few hours; only 402 or a quota / credit message blocks the month."""
+    def test_quota_wording(self):
+        for body in ('{"error":"You have run out of credits"}', "Monthly quota exceeded"):
+            self.assertTrue(exa_news.says_quota(body), body)
+        for body in ("", "Too many requests", "Rate limit exceeded: 5 per second", "rate limit quota of 5 requests per second"):
+            self.assertFalse(exa_news.says_quota(body), body)
+
+    def http(self, code, body):
+        err = exa_news.urllib.error.HTTPError("https://x", code, "SECRET-REASON", {}, io.BytesIO(body))
+        with mock.patch.object(exa_news.urllib.request, "urlopen", side_effect=err):
+            with self.assertRaises(exa_news.ExaError) as c:
+                exa_news.exa_search("KEY", "q", NOW)
+        return c.exception
+
+    def test_body_decides_and_never_leaks(self):
+        e = self.http(429, b"slow down SECRET-BODY")
+        self.assertTrue(e.limit); self.assertFalse(e.quota)
+        q = self.http(429, b"no credits left SECRET-BODY")
+        self.assertTrue(q.quota)
+        self.assertTrue(self.http(402, b"").quota)
+        self.assertFalse(self.http(500, b"quota").limit)
+        self.assertNotIn("SECRET", str(e) + str(q))
+
+    def run_main(self, prev, search, now=NOW):
+        boot = {"events": [{"id": 9, "is_next": True}], "teams": [], "elements": []}
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"EXA_API_KEY": "k"}), \
+                mock.patch.object(exa_news.fpl_common, "get", side_effect=lambda u: boot if "bootstrap" in u else []), \
+                mock.patch.object(exa_news, "load_squads", return_value={}), mock.patch.object(exa_news, "utcnow", return_value=now), \
+                mock.patch.object(exa_news, "exa_search", side_effect=search):
+            p = Path(d) / "exa-news.js"
+            exa_news.write_output(prev, p)
+            with mock.patch.object(exa_news, "OUT", p):
+                try:
+                    exa_news.main()
+                except RuntimeError:
+                    pass                      # __main__ swallows it: what matters is what is on disk
+                return exa_news.read_previous(p)
+
+    PREV = {"generated_at": "2026-10-20T00:00:00Z", "items": [{"player": "Keep"}], "month_usage": {"month": "2026-10", "searches": 10, "cost_usd": 0.0}}
+
+    def test_rate_limit_pauses_hours_then_resumes(self):
+        out = self.run_main(self.PREV, exa_news.ExaError("HTTP 429", 429))
+        self.assertNotIn("blocked", out["month_usage"])
+        self.assertEqual((out["month_usage"]["searches"], out["status"], out["reset_at"]), (11, "paused", "2026-10-28T21:00:00Z"))
+        self.assertEqual(out["items"], [{"player": "Keep"}])
+        self.assertEqual(exa_news.plan_run(out, NOW + timedelta(hours=2))["action"], "paused")
+        later = exa_news.plan_run(out, NOW + timedelta(hours=exa_news.RATE_BLOCK_HOURS, minutes=1))
+        self.assertEqual(later["action"], "search")
+        self.assertNotIn("blocked_at", later["usage"])
+
+    def test_quota_blocks_the_month(self):
+        out = self.run_main(self.PREV, exa_news.ExaError("HTTP 429", 429, quota=True))
+        self.assertTrue(out["month_usage"]["blocked"])
+        self.assertEqual(exa_news.plan_run(out, NOW + timedelta(days=2))["action"], "paused")
+        self.assertEqual(out["reset_at"], "2026-11-01T00:00:00Z")
+
+    def test_spend_survives_a_crash_after_the_search(self):
+        with mock.patch.object(exa_news, "items_from_results", side_effect=RuntimeError("bad result")):
+            out = self.run_main(self.PREV, [{"results": [], "costDollars": {"total": 0.01}}])
+        self.assertEqual((out["month_usage"]["searches"], out["month_usage"]["cost_usd"]), (11, 0.01))
+        self.assertEqual(out["last_attempt"], "2026-10-28T18:00:00Z")
+        self.assertEqual(out["items"], [{"player": "Keep"}])
 
 
 if __name__ == "__main__":

@@ -115,10 +115,13 @@ window.planIntel = function(D){
   }
   const wc=[];
   const ownByName={};
-  for(const u of [].concat(Tac.template||[], Tac.you_unique||[], Tac.they_share||[])) ownByName[u.name]=u.count;
+  // Count owners from every member's squad. The tactics lists only hold a few names, so a missing
+  // name there says nothing; with no squads loaded, ownership is unknown and nothing is listed.
+  const squads=esl.member_squads||[];
+  for(const m of squads) for(const p of [].concat(m.xi||[], m.bench||[])) ownByName[p.name]=(ownByName[p.name]||0)+1;
   for(const n of targets){
-    const c=ownByName[n];
-    if(c==null || c<=3) wc.push(n+(c!=null?" · "+c+"/"+(Tac.n||"?"):" · 0 in room"));
+    const c=ownByName[n]||0;
+    if(squads.length && c<=3) wc.push(n+" · "+c+"/"+squads.length);
   }
   // The captain is the one the Plan tab, AI team and Wildcard watch share: highest expected points in your XI.
   const xiA=((((P.xis||{})["gw"+gwA]||{}).xi)||[]);
@@ -206,9 +209,9 @@ window.planIntel = function(D){
   }
 
   if(gwB){
-    const wcNow=chips.wildcard==null && wc.length>=2;
-    chipRows.push(chipState("wildcard","Wildcard",gwB, wcNow?"CONSIDER":"HOLD",
-      wcNow?("This room barely owns "+wc.join(", ")+". That is the wildcard case."):"No wildcard case yet. Need two scarce agreed names to force the chip."));
+    // News names alone never argue for spending a chip.
+    chipRows.push(chipState("wildcard","Wildcard",gwB,"HOLD",
+      "No wildcard case from the news. See More > Plan > Chips."));
   }
   const optional=[];
   if(have.has("Cherki") && blocked.includes("Rogers")) optional.push("Only if you refuse to roll: Cherki → Rogers. Prices line up.");
