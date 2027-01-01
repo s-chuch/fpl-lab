@@ -131,6 +131,7 @@
      "pts": 11
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -20,
     "model": [
@@ -465,6 +466,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 8,
     "model": [
@@ -792,6 +794,7 @@
      "pts": 9
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 6,
     "model": [
@@ -1119,6 +1122,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -3,
     "model": [
@@ -1433,6 +1437,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -7,
     "model": [
@@ -1758,6 +1763,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 13,
     "model": [
@@ -1788,14 +1794,14 @@
    "you_bench": [
     "Raya",
     "Evanilson",
-    "Van Hecke",
-    "Ajer"
+    "Silva",
+    "Muharemović"
    ],
    "you_xi": [
     "Tzolakis",
     "De Cuyper",
-    "Silva",
-    "Muharemović",
+    "Van Hecke",
+    "Ajer",
     "Barnes",
     "O.Dango",
     "Groß",
@@ -2072,6 +2078,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -10,
     "model": [
@@ -2393,6 +2400,7 @@
      "pts": 9
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 15,
     "model": [
@@ -2707,6 +2715,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -1,
     "model": [
@@ -2893,13 +2902,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "c58736ac10b1",
+  "code_sha": "bffb39c2e746",
   "ft": 2,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2027-01-01T01:19:32+00:00",
-  "saved_at_et": "2026-12-31 8:19 PM ET",
+  "saved_at": "2027-01-01T01:36:21+00:00",
+  "saved_at_et": "2026-12-31 8:36 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -4054,6 +4063,7 @@
      "pts": 13
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 8,
     "model": [
@@ -4379,6 +4389,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 5,
     "model": [
@@ -4415,7 +4426,7 @@
    "you": 47,
    "you_bench": [
     "Tzolakis",
-    "João Pedro",
+    "Kostoulas",
     "Davis",
     "Tarkowski"
    ],
@@ -4429,7 +4440,7 @@
     "Groß",
     "Schade",
     "Palmer",
-    "Kostoulas",
+    "João Pedro",
     "Haaland"
    ]
   },
@@ -4706,6 +4717,7 @@
      "pts": 9
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 0,
     "model": [
