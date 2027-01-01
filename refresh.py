@@ -393,7 +393,7 @@ def captain_audit(boot, team_id):
         mult = eff.get("multiplier")
         if mult is None:
             mult = 2
-        cmult = mult if mult >= 2 else 2  # multiplier for the vs_vc/vs_best counterfactuals
+        cmult = mult if mult >= 2 else 2  # moving the armband only moves its extra multiple: both players already score once
         eff_raw = pts.get(eff["element"], 0)
         best_id, best_raw = cap["element"], cap_raw
         for p in pk.get("picks", []):
@@ -401,7 +401,7 @@ def captain_audit(boot, team_id):
             if raw > best_raw:
                 best_id, best_raw = p["element"], raw
         got = eff_raw * mult
-        out.append({"gw": gw, "chip": pk.get("active_chip"), "captain": names.get(cap["element"], "?"), "captain_raw": cap_raw, "got": got, "vc": names.get(vc["element"], "?") if vc else "-", "vc_raw": vc_raw, "best": names.get(best_id, "?"), "best_raw": best_raw, "vs_vc": got - vc_raw * cmult, "vs_best": got - best_raw * cmult})
+        out.append({"gw": gw, "chip": pk.get("active_chip"), "captain": names.get(cap["element"], "?"), "captain_raw": cap_raw, "got": got, "vc": names.get(vc["element"], "?") if vc else "-", "vc_raw": vc_raw, "best": names.get(best_id, "?"), "best_raw": best_raw, "vs_vc": (eff_raw - vc_raw) * (cmult - 1), "vs_best": (eff_raw - best_raw) * (cmult - 1)})
     return out
 
 def _best_xi(squad):
@@ -545,7 +545,7 @@ def build_captain_board(boot, team_id, lookback=3):
         except Exception as e:
             _warn(f"build_captain_board: could not load GW{gw} picks: {e}")
             continue
-        picks = pk.get("picks") or []
+        picks = fpl_common.as_picked(pk)
         cap = next((x for x in picks if x.get("is_captain")), None)
         vc = next((x for x in picks if x.get("is_vice_captain")), None)
         if not cap:
@@ -641,15 +641,31 @@ def add_ai_to_captain_board(board, ai_state):
             _warn(f"add_ai_to_captain_board {key}: {e}")
     return board
 
-def _gw_xp(gw):
-    """{element id: pre-deadline expected points} the model saved for that gameweek (player_log.json, kept from GW8 on), or {}."""
+def _gw_xp(gw, raw=False):
+    """{element id: pre-deadline expected points} the model saved for that gameweek (player_log.json, kept from GW8 on), or {}. From GW19 the log also
+    holds the corrected figure the Plan and the AI team ranked on (`xp_adj`), which is what a pick must be judged on; `raw` asks for the uncorrected one."""
     try:
         doc = json.loads((ROOT / "player_log.json").read_text())
         g = (doc.get("gws") or {}).get(str(gw)) or {}
-        i_id, i_xp = g["cols"].index("id"), g["cols"].index("xp")
+        i_id, i_xp = g["cols"].index("id"), g["cols"].index("xp_adj" if "xp_adj" in g["cols"] and not raw else "xp")
         return {r[i_id]: float(r[i_xp]) for r in g.get("rows") or [] if r[i_xp] is not None}
     except (OSError, ValueError, KeyError, TypeError):
         return {}
+
+
+def _score_process(squad, xi, key, picks, mult):
+    """Points of the process XI under FPL's own rules: your real score includes auto-subs and the vice taking over, so the XI it is compared with gets
+    them too. Its bench is in the order the same rule ranks it."""
+    import ai_team
+    inside = {p["id"] for p in xi}
+    bench = sorted((p for p in squad if p["id"] not in inside), key=lambda p: (p["pos"] != "GKP", -p[key], not p["started"]))
+    who = lambda flag: next((p["element"] for p in picks if p.get(flag)), None)
+    cap = who("is_captain")
+    if cap is None:
+        return sum(p["pts"] for p in xi)
+    plan = {"squad": squad, "xi": [p["id"] for p in xi], "bench": [p["id"] for p in bench], "captain": cap, "vice": who("is_vice_captain") or cap,
+            "chip": "3xc" if mult == 3 else None, "hit_cost": 0}
+    return ai_team.score_plan(plan, {p["id"]: {"minutes": p["mins"], "points": p["pts"]} for p in squad}, True)["gross"]
 
 
 XP_COVER = 13       # the process XI is judged on expected points when the log holds at least this many of the 15 picks
@@ -703,14 +719,15 @@ def build_bench_audit(boot, team_id, lookback=3):
         for g in prior_gws:
             for el in live_for(g) or []:
                 trail_mins[el["id"]] = trail_mins.get(el["id"], 0) + int(el["stats"].get("minutes") or 0)
-        cap = next((p for p in pk.get("picks", []) if p.get("is_captain")), None)
-        mult = (cap or {}).get("multiplier") or 2
+        picks = fpl_common.as_picked(pk)
+        armband = next((p for p in picks if (p.get("multiplier") or 0) >= 2), None) or next((p for p in picks if p.get("is_captain")), None)      # the vice when he took over
+        mult = max(2, (armband or {}).get("multiplier") or 2)
         gxp = _gw_xp(gw)
-        basis = "xp" if sum(1 for p in pk.get("picks", []) if p["element"] in gxp) >= XP_COVER else "minutes"
+        basis = "xp" if sum(1 for p in picks if p["element"] in gxp) >= XP_COVER else "minutes"
         squad, bench = [], []
-        for p in pk.get("picks", []):
+        for p in picks:
             item = {
-                "name": names.get(p["element"], "?"),
+                "id": p["element"], "name": names.get(p["element"], "?"),
                 "pos": pmap.get(p["element"], "MID"),
                 "pts": pts.get(p["element"], 0),
                 "mins": mins.get(p["element"], 0),
@@ -722,7 +739,8 @@ def build_bench_audit(boot, team_id, lookback=3):
             squad.append(item)
             if p["position"] > 11:
                 bench.append([item["name"], item["pts"]])
-        best = _best_xi(squad)
+        # hindsight keeps whoever really held the armband: pinning a captain who did not play could put the "best possible" XI below your real score
+        best = _best_xi([{**p, "captain": bool(armband) and p["id"] == armband["element"]} for p in squad])
         started = {p["name"] for p in best}
         you = (pk.get("entry_history") or {}).get("points")
         raw = sum(p["pts"] for p in best)
@@ -731,10 +749,10 @@ def build_bench_audit(boot, team_id, lookback=3):
         # _best_xi already guarantees the real captain is in `best`.
         best_cap_pts = next((p["pts"] for p in best if p["captain"]), 0)
         hindsight = raw + best_cap_pts * (mult - 1)
-        proc_xi = _process_xi(squad, mins_key="xp" if basis == "xp" else "trail_mins")
+        proc_key = "xp" if basis == "xp" else "trail_mins"
+        proc_xi = _process_xi(squad, mins_key=proc_key)
         proc_started = {p["name"] for p in proc_xi}
-        proc_cap_pts = next((p["pts"] for p in proc_xi if p["captain"]), 0)
-        process = sum(p["pts"] for p in proc_xi) + proc_cap_pts * (mult - 1)
+        process = _score_process(squad, proc_xi, proc_key, picks, mult)
         # "Should have benched" is judged by PROCESS (who was nailed on
         # trailing minutes heading into this GW), not pure outcome — a
         # starter who was clearly a fixture but had a quiet points day (e.g.
@@ -1757,7 +1775,7 @@ def main(team_id=TEAM_ID, out_path=None):
                               round(r["mp"], 2), round(r["avail"], 2), r.get("xp_raw", r["xp"]), round(r["goals"], 3), round(r["assists"], 3), round(r["goals"] + r["assists"], 3),
                               round(r["cs"], 3), round(r["defcon"], 3), tr[0], tr[1],
                               r["vol"]["shots"], r["vol"]["sot"], r["vol"]["big"], r["vol"]["cc"], r["vol"]["big_cc"], round(r.get("start_raw", r.get("start", 0)), 3)]
-                             + _ingredients(r, _el_log) + _crowd_haul(r))
+                             + _ingredients(r, _el_log) + _crowd_haul(r) + [r["xp"]])
             pl = pred_track.load(pred_track.PLAYER_FILE)
             pred_track.player_record(pl, preds["gw"], pcols, datetime.now(timezone.utc), model=_ai_model.MODEL_TAG)
             pred_track.player_grade(pl, boot, get)
@@ -1894,7 +1912,7 @@ def main(team_id=TEAM_ID, out_path=None):
         vals = ai_team.player_values(boot, fixture_scan(gw, teams_by_id), {}, played, uwins, risk)
         ids = (data.get("plan") or {}).get("squad_ids") or []
         ai_plan = (data.get("ai_team") or {}).get("plan") or {}
-        before = _gw_xp(gw - 2)
+        before = _gw_xp(gw - 2, raw=True)        # raw against raw: the correction changes as the model learns
         return movers.build(boot, vals, ids, [p["id"] for p in ai_plan.get("squad") or []], gw, before or None, gw - 2)
     data["movers"] = section("movers", _movers, fallback=None)
     def _news_digest():

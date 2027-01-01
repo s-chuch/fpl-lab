@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2026-12-31T20:52:39.117208+00:00",
+    "fetched_at": "2027-01-01T01:18:58.592883+00:00",
     "target_gw": 19,
     "anchor": "2027-01-01T18:30:00+00:00",
     "teams": {
@@ -425,6 +425,920 @@
         },
         "between": []
       }
+    }
+  },
+  "sources": {
+    "Champions League": {
+      "year": 2026,
+      "fetched_at": "2027-01-01T01:18:58.592883+00:00",
+      "matches": [
+        [
+          "AVL",
+          "2026-09-08T16:45:00+00:00",
+          "Club Brugge",
+          true
+        ],
+        [
+          "MCI",
+          "2026-09-08T19:00:00+00:00",
+          "Porto",
+          true
+        ],
+        [
+          "LIV",
+          "2026-09-09T19:00:00+00:00",
+          "Atleti",
+          true
+        ],
+        [
+          "ARS",
+          "2026-09-09T19:00:00+00:00",
+          "Napoli",
+          true
+        ],
+        [
+          "MUN",
+          "2026-09-10T19:00:00+00:00",
+          "Sabah",
+          true
+        ],
+        [
+          "ARS",
+          "2026-10-13T19:00:00+00:00",
+          "Lille",
+          true
+        ],
+        [
+          "MUN",
+          "2026-10-13T19:00:00+00:00",
+          "Atleti",
+          true
+        ],
+        [
+          "LIV",
+          "2026-10-14T16:45:00+00:00",
+          "LASK",
+          true
+        ],
+        [
+          "MCI",
+          "2026-10-14T19:00:00+00:00",
+          "Paris",
+          true
+        ],
+        [
+          "AVL",
+          "2026-10-14T19:00:00+00:00",
+          "Fenerbah\u00e7e",
+          true
+        ],
+        [
+          "LIV",
+          "2026-10-20T19:00:00+00:00",
+          "Villarreal",
+          true
+        ],
+        [
+          "MCI",
+          "2026-10-20T19:00:00+00:00",
+          "AEK Athens",
+          true
+        ],
+        [
+          "MUN",
+          "2026-10-21T16:45:00+00:00",
+          "Como",
+          true
+        ],
+        [
+          "ARS",
+          "2026-10-21T19:00:00+00:00",
+          "Bayern M\u00fcnchen",
+          true
+        ],
+        [
+          "AVL",
+          "2026-10-21T19:00:00+00:00",
+          "Viking",
+          true
+        ],
+        [
+          "AVL",
+          "2026-11-03T20:00:00+00:00",
+          "Barcelona",
+          true
+        ],
+        [
+          "MUN",
+          "2026-11-03T20:00:00+00:00",
+          "Roma",
+          true
+        ],
+        [
+          "LIV",
+          "2026-11-04T17:45:00+00:00",
+          "Fenerbah\u00e7e",
+          true
+        ],
+        [
+          "MCI",
+          "2026-11-04T20:00:00+00:00",
+          "Leipzig",
+          true
+        ],
+        [
+          "ARS",
+          "2026-11-04T20:00:00+00:00",
+          "Slavia Praha",
+          true
+        ],
+        [
+          "AVL",
+          "2026-11-24T17:45:00+00:00",
+          "Galatasaray",
+          true
+        ],
+        [
+          "MCI",
+          "2026-11-24T20:00:00+00:00",
+          "Napoli",
+          true
+        ],
+        [
+          "ARS",
+          "2026-11-24T20:00:00+00:00",
+          "B. Dortmund",
+          true
+        ],
+        [
+          "MUN",
+          "2026-11-25T20:00:00+00:00",
+          "Sporting CP",
+          true
+        ],
+        [
+          "LIV",
+          "2026-11-25T20:00:00+00:00",
+          "Club Brugge",
+          true
+        ],
+        [
+          "MCI",
+          "2026-12-08T20:00:00+00:00",
+          "Barcelona",
+          true
+        ],
+        [
+          "AVL",
+          "2026-12-08T20:00:00+00:00",
+          "Paris",
+          true
+        ],
+        [
+          "MUN",
+          "2026-12-08T20:00:00+00:00",
+          "Leipzig",
+          true
+        ],
+        [
+          "LIV",
+          "2026-12-09T20:00:00+00:00",
+          "Porto",
+          true
+        ],
+        [
+          "ARS",
+          "2026-12-09T20:00:00+00:00",
+          "Real Madrid",
+          true
+        ],
+        [
+          "LIV",
+          "2027-01-19T20:00:00+00:00",
+          "Inter",
+          false
+        ],
+        [
+          "AVL",
+          "2027-01-19T20:00:00+00:00",
+          "B. Dortmund",
+          false
+        ],
+        [
+          "MUN",
+          "2027-01-20T20:00:00+00:00",
+          "Bayern M\u00fcnchen",
+          false
+        ],
+        [
+          "ARS",
+          "2027-01-20T20:00:00+00:00",
+          "Real Betis",
+          false
+        ],
+        [
+          "MCI",
+          "2027-01-20T20:00:00+00:00",
+          "Lens",
+          false
+        ],
+        [
+          "LIV",
+          "2027-01-27T20:00:00+00:00",
+          "Lens",
+          false
+        ],
+        [
+          "MCI",
+          "2027-01-27T20:00:00+00:00",
+          "Sporting CP",
+          false
+        ],
+        [
+          "ARS",
+          "2027-01-27T20:00:00+00:00",
+          "Sabah",
+          false
+        ],
+        [
+          "MUN",
+          "2027-01-27T20:00:00+00:00",
+          "Villarreal",
+          false
+        ],
+        [
+          "AVL",
+          "2027-01-27T20:00:00+00:00",
+          "Slavia Praha",
+          false
+        ]
+      ]
+    },
+    "Europa League": {
+      "year": 2026,
+      "fetched_at": "2027-01-01T01:18:58.592883+00:00",
+      "matches": [
+        [
+          "SUN",
+          "2026-09-16T19:00:00+00:00",
+          "AZ Alkmaar",
+          true
+        ],
+        [
+          "BOU",
+          "2026-09-17T19:00:00+00:00",
+          "Real Sociedad",
+          true
+        ],
+        [
+          "CRY",
+          "2026-09-17T19:00:00+00:00",
+          "Lech Poznan",
+          true
+        ],
+        [
+          "CRY",
+          "2026-10-15T16:45:00+00:00",
+          "Lyon",
+          true
+        ],
+        [
+          "SUN",
+          "2026-10-15T16:45:00+00:00",
+          "Torreense",
+          true
+        ],
+        [
+          "BOU",
+          "2026-10-15T19:00:00+00:00",
+          "Sturm Graz",
+          true
+        ],
+        [
+          "SUN",
+          "2026-10-22T16:45:00+00:00",
+          "Lech Poznan",
+          true
+        ],
+        [
+          "BOU",
+          "2026-10-22T19:00:00+00:00",
+          "Milan",
+          true
+        ],
+        [
+          "CRY",
+          "2026-10-22T19:00:00+00:00",
+          "Besiktas",
+          true
+        ],
+        [
+          "BOU",
+          "2026-11-05T17:45:00+00:00",
+          "Sparta Praha",
+          true
+        ],
+        [
+          "CRY",
+          "2026-11-05T17:45:00+00:00",
+          "Hoffenheim",
+          true
+        ],
+        [
+          "SUN",
+          "2026-11-05T20:00:00+00:00",
+          "GNK Dinamo",
+          true
+        ],
+        [
+          "BOU",
+          "2026-11-26T17:45:00+00:00",
+          "Celta",
+          true
+        ],
+        [
+          "CRY",
+          "2026-11-26T20:00:00+00:00",
+          "Real Sociedad",
+          true
+        ],
+        [
+          "SUN",
+          "2026-11-26T20:00:00+00:00",
+          "Jagiellonia",
+          true
+        ],
+        [
+          "CRY",
+          "2026-12-10T17:45:00+00:00",
+          "Jagiellonia",
+          true
+        ],
+        [
+          "SUN",
+          "2026-12-10T20:00:00+00:00",
+          "Milan",
+          true
+        ],
+        [
+          "BOU",
+          "2026-12-10T20:00:00+00:00",
+          "Viktoria Plzen",
+          true
+        ],
+        [
+          "BOU",
+          "2027-01-21T17:45:00+00:00",
+          "Lillestr\u00f8m",
+          false
+        ],
+        [
+          "SUN",
+          "2027-01-21T20:00:00+00:00",
+          "Anderlecht",
+          false
+        ],
+        [
+          "CRY",
+          "2027-01-21T20:00:00+00:00",
+          "Sparta Praha",
+          false
+        ],
+        [
+          "CRY",
+          "2027-01-28T20:00:00+00:00",
+          "Salzburg",
+          false
+        ],
+        [
+          "BOU",
+          "2027-01-28T20:00:00+00:00",
+          "H. Beer-Sheva",
+          false
+        ],
+        [
+          "SUN",
+          "2027-01-28T20:00:00+00:00",
+          "Levski Sofia",
+          false
+        ]
+      ]
+    },
+    "Conference League": {
+      "year": 2026,
+      "fetched_at": "2027-01-01T01:18:58.592883+00:00",
+      "matches": [
+        [
+          "BHA",
+          "2026-10-15T19:00:00+00:00",
+          "Kauno \u017dalgiris",
+          true
+        ],
+        [
+          "BHA",
+          "2026-10-22T16:45:00+00:00",
+          "Jablonec",
+          true
+        ],
+        [
+          "BHA",
+          "2026-11-05T20:00:00+00:00",
+          "Getafe",
+          true
+        ],
+        [
+          "BHA",
+          "2026-11-26T17:45:00+00:00",
+          "U. Craiova",
+          true
+        ],
+        [
+          "BHA",
+          "2026-12-10T20:00:00+00:00",
+          "Monaco",
+          true
+        ],
+        [
+          "BHA",
+          "2026-12-17T20:00:00+00:00",
+          "Panathinaikos",
+          true
+        ]
+      ]
+    },
+    "EFL Cup": {
+      "year": 2026,
+      "fetched_at": "2027-01-01T01:18:58.592883+00:00",
+      "matches": [
+        [
+          "HUL",
+          "2026-08-25T18:45:00+00:00",
+          "Stoke City",
+          true
+        ],
+        [
+          "NFO",
+          "2026-08-25T19:00:00+00:00",
+          "Leeds United",
+          true
+        ],
+        [
+          "LEE",
+          "2026-08-25T19:00:00+00:00",
+          "Nottingham Forest",
+          true
+        ],
+        [
+          "NEW",
+          "2026-08-26T18:45:00+00:00",
+          "West Bromwich Albion",
+          true
+        ],
+        [
+          "EVE",
+          "2026-08-26T19:00:00+00:00",
+          "Preston North End",
+          true
+        ],
+        [
+          "IPS",
+          "2026-08-25T18:45:00+00:00",
+          "Leicester City",
+          true
+        ],
+        [
+          "COV",
+          "2026-08-25T18:45:00+00:00",
+          "Plymouth Argyle",
+          true
+        ],
+        [
+          "BRE",
+          "2026-08-25T19:00:00+00:00",
+          "Birmingham City",
+          true
+        ],
+        [
+          "TOT",
+          "2026-08-26T18:45:00+00:00",
+          "Charlton Athletic",
+          true
+        ],
+        [
+          "CHE",
+          "2026-08-27T18:30:00+00:00",
+          "Luton Town",
+          true
+        ],
+        [
+          "FUL",
+          "2026-08-27T19:00:00+00:00",
+          "AFC Wimbledon",
+          true
+        ],
+        [
+          "BOU",
+          "2026-09-08T18:45:00+00:00",
+          "Lincoln City",
+          true
+        ],
+        [
+          "CRY",
+          "2026-09-08T18:45:00+00:00",
+          "Middlesbrough",
+          true
+        ],
+        [
+          "SUN",
+          "2026-09-08T18:45:00+00:00",
+          "Hull City",
+          true
+        ],
+        [
+          "HUL",
+          "2026-09-08T18:45:00+00:00",
+          "Sunderland",
+          true
+        ],
+        [
+          "NEW",
+          "2026-09-08T19:00:00+00:00",
+          "Millwall",
+          true
+        ],
+        [
+          "CHE",
+          "2026-09-09T19:15:00+00:00",
+          "Leeds United",
+          true
+        ],
+        [
+          "LEE",
+          "2026-09-09T19:15:00+00:00",
+          "Chelsea",
+          true
+        ],
+        [
+          "FUL",
+          "2026-09-15T18:45:00+00:00",
+          "West Ham United",
+          true
+        ],
+        [
+          "IPS",
+          "2026-09-15T19:00:00+00:00",
+          "Arsenal",
+          true
+        ],
+        [
+          "ARS",
+          "2026-09-15T19:00:00+00:00",
+          "Ipswich Town",
+          true
+        ],
+        [
+          "LIV",
+          "2026-09-15T19:00:00+00:00",
+          "Tottenham Hotspur",
+          true
+        ],
+        [
+          "TOT",
+          "2026-09-15T19:00:00+00:00",
+          "Liverpool",
+          true
+        ],
+        [
+          "BRE",
+          "2026-09-15T19:00:00+00:00",
+          "Reading",
+          true
+        ],
+        [
+          "EVE",
+          "2026-09-16T18:45:00+00:00",
+          "Wolverhampton Wanderers",
+          true
+        ],
+        [
+          "COV",
+          "2026-09-16T19:00:00+00:00",
+          "Aston Villa",
+          true
+        ],
+        [
+          "AVL",
+          "2026-09-16T19:00:00+00:00",
+          "Coventry City",
+          true
+        ],
+        [
+          "MUN",
+          "2026-09-16T19:00:00+00:00",
+          "Brighton & Hove Albion",
+          true
+        ],
+        [
+          "BHA",
+          "2026-09-16T19:00:00+00:00",
+          "Manchester United",
+          true
+        ],
+        [
+          "MCI",
+          "2026-09-17T18:30:00+00:00",
+          "Norwich City",
+          true
+        ],
+        [
+          "ARS",
+          "2026-10-27T20:00:00+00:00",
+          "Fleetwood Town",
+          true
+        ],
+        [
+          "MCI",
+          "2026-10-28T19:30:00+00:00",
+          "Brighton & Hove Albion",
+          true
+        ],
+        [
+          "BHA",
+          "2026-10-28T19:30:00+00:00",
+          "Manchester City",
+          true
+        ],
+        [
+          "BOU",
+          "2026-10-28T19:45:00+00:00",
+          "Aston Villa",
+          true
+        ],
+        [
+          "AVL",
+          "2026-10-28T19:45:00+00:00",
+          "Bournemouth",
+          true
+        ],
+        [
+          "FUL",
+          "2026-10-28T19:45:00+00:00",
+          "Crystal Palace",
+          true
+        ],
+        [
+          "CRY",
+          "2026-10-28T19:45:00+00:00",
+          "Fulham",
+          true
+        ],
+        [
+          "SUN",
+          "2026-10-28T19:45:00+00:00",
+          "Brentford",
+          true
+        ],
+        [
+          "BRE",
+          "2026-10-28T19:45:00+00:00",
+          "Sunderland",
+          true
+        ],
+        [
+          "LIV",
+          "2026-10-28T20:00:00+00:00",
+          "Chelsea",
+          true
+        ],
+        [
+          "CHE",
+          "2026-10-28T20:00:00+00:00",
+          "Liverpool",
+          true
+        ],
+        [
+          "EVE",
+          "2026-10-29T19:45:00+00:00",
+          "Newcastle United",
+          true
+        ],
+        [
+          "NEW",
+          "2026-10-29T19:45:00+00:00",
+          "Everton",
+          true
+        ],
+        [
+          "MCI",
+          "2026-12-15T20:00:00+00:00",
+          "Bradford City",
+          true
+        ],
+        [
+          "CRY",
+          "2026-12-16T19:30:00+00:00",
+          "Sunderland",
+          true
+        ],
+        [
+          "SUN",
+          "2026-12-16T19:30:00+00:00",
+          "Crystal Palace",
+          true
+        ],
+        [
+          "LIV",
+          "2026-12-16T20:00:00+00:00",
+          "Bournemouth",
+          true
+        ],
+        [
+          "BOU",
+          "2026-12-16T20:00:00+00:00",
+          "Liverpool",
+          true
+        ],
+        [
+          "EVE",
+          "2026-12-17T20:00:00+00:00",
+          "Fleetwood Town",
+          true
+        ],
+        [
+          "EVE",
+          "2027-01-12T20:00:00+00:00",
+          "Manchester City",
+          false
+        ],
+        [
+          "MCI",
+          "2027-01-12T20:00:00+00:00",
+          "Everton",
+          false
+        ],
+        [
+          "MCI",
+          "2027-02-04T20:00:00+00:00",
+          "Everton",
+          false
+        ],
+        [
+          "EVE",
+          "2027-02-04T20:00:00+00:00",
+          "Manchester City",
+          false
+        ],
+        [
+          "LIV",
+          "2027-01-13T20:00:00+00:00",
+          "Crystal Palace",
+          false
+        ],
+        [
+          "CRY",
+          "2027-01-13T20:00:00+00:00",
+          "Liverpool",
+          false
+        ],
+        [
+          "CRY",
+          "2027-02-03T20:00:00+00:00",
+          "Liverpool",
+          false
+        ],
+        [
+          "LIV",
+          "2027-02-03T20:00:00+00:00",
+          "Crystal Palace",
+          false
+        ]
+      ]
+    },
+    "FA Cup": {
+      "year": 2026,
+      "fetched_at": "2027-01-01T01:18:58.592883+00:00",
+      "matches": [
+        [
+          "EVE",
+          "2027-01-08T19:30:00+00:00",
+          "Wolverhampton Wanderers",
+          false
+        ],
+        [
+          "ARS",
+          "2027-01-08T19:45:00+00:00",
+          "Bradford City",
+          false
+        ],
+        [
+          "SUN",
+          "2027-01-09T12:15:00+00:00",
+          "Middlesbrough",
+          false
+        ],
+        [
+          "IPS",
+          "2027-01-09T15:00:00+00:00",
+          "Bournemouth",
+          false
+        ],
+        [
+          "BOU",
+          "2027-01-09T15:00:00+00:00",
+          "Ipswich Town",
+          false
+        ],
+        [
+          "FUL",
+          "2027-01-09T15:00:00+00:00",
+          "Brighton & Hove Albion",
+          false
+        ],
+        [
+          "BHA",
+          "2027-01-09T15:00:00+00:00",
+          "Fulham",
+          false
+        ],
+        [
+          "NFO",
+          "2027-01-09T17:15:00+00:00",
+          "Liverpool",
+          false
+        ],
+        [
+          "LIV",
+          "2027-01-09T17:15:00+00:00",
+          "Nottingham Forest",
+          false
+        ],
+        [
+          "LEE",
+          "2027-01-09T17:45:00+00:00",
+          "Crystal Palace",
+          false
+        ],
+        [
+          "CRY",
+          "2027-01-09T17:45:00+00:00",
+          "Leeds United",
+          false
+        ],
+        [
+          "AVL",
+          "2027-01-09T17:45:00+00:00",
+          "Bristol City",
+          false
+        ],
+        [
+          "MCI",
+          "2027-01-09T20:00:00+00:00",
+          "Exeter City",
+          false
+        ],
+        [
+          "COV",
+          "2027-01-10T12:00:00+00:00",
+          "Barrow",
+          false
+        ],
+        [
+          "TOT",
+          "2027-01-10T13:30:00+00:00",
+          "Mansfield Town",
+          false
+        ],
+        [
+          "BRE",
+          "2027-01-10T14:30:00+00:00",
+          "Hull City",
+          false
+        ],
+        [
+          "HUL",
+          "2027-01-10T14:30:00+00:00",
+          "Brentford",
+          false
+        ],
+        [
+          "CHE",
+          "2027-01-10T16:30:00+00:00",
+          "Manchester United",
+          false
+        ],
+        [
+          "MUN",
+          "2027-01-10T16:30:00+00:00",
+          "Chelsea",
+          false
+        ],
+        [
+          "NEW",
+          "2027-01-11T19:30:00+00:00",
+          "Blackburn Rovers",
+          false
+        ]
+      ]
     }
   }
 }

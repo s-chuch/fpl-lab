@@ -28,6 +28,12 @@ def _pair(x):
     return None, None
 
 
+def _moved(pts, other, mult):
+    """What giving the armband to the other player would have changed. Both already score once in the XI, so only the extra multiple moves: half the
+    gap between the two armband totals for a normal captain, two thirds for a Triple Captain."""
+    return round((pts - other) * (mult - 1) / mult) if other is not None else 0
+
+
 def _captain(cb):
     if not cb:
         return None
@@ -53,8 +59,7 @@ def _captain(cb):
     proc_pts = _int(cb.get("process"))
     return {"name": name or eff, "raw": raw, "mult": mult, "pts": pts, "vice_took_over": took,
             "best": {"name": bn, "pts": best_pts}, "process": {"name": pn, "pts": proc_pts},
-            "left_vs_best": (pts - best_pts) if best_pts is not None else 0,
-            "left_vs_process": (pts - proc_pts) if proc_pts is not None else 0}
+            "left_vs_best": _moved(pts, best_pts, mult), "left_vs_process": _moved(pts, proc_pts, mult)}
 
 
 def _ai_captain(h, review):

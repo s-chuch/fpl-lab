@@ -34,7 +34,7 @@ JUNK_HOST_TOOLS = (
 QUERY_LISTING_KEYS = ("category", "tag", "page", "author", "s", "search")
 
 
-MAX_BODY_FETCHES = 30     # full-article fetches per run
+MAX_BODY_FETCHES = 50     # full-article fetches per run
 FETCH_BUDGET_S = 8 * 60  # stop fetching further pages after this, so 20s-per-request can't run forever
 _t0 = time.monotonic()
 EXCERPT_CHARS = 1000      # a feed body whose readable text is shorter than this is an excerpt, not the article
@@ -325,6 +325,28 @@ def article_text(html, lower=True):
         body = re.sub(r"(?is)<title[^>]*>.*?</title>", " ", h)      # already in `title`
     result = (re.sub(r"\s+", " ", title).strip() + "\n" + text_lines(body)).strip()
     return (result.lower() if lower else result)[:MAX_ARTICLE_CHARS]
+
+
+def other_season(url, now=None):
+    """True when the address names a season other than the current one (fpl-top-50-tips-...-25-26, 2025-26)."""
+    now = now or datetime.now(timezone.utc)
+    y = (now.year if now.month >= 7 else now.year - 1) % 100
+    pairs = [(int(a), int(b)) for a, b in re.findall(r"(?<!\d)(?:20)?(\d\d)-(\d\d)(?!\d)", urlparse(url or "").path)]
+    seasons = [a for a, b in pairs if b == a + 1 and 20 <= a <= y + 1]
+    return bool(seasons) and y not in seasons
+
+
+def share_budget(articles):
+    """Dated feed entries first, then the undated links one site at a time: in list order one site's evergreen pages used up every page fetch, and
+    another site's articles of the day were never opened."""
+    dated, queues = [a for a in articles if a.get("pub_date")], {}
+    for a in articles:
+        if not a.get("pub_date"):
+            queues.setdefault(a["source"], []).append(a)
+    mixed = []
+    while any(queues.values()):
+        mixed += [q.pop(0) for q in queues.values() if q]
+    return dated + mixed
 
 
 def is_junk_url(url):
@@ -724,10 +746,10 @@ def main():
     fetched_bodies = 0
     full_texts, excerpt_only, per_source = {}, {}, {}   # per-site accounting for the run log
     new_articles = []
-    drop_seen_stale, drop_junk, drop_cutoff = 0, 0, 0
+    drop_seen_stale, drop_junk, drop_cutoff, drop_season, unopened = 0, 0, 0, 0, {}
     general = []
     # Feed entries (dated, and the ones whose excerpt we want to upgrade) get the body-fetch budget before undated listing pages.
-    discovered = sorted(discovered, key=lambda a: (not a.get("pub_date"), not a.get("current")))
+    discovered = share_budget(sorted(discovered, key=lambda a: (not a.get("pub_date"), not a.get("current"))))
     for art in discovered:
         if not keep_seen(art["url"], gw, cutoff):
             drop_seen_stale += 1
@@ -735,6 +757,9 @@ def main():
         url_dt = url_date(art["url"])
         if art.get("pub_date") and not after_cutoff(art["pub_date"], cutoff):
             drop_cutoff += 1          # the feed's own timestamp is exact: no page fetch (and no MAX_BODY_FETCHES slot) for an old post
+            continue
+        if other_season(art["url"]):
+            drop_season += 1
             continue
         body_html = art.get("body_html") or ""
         # A feed's <content:encoded> already gives the full article for free; only
@@ -754,6 +779,9 @@ def main():
                 full_texts[art["source"]] = full_texts.get(art["source"], 0) + 1
             elif from_feed:
                 excerpt_only[art["source"]] = excerpt_only.get(art["source"], 0) + 1
+        elif not body_html:
+            unopened[art["source"]] = unopened.get(art["source"], 0) + 1       # out of page fetches: say so, it is not an old article
+            continue
         if is_junk(art["title"], art["url"]):
             drop_junk += 1
             continue
@@ -782,7 +810,8 @@ def main():
         seen_set[art["url"]] = None
     print(f"news_scrape.py: filter funnel — {len(discovered)} candidates, "
           f"{drop_seen_stale} dropped (already seen / before cutoff by URL date), "
-          f"{drop_junk} dropped (junk title/url), {drop_cutoff} dropped (pub date not after cutoff), "
+          f"{drop_junk} dropped (junk title/url), {drop_cutoff} dropped (pub date not after cutoff), {drop_season} dropped (another season), "
+          f"{sum(unopened.values())} not opened (page-fetch limit {MAX_BODY_FETCHES}: {unopened}), "
           f"{len(new_articles)} new")
     print(f"news_scrape.py: per site [read, inside the window]: {per_source}; "
           f"full text fetched {full_texts}; excerpt kept {excerpt_only}")

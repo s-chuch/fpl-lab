@@ -698,6 +698,9 @@ def overall_tone(facts):
     return "good" if g else ("bad" if b else "neutral")
 
 
+REPORT_LINES = 14      # enough for every site to be represented, so news_page can tell where they agree
+
+
 def player_reports(rec):
     """What the sites wrote about one player, for Intel > News: the sites' best sentences (advice first, with its stance,
     then facts by topic), without headlines. Every player, whatever the number of sites."""
@@ -707,7 +710,7 @@ def player_reports(rec):
         t = q["text"].strip()
         if t != (q.get("title") or "").strip() and t not in [x["text"] for x in lines]:
             lines.append({"text": t[:400], "source": q["source"], "url": q.get("url", ""), "stance": q.get("stance") or []})
-    return {"id": rec["p"]["id"], "player": rec["name"], "club": rec["club"], "sites": sorted(rec["sources"]), "lines": lines[:6]}
+    return {"id": rec["p"]["id"], "player": rec["name"], "club": rec["club"], "sites": sorted(rec["sources"]), "lines": lines[:REPORT_LINES]}
 
 
 def build_themes(blobs, gw, player_index, unit="sites", checked=None, every=None):
@@ -778,3 +781,15 @@ def build_themes(blobs, gw, player_index, unit="sites", checked=None, every=None
         (agreed if is_agreed else split).append(item)
     concept_agreed, concept_split = concept_themes(blobs, gw, unit)
     return (agreed + concept_agreed)[:15], (split + concept_split)[:10]
+
+
+def as_picked(entry_picks):
+    """The 15 picks in the order the manager set them. After a gameweek FPL swaps the two players of every auto-sub in /picks/, so position <= 11 then
+    means "ended up scoring", not "was picked to start". `multiplier` is left alone: it says who really scored."""
+    picks = [dict(p) for p in (entry_picks or {}).get("picks") or []]
+    by = {p["element"]: p for p in picks}
+    for sub in reversed((entry_picks or {}).get("automatic_subs") or []):
+        a, b = by.get(sub.get("element_in")), by.get(sub.get("element_out"))
+        if a and b:
+            a["position"], b["position"] = b["position"], a["position"]
+    return sorted(picks, key=lambda p: p.get("position") or 99)

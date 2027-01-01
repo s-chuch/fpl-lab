@@ -78,6 +78,30 @@ class Page(unittest.TestCase):
         self.assertEqual(out["groups"]["squad"]["said"], [])
         self.assertIn("error", np.build(None, None, {}, None, NOW))
 
+    def agree(self, *lines, i=3):
+        out = self.build(players=[{"id": i, "sites": sorted({l["source"] for l in lines}), "lines": list(lines)}])
+        return out["groups"]["squad"]["agree"], out["groups"]["squad"]["said"]
+
+    def test_sites_agree_needs_two_different_sites_saying_it(self):
+        a, said = self.agree(f("Haaland was benched after another poor showing at the weekend."), f("In the late game the boss benched Haaland, and Barnes scored twice.", "AAFPL"))
+        self.assertEqual([(r["name"], r["topic"], r["sites"], [l["source"] for l in r["lines"]]) for r in a], [("Haaland", "benched", 2, ["AAFPL", "Scout"])])
+        self.assertEqual(said, [])                                   # not repeated below
+        one = self.agree(f("Haaland was benched after another poor showing at the weekend."), f("It was a surprise to see Haaland benched for the late game."))[0]
+        self.assertEqual(one, [])                                    # one site twice
+        self.assertEqual(self.agree(f("Haaland was benched after another poor showing at the weekend."), f("Haaland had four shots on target in the last match.", "AAFPL"))[0], [])
+
+    def test_sites_agree_ignores_other_players_negation_and_idioms(self):
+        T = lambda t, i=3: np.topics(nd._Ctx(boot(), self.data, {}, NOW), i, t)
+        for t in ("A rare off day for Haaland captainers, who expected more from their armband.", "Haaland had an early effort ruled out for offside in the first half.",
+                  "It was the first start for Haaland after his injury in November.", "Haaland is not worth buying at that price before the next run.",
+                  "The boss recalls Haaland for the benched striker this evening.", "Barnes was benched, and Haaland scored twice in the second half.",
+                  "Is Haaland a great option for your team this gameweek?", "Haaland has returned from a hamstring injury and played the full game."):
+            self.assertEqual(T(t), [], t)
+        for t, k in (("BASH verdict: BUY, Haaland has the form and the fixtures.", "buy"), ("I personally wouldn’t sell Haaland before this run of games.", "keep"),
+                     ("Haaland (hamstring), Barnes (knee) and others will remain out.", "injured"), ("Haaland is suspended after his fifth booking of the season.", "suspended"),
+                     ("Haaland is the best captain option of the week on these numbers.", "captain"), ("Haaland is finally hitting his stride with five goals in five.", "in form")):
+            self.assertIn(k, T(t), t)
+
     def test_own_first_name_is_not_another_player(self):
         b = boot()
         b["elements"] += [el(30, "Hill", 3, first="James"), el(31, "James", 1, first="Reece")]

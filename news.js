@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 20:52 UTC",
+  "generated_at": "2027-01-01 01:18 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -345,10 +345,10 @@ window.FPL_NEWS = {
         {
           "topic": "fixture",
           "tone": "neutral",
-          "text": "Haaland failed to get on the scoresheet against Everton but the Norwegian international is still joint-top amongst all players for goals (six) over the last six Gameweeks.",
-          "source": "Fix",
-          "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gameweek-19-captaincy-2026/",
-          "title": "FPL GW19 Captain Picks: Back Florian Wirtz?"
+          "text": "A riskier punt is ditching Haaland, who faces a decent Spurs defence after an off night in midweek , in favour of someone like Alexander Isak (\u00a39.1m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-chip-tips-use-them-or-lose-them-in-gameweek-19",
+          "title": "FPL chip tips: Use them or lose them in Gameweek 19!"
         },
         {
           "topic": "form",
@@ -365,6 +365,14 @@ window.FPL_NEWS = {
           "source": "AAFPL",
           "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/",
           "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+        },
+        {
+          "topic": "price",
+          "tone": "bad",
+          "text": "Granted, there\u2019s always a risk when going without Haaland that the highly owned Manchester City frontman could go big and leave your team in the dust.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-chip-tips-use-them-or-lose-them-in-gameweek-19",
+          "title": "FPL chip tips: Use them or lose them in Gameweek 19!"
         },
         {
           "topic": "price",
@@ -477,6 +485,14 @@ window.FPL_NEWS = {
       "quotes": [],
       "facts": [
         {
+          "topic": "fixture",
+          "tone": "neutral",
+          "text": "A riskier punt is ditching Haaland, who faces a decent Spurs defence after an off night in midweek , in favour of someone like Alexander Isak (\u00a39.1m).",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-chip-tips-use-them-or-lose-them-in-gameweek-19",
+          "title": "FPL chip tips: Use them or lose them in Gameweek 19!"
+        },
+        {
           "topic": "form",
           "tone": "good",
           "text": "Meanwhile, Alexander Isak (\u00a39.1m) desperately needs a goal, and it wouldn\u2019t surprise me if he starts.",
@@ -531,6 +547,14 @@ window.FPL_NEWS = {
         },
         {
           "topic": "price",
+          "tone": "bad",
+          "text": "It\u2019s hard to look past Chelsea\u2019s main man, Joao Pedro (\u00a37.8m), up front, provided he remains fit, and Dominic Calvert-Lewin (\u00a36.6m) is experiencing a strong campaign, even if there\u2019s a notable difference in his home and away form .",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-chip-tips-use-them-or-lose-them-in-gameweek-19",
+          "title": "FPL chip tips: Use them or lose them in Gameweek 19!"
+        },
+        {
+          "topic": "price",
           "tone": "neutral",
           "text": "In the end, Joao Pedro (\u00a37.8m) was an uneasy omission.",
           "source": "Scout",
@@ -538,7 +562,7 @@ window.FPL_NEWS = {
           "title": "The \u2018mini\u2019 Scout Squad + early FPL Gameweek 19 picks"
         }
       ],
-      "tone": "neutral"
+      "tone": "bad"
     },
     {
       "text": "Wirtz (LIV) \u2014 Leaning buy (1 buy, 2 captain mentions) \u00b7 1 of 3 sites say so \u00b7 3/3 sites with fresh articles (5 checked)",

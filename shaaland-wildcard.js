@@ -265,13 +265,13 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-31",
-      "total_cost": 105.6,
+      "total_cost": 105.7,
       "prices": {
         "Raya": 6.2,
         "De Cuyper": 5.9,
         "Gabriel": 8.4,
         "Ajer": 4.8,
-        "Muharemović": 5.5,
+        "Muharemović": 5.6,
         "Silva": 5.3,
         "Groß": 6.4,
         "Palmer": 9.5,
@@ -296,7 +296,7 @@ window.FPL_WILDCARD_WATCH = {
       "Gabriel": 8.3,
       "João Pedro": 7.5
     },
-    "total_delta": 6.8,
+    "total_delta": 6.9,
     "players": [
       {
         "name": "De Cuyper",
@@ -454,10 +454,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "baseline_cost": null,
-        "current_cost": 5.5,
+        "current_cost": 5.6,
         "delta": null,
         "entry_cost": 5.2,
-        "delta_since_added": 0.3,
+        "delta_since_added": 0.4,
         "status": "added"
       },
       {
@@ -534,14 +534,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-05",
-        "event": "price_change",
-        "player": "De Cuyper",
-        "from": 5.6,
-        "to": 5.7,
-        "delta": 0.1
-      },
       {
         "date": "2026-12-05",
         "event": "price_change",
@@ -837,6 +829,14 @@ window.FPL_WILDCARD_WATCH = {
         "from": 6.7,
         "to": 6.6,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-31",
+        "event": "price_change",
+        "player": "Muharemović",
+        "from": 5.5,
+        "to": 5.6,
+        "delta": 0.1
       }
     ]
   },

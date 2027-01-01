@@ -2970,13 +2970,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "c2bec8341b30",
+  "code_sha": "c58736ac10b1",
   "ft": 1,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2026-12-31T20:53:31+00:00",
-  "saved_at_et": "2026-12-31 3:53 PM ET",
+  "saved_at": "2027-01-01T01:19:57+00:00",
+  "saved_at_et": "2026-12-31 8:19 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -2984,105 +2984,105 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 3.61
+    "xp": 3.66
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.64
+    "xp": 4.76
    },
    {
     "club": "BHA",
     "id": 504,
     "name": "Vuskovic",
     "pos": "DEF",
-    "xp": 4.27
+    "xp": 4.31
    },
    {
     "club": "LEE",
     "id": 330,
     "name": "Bogle",
     "pos": "DEF",
-    "xp": 3.79
+    "xp": 3.96
    },
    {
     "club": "LEE",
     "id": 334,
     "name": "Muharemović",
     "pos": "DEF",
-    "xp": 3.6
+    "xp": 3.74
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.64
+    "xp": 4.81
    },
    {
     "club": "ARS",
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
-    "xp": 4.08
-   },
-   {
-    "club": "EVE",
-    "id": 236,
-    "name": "Dewsbury-Hall",
-    "pos": "MID",
-    "xp": 3.22
+    "xp": 4.35
    },
    {
     "club": "BOU",
     "id": 68,
     "name": "Tavernier",
     "pos": "MID",
-    "xp": 3.21
+    "xp": 3.34
+   },
+   {
+    "club": "EVE",
+    "id": 236,
+    "name": "Dewsbury-Hall",
+    "pos": "MID",
+    "xp": 3.2
    },
    {
     "club": "MCI",
     "id": 411,
     "name": "Haaland",
     "pos": "FWD",
-    "xp": 5.82
+    "xp": 6.39
    },
    {
     "club": "LEE",
     "id": 346,
     "name": "Calvert-Lewin",
     "pos": "FWD",
-    "xp": 4.7
+    "xp": 4.8
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 2.88
+    "xp": 3.08
    },
    {
     "club": "BOU",
     "id": 79,
     "name": "Evanilson",
     "pos": "FWD",
-    "xp": 2.97
+    "xp": 3.09
    },
    {
     "club": "BRE",
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 2.68
+    "xp": 2.77
    },
    {
     "club": "BOU",
     "id": 60,
     "name": "Hill",
     "pos": "DEF",
-    "xp": 2.33
+    "xp": 2.36
    }
   ],
   "status": "pending",
@@ -3094,8 +3094,8 @@
     "out_id": 165
    }
   ],
-  "vice": 115,
-  "vice_name": "De Cuyper",
+  "vice": 124,
+  "vice_name": "Groß",
   "xi": [
    572,
    115,
@@ -3104,12 +3104,12 @@
    334,
    124,
    15,
-   236,
    68,
+   236,
    411,
    346
   ],
-  "xp": 51.4
+  "xp": 53.7
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",

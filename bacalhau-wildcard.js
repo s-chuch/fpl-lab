@@ -259,14 +259,14 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2026-12-31",
-      "total_cost": 102.1,
+      "total_cost": 102.3,
       "prices": {
         "Tzolakis": 4.8,
         "De Cuyper": 5.9,
         "Hill": 6.0,
         "Vuskovic": 5.7,
-        "Bogle": 4.9,
-        "Muharemović": 5.5,
+        "Bogle": 5.0,
+        "Muharemović": 5.6,
         "Ødegaard": 6.9,
         "Groß": 6.4,
         "O.Dango": 6.4,
@@ -288,7 +288,7 @@ window.FPL_WILDCARD_WATCH = {
       "Ødegaard": 6.7,
       "João Pedro": 7.7
     },
-    "total_delta": 9.5,
+    "total_delta": 9.7,
     "players": [
       {
         "name": "De Cuyper",
@@ -320,10 +320,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Bogle",
         "baseline_cost": 4.6,
-        "current_cost": 4.9,
-        "delta": 0.3,
+        "current_cost": 5.0,
+        "delta": 0.4,
         "entry_cost": 4.9,
-        "delta_since_added": 0.0,
+        "delta_since_added": 0.1,
         "status": "held"
       },
       {
@@ -428,10 +428,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Muharemović",
         "baseline_cost": null,
-        "current_cost": 5.5,
+        "current_cost": 5.6,
         "delta": null,
         "entry_cost": 5.4,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.2,
         "status": "added"
       },
       {
@@ -490,22 +490,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-06",
-        "event": "price_change",
-        "player": "Haaland",
-        "from": 15.7,
-        "to": 15.8,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-12-06",
-        "event": "price_change",
-        "player": "Isak",
-        "from": 9.5,
-        "to": 9.4,
-        "delta": -0.1
-      },
       {
         "date": "2026-12-11",
         "event": "price_change",
@@ -797,6 +781,22 @@ window.FPL_WILDCARD_WATCH = {
         "from": 6.7,
         "to": 6.6,
         "delta": -0.1
+      },
+      {
+        "date": "2026-12-31",
+        "event": "price_change",
+        "player": "Bogle",
+        "from": 4.9,
+        "to": 5.0,
+        "delta": 0.1
+      },
+      {
+        "date": "2026-12-31",
+        "event": "price_change",
+        "player": "Muharemović",
+        "from": 5.5,
+        "to": 5.6,
+        "delta": 0.1
       }
     ]
   },
