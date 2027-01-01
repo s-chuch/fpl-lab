@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2026-12-31 22:50 UTC",
+  "generated_at": "2027-01-01 01:18 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
