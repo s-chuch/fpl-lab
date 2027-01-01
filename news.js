@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 19,
   "cutoff": "2026-12-29 18:00 UTC",
-  "generated_at": "2027-01-01 01:35 UTC",
+  "generated_at": "2027-01-01 07:02 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [
     {
@@ -274,10 +274,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "Alexander Isak (\u00a39.1m) \u2013 FWD, Liverpool \u2013 17.7% TSB",
-          "source": "AAFPL",
-          "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-19-transfer-tips-players-to-buy-avoid-sell-hold/",
-          "title": "FPL Gameweek 19 Transfer Tips: Players to Buy, Avoid, Sell & Hold"
+          "text": "Further forward, Alexander Isak (\u00a39.0m) continues to frustrate.",
+          "source": "Scout",
+          "url": "https://www.fantasyfootballscout.co.uk/2027/01/01/who-has-the-best-fixtures-from-fpl-gameweek-19",
+          "title": "Who has the best fixtures from FPL Gameweek 19?"
         }
       ],
       "tone": "good"
@@ -386,10 +386,10 @@ window.FPL_NEWS = {
         {
           "topic": "price",
           "tone": "neutral",
-          "text": "Further forward, I\u2019d pick Florian Wirtz (\u00a38.0m) and probably Dominik Szoboszlai (\u00a36.9m), who have served me well recently.",
+          "text": "In the meantime, it\u2019s all about Florian Wirtz (\u00a38.1m) and Dominik Szoboszlai (\u00a36.9m).",
           "source": "Scout",
-          "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/who-to-sell-for-pedro-best-liverpool-picks-keep-palmer-fpl-qa",
-          "title": "Who to sell for Pedro, best Liverpool picks + keep Palmer? FPL Q&A"
+          "url": "https://www.fantasyfootballscout.co.uk/2027/01/01/who-has-the-best-fixtures-from-fpl-gameweek-19",
+          "title": "Who has the best fixtures from FPL Gameweek 19?"
         },
         {
           "topic": "captain",
@@ -1941,6 +1941,18 @@ window.FPL_NEWS = {
       "title": "FPL Gameweek 19 team news: Thursday\u2019s live injury updates"
     },
     {
+      "id": 362,
+      "player": "Jacquet",
+      "club": "LIV",
+      "sites": [
+        "Scout"
+      ],
+      "text": "With Virgil van Dijk (\u00a36.3m) continuing to struggle with a knee injury, J\u00e9r\u00e9my Jacquet (\u00a35.4m) remains the standout defensive option.",
+      "source": "Scout",
+      "url": "https://www.fantasyfootballscout.co.uk/2027/01/01/who-has-the-best-fixtures-from-fpl-gameweek-19",
+      "title": "Who has the best fixtures from FPL Gameweek 19?"
+    },
+    {
       "id": 214,
       "player": "Kamada",
       "club": "CRY",
@@ -2239,8 +2251,14 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [],
-  "no_new": true,
+  "new_articles": [
+    {
+      "source": "Scout",
+      "title": "Who has the best fixtures from FPL Gameweek 19?",
+      "url": "https://www.fantasyfootballscout.co.uk/2027/01/01/who-has-the-best-fixtures-from-fpl-gameweek-19"
+    }
+  ],
+  "no_new": false,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],
