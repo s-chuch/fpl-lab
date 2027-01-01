@@ -228,7 +228,7 @@ function eslWildcardCard(WC,D,who){
   const capTally={};rivals.forEach(m=>{if(m.captain)capTally[m.captain]=(capTally[m.captain]||0)+1;});
   const top=Object.entries(capTally).sort((a,b)=>b[1]-a[1])[0];
   const capLine=wc?`<li>Wildcard captain <b>${esc(wc.name)}</b>: ${cap[wcKey]||0} of ${n} rivals captain him${top?` · the room's most-captained is <b>${esc(top[0])}</b> (${top[1]})`:""}</li>`:"";
-  return `<div class="card"><h2>${esc(who||"Wildcard")} vs ${esc((lg&&lg.name)||"the European Super League")}</h2><ul class="note-list"><li>Compares the wildcard squad above with the other ${n} managers' <b>current</b> squads (their wildcards, if any, aren't visible until they confirm)</li><li><b>${nTemplate}</b> of ${mine.length} picks are template (owned by half the room or more) · <b>${nDiff}</b> are differentials (owned by ${diffMax} or fewer) · average overlap with a rival: <b>${avgOverlap}</b> of ${mine.length}</li>${capLine}</ul><table class="table-compact"><thead><tr><th style="width:36%">Player</th><th style="width:26%">Room owns</th><th style="width:14%">Cap</th><th style="width:24%">Type</th></tr></thead><tbody>${rows}</tbody></table>${missing?`<h3>Room template ${W.notplaying}</h3><ul class="chiplist">${missing}</ul>`:""}<h3>Overlap with each rival</h3><table class="table-compact"><thead><tr><th style="width:50%">Manager</th><th style="width:20%">Shared</th><th style="width:30%">Captain</th></tr></thead><tbody>${ovRows}</tbody></table></div>`;
+  return `<div class="card"><h2>${esc(who||"Wildcard")} vs ${esc((lg&&lg.name)||"the European Super League")}</h2><ul class="note-list"><li>Compares the squad above with the other ${n} managers' <b>current</b> squads (their wildcards, if any, aren't visible until they confirm)</li><li><b>${nTemplate}</b> of ${mine.length} picks are template (owned by half the room or more) · <b>${nDiff}</b> are differentials (owned by ${diffMax} or fewer) · average overlap with a rival: <b>${avgOverlap}</b> of ${mine.length}</li>${capLine}</ul><table class="table-compact"><thead><tr><th style="width:36%">Player</th><th style="width:26%">Room owns</th><th style="width:14%">Cap</th><th style="width:24%">Type</th></tr></thead><tbody>${rows}</tbody></table>${missing?`<h3>Room template ${W.notplaying}</h3><ul class="chiplist">${missing}</ul>`:""}<h3>Overlap with each rival</h3><table class="table-compact"><thead><tr><th style="width:50%">Manager</th><th style="width:20%">Shared</th><th style="width:30%">Captain</th></tr></thead><tbody>${ovRows}</tbody></table></div>`;
 }
 
 // Remember the open tab across a browser refresh. The URL fragment (#tab=<id>)
@@ -323,9 +323,6 @@ function capRows(D){
       const r=get(num(w.gw)), c=w.captain, a=w.ai_captain;
       if(c&&c.name){
         const pts=tot(c); let best=c.best&&c.best.name?{name:c.best.name,pts:Number(c.best.pts)}:r.best, pr=c.process&&c.process.name?{name:c.process.name,pts:Number(c.process.pts),form:r.process&&r.process.name===c.process.name?r.process.form:null}:r.process;
-        // best / process may be raw points: rescale when the stated gap says so
-        const fix=(o,left)=>{ if(o&&left!=null&&pts!=null&&o.pts-pts!==Number(left)&&o.pts*(c.mult||1)-pts===Number(left)) o.pts*= (c.mult||1); };
-        fix(best,c.left_vs_best); fix(pr,c.left_vs_process);
         r.you={name:c.name,raw:c.raw,mult:c.mult||1,pts,took:!!c.vice_took_over,named:r.you&&r.you.named};
         r.best=best; r.process=pr; if((c.mult||1)===3) r.chip="3xc";
       }
@@ -338,26 +335,41 @@ function capRows(D){
   });
   return Object.values(rows).filter(r=>r.you||r.ai).sort((a,b)=>b.gw-a.gw);
 }
+// The wildcard watch file keeps following the squad after the wildcard week: from then on it is simply the current squad, so no old gameweek or
+// deadline in the heading, and no "worth" total that compares two different squads.
+function wcMoved(w){ return (w.squad_gw||0)>(w.gw||0); }
+function wcHead(w,who){
+  return wcMoved(w)?`<h2>${esc(who)} squad · GW${esc(w.squad_gw)}</h2><p class="note">The squad locked in at the GW${esc(w.squad_gw)} deadline. The Wildcard was played in GW${esc(w.gw)}.</p>`
+    :`<h2>${esc(who)} Wildcard · GW${esc(w.gw)}</h2><p class="note">Deadline <b>${esc(w.deadline)}</b> · Captured ${esc(w.captured_at)} · Status: <b>${esc(w.status)}</b></p>`;
+}
+function wcWorthLater(w){
+  const T=w.worth_tracker, held=((T&&T.players)||[]).filter(p=>p.baseline_cost!=null&&p.current_cost!=null), now=new Set((w.xi||[]).concat(w.bench||[]).map(p=>p.name));
+  const rows=held.filter(p=>now.has(p.name)); if(!rows.length) return "";
+  const d=Math.round(rows.reduce((s,p)=>s+(p.delta||0),0)*10)/10;
+  return `<div class="card"><h2>Prices since the Wildcard</h2><p class="note" data-keep>${rows.length} player${rows.length===1?"":"s"} from the GW${esc(w.gw)} Wildcard ${rows.length===1?"is":"are"} still in the squad. Together their prices moved <b class="${cls(d)}">${d<0?"-":"+"}${money(Math.abs(d))}m</b>.</p><table class="table-compact"><thead><tr><th>Player</th><th>Then</th><th>Now</th><th>Change</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p.baseline_cost)}</td><td>${money(p.current_cost)}</td><td class="${cls(p.delta)}">${sign(p.delta)}</td></tr>`).join("")}</tbody></table></div>`;
+}
 function capSummaryCard(rows){
   const you=W.You, n=x=>x==null||isNaN(x)?"–":String(Math.round(x));
   const sum=(a,f)=>a.reduce((s,r)=>s+(f(r)||0),0);
+  // moving the armband only moves its extra multiple: both players already score once in the XI
+  const left=(a,k)=>sum(a,r=>r[k]&&r[k].pts!=null?(r[k].pts-r.you.pts)*((r.you.mult||2)-1)/(r.you.mult||2):0);
   const all=rows.filter(r=>r.you), both=all.filter(r=>r.ai&&r.ai.final);
   if(!all.length&&!both.length) return `<div class="card"><h2>Captain · season</h2><p class="note" data-keep>No finished gameweek yet.</p></div>`;
   const box=(l,v)=>`<div><span class="note">${l}</span><b>${v}</b></div>`;
   const rng=a=>a.length?`GW${Math.min(...a.map(r=>r.gw))}–${Math.max(...a.map(r=>r.gw))}`:"–";
   let body="", verdict="";
   if(both.length){
-    const yt=sum(both,r=>r.you.pts), at=sum(both,r=>r.ai.pts), pt=sum(both,r=>r.process&&r.process.pts), ht=sum(both,r=>r.best&&r.best.pts), d=yt-at;
+    const yt=sum(both,r=>r.you.pts), at=sum(both,r=>r.ai.pts), pt=sum(both,r=>r.process&&r.process.pts), ht=sum(both,r=>r.best&&r.best.pts), d=yt-at, lp=left(both,"process");
     const yw=both.filter(r=>r.you.pts>r.ai.pts).length, aw=both.filter(r=>r.ai.pts>r.you.pts).length;
     body+=`<div class="lab-cp4" data-keep>${box(you,n(yt))}${box("AI team",n(at))}${box("Process",n(pt))}${box("Hindsight",n(ht))}</div>`;
     verdict=Math.abs(d)<=2?`${you} and the AI are level on captain points (${n(yt)} vs ${n(at)}).`:d>0?`${you} are ${n(d)} points ahead of the AI team on captain points.`:`The AI team would be ${n(-d)} points ahead of ${W.you==="they"?"them":"you"} on captain points.`;
     verdict+=` ${you} won ${yw} week${yw===1?"":"s"}, the AI ${aw}, level in ${both.length-yw-aw}.`+(both.length<8?" Too few weeks to call a winner.":"");
     body+=`<p class="note" data-keep><b>${verdict}</b> Covers ${both.length} settled week${both.length===1?"":"s"} (${rng(both)}), the only ones where both captains exist.</p>`;
-    body+=`<p class="note" data-keep>Left on the table over the same weeks: ${n(ht-yt)} against the best player in ${W.Your.toLowerCase()} XI (Hindsight), ${n(pt-yt)==="0"?"nothing":(pt-yt>0?n(pt-yt):"none (+"+n(yt-pt)+" ahead)")} against the form pick (Process).</p>`;
+    body+=`<p class="note" data-keep>Left on the table over the same weeks: ${n(left(both,"best"))} against the best player in ${W.Your.toLowerCase()} XI (Hindsight), ${n(lp)==="0"?"nothing":(lp>0?n(lp):"none (+"+n(-lp)+" ahead)")} against the model's pick (Process). The boxes show the captain's full doubled points; only the extra share would have moved.</p>`;
   }
   if(all.length){
     const yt=sum(all,r=>r.you.pts), pt=sum(all,r=>r.process&&r.process.pts), ht=sum(all,r=>r.best&&r.best.pts);
-    body+=`<p class="note" data-keep>Whole season, ${W.you}: ${n(yt)} captain points over ${all.length} weeks (${rng(all)}) · Process ${n(pt)} · Hindsight ${n(ht)} · ${n(ht-yt)} left on the table. The AI team only exists from GW7.</p>`;
+    body+=`<p class="note" data-keep>Whole season, ${W.you}: ${n(yt)} captain points over ${all.length} weeks (${rng(all)}) · Process ${n(pt)} · Hindsight ${n(ht)} · ${n(left(all,"best"))} points left on the table. The AI team only exists from GW7.</p>`;
   }
   const tg=all.filter(r=>r.tag), cnt=t=>tg.filter(r=>r.tag===t).length;
   if(tg.length) body+=`<p class="note" data-keep>${tg.length} week${tg.length===1?"":"s"} judged on the model's pick before the deadline: <b class="pos">${cnt("ok")} good call${cnt("ok")===1?"":"s"}</b> · <b class="neg">${cnt("process")} process miss${cnt("process")===1?"":"es"}</b> · <b>${cnt("variance")} unlucky</b>.</p>`;
@@ -1744,7 +1756,7 @@ function labDecLog(D,they){
   const dc=t.decisions||{}; const dl=k=>{const x=dc[k]||{};return `<li><span>${k[0].toUpperCase()+k.slice(1)}</span><b>${x.you||0} / ${x.model||0} / ${x.same||0}</b></li>`;};
   const top0=t.gws?`<div class="lab-dtot"><div><span class="note">Season · ${t.gws} GW${t.gws===1?"":"s"} scored</span><b>${Y} ${t.you} · Model ${t.model}</b>${labVerdict({diff:t.diff},they)}</div><p class="note">Gameweeks won: ${Y.toLowerCase()} ${t.you_wins} · model ${t.model_wins} · same ${t.same}</p><ul class="lab-dl"><li><span class="note">Decisions won (${Y.toLowerCase()} / model / same)</span><b></b></li>${dl("captain")}${dl("transfers")}${dl("lineup")}</ul></div>`:"";
   const ex=t.excluded||{}, nz=t.noise||{}, all=t.all||{}, Yl=Y.toLowerCase();
-  const exParts=[ex.backfilled?`${ex.backfilled} rebuilt afterwards from old snapshots`:"",ex.chip?`${ex.chip} Wildcard / Free Hit week${ex.chip===1?"":"s"}`:"",ex.known_issue?`${ex.known_issue} saved on code with a known fault`:""].filter(Boolean);
+  const exParts=[ex.backfilled?`${ex.backfilled} rebuilt afterwards from old snapshots`:"",ex.chip?`${ex.chip} chip week${ex.chip===1?"":"s"}`:"",ex.known_issue?`${ex.known_issue} saved on code with a known fault`:""].filter(Boolean);
   const fair=`<p class="note" data-keep>Counted: ${t.gws||0} of ${all.gws||0} settled weeks${exParts.length?` (left out: ${exParts.join(", ")})`:""}. For reference, all ${all.gws||0} settled weeks: ${Yl} ${all.you??0} · model ${all.model??0}.</p>`;
   const verdictNoise=!nz.enough?`Only ${nz.n||0} of ${nz.needed||8} like-for-like weeks so far: too few to say who decides better, because a single week's gap is mostly luck.`:(Math.abs(nz.mean)>2*(nz.se||1e9)?`Average gap ${labSigned(nz.mean)} a week (± ${nz.se}): ${nz.mean>0?Yl+" ahead":"the model ahead"}, beyond normal noise.`:`Average gap ${labSigned(nz.mean)} a week (± ${nz.se}): no clear difference yet.`);
   const D2=t.disagree||{}, dn=k=>{const x=D2[k]||{};return x.n?`<li><span>${k[0].toUpperCase()+k.slice(1)}</span><b>${x.n} · ${Yl} ${x.you} / model ${x.model}${x.avg!=null?` · avg ${labSigned(x.avg)}`:""}</b></li>`:""};

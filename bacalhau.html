@@ -10,8 +10,8 @@
 <section id="season" class="on"></section><section id="bench"></section><section id="captain"></section><section id="aiPlan"></section><section id="aiResults"></section><section id="aiDecision"></section><section id="transfers"></section>
 <section id="plan"></section><section id="wildcard"></section><section id="strategy"></section><section id="stratFixtures"></section><section id="stratPlayers"></section><section id="stratRegress"></section><section id="revRegress"></section><section id="stratDefcon"></section><section id="stratRotation"></section><section id="stratFormFdr"></section><section id="stratValue"></section><section id="stratPrice"></section><section id="stratInjury"></section><section id="target1"></section><section id="target3"></section><section id="target6"></section><section id="leagues"></section><section id="news"></section><section id="setPieces"></section><section id="fh"></section><section id="chips"></section>
 <footer id="foot"></footer>
-<script src="dashboard-common.js?v=38feabb9"></script>
-<script src="changelog.js?v=87070d6f"></script>
+<script src="dashboard-common.js?v=cf40a55a"></script>
+<script src="changelog.js?v=c5e1f5c0"></script>
 <script src="swing.js?v=d8a0883f"></script>
 <script src="windows.js?v=0fb17c9b"></script>
 <script src="bacalhau-data.js?v=5031fe36"></script>
@@ -142,7 +142,8 @@ function renderWildcardWatch(){
   const WT=W.worth_tracker||null;
   const wtDeltaCls=cls;  // same colours as the Price-change radar: up = green, down = red
   let worthCard;
-  if(WT){
+  if(wcMoved(W)) worthCard=wcWorthLater(W);
+  else if(WT){
     const wtHead=`<thead><tr><th style="width:37%">Player</th><th style="width:15%">Then</th><th style="width:15%">Now</th><th style="width:15%">Δ</th><th style="width:18%">New Δ</th></tr></thead>`;
     const wtRow=p=>{
       const statusTag=p.status==="removed"?` <span class="pill used">Dropped</span>`:p.status==="added"?` <span class="pill free">Added</span>`:"";
@@ -170,7 +171,7 @@ function renderWildcardWatch(){
   const wcUsedNow=!!(D.chips_official&&D.chips_official.wildcard)&&(((D.deadline||{}).next_gw)||0)<20;
   const wc3Card=(wc3.length&&!wcUsedNow)?`<div class="card"><h2>WC names the room barely owns</h2><ul class="chiplist">${wc3.map(r=>`<li><span class="who">${esc(r.name)} · ${money(r.cost)}</span><div class="detail">${esc((r.why||[]).join(" · ")||"–")}${r.esl_own!=null?" · ESL own "+r.esl_own+"/"+(r.esl_n??"?"):""}</div></li>`).join("")}</ul></div>`:"";
 
-  document.getElementById("wildcard").innerHTML=`<div class="warn">${esc(W.note||"Provisional squad — hand-captured from Bacalhau's own Pick Team screen, not the FPL API. Can still change before the deadline.")}</div><div class="card"><h2>${esc(W.team)}'s Wildcard · GW${W.gw}</h2><p class="note">Deadline <b>${esc(W.deadline)}</b> · Captured ${esc(W.captured_at)} · Status: <b>${esc(W.status)}</b></p><p class="note">Starting XI</p><table class="table-compact">${head}<tbody>${xiRows}</tbody></table><p class="note">Bench</p><table class="table-compact">${head}<tbody>${benchRows}</tbody></table></div>${recCard}${worthCard}${wc3Card}${labSafe("League comparison",()=>eslWildcardCard(W,D,W.team))}`;
+  document.getElementById("wildcard").innerHTML=`<div class="warn">${esc(W.note||"Provisional squad — hand-captured from Bacalhau's own Pick Team screen, not the FPL API. Can still change before the deadline.")}</div><div class="card">${wcHead(W,W.team+"'s")}<p class="note">Starting XI</p><table class="table-compact">${head}<tbody>${xiRows}</tbody></table><p class="note">Bench</p><table class="table-compact">${head}<tbody>${benchRows}</tbody></table></div>${recCard}${worthCard}${wc3Card}${labSafe("League comparison",()=>eslWildcardCard(W,D,W.team))}`;
 }
 labTry("Wildcard watch",()=>renderWildcardWatch(),"wildcard");
 function renderStrategy(){

@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from fplbase import ROOT, get, parse_deadline, POS, _warn
 import ai_team
+from pred_track import match_stats
 
 TEAMS = {"Shaaland": 1360999, "Bacalhau": 1360920}
 OUT = ROOT / "live-data.js"
@@ -233,7 +234,7 @@ def main(argv):
         print(STATE_IDLE)
         return 0
     els = {e["id"]: e for e in boot["elements"]}
-    live = {el["id"]: el["stats"] for el in get(f"https://fantasy.premierleague.com/api/event/{gw}/live/").get("elements", [])}
+    live = {el["id"]: match_stats(el, els.get(el["id"])) for el in get(f"https://fantasy.premierleague.com/api/event/{gw}/live/").get("elements", [])}
     fx = [f for f in fixtures if f.get("event") == gw]
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
     games = [{"home": teams[f["team_h"]], "away": teams[f["team_a"]], "hs": f.get("team_h_score"), "as": f.get("team_a_score"),

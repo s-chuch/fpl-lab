@@ -31,6 +31,7 @@ from pathlib import Path
 from fpl_common import get, load_js_object
 from refresh import ET, deadline_state, fixture_scan, model_inputs, player_availability
 import ai_team
+import fpl_common
 
 ROOT = Path(__file__).resolve().parent
 TEAM_IDS = {"Shaaland": 1360999, "Bacalhau": 1360920}
@@ -185,7 +186,7 @@ def sync_confirmed_squad(watch, boot, teams):
         except Exception as e:
             print(f"warn: could not step back past a Free Hit week for {watch.get('team')}: {e}")
             return
-    picks = sorted(pk.get("picks") or [], key=lambda p: p.get("position") or 99)
+    picks = fpl_common.as_picked(pk)
     if len(picks) != 15:
         return
     els = {e["id"]: e for e in boot["elements"]}

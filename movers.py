@@ -38,7 +38,7 @@ def _row(v, el, total, extra=None):
 
 def build(boot, vals, my_ids, ai_ids, gw, xp_before=None, gw_before=None):
     """-> {gw, buying, selling_mine, rising}. `vals` = ai_team.player_values for gameweek `gw`; `xp_before` = {id: xp} the model saved for
-    gameweek `gw_before` (player_log.json), or None."""
+    gameweek `gw_before` (player_log.json, before the learned correction, so it is compared with `xp_raw`), or None."""
     total = boot.get("total_players") or 0
     els = {e["id"]: e for e in boot["elements"]}
     mine, ai = set(my_ids or []), set(ai_ids or [])
@@ -57,8 +57,9 @@ def build(boot, vals, my_ids, ai_ids, gw, xp_before=None, gw_before=None):
             buying.append(_row(v, el, total, {**tag(i), "strong": c >= CROWD_STRONG}))
         if i in mine and c <= CROWD_SELL:
             selling.append(_row(v, el, total, tag(i)))
-        if xp_before and i in xp_before and i not in mine and v["xp"] >= MIN_XP and v["xp"] - xp_before[i] >= RISE:
-            rising.append(_row(v, el, total, {**tag(i), "before": round(xp_before[i], 2), "rise": round(v["xp"] - xp_before[i], 2)}))
+        rise = v.get("xp_raw", v["xp"]) - xp_before[i] if xp_before and i in xp_before else 0
+        if rise >= RISE and i not in mine and v["xp"] >= MIN_XP:
+            rising.append(_row(v, el, total, {**tag(i), "before": round(v["xp"] - rise, 2), "rise": round(rise, 2)}))
     return {"gw": gw, "gw_before": gw_before if xp_before else None, "total_players": total,
             "buying": sorted(buying, key=lambda r: -r["crowd"])[:LIMIT],
             "selling_mine": sorted(selling, key=lambda r: r["crowd"]),
