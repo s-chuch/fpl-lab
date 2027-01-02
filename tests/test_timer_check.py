@@ -1,5 +1,4 @@
-"""The outside timer starts a refresh or the live loop only when one is due, and never on top of one already queued or running."""
-import json
+"""The timer starts a refresh or the live loop only when one is due, and never on top of one already queued or running."""
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -80,12 +79,32 @@ class Live(unittest.TestCase):
         self.assertEqual(due(at(7), (OPEN, OPEN), events=None, fixtures=None), [])
 
 
-class Files(unittest.TestCase):
-    def test_worker_setup(self):
-        cfg = json.loads((ROOT / "timer/wrangler.jsonc").read_text())
-        self.assertEqual(cfg["triggers"]["crons"], ["*/15 * * * *"])
-        self.assertIn("workflows/timer.yml/dispatches", (ROOT / "timer/worker.js").read_text())
-        self.assertEqual((ROOT / "timer/.dev.vars.example").read_text().strip(), "GITHUB_TOKEN=")         # never a real token
+class Chain(unittest.TestCase):
+    """timer.yml starts its own next run."""
+    def go(self, waited, *others):
+        now = at(12)
+        runs = [dict(run(now, waited, status="in_progress"), id=50)] + [dict(run(now, 5, status=st), id=i) for i, st in others]
+        return t.keep_going(50, runs, now)[0]
+
+    def test_goes_on_after_a_real_wait(self):
+        self.assertTrue(self.go(15))
+        self.assertTrue(self.go(200))                                         # GitHub was slow
+        self.assertTrue(self.go(15, (49, "waiting"), (51, "completed")))
+
+    def test_never_spins_without_the_wait_timer(self):
+        self.assertFalse(self.go(0))
+        self.assertFalse(self.go(9))
+        self.assertFalse(t.keep_going(50, [], at(12))[0])
+
+    def test_two_chains_become_one(self):
+        self.assertFalse(self.go(15, (51, "waiting")))
+
+    def test_workflows(self):
+        flow = lambda n: (ROOT / f".github/workflows/{n}.yml").read_text()
+        self.assertIn("name: timer-wait", flow("timer"))
+        self.assertIn("timer_check.py --next", flow("timer"))
+        for n in ("refresh", "watchdog"):
+            self.assertIn("timer_check.py --start", flow(n))
 
 
 if __name__ == "__main__":

@@ -1,9 +1,13 @@
-"""What does the outside timer have to start? Run by timer.yml about every 15 minutes; prints one workflow file name per line.
+"""What does the timer have to start? Run by timer.yml about every 15 minutes; prints one workflow file name per line.
 
-GitHub drops or delays scheduled runs (gaps of 4-8 hours are normal), so the Cloudflare Worker in timer/ calls timer.yml instead. Started only when due:
+GitHub drops or delays scheduled runs (gaps of 4-8 hours are normal), so timer.yml keeps its own time. Started only when due:
 - refresh.yml: inside 12h of the deadline while either AI team's plan is not locked; or the newest refresh slot has passed and data.js is older than it.
 - live.yml: a match is in play and live-data.js is over 25 minutes old.
-Nothing is started while the same workflow is queued or running: a second pending run would replace the first."""
+Nothing is started while the same workflow is queued or running: a second pending run would replace the first.
+
+    python timer_check.py           what is due
+    python timer_check.py --next    timer.yml if this run may start the next one (see keep_going)
+    python timer_check.py --start   timer.yml if no timer run is waiting or running"""
 from __future__ import annotations
 import json
 import os
@@ -18,6 +22,7 @@ LIVE_STALE_MIN = 25
 LOCK_RETRY_MIN = 25                 # after a started refresh that did not lock the plan
 SLOT_RETRY_MIN = 55                 # after a started refresh that left no fresh data: a broken refresh is not hammered
 SLOTS = [(None, 8), (None, 20), (5, 16), (5, 22), (6, 22)]          # (weekday or None = daily, hour UTC): the crons of refresh.yml
+MIN_WAIT_MIN = 10                   # a timer run younger than this did not wait: the environment has no wait timer
 FPL = "https://fantasy.premierleague.com/api/"
 
 
@@ -59,6 +64,20 @@ def due(now, events, fixtures, plans, data_min, live_min, refresh_runs, live_run
     return out
 
 
+def keep_going(run_id, runs, now):
+    """(True / False, reason): may this timer run start the next one? Not if it never waited (the chain would spin), nor if a newer run is already
+    waiting (two chains become one)."""
+    me = next((r for r in runs if r["id"] == run_id), None)
+    if me is None:
+        return False, "this run is not in the list"
+    waited = (now - _time(me["created_at"])).total_seconds() / 60
+    if waited < MIN_WAIT_MIN:
+        return False, f"this run waited only {waited:.0f} min: set a 15 minute wait timer on the timer-wait environment"
+    if any(r["id"] > run_id and r["status"] != "completed" for r in runs):
+        return False, "a newer timer run is already there"
+    return True, f"waited {waited:.0f} min"
+
+
 def _json(url, token=None):
     head = {"User-Agent": "Mozilla/5.0"} | ({"Authorization": f"Bearer {token}"} if token else {})
     with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=30) as r:
@@ -92,9 +111,20 @@ def _plan(text):
 def main():
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ.get("GH_TOKEN")
     runs = lambda wf: _json(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=30", token)["workflow_runs"]
+    now = datetime.now(timezone.utc)
+    if "--start" in sys.argv:
+        if not busy(runs("timer.yml")):
+            print("timer.yml")
+        return
+    if "--next" in sys.argv:
+        ok, why = keep_going(int(os.environ["GITHUB_RUN_ID"]), runs("timer.yml"), now)
+        print(why if ok else f"::warning::timer stops here: {why}", file=sys.stderr)
+        if ok:
+            print("timer.yml")
+        return
     data = _read("data.js")
     boot = _fpl("bootstrap-static/") or {}
-    found = due(datetime.now(timezone.utc), boot.get("events"), _fpl("fixtures/"), [_plan(data), _plan(_read("bacalhau-data.js"))],
+    found = due(now, boot.get("events"), _fpl("fixtures/"), [_plan(data), _plan(_read("bacalhau-data.js"))],
                 data_age.age_minutes(data), data_age.age_minutes(_read("live-data.js")), runs("refresh.yml"), runs("live.yml"))
     for wf, why in found:
         print(f"{wf}: {why}", file=sys.stderr)
