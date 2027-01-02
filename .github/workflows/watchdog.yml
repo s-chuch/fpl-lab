@@ -33,6 +33,26 @@ jobs:
           echo "age=$age" >> "$GITHUB_OUTPUT"
           if [ "$age" -ge 12 ]; then gh workflow run refresh.yml --ref main || echo "dispatch failed"; fi
 
+      # The Cloudflare timer (timer/) calls timer.yml every 15 minutes. Once it has been set up, silence for 6h means its token expired or it was
+      # removed: one `timer-stopped` issue says so. GitHub's own crons keep the data going meanwhile.
+      - name: Notice a stopped outside timer
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          last=$(gh api "repos/$REPO/actions/workflows/timer.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // empty')
+          if [ -z "$last" ]; then echo "timer not set up"; exit 0; fi
+          hours=$(( ($(date +%s) - $(date -d "$last" +%s)) / 3600 ))
+          echo "last timer run ${hours}h ago"
+          n=$(gh issue list -R "$REPO" --label timer-stopped --state open --json number --jq '.[0].number // empty')
+          if [ "$hours" -ge 6 ] && [ -z "$n" ]; then
+            gh label create timer-stopped --color d93f0b --description "The Cloudflare timer stopped calling" -R "$REPO" 2>/dev/null || true
+            gh issue create -R "$REPO" --title "The outside timer stopped (${hours}h)" --label timer-stopped --assignee s-chuch --body "The Cloudflare timer has not called for ${hours}h. Its GitHub token has probably expired: see https://github.com/${REPO}/blob/main/timer/README.md. GitHub's own schedule still runs, but late."
+          elif [ "$hours" -lt 6 ] && [ -n "$n" ]; then
+            gh issue close "$n" -R "$REPO" --reason completed
+          fi
+
       # Issue alert (assigned to the owner): one open `data-stale` issue at a time; later stale runs comment on it,
       # and the first fresh run closes it. Never fails the watchdog itself.
       - name: Open or update the data-stale issue

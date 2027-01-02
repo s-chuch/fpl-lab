@@ -131,6 +131,7 @@
      "pts": 16
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -8,
     "model": [
@@ -472,6 +473,7 @@
      "pts": 6
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -3,
     "model": [
@@ -508,7 +510,7 @@
    "you": 41,
    "you_bench": [
     "Tzolakis",
-    "João Pedro",
+    "Haaland",
     "Schade",
     "Belloumi"
    ],
@@ -523,7 +525,7 @@
     "Groß",
     "Dewsbury-Hall",
     "Evanilson",
-    "Haaland"
+    "João Pedro"
    ]
   },
   "scored_at_et": "2026-11-24 2:26 PM ET",
@@ -799,6 +801,7 @@
      "pts": 9
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -2,
     "model": [
@@ -1105,6 +1108,7 @@
      "pts": 8
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -4,
     "model": [
@@ -1439,6 +1443,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -6,
     "model": [
@@ -1759,6 +1764,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 0,
     "model": [
@@ -1780,7 +1786,7 @@
    "you": 62,
    "you_bench": [
     "Raya",
-    "Van Hecke",
+    "Schade",
     "Bogle",
     "Isak"
    ],
@@ -1789,7 +1795,7 @@
     "Hill",
     "De Cuyper",
     "Vuskovic",
-    "Schade",
+    "Van Hecke",
     "Tavernier",
     "Groß",
     "Dewsbury-Hall",
@@ -2065,6 +2071,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 0,
     "model": [
@@ -2399,6 +2406,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": 11,
     "model": [
@@ -2776,6 +2784,7 @@
      "pts": 2
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -1,
     "model": [
@@ -2970,13 +2979,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "c58736ac10b1",
+  "code_sha": "773f0b8436e4",
   "ft": 1,
   "gw": 19,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2027-01-01T01:19:57+00:00",
-  "saved_at_et": "2026-12-31 8:19 PM ET",
+  "saved_at": "2027-01-01T16:30:43+00:00",
+  "saved_at_et": "2027-01-01 11:30 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -4075,6 +4084,7 @@
      "pts": 13
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -1,
     "model": [
@@ -4394,6 +4404,7 @@
      "pts": 6
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -6,
     "model": [
@@ -4713,6 +4724,7 @@
      "pts": 9
     }
    ],
+   "picked": 1,
    "transfers": {
     "diff": -9,
     "model": [

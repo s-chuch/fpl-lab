@@ -91,7 +91,7 @@
    "side": "over"
   },
   "155": {
-   "back_gw": null,
+   "back_gw": 18,
    "flag_gw": 10,
    "name": "Enzo",
    "side": "under"
@@ -265,13 +265,13 @@
    "side": "over"
   },
   "368": {
-   "back_gw": null,
+   "back_gw": 18,
    "flag_gw": 7,
    "name": "Szoboszlai",
    "side": "under"
   },
   "372": {
-   "back_gw": null,
+   "back_gw": 18,
    "flag_gw": 8,
    "name": "Mac Allister",
    "side": "under"
@@ -373,7 +373,7 @@
    "side": "under"
   },
   "483": {
-   "back_gw": null,
+   "back_gw": 18,
    "flag_gw": 8,
    "name": "Ndoye",
    "side": "under"
@@ -469,7 +469,7 @@
    "side": "over"
   },
   "592": {
-   "back_gw": null,
+   "back_gw": 18,
    "flag_gw": 7,
    "name": "Ouattara",
    "side": "over"
