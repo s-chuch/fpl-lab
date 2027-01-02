@@ -128,6 +128,15 @@ jobs:
             if [ "${running:-0}" -eq 0 ]; then gh workflow run live.yml --ref main || echo "dispatch failed"; else echo "live loop already running"; fi
           fi
 
+      - name: Keep the timer going
+        # timer.yml starts itself every 15 minutes; this starts it again when no run is waiting or running.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(python3 timer_check.py --start)
+          if [ -n "$t" ]; then gh workflow run "$t" --ref main; fi
+
       - name: Gate the 30-minute AI-lock runs
         id: gate
         env:

@@ -1,13 +1,10 @@
 name: Timer
 
-# Called every 15 minutes by the Cloudflare Worker in timer/ (GitHub's own crons fire hours late). It starts a refresh or the live loop
-# only when one is due; see timer_check.py. The crons in refresh.yml and live.yml stay as the backup.
+# GitHub's crons fire hours late, so this workflow keeps its own time: each run waits 15 minutes in the `timer-wait` environment (Settings >
+# Environments, wait timer 15; no runner is used while waiting), starts a refresh or the live loop if one is due (timer_check.py), then starts
+# the next run. refresh.yml and watchdog.yml start it again if the chain ever breaks. To stop it: Actions > Timer > Disable workflow.
 on:
   workflow_dispatch:
-
-concurrency:
-  group: timer
-  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -17,6 +14,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment:
+      name: timer-wait
+      deployment: false
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,6 +25,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
           due=$(python3 timer_check.py)
           for wf in $due; do gh workflow run "$wf" --ref main; done
+      # Also after a failed check, so one bad answer does not end the chain. Never without a real wait, and only from the newest run.
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          next=$(python3 timer_check.py --next)
+          if [ -n "$next" ]; then gh workflow run "$next" --ref main; fi
