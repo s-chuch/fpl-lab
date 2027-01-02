@@ -110,14 +110,14 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Haaland",
     "captain_ep": 5.02,
-    "vice": "Groß",
-    "vice_ep": 4.23,
+    "vice": "De Cuyper",
+    "vice_ep": 4.56,
     "bench_swaps": [
       {
         "bench": "Dewsbury-Hall",
         "bench_ep": 3.34,
         "starter": "O.Dango",
-        "starter_ep": 2.0
+        "starter_ep": 2.03
       }
     ],
     "bench_order": [
@@ -138,13 +138,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.56,
+        "ep_next": 3.59,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.07,
+        "ep_next": 4.56,
         "status": "ok"
       },
       {
@@ -156,7 +156,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 3.98,
+        "ep_next": 3.9,
         "status": "ok"
       },
       {
@@ -174,19 +174,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.74,
+        "ep_next": 3.75,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.23,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.0,
+        "ep_next": 2.03,
         "status": "ok"
       },
       {
@@ -206,7 +206,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.75,
+        "ep_next": 2.8,
         "status": "ok"
       },
       {

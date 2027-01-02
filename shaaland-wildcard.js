@@ -110,8 +110,8 @@ window.FPL_WILDCARD_WATCH = {
   "recommend": {
     "captain": "Haaland",
     "captain_ep": 5.02,
-    "vice": "Groß",
-    "vice_ep": 4.23,
+    "vice": "De Cuyper",
+    "vice_ep": 4.56,
     "bench_swaps": [
       {
         "bench": "N.Jackson",
@@ -123,19 +123,19 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Silva",
         "bench_ep": 3.65,
         "starter": "Ajer",
-        "starter_ep": 2.53
+        "starter_ep": 2.54
       },
       {
         "bench": "Caicedo",
         "bench_ep": 3.11,
         "starter": "O.Dango",
-        "starter_ep": 2.0
+        "starter_ep": 2.03
       },
       {
         "bench": "Tzolakis",
-        "bench_ep": 3.56,
+        "bench_ep": 3.59,
         "starter": "Raya",
-        "starter_ep": 2.75
+        "starter_ep": 2.8
       }
     ],
     "bench_order": [
@@ -150,19 +150,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.75,
+        "ep_next": 2.8,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.07,
+        "ep_next": 4.56,
         "status": "ok"
       },
       {
         "name": "Gabriel",
         "pos": "DEF",
-        "ep_next": 3.38,
+        "ep_next": 3.39,
         "status": "ok"
       },
       {
@@ -174,31 +174,31 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 2.53,
+        "ep_next": 2.54,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.23,
+        "ep_next": 4.4,
         "status": "ok"
       },
       {
         "name": "Gomez",
         "pos": "MID",
-        "ep_next": 3.63,
+        "ep_next": 4.02,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.0,
+        "ep_next": 2.03,
         "status": "ok"
       },
       {
         "name": "Wirtz",
         "pos": "MID",
-        "ep_next": 3.22,
+        "ep_next": 3.24,
         "status": "ok"
       },
       {
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.56,
+        "ep_next": 3.59,
         "status": "ok"
       },
       {

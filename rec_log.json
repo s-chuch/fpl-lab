@@ -3061,13 +3061,13 @@
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "2e7e80d6d0b7",
+  "code_sha": "c6a933149cc9",
   "ft": 1,
   "gw": 20,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2027-01-02T10:34:23+00:00",
-  "saved_at_et": "2027-01-02 5:34 AM ET",
+  "saved_at": "2027-01-02T15:12:59+00:00",
+  "saved_at_et": "2027-01-02 10:12 AM ET",
   "source": "plan",
   "squad": [
    {
@@ -3075,14 +3075,14 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 3.56
+    "xp": 3.59
    },
    {
     "club": "BHA",
     "id": 115,
     "name": "De Cuyper",
     "pos": "DEF",
-    "xp": 4.07
+    "xp": 4.56
    },
    {
     "club": "BOU",
@@ -3103,28 +3103,28 @@
     "id": 4,
     "name": "Gabriel",
     "pos": "DEF",
-    "xp": 3.38
+    "xp": 3.39
    },
    {
     "club": "BHA",
     "id": 124,
     "name": "Groß",
     "pos": "MID",
-    "xp": 4.23
+    "xp": 4.4
    },
    {
     "club": "BHA",
     "id": 127,
     "name": "Gomez",
     "pos": "MID",
-    "xp": 3.63
+    "xp": 4.02
    },
    {
     "club": "LIV",
     "id": 366,
     "name": "Wirtz",
     "pos": "MID",
-    "xp": 3.22
+    "xp": 3.24
    },
    {
     "club": "MCI",
@@ -3152,7 +3152,7 @@
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 2.75
+    "xp": 2.8
    },
    {
     "club": "CHE",
@@ -3166,14 +3166,14 @@
     "id": 87,
     "name": "Ajer",
     "pos": "DEF",
-    "xp": 2.53
+    "xp": 2.54
    },
    {
     "club": "BRE",
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 2.0
+    "xp": 2.03
    }
   ],
   "status": "pending",
@@ -3185,8 +3185,8 @@
     "out_id": 165
    }
   ],
-  "vice": 124,
-  "vice_name": "Groß",
+  "vice": 115,
+  "vice_name": "De Cuyper",
   "xi": [
    572,
    115,
@@ -3200,7 +3200,7 @@
    346,
    166
   ],
-  "xp": 47.9
+  "xp": 49.0
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
