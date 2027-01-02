@@ -102,6 +102,12 @@
    "name": "Neto",
    "side": "over"
   },
+  "159": {
+   "back_gw": null,
+   "flag_gw": 18,
+   "name": "Caicedo",
+   "side": "over"
+  },
   "165": {
    "back_gw": null,
    "flag_gw": 2,
@@ -250,6 +256,12 @@
    "back_gw": null,
    "flag_gw": 11,
    "name": "Okafor",
+   "side": "over"
+  },
+  "339": {
+   "back_gw": null,
+   "flag_gw": 18,
+   "name": "Longstaff",
    "side": "over"
   },
   "350": {

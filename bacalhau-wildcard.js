@@ -5,79 +5,79 @@ window.FPL_WILDCARD_WATCH = {
   "status": "confirmed",
   "captured_at": "2027-01-01",
   "chips": {
-    "bboost": "played_gw16",
-    "3xc": "played_gw3",
-    "wildcard": "played_gw6",
-    "freehit": "played_gw17"
+    "bboost": "available",
+    "3xc": "available",
+    "wildcard": "available",
+    "freehit": "available"
   },
   "xi": [
     {
       "pos": "GKP",
       "name": "Tzolakis",
       "club": "HUL",
-      "fixture": "SUN (A)",
+      "fixture": "NFO (A)",
       "captain": true
     },
     {
       "pos": "DEF",
       "name": "De Cuyper",
       "club": "BHA",
-      "fixture": "MUN (H)"
+      "fixture": "BOU (H)"
     },
     {
       "pos": "DEF",
       "name": "Hill",
       "club": "BOU",
-      "fixture": "AVL (H)"
+      "fixture": "BHA (A)"
     },
     {
       "pos": "DEF",
       "name": "Vuskovic",
       "club": "BHA",
-      "fixture": "MUN (H)"
+      "fixture": "BOU (H)"
     },
     {
       "pos": "DEF",
       "name": "Bogle",
       "club": "LEE",
-      "fixture": "EVE (H)"
+      "fixture": "MCI (H)"
     },
     {
       "pos": "DEF",
       "name": "Muharemović",
       "club": "LEE",
-      "fixture": "EVE (H)"
+      "fixture": "MCI (H)"
     },
     {
       "pos": "MID",
       "name": "Ødegaard",
       "club": "ARS",
-      "fixture": "IPS (H)"
+      "fixture": "BRE (H)"
     },
     {
       "pos": "MID",
       "name": "Groß",
       "club": "BHA",
-      "fixture": "MUN (H)",
+      "fixture": "BOU (H)",
       "vice": true
     },
     {
       "pos": "MID",
       "name": "O.Dango",
       "club": "BRE",
-      "fixture": "CRY (H)"
+      "fixture": "ARS (A)"
     },
     {
       "pos": "FWD",
       "name": "Haaland",
       "club": "MCI",
-      "fixture": "TOT (H)"
+      "fixture": "LEE (A)"
     },
     {
       "pos": "FWD",
       "name": "João Pedro",
       "club": "CHE",
-      "fixture": "NEW (H)"
+      "fixture": "CRY (A)"
     }
   ],
   "bench": [
@@ -85,45 +85,39 @@ window.FPL_WILDCARD_WATCH = {
       "pos": "GKP",
       "name": "Raya",
       "club": "ARS",
-      "fixture": "IPS (H)"
+      "fixture": "BRE (H)"
     },
     {
       "pos": "MID",
       "name": "Tavernier",
       "club": "BOU",
-      "fixture": "AVL (H)"
+      "fixture": "BHA (A)"
     },
     {
       "pos": "FWD",
       "name": "Evanilson",
       "club": "BOU",
-      "fixture": "AVL (H)"
+      "fixture": "BHA (A)"
     },
     {
       "pos": "MID",
       "name": "Dewsbury-Hall",
       "club": "EVE",
-      "fixture": "LEE (A)"
+      "fixture": "AVL (H)"
     }
   ],
-  "note": "Confirmed GW18 squad — the GW18 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
+  "note": "Confirmed GW19 squad — the GW19 deadline has passed and this matches the lineup FPL locked in (synced from Bacalhau's picks every refresh).",
   "recommend": {
     "captain": "Haaland",
-    "captain_ep": 5.82,
-    "vice": "De Cuyper",
-    "vice_ep": 4.64,
+    "captain_ep": 5.02,
+    "vice": "Groß",
+    "vice_ep": 4.23,
     "bench_swaps": [
       {
-        "bench": "Evanilson",
-        "bench_ep": 2.97,
-        "starter": "João Pedro",
-        "starter_ep": 2.35
-      },
-      {
         "bench": "Dewsbury-Hall",
-        "bench_ep": 3.22,
+        "bench_ep": 3.34,
         "starter": "O.Dango",
-        "starter_ep": 2.68
+        "starter_ep": 2.0
       }
     ],
     "bench_order": [
@@ -144,67 +138,67 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.61,
+        "ep_next": 3.56,
         "status": "ok"
       },
       {
         "name": "De Cuyper",
         "pos": "DEF",
-        "ep_next": 4.64,
+        "ep_next": 4.07,
         "status": "ok"
       },
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 2.33,
+        "ep_next": 2.18,
         "status": "doubt"
       },
       {
         "name": "Vuskovic",
         "pos": "DEF",
-        "ep_next": 4.27,
+        "ep_next": 3.98,
         "status": "ok"
       },
       {
         "name": "Bogle",
         "pos": "DEF",
-        "ep_next": 3.79,
+        "ep_next": 3.62,
         "status": "ok"
       },
       {
         "name": "Muharemović",
         "pos": "DEF",
-        "ep_next": 3.6,
+        "ep_next": 3.42,
         "status": "ok"
       },
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 4.08,
+        "ep_next": 3.74,
         "status": "ok"
       },
       {
         "name": "Groß",
         "pos": "MID",
-        "ep_next": 4.64,
+        "ep_next": 4.23,
         "status": "ok"
       },
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.68,
+        "ep_next": 2.0,
         "status": "ok"
       },
       {
         "name": "Haaland",
         "pos": "FWD",
-        "ep_next": 5.82,
+        "ep_next": 5.02,
         "status": "ok"
       },
       {
         "name": "João Pedro",
         "pos": "FWD",
-        "ep_next": 2.35,
+        "ep_next": 2.31,
         "status": "ok"
       }
     ],
@@ -212,25 +206,25 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.88,
+        "ep_next": 2.75,
         "status": "ok"
       },
       {
         "name": "Tavernier",
         "pos": "MID",
-        "ep_next": 3.21,
+        "ep_next": 2.77,
         "status": "ok"
       },
       {
         "name": "Evanilson",
         "pos": "FWD",
-        "ep_next": 2.97,
+        "ep_next": 2.31,
         "status": "ok"
       },
       {
         "name": "Dewsbury-Hall",
         "pos": "MID",
-        "ep_next": 3.22,
+        "ep_next": 3.34,
         "status": "ok"
       }
     ]
@@ -259,11 +253,11 @@ window.FPL_WILDCARD_WATCH = {
     },
     "current": {
       "date": "2027-01-01",
-      "total_cost": 102.3,
+      "total_cost": 102.0,
       "prices": {
         "Tzolakis": 4.8,
         "De Cuyper": 5.9,
-        "Hill": 6.0,
+        "Hill": 5.9,
         "Vuskovic": 5.7,
         "Bogle": 5.0,
         "Muharemović": 5.6,
@@ -271,11 +265,11 @@ window.FPL_WILDCARD_WATCH = {
         "Groß": 6.4,
         "O.Dango": 6.4,
         "Haaland": 15.9,
-        "João Pedro": 7.8,
+        "João Pedro": 7.9,
         "Raya": 6.2,
-        "Tavernier": 6.6,
-        "Evanilson": 6.5,
-        "Dewsbury-Hall": 6.6
+        "Tavernier": 6.5,
+        "Evanilson": 6.4,
+        "Dewsbury-Hall": 6.5
       }
     },
     "entry_prices": {
@@ -288,7 +282,7 @@ window.FPL_WILDCARD_WATCH = {
       "Ødegaard": 6.7,
       "João Pedro": 7.7
     },
-    "total_delta": 9.7,
+    "total_delta": 9.4,
     "players": [
       {
         "name": "De Cuyper",
@@ -309,21 +303,21 @@ window.FPL_WILDCARD_WATCH = {
         "status": "held"
       },
       {
-        "name": "Tavernier",
-        "baseline_cost": 6.1,
-        "current_cost": 6.6,
-        "delta": 0.5,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "held"
-      },
-      {
         "name": "Bogle",
         "baseline_cost": 4.6,
         "current_cost": 5.0,
         "delta": 0.4,
         "entry_cost": 4.9,
         "delta_since_added": 0.1,
+        "status": "held"
+      },
+      {
+        "name": "Tavernier",
+        "baseline_cost": 6.1,
+        "current_cost": 6.5,
+        "delta": 0.4,
+        "entry_cost": null,
+        "delta_since_added": null,
         "status": "held"
       },
       {
@@ -356,8 +350,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Dewsbury-Hall",
         "baseline_cost": 6.6,
-        "current_cost": 6.6,
-        "delta": 0.0,
+        "current_cost": 6.5,
+        "delta": -0.1,
         "entry_cost": null,
         "delta_since_added": null,
         "status": "held"
@@ -374,10 +368,10 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Evanilson",
         "baseline_cost": null,
-        "current_cost": 6.5,
+        "current_cost": 6.4,
         "delta": null,
         "entry_cost": 6.5,
-        "delta_since_added": 0.0,
+        "delta_since_added": -0.1,
         "status": "added"
       },
       {
@@ -401,19 +395,19 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "baseline_cost": null,
-        "current_cost": 6.0,
+        "current_cost": 5.9,
         "delta": null,
         "entry_cost": 5.5,
-        "delta_since_added": 0.5,
+        "delta_since_added": 0.4,
         "status": "added"
       },
       {
         "name": "João Pedro",
         "baseline_cost": null,
-        "current_cost": 7.8,
+        "current_cost": 7.9,
         "delta": null,
         "entry_cost": 7.7,
-        "delta_since_added": 0.1,
+        "delta_since_added": 0.2,
         "status": "added"
       },
       {
@@ -490,46 +484,6 @@ window.FPL_WILDCARD_WATCH = {
       }
     ],
     "log": [
-      {
-        "date": "2026-12-11",
-        "event": "price_change",
-        "player": "Groß",
-        "from": 6.4,
-        "to": 6.3,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-12-11",
-        "event": "price_change",
-        "player": "Vuskovic",
-        "from": 5.4,
-        "to": 5.5,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-12-12",
-        "event": "price_change",
-        "player": "Evanilson",
-        "from": 6.8,
-        "to": 6.7,
-        "delta": -0.1
-      },
-      {
-        "date": "2026-12-12",
-        "event": "price_change",
-        "player": "O.Dango",
-        "from": 6.2,
-        "to": 6.3,
-        "delta": 0.1
-      },
-      {
-        "date": "2026-12-12",
-        "event": "price_change",
-        "player": "Tavernier",
-        "from": 7.0,
-        "to": 6.9,
-        "delta": -0.1
-      },
       {
         "date": "2026-12-13",
         "event": "price_change",
@@ -797,8 +751,48 @@ window.FPL_WILDCARD_WATCH = {
         "from": 5.5,
         "to": 5.6,
         "delta": 0.1
+      },
+      {
+        "date": "2027-01-01",
+        "event": "price_change",
+        "player": "Dewsbury-Hall",
+        "from": 6.6,
+        "to": 6.5,
+        "delta": -0.1
+      },
+      {
+        "date": "2027-01-01",
+        "event": "price_change",
+        "player": "Evanilson",
+        "from": 6.5,
+        "to": 6.4,
+        "delta": -0.1
+      },
+      {
+        "date": "2027-01-01",
+        "event": "price_change",
+        "player": "Hill",
+        "from": 6.0,
+        "to": 5.9,
+        "delta": -0.1
+      },
+      {
+        "date": "2027-01-01",
+        "event": "price_change",
+        "player": "João Pedro",
+        "from": 7.8,
+        "to": 7.9,
+        "delta": 0.1
+      },
+      {
+        "date": "2027-01-01",
+        "event": "price_change",
+        "player": "Tavernier",
+        "from": 6.6,
+        "to": 6.5,
+        "delta": -0.1
       }
     ]
   },
-  "squad_gw": 18
+  "squad_gw": 19
 };
