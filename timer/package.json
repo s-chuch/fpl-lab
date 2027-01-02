@@ -1,0 +1,7 @@
+{
+  "name": "fpl-lab-timer",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": { "bindings": { "GITHUB_TOKEN": { "description": "The GitHub token you made for the timer. It stays in your Cloudflare account." } } }
+}

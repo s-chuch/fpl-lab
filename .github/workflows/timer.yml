@@ -1,0 +1,30 @@
+name: Timer
+
+# Called every 15 minutes by the Cloudflare Worker in timer/ (GitHub's own crons fire hours late). It starts a refresh or the live loop
+# only when one is due; see timer_check.py. The crons in refresh.yml and live.yml stay as the backup.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: timer
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Start what is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          due=$(python3 timer_check.py)
+          for wf in $due; do gh workflow run "$wf" --ref main; done
