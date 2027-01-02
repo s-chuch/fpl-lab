@@ -1,14 +1,13 @@
-"""News digest for Intel > News and the Plan tab's FPL NEWS card (v1.6.0).
+"""Squad digest for the Plan tab's FPL NEWS card, plus the text helpers news_page.py (Intel > News) shares.
 
 A pure builder over data the refresh has already made: FPL's own bootstrap (status, chance, news text, news_added, penalty
-order), the expected-points values (`ai_team.player_values`, the same numbers behind the Plan captain), the Plan, the planner
-and the Target pool. No model change and no new network call. It answers four questions for two groups, each from its OWN
-squad (the page's team) and targets (planner buys plus the Target list):
+order), the expected-points values (`ai_team.player_values`, the same numbers behind the Plan captain), the Plan and the planner.
+No model change and no new network call. For the page's own squad:
 
   injuries  confirmed from FPL's status / chance / news line, out first, doubts separate, expected return read from the text
   captains  top 3 by this gameweek's xP; for the squad the Plan's own captain is first
   scorers   goal chance (rounded to 5%) with penalty duty as the tie-break, never shown as more precise than it is
-  good/bad  keep / start vs bench / sell for the squad, buy vs avoid for targets, from xP, form and fixtures and the plan
+  good/bad  keep / start vs bench / sell, from xP, form and fixtures and the plan
 
 Players are matched by FPL id. Press lines (Exa, the scraped news themes) are optional extras: older than 72h, from before the
 last deadline, about a different player who shares the surname, "READ MORE" boilerplate, repeats and "no clear view" themes are
@@ -29,9 +28,7 @@ TOP_SCORERS = 3
 CAP_MIN_CHANCE = 75       # a captain option must be at least this fit
 GOOD_MAX, BAD_MAX = 3, 4
 INJ_MAX = 6               # rows per injury list (out / doubt) and group
-TARGET_POOL_N = 30        # first N of the Target list (best xP) joined with the planner's buys
 GOAL_ROUND = 5            # goal chance is shown to the nearest 5%
-START_OK = 75             # a Target "buy" needs at least this chance of starting
 NO_VIEW = "no clear view"
 MODEL_SOURCE = "FPL Lab model"
 _MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December"
@@ -279,65 +276,6 @@ def theme_press(c, themes):
     return out
 
 
-# ---------------------------------------------------------------------------------------------- agreement tag
-AGREE_MIN_SITES = 2
-_VIEW_TEXT = {"buy": "lean buy", "sell": "lean sell", "keep": "lean keep", "doubts": "flag fitness doubts"}
-_POSITIVE, _NEGATIVE = {"buy", "keep"}, {"sell", "doubts"}
-
-
-def view_of(verdict):
-    """'buy' / 'sell' / 'keep' / 'doubts' from a news.js verdict string, else None ('Mentioned, no clear view' and unknowns)."""
-    v = str(verdict or "").lower()
-    if v.startswith("mentioned") or "no clear" in v or v.startswith("mixed"):
-        return None                                      # "Mixed: some say buy, some say sell" is no consensus either way
-    if "fitness" in v or "rotation" in v:
-        return "doubts"
-    if "sell" in v or "avoid" in v:
-        return "sell"
-    if "keep" in v or "hold" in v:
-        return "keep"
-    if "buy" in v:
-        return "buy"
-    return None
-
-
-def agree_of(t, section):
-    """The agreement tag for one player's theme in a section ("good" / "bad" / "injury"), or None: needs 2+ sites and a real view.
-    fit = agrees / differs / info against what the section says about the player (a split is always info)."""
-    if not t or len(t.get("names") or []) < AGREE_MIN_SITES:
-        return None
-    sites = len(t["names"])
-    view = view_of(t.get("verdict"))                    # kind "split" in news.js means "emerging" (exactly 2 sites), not that the sites disagree
-    if not view:
-        return None
-    label = f"{sites} sites {_VIEW_TEXT[view]}"
-    if section == "injury":
-        fit = "agrees" if view == "doubts" else "info"
-    elif section == "bad":
-        fit = "agrees" if view in _NEGATIVE else "differs"
-    else:
-        fit = "agrees" if view in _POSITIVE else "differs"
-    return {"sites": sites, "names": t["names"], "view": view, "label": label, "fit": fit}
-
-
-def attach_agreement(groups, press_t):
-    """Set `agree` on every row of every section of both groups (one helper, so no section is forgotten). Matching is by FPL id."""
-    for G in (groups or {}).values():
-        if not isinstance(G, dict):
-            continue
-        for sec, rows in (("injury", (G.get("injuries") or {}).get("out", []) + (G.get("injuries") or {}).get("doubt", [])),
-                          ("good", G.get("captains", []) + G.get("scorers", []) + G.get("good", [])), ("bad", G.get("bad", []))):
-            for r in rows:
-                try:
-                    a = agree_of(press_t.get(r.get("id")), sec)
-                except Exception:                       # one odd row must not take the whole digest down
-                    a = None
-                if a:
-                    r["agree"] = a
-                else:
-                    r.pop("agree", None)
-
-
 # ---------------------------------------------------------------------------------------------- sections
 def injuries(c, ids, press):
     """Confirmed injuries and doubts from FPL's official fields. FPL's status is the current state, so a flag set weeks ago
@@ -369,69 +307,8 @@ def injuries(c, ids, press):
     return {"out": out[:INJ_MAX], "doubt": doubt[:INJ_MAX], "n_out": len(out), "n_doubt": len(doubt)}
 
 
-TEAM_NEWS_MAX = 6
-
-
 def _clip(t, n=220):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-
-
-def team_news(c, ids, themes, injuries_block=None):
-    """Line-up and injury news that a single site is enough for, always with its source: {rows, note, n_start, n}. Display only.
-    A player FPL already flags is in Injuries, so he is not repeated here; his row there gets the site's line when it has none."""
-    rows, seen = [], set()
-    L = (themes or {}).get("lineups") or {}
-    fresh = (_utc((themes or {}).get("generated_at")) or c.cutoff) > c.cutoff
-    clubs = (L.get("clubs") or {}) if fresh and L.get("gw") == c.gw else {}
-    n = n_start = 0
-    for i in ids:
-        b = clubs.get(c.club[i])
-        if not b:
-            continue
-        n += 1
-        if i in (b.get("xi") or []):
-            n_start += 1
-            continue
-        if c.avail(i)["kind"] != "ok":
-            continue
-        pct = (b.get("doubt") or {}).get(str(i))
-        if i in (b.get("banned") or []):
-            key, why, sev = "Banned", "Listed as suspended. FPL has no flag for him yet.", 0
-        elif i in (b.get("out") or []):
-            key, why, sev = "Out", "Listed as out. FPL has no flag for him yet.", 0
-        elif str(i) in (b.get("doubt") or {}):
-            key, why, sev = (f"{pct}% fit" if pct is not None else "Doubt"), "Listed as a doubt. FPL has no flag for him yet.", 1
-        else:
-            key, why, sev = "Not starting", "Left out of the predicted XI.", 2
-        r = _row(c, i, key, why, source=f"{L.get('source') or 'Scout'} predicted line-ups", url=L.get("url") or "", sev=sev)
-        r["at_et"] = f"updated {b['updated']}" if b.get("updated") else ""
-        rows.append(r)
-        seen.add(i)
-    listed = {r["id"]: r for r in ((injuries_block or {}).get("out") or []) + ((injuries_block or {}).get("doubt") or [])}
-    want = set(ids)
-    for f in ((themes or {}).get("fitness") or []) if fresh else []:
-        i = f.get("id")
-        if i not in want or i in seen:
-            continue
-        text = usable_fact(c, i, f.get("text"))
-        if not text:
-            continue
-        if c.avail(i)["kind"] != "ok":
-            if i in listed and not listed[i].get("press"):
-                listed[i]["press"] = {"text": _clip(text), "source": f.get("source") or "", "url": f.get("url") or ""}
-            continue
-        r = _row(c, i, "Reported", _clip(text), source=f.get("source") or "", url=f.get("url") or "", sev=1)
-        r["at_et"] = "FPL has no flag for him"
-        rows.append(r)
-        seen.add(i)
-    rows.sort(key=lambda r: (r["sev"], -(c.vals.get(r["id"], {}).get("xp") or 0)))
-    if n:
-        note = f"{n_start} of {n} start in Scout's predicted line-ups."
-    elif fresh and L.get("read"):
-        note = f"Scout has not updated its predicted line-ups for GW{c.gw} yet."
-    else:
-        note = ""
-    return {"rows": rows[:TEAM_NEWS_MAX], "note": note, "n_start": n_start, "n": n}
 
 
 def _fit(c, i):
@@ -554,62 +431,6 @@ def squad_good_bad(c, squad_ids, xis, planner, press_t=None):
     return good, bad
 
 
-def target_good_bad(c, target_ids, buys, pool, press_t):
-    tset = set(target_ids)
-    pool = [r for r in pool if isinstance(r, dict) and r.get("id") in tset]
-    """Buy vs avoid for targets. Buy = healthy, likely to start, not falling, best xP first, the planner's own buys leading.
-    Avoid = a flagged target, a rotation risk or a falling trend, and anything the press (2+ sites) says to sell."""
-    pool_by = {r["id"]: r for r in pool if isinstance(r, dict)}
-    flagged = {i: c.avail(i) for i in target_ids if c.avail(i)["kind"] != "ok"}
-    buy, avoid, seen = [], [], set()
-    for i, m in buys.items():
-        if i in flagged or i in seen or i not in c.vals:
-            continue
-        seen.add(i)
-        p = pool_by.get(i) or {}
-        tags = [f"Plan buys in GW{m['gw']}"]
-        t = press_t.get(i)
-        if t and t["verdict"].startswith("Leaning sell"):
-            tags.append(f"press says sell ({t['sites']} site{'' if t['sites'] == 1 else 's'})")
-        buy.append(_row(c, i, f"xP {c.vals[i]['xp']:.1f}", f"Replaces {m['out']} in the plan: +{m['gain']} xP over {m['n']} gameweeks. " + _reason(c, i), tags))
-    for r in pool:
-        i = r.get("id")
-        if i in seen or i in flagged or i not in c.vals or i not in c.els:
-            continue
-        if (r.get("start") or 0) < START_OK or (r.get("trend") or {}).get("dir") == "down":
-            continue
-        seen.add(i)
-        tr = (r.get("trend") or {}).get("dir")
-        buy.append(_row(c, i, f"xP {c.vals[i]['xp']:.1f}", _reason(c, i, f"starts ~{r.get('start')}%"), ["Trending up"] if tr == "up" else []))
-    buy = buy[:GOOD_MAX]
-    # avoid
-    for i, a in sorted(flagged.items(), key=lambda kv: (kv[1]["kind"] != "out", -(c.vals.get(kv[0], {}).get("xp") or 0))):
-        planned = i in buys
-        why = (a["news"] or "FPL flags him") + (". The plan buys him, so check this before using the transfer." if planned else ". Not a buy until he is fit.")
-        avoid.append(_row(c, i, a["label"] or "Flagged", why, ["Out" if a["kind"] == "out" else "Flagged"]))
-    for r in pool:
-        i = r.get("id")
-        if i in flagged or i not in c.els or i in buys:
-            continue
-        tr = r.get("trend") or {}
-        bits = []
-        if (r.get("start") or 100) < START_OK:
-            bits.append(f"only ~{r.get('start')}% to start")
-        if tr.get("dir") == "down":
-            bits.append("trend falling" + (f" ({'; '.join(tr.get('why') or [])})" if tr.get("why") else ""))
-        t = press_t.get(i)
-        if t and t["verdict"].startswith("Leaning sell") and t["sites"] >= 2:
-            bits.append(f"{t['sites']} sites say sell")
-        if bits:
-            avoid.append(_row(c, i, f"xP {c.vals[i]['xp']:.1f}" if i in c.vals else "", ". ".join(b[0].upper() + b[1:] for b in bits) + ". " + (_reason(c, i) if i in c.vals else ""), ["Avoid"]))
-    seen_a, uniq = set(), []
-    for r in avoid:
-        if r["id"] not in seen_a:
-            seen_a.add(r["id"])
-            uniq.append(r)
-    return buy, uniq[:BAD_MAX]
-
-
 def _attach_theme(rows, press_t, tone):
     """Put the best matching news-theme fact on a row as `press` (bad rows prefer a bad-tone fact, good rows a good-tone one;
     a row never gets a fact of the opposite tone, so a press line cannot contradict the label)."""
@@ -620,34 +441,6 @@ def _attach_theme(rows, press_t, tone):
         pick = next((f for f in t["facts"] if f["tone"] == tone), None)
         if pick:
             r["press"] = {"text": pick["text"], "source": pick["source"], "url": pick["url"], "at_et": et_text(t["at"])}
-
-
-def _planner_buys(c, planner):
-    """{id: {gw, out, gain, n}} for every planned buy (earliest gameweek wins)."""
-    out = {}
-    for s in (planner or {}).get("steps") or []:
-        for m in s.get("moves") or []:
-            i = c.pid(m.get("in"), m.get("in_club"))
-            if i is not None and i not in out:
-                out[i] = {"gw": s.get("gw"), "out": m.get("out"), "gain": round(sum(m.get("xp_in") or []) - sum(m.get("xp_out") or []), 1), "n": len(m.get("xp_in") or [])}
-    return out
-
-
-def goal_note(data):
-    """One honest line about the goal chance, from the scored record when it exists."""
-    try:
-        sc = float(((data.get("predictions") or {}).get("scale") or {}).get("goals") or 1)
-        if sc != 1:
-            return (f"Goal chances are to the nearest 5% and already {'lowered' if sc < 1 else 'raised'} by {abs(round((1 - sc) * 100))}% "
-                    "to match how often the model's scorer picks have come off this season.")
-        g = ((data.get("model_scoring") or {}).get("players") or {}).get("goal") or {}
-        top = (g.get("bins") or [])[-1]
-        if top and top[2] >= 30 and top[4] is not None:
-            return (f"Goal chances are to the nearest 5%. Picks rated {round(top[0] * 100)}%+ averaged {round(top[3] * 100)}% "
-                    f"and scored {round(top[4] * 100)}% of the time ({top[2]} cases).")
-    except Exception:
-        pass
-    return "Goal chances are to the nearest 5%."
 
 
 def build(boot, data, vals, themes=None, exa=None, now=None):
@@ -664,18 +457,6 @@ def _build(boot, data, vals, themes, exa, now):
     plan = c.data.get("plan") or {}
     squad_ids = [i for i in (plan.get("squad_ids") or []) if i in c.els]
     planner = c.data.get("planner") or {}
-    buys = _planner_buys(c, planner)
-    pool = ((c.data.get("targets") or {}).get("pool") or {}).get("1") or []
-    mine = set(squad_ids)
-    target_ids = list(buys)
-    for r in pool[:TARGET_POOL_N]:
-        if r.get("id") in c.els and r["id"] not in target_ids:
-            target_ids.append(r["id"])
-    for r in ((c.data.get("transfer_targets") or {}).get("xg") or [])[:10]:
-        i = c.pid(r.get("name"), r.get("club"))
-        if i is not None and i not in target_ids:
-            target_ids.append(i)
-    target_ids = [i for i in target_ids if i not in mine]
     press_x, press_t = exa_press(c, exa), theme_press(c, themes)
     chances = (c.data.get("predictions") or {}).get("chances") or {}
     xis = (plan.get("xis") or {}).get(f"gw{c.gw}") or {}
@@ -685,22 +466,16 @@ def _build(boot, data, vals, themes, exa, now):
     plan_cap, plan_vice = name_of.get(cap_n), name_of.get(vice_n)
     good, bad = squad_good_bad(c, squad_ids, xis, planner, press_t)
     bench_names = {re.sub(r"\s*\((?:C|VC)\)$", "", n) for n in xis.get("bench") or []}
-    tgood, tbad = target_good_bad(c, target_ids, buys, pool, press_t)
-    for rows, tone in ((good, "good"), (tgood, "good"), (bad, "bad"), (tbad, "bad")):
+    for rows, tone in ((good, "good"), (bad, "bad")):
         _attach_theme(rows, press_t, tone)
     groups = {
         "squad": {"injuries": injuries(c, squad_ids, press_x), "captains": captains(c, squad_ids, plan_cap, plan_vice),
                   "scorers": scorers(c, squad_ids, chances, bench_names), "good": good, "bad": bad},
-        "targets": {"injuries": injuries(c, target_ids, press_x), "captains": captains(c, target_ids, None, None, squad=False),
-                    "scorers": scorers(c, target_ids, chances), "good": tgood, "bad": tbad},
     }
-    attach_agreement(groups, press_t)
-    for k, ids in (("squad", squad_ids), ("targets", target_ids)):
-        groups[k]["team_news"] = team_news(c, ids, themes, groups[k]["injuries"])
     return {"gw": c.gw, "generated_at": now.strftime("%Y-%m-%dT%H:%MZ"), "generated_et": et_text(now),
             "fresh_hours": FRESH_HOURS, "since": c.cutoff.strftime("%Y-%m-%dT%H:%MZ"), "since_et": et_text(c.cutoff),
             "last_deadline_et": et_text(last_deadline(boot, now)), "plan_captain": c.els[plan_cap]["web_name"] if plan_cap else None,
-            "n_squad": len(squad_ids), "n_targets": len(target_ids), "goal_note": goal_note(c.data),
+            "n_squad": len(squad_ids),
             "press": {"exa_items": len(exa_press(c, exa)), "theme_players": len(press_t)}, "groups": groups}
 
 

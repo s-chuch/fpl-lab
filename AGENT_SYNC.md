@@ -18,6 +18,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 **Explicit non-goals (do not build):** Keep `League` tab as-is (no Shaaland vs Bacalhau card); keep `Review` and `Decision log` separate unless cluttered; keep automatic deadline transfer logging only; update `cup_calendar.json` on demand only; leave Sentry DSN as-is.
 
 ## Handoff for Bot QA
+- **v2.0.0 News from the scraped sites only (PR from `claude/nice-archimedes-j0m1cn`).** Real iPhone WebKit 390x844: Intel > News, both buttons, the 'Where sites agree' section, '2 more' and 'Show N more' folds, the Injury tab link.
 - **v1.11.2 outside timer (PR from `claude/intelligent-euler-8qr2tj`).** After Shawn's Cloudflare setup (`timer/README.md`): a Timer run every 15 minutes in Actions, refreshes close to 08:00 / 20:00 UTC, the AI plan locked within 30 minutes of 12h before the deadline.
 - **v1.11.1 reviews and grading (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Review > Captain and Bench, More > Plan > Wildcard. After GW19 settles: the captain Process pick equals the frozen recommendation. First double gameweek: DEFCON and rotation results.
 - **v1.11.0 return dates, windows, failed sources (PR from `claude/intelligent-euler-8qr2tj`).** Real iPhone WebKit 390x844: Strategy > Fixtures > Buy / Sell windows. After the first refresh on `main`: `team_recovery_cache.json` has a `sources` block with five competitions.
@@ -37,6 +38,7 @@ The three leads from the last backtests are done in the v1.5.0 PR (clean-sheet l
 - Claude runs QA and posts a report on each PR; merge only after QA passes and the PR has no `needs-shawn` label (Shawn's go-ahead where required).
 
 ## Recent Shipped
+- Dec 31, 2026 · Claude · v2.0.0 (PR #28): Intel > News shows only scraped sentences (`news_page.py`), your squad + every other player written about, with 'Where sites agree' first (2+ sites saying the same thing).
 - Dec 31, 2026 · Claude · v1.11.2 (PR open): outside timer (`timer/` Cloudflare Worker -> `timer.yml` -> `timer_check.py`), watchdog issue `timer-stopped`.
 - Dec 31, 2026 · Claude · v1.11.1 (PR #30, merged): captain regret halved to the real figure, audits read the picked lineup with equal auto-sub rules, chip weeks out of you-vs-model, back-at-the-mean players shown, Wildcard tab labels, doubles graded per match, news page reads shared between sites.
 - Dec 31, 2026 · Claude · v1.11.0 (PR #27, merged): players count again from FPL's return date, approved AI hits survive later updates, blanks / doubles in Buy / Sell windows, last good copy when a cup feed or a league table fails.

@@ -50,6 +50,7 @@ on:
       - "bacalhau.html"
       - "news_scrape.py"
       - "team_news.py"
+      - "news_page.py"
       - "exa_news.py"
       - "check_data.py"
       - "tests/**"
@@ -180,7 +181,7 @@ jobs:
       - name: Syntax check
         if: steps.gate.outputs.run != 'false'
         run: |
-          python -m py_compile team_news.py learn.py rule_tests.py review_overview.py model_scoring.py start_model.py minutes_model.py ai_chips.py news_digest.py chip_windows.py fitness.py vs_ai.py movers.py my_transfers.py log_transfers.py exa_news.py regression.py ai_review.py ai_decisions.py ai_changes.py news_llm.py news_scrape.py refresh.py fpl_common.py lab_audit.py league_tactics.py wildcard_recommend.py rec_log.py pred_track.py fixtures_external.py understat.py pl_stats.py espn_stats.py ai_team.py stamp_versions.py check_data.py fplbase.py chips.py signals.py ai_run.py planner.py live_update.py fixture_swing.py elo.py odds.py fixture_windows.py freehit_planner.py
+          python -m py_compile news_page.py team_news.py learn.py rule_tests.py review_overview.py model_scoring.py start_model.py minutes_model.py ai_chips.py news_digest.py chip_windows.py fitness.py vs_ai.py movers.py my_transfers.py log_transfers.py exa_news.py regression.py ai_review.py ai_decisions.py ai_changes.py news_llm.py news_scrape.py refresh.py fpl_common.py lab_audit.py league_tactics.py wildcard_recommend.py rec_log.py pred_track.py fixtures_external.py understat.py pl_stats.py espn_stats.py ai_team.py stamp_versions.py check_data.py fplbase.py chips.py signals.py ai_run.py planner.py live_update.py fixture_swing.py elo.py odds.py fixture_windows.py freehit_planner.py
 
       - name: Pull live FPL data
         id: pull
@@ -221,7 +222,7 @@ jobs:
           python stamp_versions.py
           # Optional caches (written only when their source answered) may not exist: add only files that do, since
           # `git add` aborts on a missing pathspec and would commit nothing at all.
-          for f in data.js bacalhau-data.js rec_log.json bacalhau-rec_log.json prediction_log.json bacalhau-prediction_log.json player_log.json learned.json regression_log.json legacy_predictions.json news.js exa-news.js news_seen.json news_site_health.json elo_cache.json odds_cache.json bacalhau-wildcard.js shaaland-wildcard.js team_recovery_cache.json understat_cache.json pl_stats_log.json espn_cache.json index.html bacalhau.html; do
+          for f in data.js bacalhau-data.js rec_log.json bacalhau-rec_log.json prediction_log.json bacalhau-prediction_log.json player_log.json learned.json regression_log.json legacy_predictions.json news.js exa-news.js news_seen.json news_players.json news_site_health.json elo_cache.json odds_cache.json bacalhau-wildcard.js shaaland-wildcard.js team_recovery_cache.json understat_cache.json pl_stats_log.json espn_cache.json index.html bacalhau.html; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then

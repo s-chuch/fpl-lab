@@ -50,6 +50,6 @@ class NewsExaLine(unittest.TestCase):
         i = s.index("const exaLine=")
         line = s[i:s.index("\n", i)]
         self.assertIn("<li>Exa team news is paused", line)
-        foot = s[s.index("const foot="):]
+        foot = s[s.index("<summary>How this works</summary><ul><li>Every line"):]
         foot = foot[:foot.index("\n")]
         self.assertRegex(foot, r"<ul>.*\$\{exaLine\}</ul>")      # a bare <li> outside a list draws a big bullet on iPhone

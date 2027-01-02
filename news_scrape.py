@@ -13,6 +13,7 @@ from fpl_common import parse_iso, event_window, load_js_object, load_player_inde
 
 ROOT = Path(__file__).resolve().parent
 NEWS_PATH = ROOT / "news.js"
+PLAYERS_PATH = ROOT / "news_players.json"   # sentences per player for Intel > News, read by refresh.py only (too big to ship to the page)
 SEEN_PATH = ROOT / "news_seen.json"     # processed-article URLs: scraper state, not shipped to the page
 HEALTH_PATH = ROOT / "news_site_health.json"   # per-site failure record (committed by refresh.yml), not shipped to the page
 MUTE_AFTER_DAYS = 14      # a site whose feed / index page failed on this many distinct days (and for 14+ days) is muted
@@ -822,7 +823,8 @@ def main():
     except Exception as e:
         print(f"news_scrape.py: could not load player index for theme discovery: {e}")
         player_index = []
-    agreed, split = build_themes(blobs, gw, player_index, checked=len(by_source))   # muted sites are not counted as checked if player_index else ([], [])
+    players = []
+    agreed, split = build_themes(blobs, gw, player_index, checked=len(by_source), every=players)   # muted sites are not counted as checked if player_index else ([], [])
     def filter_themes_for_gw(items, gw_id, min_sources=1):
         """Drop carried themes that name a different GW (e.g. GW5 text after roll to 6),
         or that fall below the current source-count floor — e.g. stale 1-source items
@@ -890,7 +892,8 @@ def main():
         save_health(health)
     except Exception as e:
         print(f"news_scrape.py: could not save {HEALTH_PATH.name}: {e}")
-    for path, text in ((SEEN_PATH, json.dumps(list(seen_set)[-200:])), (NEWS_PATH, "window.FPL_NEWS = " + json.dumps(news, indent=2) + ";\n")):
+    outputs = [(PLAYERS_PATH, json.dumps({"generated_at": generated_at, "players": [p for p in players if p["lines"]]}, ensure_ascii=False))] if ok_sources else []
+    for path, text in outputs + [(SEEN_PATH, json.dumps(list(seen_set)[-200:])), (NEWS_PATH, "window.FPL_NEWS = " + json.dumps(news, indent=2) + ";\n")]:
         tmp = path.with_name(path.name + ".tmp")      # atomic: a killed run must not leave a truncated file to be committed
         tmp.write_text(text)
         os.replace(tmp, path)

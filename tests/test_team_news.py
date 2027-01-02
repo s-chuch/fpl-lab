@@ -1,15 +1,13 @@
-"""team_news.py: Scout's predicted line-ups page (parse, only this gameweek's clubs, FPL ids) and single-site injury lines, and the
-Team news section news_digest builds from them. Offline."""
-import copy, sys, unittest
-from datetime import datetime, timezone
+"""team_news.py: Scout's predicted line-ups page (parse, only this gameweek's clubs, FPL ids) and single-site injury lines; the
+section news_page builds from them. Offline."""
+import sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tests"))
 import fpl_common as fc
-import news_digest as nd
 import team_news as tn
-from test_news_digest import NOW, boot, el, vals
+from test_news_digest import el
 
 
 def club(code, nxt, xi, out="", doubt="", ban=""):
@@ -75,42 +73,6 @@ class Reports(unittest.TestCase):
     def test_teasers_and_another_mans_absence_are_dropped(self):
         self.assertEqual(self.got("We also discuss the fitness of Barcola after his cameo.\nToney’s suspension for yellow cards means I’ll start Tavernier in his place."), {})
         self.assertIn(1, self.got("Barcola’s hamstring injury will keep him out for a month."))
-
-
-class Section(unittest.TestCase):
-    def ctx(self):
-        return nd._Ctx(boot(), {"deadline": {"next_gw": 18}}, vals(), NOW)
-
-    def themes(self, **k):
-        t = {"generated_at": "2026-12-29 16:00 UTC", "lineups": {"gw": 18, "url": "https://x/t", "source": "Scout", "read": 20,
-             "clubs": {"NEW": {"xi": [3], "out": [], "banned": [], "doubt": {}, "updated": "Tue"}, "BRE": {"xi": [], "out": [1, 5], "banned": [], "doubt": {}, "updated": "Tue"}}},
-             "fitness": [{"id": 9, "text": "Taker limped off injured in the second half of the match.", "source": "Fix", "url": "https://x/f"},
-                         {"id": 5, "text": "Hurt has a hamstring problem and he is ruled out this week.", "source": "Scout", "url": "https://x/s"}]}
-        t.update(k)
-        return t
-
-    def test_rows_note_and_no_repeat_of_fpl_flags(self):
-        c = self.ctx(); inj = nd.injuries(c, [1, 3, 4, 5, 9], {})
-        T = nd.team_news(c, [1, 3, 4, 5, 9], self.themes(), inj)
-        self.assertEqual([(r["id"], r["key"]) for r in T["rows"]], [(1, "Out"), (9, "Reported"), (4, "Not starting")])
-        self.assertEqual(T["note"], "1 of 4 start in Scout's predicted line-ups.")
-        self.assertEqual(inj["out"][0]["press"]["source"], "Scout")          # Hurt is FPL-flagged: his own row gets the line
-
-    def test_own_first_name_is_not_another_player(self):
-        b = boot()
-        b["elements"] += [el(30, "Hill", 3, first="James"), el(31, "James", 1, first="Reece")]
-        c = nd._Ctx(b, {}, vals(), NOW)
-        self.assertTrue(nd.usable_fact(c, 30, "The club will assess James Hill after he suffered a facial injury."))
-        self.assertIsNone(nd.usable_fact(c, 30, "Reece James and James Hill are both doubts with a hamstring injury."))
-        self.assertEqual(nd._clip("word " * 60)[-5:], "word…")
-
-    def test_old_scrape_or_other_gameweek(self):
-        c = self.ctx()
-        self.assertEqual(nd.team_news(c, [1, 9], self.themes(generated_at="2026-12-20 16:00 UTC"))["rows"], [])
-        L = copy.deepcopy(self.themes()["lineups"]); L["gw"] = 17
-        T = nd.team_news(c, [1], self.themes(lineups=L, fitness=[]))
-        self.assertEqual((T["rows"], T["note"]), ([], "Scout has not updated its predicted line-ups for GW18 yet."))
-        self.assertEqual(nd.team_news(c, [1], {}), {"rows": [], "note": "", "n_start": 0, "n": 0})
 
 
 if __name__ == "__main__":

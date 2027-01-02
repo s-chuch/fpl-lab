@@ -698,12 +698,27 @@ def overall_tone(facts):
     return "good" if g else ("bad" if b else "neutral")
 
 
-def build_themes(blobs, gw, player_index, unit="sites", checked=None):
+REPORT_LINES = 14      # enough for every site to be represented, so news_page can tell where they agree
+
+
+def player_reports(rec):
+    """What the sites wrote about one player, for Intel > News: the sites' best sentences (advice first, with its stance,
+    then facts by topic), without headlines. Every player, whatever the number of sites."""
+    lines = []
+    facts = sorted(rec["facts"].values(), key=lambda f: (f["topic"] == "price", f["tone"] == "neutral", -f["score"]))
+    for q in sorted(rec["sent"].values(), key=lambda q: -q["n"]) + facts:
+        t = q["text"].strip()
+        if t != (q.get("title") or "").strip() and t not in [x["text"] for x in lines]:
+            lines.append({"text": t[:400], "source": q["source"], "url": q.get("url", ""), "stance": q.get("stance") or []})
+    return {"id": rec["p"]["id"], "player": rec["name"], "club": rec["club"], "sites": sorted(rec["sources"]), "lines": lines[:REPORT_LINES]}
+
+
+def build_themes(blobs, gw, player_index, unit="sites", checked=None, every=None):
     """Discover which players are actually mentioned across the given per-source
     text blobs, instead of checking a fixed list of names someone hand-picked in
     advance. 3+ sources = agreed (matches the "Agreed = 3+ ..." note in the UI).
     `unit` labels what a "source" is in the generated text (sites for news,
-    accounts for X)."""
+    accounts for X). `every`: a list that receives player_reports() for every player, single-site ones included."""
     total = len(blobs)
     mentions = {}
     everything = "\n".join(norm_keep_case(t) for t in blobs.values())
@@ -725,6 +740,8 @@ def build_themes(blobs, gw, player_index, unit="sites", checked=None):
     for rec in sorted(mentions.values(), key=lambda r: (-len(r["sources"]), r["name"], r["p"]["id"])):
         name = rec["name"]
         n = len(rec["sources"])
+        if every is not None:
+            every.append(player_reports(rec))
         if n < 2:
             continue  # a single mention is noise, not worth surfacing as an "emerging" theme
         rec["tags"] = sane_tags(rec["tags"], rec["p"])
