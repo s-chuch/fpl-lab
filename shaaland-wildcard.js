@@ -488,15 +488,6 @@ window.FPL_WILDCARD_WATCH = {
         "status": "added"
       },
       {
-        "name": "Palmer",
-        "baseline_cost": null,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
-      },
-      {
         "name": "Schade",
         "baseline_cost": 6.1,
         "current_cost": null,
@@ -517,15 +508,6 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tarkowski",
         "baseline_cost": 6.1,
-        "current_cost": null,
-        "delta": null,
-        "entry_cost": null,
-        "delta_since_added": null,
-        "status": "removed"
-      },
-      {
-        "name": "Tavernier",
-        "baseline_cost": null,
         "current_cost": null,
         "delta": null,
         "entry_cost": null,
