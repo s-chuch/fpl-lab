@@ -123,19 +123,19 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Silva",
         "bench_ep": 3.65,
         "starter": "Ajer",
-        "starter_ep": 2.54
+        "starter_ep": 2.49
+      },
+      {
+        "bench": "Tzolakis",
+        "bench_ep": 3.85,
+        "starter": "Raya",
+        "starter_ep": 3.09
       },
       {
         "bench": "Caicedo",
         "bench_ep": 3.11,
         "starter": "O.Dango",
-        "starter_ep": 2.03
-      },
-      {
-        "bench": "Tzolakis",
-        "bench_ep": 3.59,
-        "starter": "Raya",
-        "starter_ep": 2.8
+        "starter_ep": 2.39
       }
     ],
     "bench_order": [
@@ -150,7 +150,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.8,
+        "ep_next": 3.09,
         "status": "ok"
       },
       {
@@ -162,7 +162,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Gabriel",
         "pos": "DEF",
-        "ep_next": 3.39,
+        "ep_next": 3.52,
         "status": "ok"
       },
       {
@@ -174,7 +174,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ajer",
         "pos": "DEF",
-        "ep_next": 2.54,
+        "ep_next": 2.49,
         "status": "ok"
       },
       {
@@ -192,13 +192,13 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.03,
+        "ep_next": 2.39,
         "status": "ok"
       },
       {
         "name": "Wirtz",
         "pos": "MID",
-        "ep_next": 3.24,
+        "ep_next": 3.88,
         "status": "ok"
       },
       {
@@ -218,7 +218,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.59,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {

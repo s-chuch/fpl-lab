@@ -117,7 +117,7 @@ window.FPL_WILDCARD_WATCH = {
         "bench": "Dewsbury-Hall",
         "bench_ep": 3.34,
         "starter": "O.Dango",
-        "starter_ep": 2.03
+        "starter_ep": 2.39
       }
     ],
     "bench_order": [
@@ -127,18 +127,12 @@ window.FPL_WILDCARD_WATCH = {
       "Evanilson"
     ],
     "bench_order_changed": true,
-    "availability_flags": [
-      {
-        "name": "Hill",
-        "label": "DOUBT 75%",
-        "chance": 75
-      }
-    ],
+    "availability_flags": [],
     "xi_ep": [
       {
         "name": "Tzolakis",
         "pos": "GKP",
-        "ep_next": 3.59,
+        "ep_next": 3.85,
         "status": "ok"
       },
       {
@@ -150,8 +144,8 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Hill",
         "pos": "DEF",
-        "ep_next": 2.18,
-        "status": "doubt"
+        "ep_next": 2.92,
+        "status": "ok"
       },
       {
         "name": "Vuskovic",
@@ -174,7 +168,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Ødegaard",
         "pos": "MID",
-        "ep_next": 3.75,
+        "ep_next": 4.22,
         "status": "ok"
       },
       {
@@ -186,7 +180,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "O.Dango",
         "pos": "MID",
-        "ep_next": 2.03,
+        "ep_next": 2.39,
         "status": "ok"
       },
       {
@@ -206,7 +200,7 @@ window.FPL_WILDCARD_WATCH = {
       {
         "name": "Raya",
         "pos": "GKP",
-        "ep_next": 2.8,
+        "ep_next": 3.09,
         "status": "ok"
       },
       {

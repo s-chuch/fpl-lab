@@ -1,7 +1,7 @@
 window.FPL_NEWS = {
   "gw": 20,
   "cutoff": "2027-01-01 18:30 UTC",
-  "generated_at": "2027-01-02 15:12 UTC",
+  "generated_at": "2027-01-02 17:01 UTC",
   "note": "Public pages only. New = published after last finished GW deadline. Agreed = 3+ sites. Themes are player mentions auto-detected in title+article text, not a fixed watchlist.",
   "agreed": [],
   "split": [],
@@ -108,24 +108,8 @@ window.FPL_NEWS = {
       "url": "https://ingenuityfantasy.com/"
     }
   ],
-  "new_articles": [
-    {
-      "source": "Scout",
-      "title": "3pm team news: Eight Arsenal changes, Saka a sub",
-      "url": "https://www.fantasyfootballscout.co.uk/2027/01/02/3pm-team-news-eight-arsenal-changes-saka-a-sub"
-    },
-    {
-      "source": "Scout",
-      "title": "Brighton v Man Utd team news: Shaw ill, no Cunha again",
-      "url": "https://www.fantasyfootballscout.co.uk/2027/01/02/brighton-v-man-utd-team-news-shaw-ill-no-cunha-again"
-    },
-    {
-      "source": "Scout",
-      "title": "FPL notes: Leeds superb, Everton hit by injuries + bans ahead of Villa",
-      "url": "https://www.fantasyfootballscout.co.uk/2027/01/02/fpl-notes-leeds-superb-everton-hit-by-injuries-bans-ahead-of-villa"
-    }
-  ],
-  "no_new": false,
+  "new_articles": [],
+  "no_new": true,
   "sites_checked": 5,
   "sites_muted": 0,
   "muted": [],

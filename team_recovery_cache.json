@@ -1,7 +1,7 @@
 {
   "team_recovery": {
     "schema": 4,
-    "fetched_at": "2027-01-02T15:12:14.100944+00:00",
+    "fetched_at": "2027-01-02T17:01:42.623032+00:00",
     "target_gw": 20,
     "anchor": "2027-01-05T18:00:00+00:00",
     "teams": {
@@ -105,13 +105,7 @@
           "opponent": "Chelsea",
           "days_after": 3
         },
-        "between": [
-          {
-            "date": "2027-01-02",
-            "competition": "Premier League",
-            "opponent": "Brighton"
-          }
-        ]
+        "between": []
       },
       "EVE": {
         "rest_days": 4,
@@ -336,13 +330,7 @@
           "opponent": "Fulham",
           "days_after": 4
         },
-        "between": [
-          {
-            "date": "2027-01-02",
-            "competition": "Premier League",
-            "opponent": "Man Utd"
-          }
-        ]
+        "between": []
       },
       "AVL": {
         "rest_days": 3,
@@ -538,7 +526,7 @@
   "sources": {
     "Champions League": {
       "year": 2026,
-      "fetched_at": "2027-01-02T15:12:14.100944+00:00",
+      "fetched_at": "2027-01-02T17:01:42.623032+00:00",
       "matches": [
         [
           "AVL",
@@ -784,7 +772,7 @@
     },
     "Europa League": {
       "year": 2026,
-      "fetched_at": "2027-01-02T15:12:14.100944+00:00",
+      "fetched_at": "2027-01-02T17:01:42.623032+00:00",
       "matches": [
         [
           "SUN",
@@ -934,7 +922,7 @@
     },
     "Conference League": {
       "year": 2026,
-      "fetched_at": "2027-01-02T15:12:14.100944+00:00",
+      "fetched_at": "2027-01-02T17:01:42.623032+00:00",
       "matches": [
         [
           "BHA",
@@ -976,7 +964,7 @@
     },
     "EFL Cup": {
       "year": 2026,
-      "fetched_at": "2027-01-02T15:12:14.100944+00:00",
+      "fetched_at": "2027-01-02T17:01:42.623032+00:00",
       "matches": [
         [
           "HUL",
@@ -1324,7 +1312,7 @@
     },
     "FA Cup": {
       "year": 2026,
-      "fetched_at": "2027-01-02T15:12:14.100944+00:00",
+      "fetched_at": "2027-01-02T17:01:42.623032+00:00",
       "matches": [
         [
           "EVE",

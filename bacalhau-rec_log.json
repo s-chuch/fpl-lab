@@ -3124,21 +3124,21 @@
   "backfilled": false,
   "bench": [
    1,
-   68,
    60,
+   68,
    95
   ],
   "captain": 411,
   "captain_name": "Haaland",
   "chip": null,
   "chip_note": "The model plans no chips (chips stay your call).",
-  "code_sha": "c6a933149cc9",
+  "code_sha": "5e19e135c27d",
   "ft": 2,
   "gw": 20,
   "hit_cost": 0,
   "hits": 0,
-  "saved_at": "2027-01-02T15:13:26+00:00",
-  "saved_at_et": "2027-01-02 10:13 AM ET",
+  "saved_at": "2027-01-02T17:02:54+00:00",
+  "saved_at_et": "2027-01-02 12:02 PM ET",
   "source": "plan",
   "squad": [
    {
@@ -3146,7 +3146,7 @@
     "id": 572,
     "name": "Tzolakis",
     "pos": "GKP",
-    "xp": 3.59
+    "xp": 3.85
    },
    {
     "club": "BHA",
@@ -3188,7 +3188,7 @@
     "id": 15,
     "name": "Ødegaard",
     "pos": "MID",
-    "xp": 3.75
+    "xp": 4.22
    },
    {
     "club": "EVE",
@@ -3216,14 +3216,21 @@
     "id": 106,
     "name": "Thiago",
     "pos": "FWD",
-    "xp": 3.5
+    "xp": 4.3
    },
    {
     "club": "ARS",
     "id": 1,
     "name": "Raya",
     "pos": "GKP",
-    "xp": 2.8
+    "xp": 3.09
+   },
+   {
+    "club": "BOU",
+    "id": 60,
+    "name": "Hill",
+    "pos": "DEF",
+    "xp": 2.92
    },
    {
     "club": "BOU",
@@ -3233,18 +3240,11 @@
     "xp": 2.77
    },
    {
-    "club": "BOU",
-    "id": 60,
-    "name": "Hill",
-    "pos": "DEF",
-    "xp": 2.18
-   },
-   {
     "club": "BRE",
     "id": 95,
     "name": "O.Dango",
     "pos": "MID",
-    "xp": 2.03
+    "xp": 2.39
    }
   ],
   "status": "pending",
@@ -3277,7 +3277,7 @@
    346,
    106
   ],
-  "xp": 48.8
+  "xp": 50.3
  },
  "gw4": {
   "backfill_note": "Rebuilt from data.js at c31d02d: that day's Plan lineup and armband, plus its suggested transfer if any. No xP or hit plan was stored then.",
